@@ -1,0 +1,20 @@
+# MeLearnig implementation ledger
+Partial development checkpoint. SPEC.md is authoritative in full. Every item without evidence below remains open. Do not publish.
+Run from this directory with Node 22.21.0
+    npm ci
+    npm run dev
+    npm test
+    npm run build
+    npm run e2e
+    npm run preview
+Edge installed locally required for current Playwright config. Stop preview before e2e. Regenerate artwork with node brand.mjs. Vercel candidate settings are Vite, npm run build, dist. No authorized target. Do not deploy before SPEC sections 7–10 pass.
+
+1 Partial. React strict TS, Vite, tokens, vector concepts and icons, illustrated shop, IndexedDB draft, device Turkish speech fallback, alternative intentions, easier prompt, transfer and next date. Inspected shop.png 390x844 light. Still need separate drafts per route, persist mode/help, distinguish independent recall, improve build tokens and self-check, test every path and tomorrow, finish onboarding/diagnostic, typography, logo review, navigation and localization. Root currently shows confirmation again after completion.
+2 Partial. npm run build and npm run e2e passed on Edge 390x844. shop.spec.ts verifies real service worker offline reload with draft, one branch, transfer, Good review, offline reload, JSON export and fresh browser restore with expected due card. No account sync. Local snapshot is single guest only. Avoid sensitive notes. Events lack full replay payload. Mistake list only stores target separately from attempt. No per-pack download.
+NEXT run npm run build then npm run e2e as baseline. Split main.tsx persistence into typed event/outbox module with stable IDs and account partitions. Implement SPEC 8 migrations, local Postgres RLS integration and two-device replay tests before multiplying content. PostgreSQL 18 CLI present, Docker absent. Add account OTP, migration, conflict and deletion tests. Finish download and repair path.
+3 Partial. npm test passed Turkish casing, NFC, apostrophe, meaning distinction, four location forms and midnight. FSRS 5.4.2 retention .90 no fuzz, single production prompt, basic undo and capture. Draft lab and field notes. A1 A2 B1 B2 each 0/6 complete units, 0/18 complete lessons, 0 reviewed packs or recordings. See SOURCES.md. All course authoring, auditing, source verification, full planner, card management/CSV, practice formats, remaining conversations, stories, audio packs, recording and tutor outstanding per sections 4–6.
+4 Partial. Manifest, shell precache, manual theme, basic guest calendar and Vercel route config only. Progress rules, reminders, push, privacy controls, accessible responsive UI audit, all requested screenshot sets and production infrastructure pending.
+5 Open. Initial build JS ~123 kB gzip. Four moderate npm findings need triage. Chromium and WebKit download initiated, completion unverified. No WebKit or physical iPhone checks, cloud tests, CI, release rehearsal, cost verification, deployment or production URL. Follow every remaining release scenario in SPEC.md.
+
+## Checkpoint 2
+Public source authorized. Original private brief stays local. Production deployment pending. Build and npm test passed. Edge production tests 2/2 passed including offline JSON restore, dark theme persistence, independent lab/shop drafts, build mode and hint persistence. System theme sets first visit. Returning to root after completion now opens Today. Next implement Postgres event ingestion and RLS tests.

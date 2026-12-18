@@ -1,0 +1,165 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  --bg: #faf7f0;
+  --fg: #112d2b;
+  --accent: #00685c;
+  --soft: #d9f2e9;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.45 system-ui;
+  overflow-wrap: anywhere;
+}
+.dark {
+  --bg: #092526;
+  --fg: #faf7f0;
+  --accent: #8ae6cb;
+  --soft: #153f40;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 540px;
+  margin: auto;
+  padding: max(16px, env(safe-area-inset-top)) 5% 110px;
+  padding-inline: min(5vw, 24px);
+}
+header,
+nav,
+.keys,
+strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header {
+  margin-bottom: 16px;
+}
+progress {
+  width: 40%;
+  accent-color: var(--accent);
+}
+img {
+  border-radius: 10px;
+}
+.art {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+  border-radius: 22px;
+}
+h1,
+h2 {
+  font:
+    600 1.86rem/1.14 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 20px 0;
+}
+h2 {
+  font-size: 1.5rem;
+}
+button,
+a,
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 0.94rem system-ui;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--accent);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 12px;
+}
+summary {
+  display: list-item;
+}
+small {
+  color: var(--accent);
+  font-weight: 650;
+}
+button:hover,
+[aria-pressed="true"],
+section {
+  background: var(--soft);
+}
+.go,
+.row {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 16px;
+  margin: 10px 0;
+  border-bottom: 1px solid #829c9280;
+}
+.go {
+  text-align: center;
+  background: var(--accent) !important;
+  color: var(--bg);
+  border-radius: 18px;
+}
+.dock {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 2px solid #f36c46;
+  margin-top: 16px;
+}
+textarea,
+input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border: 1px solid #809891;
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+  margin-top: 8px;
+}
+.keys {
+  gap: 0;
+}
+.keys button {
+  flex: 1;
+  justify-content: center;
+}
+section {
+  border-radius: 20px;
+  padding: 16px;
+  animation: appear 0.2s;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 540px;
+  margin: auto;
+  background: var(--bg);
+  padding: 10px 4px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid #809891;
+  gap: 0;
+}
+nav a {
+  font-size: 0.85rem;
+}
+@keyframes appear {
+  from {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
