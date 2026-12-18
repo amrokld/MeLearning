@@ -1,6 +1,6 @@
 Draft research notes · 2026-12-18 (workstation date). Links for reference only. No redistribution rights assumed.
 - Q1 · TDK · Soru Eki · https://tdk.gov.tr/icerik/yazim-kurallari/soru-eki-mi-mi-mu-munun-yazilisi/ · read separate particle and preceding vowel rule. Exceptions and usage review pending.
-- LOC · Turkish Textbook · Turkish locative case · https://www.turkishtextbook.com/at-in-and-on-da-de/ · preliminary reference only, full passage verification pending.
+- LOC · Turkish Textbook · Turkish locative case · https://www.turkishtextbook.com/at-in-and-on-da-de/ · see scope of later check below.
 - WebKit · Updates to Storage Policy · https://webkit.org/blog/14403/updates-to-storage-policy/ · quota failures and eviction possible.
 - WebKit · Home Screen push · https://webkit.org/blog/13878/ · require installed context and gesture.
 - Vite · Getting started · https://vite.dev/guide/ · runtime floor checked.
@@ -10,7 +10,8 @@ All curriculum facts pending publication review.
 Reference only. No copied course material or redistribution permission assumed. All entries pending pedagogical review.
 - LOC · Turkish Textbook, Turkish locative case, https://www.turkishtextbook.com/at-in-and-on-da-de/ · checked sections on personal endings and the eight voiceless consonants. Supports parkta vs okulda. Does not validate all person forms.
 - ALSO · Türk Dil Kurumu, Bağlaç Olan da / de’nin Yazılışı, https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/ · conjunction written separately. Never changes to ta/te. Location is different.
-- HARM · TDK, Sesler ve Ses Uyumları, https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html · search excerpt only, front-vowel suffix exception for saat. Direct access failed. Also failed to access https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html directly.
+- HARM · TDK, Sesler ve Ses Uyumları, https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html · retrieved directly during checkpoint 13. Checked the front-vowel suffix exception illustrated by saat → saate, the -yor exception to major harmony and consonant agreement supporting the t in parkta. The softening sections illustrate kitap → kitabı and ağaç → ağacı and explicitly list exceptions. Do not infer softening from the final letter alone.
+- SPELL · TDK, Bazı Kelime ve Eklerin Yazılışı, https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html · retrieved directly. Checked separate spelling and vowel selection of the question particle and separate spelling of the additive conjunction. These support shop prompts and the field notes. The excerpts do not establish that each sentence is natural in context.
 - OUT · Council of Europe, CEFR Companion Volume (2020), https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4 · descriptor background only. No level certification.
 - CONTEXT · Yunus Emre Institute, Yedi Iklim A1 course listing, https://yee.org.tr/tr/yayinlar/yedi-iklim-turkce-a1-ders-kitabi · level context only. Replaces a retired catalogue.
 - Remaining question forms, ownership, tense, modality, voice, nominalisation, reporting, idiom and register notes need individual checks. No draft pack has publication approval.

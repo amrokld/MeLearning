@@ -150,3 +150,33 @@ assert.equal(
   pairs([freshTry, initialTry, freshTry], freshTry.day).done.length,
   1,
 );
+
+import { queue, promptID } from "./reviews.ts";
+const basePrompt = {
+  id: "study",
+  tr: "Ben geldim.",
+  en: "I arrived.",
+  variants: "all",
+  cloze: "geldim",
+  reviews: [],
+};
+const gradedPrompt = {
+  ...basePrompt,
+  reviews: [{ id: "go", g: 3, time: 1000000 }],
+};
+assert.deepEqual(
+  queue([basePrompt], true).map((x) => x.kind),
+  ["production", "recognition", "cloze"],
+);
+assert.equal(queue([basePrompt], false).length, 4);
+assert.equal(
+  queue([gradedPrompt, { ...basePrompt, id: "second" }], false, 1000001)[0]
+    .index,
+  1,
+);
+assert.equal(+schedule(gradedPrompt, "recognition").due, 0);
+assert.ok(+schedule(gradedPrompt).due > 1000000);
+assert.equal(promptID("study"), "study");
+assert.equal(promptID("study", "cloze"), "study::cloze");
+assert.equal(queue([{ ...basePrompt, deleted: true }], false).length, 0);
+assert.equal(queue([{ ...basePrompt, cloze: "missing" }], false).length, 3);

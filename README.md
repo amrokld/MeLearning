@@ -12,3 +12,10 @@ npm run audit:content verifies each SHA-256 digest and builds the starter files 
 Choose a time budget on Today. Download a unit from Learn before going offline. An independent recall answer opens a new writing challenge seven study dates later, even if the original answer needed work. Choose a replay day under Profile to show a shortcut on Today. Profile also lets you compare answers on other days. The model is one possible response. An exact match is not a proficiency rating.
 
 The four draft bands each have six units, eighteen lessons, eighteen delayed challenges, six branching scenes and six listening passages. Monitoring link availability with npm run links is separate from editorial review. See [sources](SOURCES.md), [release checks](RELEASE.md), [account setup](ACCOUNT.md) and the [implementation ledger](LEDGER.md).
+
+## Using the new practice tools
+
+- From Learn, filter by band and open a unit. Add its deck to get the three phrases with separate prompts. Sound off hides listening prompts. In Cards, expand Manage cards, open a note and choose Review formats. A gap needs an exact substring in Hidden text.
+- Use Today to log a phrase you have used, then follow the link to record the reply. No translation is required. Cards tagged heard appear in Practice for self-review. These are personal notes and can sync with a connected account.
+- To practise an error, open the repair link on Today and expand the phrase. The notebook shows the last attempt and a short drill. The three-minute label is an estimate. A worked example appears after two misses. Guided corrections are recorded separately from unaided matches.
+- The operating system’s reduced-motion setting disables interface animations. In Learn, switching back to the tab returns to the lab if it was open. Tap Learn again for the library.

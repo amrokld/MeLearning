@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { catalog, pack, cacheName, type Pack, type Unit } from "./packLoader";
+import { label } from "./Setup";
 import { grade, date } from "./logic";
 import type { State } from "./main";
 export const fresh = {
@@ -60,7 +61,13 @@ function Download({ u }: { u: Unit }) {
   );
 }
 export function Library({ state }: { state: State }) {
-  const [query, Q] = useState(""),
+  const t = (text: string) => label(state.language, text);
+  const [band, choose] = useState(
+    () => sessionStorage.getItem("learn-band") || "All",
+  );
+  const [query, Q] = useState(
+      () => sessionStorage.getItem("learn-search") || "",
+    ),
     [size, S] = useState("");
   useEffect(() => {
     navigator.storage
@@ -70,6 +77,23 @@ export function Library({ state }: { state: State }) {
       )
       .catch(() => {});
   }, []);
+  useEffect(() => {
+    sessionStorage.setItem("learn-band", band);
+    sessionStorage.setItem("learn-search", query);
+  }, [band, query]);
+  const normal = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replaceAll("ı", "i");
+  const list = catalog.filter(
+    (u) =>
+      (band === "All" || u.id.startsWith(band)) &&
+      normal([u.name, u.ar, u.id, u.goal, ...u.topics].join(" ")).includes(
+        normal(query.trim()),
+      ),
+  );
   const next = catalog
     .slice(
       Math.max(
@@ -80,46 +104,73 @@ export function Library({ state }: { state: State }) {
     .find((u) =>
       u.topics.some((_, i) => !state.completed.includes(u.id + "." + (i + 1))),
     );
+  const current =
+    state.course.unit &&
+    (state.course.step ||
+      [1, 2, 3].some(
+        (n) => !state.completed.includes(state.course.unit + "." + n),
+      ))
+      ? state.course.unit
+      : "";
   return (
     <>
       <section className="next">
         <small>FIELD GUIDE　/　{state.completed.length} of 72 practised</small>
         <h2>
-          {state.course.unit
-            ? "Resume " + state.course.unit
-            : (next?.name ?? "Review your course")}
+          {current ? "Resume " + current : (next?.name ?? "Review your course")}
         </h2>
-        <p>
-          {catalog.find((u) => u.id === state.course.unit)?.goal ?? next?.goal}
-        </p>
-        <Link
-          className="go"
-          to={"/unit/" + (state.course.unit || next?.id || "A1-1")}
-        >
-          Continue learning
+        <p>{catalog.find((u) => u.id === current)?.goal ?? next?.goal}</p>
+        <Link className="go" to={"/unit/" + (current || next?.id || "A1-1")}>
+          {t("Continue learning")}
         </Link>
       </section>
       <details>
         <summary>Draft course · offline access</summary>Language review pending.
         Save units to study offline.<p>{size}</p>
       </details>
+      <Link className="labLink" to="/lab">
+        {t("Suffix Lab")} · Neredesin? ↗
+      </Link>
+      <fieldset className="segment" aria-label="Course level">
+        {["All", "A1", "A2", "B1", "B2"].map((x) => (
+          <button
+            type="button"
+            key={x}
+            aria-pressed={x === band}
+            onClick={() => choose(x)}
+          >
+            {t(x)}
+          </button>
+        ))}
+      </fieldset>
       <label>
-        Find a goal or form
+        {t("Find a goal or form")}
         <input
           value={query}
           onChange={(e) => Q(e.target.value)}
-          placeholder="park, travel, randevu…"
+          type="search"
+          placeholder="park, work, randevu…"
         />
       </label>
 
-      {catalog
-        .filter((u) =>
-          [u.id, u.name, u.ar, u.goal, ...u.topics]
-            .join(" ")
-            .toLocaleLowerCase("tr")
-            .includes(query.toLocaleLowerCase("tr")),
-        )
-        .map((u) => (
+      <div className="title">
+        <small role="status">
+          {list.length ? list.length + " / " + catalog.length : t("No results")}
+        </small>
+        {(query || band !== "All") && (
+          <button
+            type="button"
+            onClick={() => {
+              choose("All");
+              Q("");
+            }}
+          >
+            {t("Clear filters")}
+          </button>
+        )}
+      </div>
+      <div className="chapters">
+        {list.map((u) => (
           <article className="chapter" key={u.id}>
             <Link className="row" to={"/unit/" + u.id}>
               <small>{u.id}</small> {u.name} ↗<br />
@@ -132,8 +183,20 @@ export function Library({ state }: { state: State }) {
             <small>{u.topics.join(" · ")}</small>
             <br />
             <Download u={u} />
+            <div className="steps">
+              {u.topics.map((topic, i) => (
+                <span
+                  key={topic}
+                  data-done={state.completed.includes(u.id + "." + (i + 1))}
+                >
+                  {state.completed.includes(u.id + "." + (i + 1)) ? "✓ " : ""}
+                  {i + 1}
+                </span>
+              ))}
+            </div>
           </article>
         ))}
+      </div>
     </>
   );
 }
@@ -189,6 +252,12 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     "Try a new situation",
   ][k];
   const done = state.completed.includes(l.id);
+  const missing = data.lessons.filter(
+    (x) =>
+      !state.cards.some(
+        (c) => c.id === "lesson:" + x.id || (!c.deleted && c.tr === x.tr),
+      ),
+  );
   const translation = (
     <>
       <p>{l.en}</p>
@@ -277,7 +346,9 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           </button>
         ))}
       </div>
-      <h1>{prompt}</h1>
+      <h1 className="unfold" key={l.id + k} aria-live="polite">
+        {prompt}
+      </h1>
       {k === 0 && (
         <>
           <small>
@@ -311,6 +382,41 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           >
             Start practice
           </button>
+          {missing.length ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={async () => {
+                B(true);
+                await save(
+                  {
+                    cards: [
+                      ...state.cards,
+                      ...missing.map((x) => ({
+                        id: "lesson:" + x.id,
+                        tr: x.tr,
+                        en: x.en,
+                        ar: x.arabic,
+                        cloze: x.key,
+                        deck: u.id + " · " + u.name,
+                        context: x.scene[0],
+                        example: x.scene[1],
+                        tags: u.id.split("-")[0] + ",course",
+                        variants: "all",
+                        reviews: [],
+                      })),
+                    ],
+                  },
+                  "add deck " + id,
+                );
+                B(false);
+              }}
+            >
+              Add unit deck · {missing.length} phrases
+            </button>
+          ) : (
+            <Link to="/cards">View saved cards ↗</Link>
+          )}
         </>
       )}
       {k === 1 && (
@@ -416,6 +522,9 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       )}
       {k === 7 && (
         <>
+          <div className="success" role="status">
+            {q.assisted ? "Guided recall" : "✓ Independent recall"}
+          </div>
           <p>{l.task}</p>
           {input}
           <details>

@@ -72,6 +72,7 @@ export async function enqueue(delta: Partial<State>, event?: EventRow) {
 export function deltaFor(before: State, p: Partial<State>) {
   const delta = { ...p };
   delete delta.revealed;
+  delete delta.revealId;
   delete delta.started;
   if (p.cards)
     delta.cards = p.cards.flatMap((c) => {

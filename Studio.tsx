@@ -71,7 +71,11 @@ export function Studio({
             {show ? "Hide transcript" : "Show transcript"}
           </button>
           {q.repeat && <p lang="tr">↳ {q.repeat}</p>}
-          {show && <h2 lang="tr">{line}</h2>}
+          {show && (
+            <h2 className="unfold" key={line} aria-live="polite" lang="tr">
+              {line}
+            </h2>
+          )}
           {audio(line)}
           {options.map((t, i) => (
             <button

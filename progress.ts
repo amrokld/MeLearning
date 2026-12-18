@@ -61,6 +61,8 @@ export function recall(e: Attempt) {
     return e.review.prompt;
   if (!e.answer?.trim()) return "";
   if (e.action.startsWith("delayed ")) return e.action.split(" ")[1] + "/6";
+  if (e.action.startsWith("repair/"))
+    return e.action.split("/").slice(0, 3).join("/");
   if (e.action.startsWith("quick ")) return e.action.slice(6);
   if (e.action.startsWith("attempt ")) return e.action.slice(8);
   const match = /^(?:pass|retry|recall) ([AB][12]-\d\.\d\/[3456]) /.exec(

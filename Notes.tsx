@@ -207,6 +207,22 @@ export function Notes({
                         />
                       </label>
                     ))}
+                    <label>
+                      Review formats
+                      <select
+                        name="variants"
+                        defaultValue={c.variants ?? "one"}
+                      >
+                        <option value="one">Recall Turkish</option>
+                        <option value="all">
+                          Recall, recognise, listen and fill gaps
+                        </option>
+                      </select>
+                    </label>
+                    <small>
+                      Each format has its own schedule. Enter hidden text above
+                      for a gap. Listening pauses when sound is off.
+                    </small>
                     <button type="submit" className="go">
                       Save changes
                     </button>

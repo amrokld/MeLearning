@@ -18,6 +18,9 @@ test("adaptive placement, Arabic navigation, two minute practice", async ({
   await expect(p.getByLabel("Starting unit")).toHaveValue("A2-1");
   await p.getByLabel("Language").selectOption("ar");
   await p.locator("nav").getByText("اليوم").click();
+  await expect(
+    p.getByRole("heading", { name: "اليوم", exact: true }),
+  ).toBeVisible();
   await expect(p.locator("main")).toHaveAttribute("dir", "rtl");
   await p.getByRole("button", { name: "2 min", exact: true }).click();
   await p.getByText("Three quick attempts").click();

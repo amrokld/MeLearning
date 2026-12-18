@@ -144,11 +144,27 @@ export function Progress({
       )}
       <details>
         <summary>Last seven days</summary>
-        {s.week.map((x) => (
-          <p key={x}>
-            {x} · {days.includes(x) ? "Studied" : "Rest"}
-          </p>
-        ))}
+        <div className="week">
+          {s.week.map((day) => (
+            <div key={day} aria-current={today === day ? "date" : undefined}>
+              <small>
+                {new Date(day + "T12:00Z").toLocaleDateString(state.language, {
+                  weekday: "short",
+                  timeZone: "UTC",
+                })}
+              </small>
+              <b data-done={days.includes(day)}>
+                {days.includes(day) ? "✓" : Number(day.slice(-2))}
+              </b>
+            </div>
+          ))}
+        </div>
+        {full &&
+          s.week.map((x) => (
+            <p key={x}>
+              {x} · {days.includes(x) ? "Studied" : "Rest"}
+            </p>
+          ))}
       </details>
     </>
   );

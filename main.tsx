@@ -1,4 +1,6 @@
 import { Reminders, ReminderNotice } from "./ReminderPanel";
+import { Street, Win } from "./Street";
+import { Repair } from "./Repair";
 import { Tutor } from "./Tutor";
 import { Icon, interval } from "./Icons";
 import { preferences, Setup, Plan, Quick, label } from "./Setup";
@@ -14,7 +16,7 @@ import { AfterHours } from "./AfterHours";
 import { shift, zoneValid } from "./progress";
 import { Library, UnitPage, fresh } from "./Course";
 import { Studio, empty } from "./Studio";
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
@@ -33,7 +35,7 @@ import {
   owner,
 } from "./storage";
 import { Account } from "./Account";
-import { schedule, history, type Review } from "./reviews";
+import { schedule, history, queue, promptID, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
 import "./fonts.css";
 import "./style.css";
@@ -59,6 +61,7 @@ const initial = {
   studio: empty,
   step: 0,
   revealed: -1,
+  revealId: "",
   started: 0,
   draft: "",
   model: 0,
@@ -93,8 +96,10 @@ function AudioLine({ line }: { line: string }) {
     const s = window.speechSynthesis;
     s?.cancel();
     const hash = (voices.starter as Record<string, string>)[line];
+    const clip = (voices.course as Record<string, string>)[line];
     const url =
       localClips.get(line) ??
+      (typeof clip === "string" ? "/course/" + clip + ".mp3" : undefined) ??
       (typeof hash === "string" ? "/voice/" + hash + ".mp3" : undefined);
     if (url)
       try {
@@ -147,7 +152,10 @@ function App({ start }: { start: State }) {
     [feedback, F] = useState(""),
     root = s.labRoot,
     [busy, saving] = useState(false),
-    [undo, U] = useState(-1);
+    [undoId, U] = useState("");
+  const undo = undoId
+    ? s.cards.findIndex((c) => history(c.reviews).some((r) => r.id === undoId))
+    : -1;
   const t = (x: string) => label(s.language, x);
   const nav = useNavigate(),
     path = useLocation().pathname,
@@ -159,9 +167,18 @@ function App({ start }: { start: State }) {
     }
   }, [s.mute]);
   useLayoutEffect(() => {
+    if (path === "/lab" || path === "/learn")
+      sessionStorage.setItem("learnTab", path);
     const key = "scroll" + path;
     const restore = Number(sessionStorage.getItem(key) ?? 0);
-    window.scrollTo(0, restore);
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, restore);
+    const title = target ?? document.querySelector<HTMLElement>("main h1");
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
     const listener = () => sessionStorage.setItem(key, String(window.scrollY));
     window.addEventListener("scroll", listener, { passive: true });
     return () => window.removeEventListener("scroll", listener);
@@ -197,7 +214,11 @@ function App({ start }: { start: State }) {
               device: deviceId,
               review: /^(review|undo) /.test(action)
                 ? {
-                    prompt: next.cards[Number(action.split(" ")[1])].id,
+                    prompt: promptID(
+                      next.cards[Number(action.split(" ")[1])].id,
+                      next.cards[Number(action.split(" ")[1])].reviews.at(-1)
+                        ?.kind,
+                    ),
                     version: 1,
                     scheduler: "ts-fsrs@5.4.2",
                     entry:
@@ -245,10 +266,28 @@ function App({ start }: { start: State }) {
       src="/shop.svg"
     />
   );
-  const due = s.cards.findIndex(
-      (c) => !c.suspended && !c.deleted && +schedule(c).due <= Date.now(),
+  const [clock, tick] = useState(() => Date.now());
+  useEffect(() => {
+    const refresh = () => tick(Date.now());
+    const timer = setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const pending = useMemo(
+      () => queue(s.cards, s.mute, Math.max(Date.now(), clock)),
+      [s.cards, s.mute, clock],
     ),
+    active =
+      (s.revealed >= 0 && pending.find((x) => x.id === s.revealId)) ||
+      pending[0],
+    due = active?.index ?? -1,
+    kind = active?.kind ?? "production",
     card = s.cards[due];
+  const open =
+    !!card && s.revealed === due && (!s.revealId || active.id === s.revealId);
   const button = (label: string, fn: () => unknown) => (
     <button type="button" className="go" onClick={fn}>
       {label}
@@ -342,47 +381,34 @@ function App({ start }: { start: State }) {
       </div>
       <Progress state={s} save={save} />
       <ReminderNotice s={s} save={save} />
-      <div className="hero">
-        {art}
-        <small>01　/　Kadıköy · Electronics</small>
-        <h2 lang="tr">Hangi modeli arıyorsunuz?</h2>
-        <p>Handle a follow-up in a shop.</p>
-        {button(
-          s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
-            ? "Ask for batteries"
-            : "Continue · 6 min",
-          async () => {
-            if (k === 5)
-              await turn(
-                s.tomorrow && date(new Date(), s.zone) >= s.tomorrow ? 4 : 0,
-              );
-            nav("/shop");
-          },
-        )}
+      <div className="desk">
+        <div className="hero">
+          {art}
+          <small>01　/　Kadıköy · Electronics</small>
+          <h2 lang="tr">Hangi modeli arıyorsunuz?</h2>
+          <p>Handle a follow-up in a shop.</p>
+          {button(
+            s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
+              ? "Ask for batteries"
+              : "Continue · 6 min",
+            async () => {
+              if (k === 5)
+                await turn(
+                  s.tomorrow && date(new Date(), s.zone) >= s.tomorrow ? 4 : 0,
+                );
+              nav("/shop");
+            },
+          )}
+        </div>
+        <div className="agenda">
+          <div className="title">
+            <h2>{t("Study plan")}</h2>
+            <Link to="/cards">{pending.length} due ↗</Link>
+          </div>
+          <Plan s={s} save={save} />
+        </div>
+        <Win s={s} save={save} first={first} />
       </div>
-      <div className="title">
-        <h2>Study plan</h2>
-        <Link to="/cards">
-          {
-            s.cards.filter(
-              (c) =>
-                !c.suspended && !c.deleted && +schedule(c).due <= Date.now(),
-            ).length
-          }{" "}
-          due ↗
-        </Link>
-      </div>
-      <Plan s={s} save={save} />
-      <aside className="life">
-        <small>Out in Istanbul</small>
-        <p lang="tr">{s.wins[0] || first}</p>
-        <button
-          type="button"
-          onClick={() => save({ wins: [first, ...s.wins] }, "win", first)}
-        >
-          {s.wins.length ? "✓ Logged · I said it again" : "I said that today"}
-        </button>
-      </aside>
     </>
   );
   if (shop)
@@ -407,7 +433,7 @@ function App({ start }: { start: State }) {
         {k < 1 && art}
         {k === 1 || k === 2 ? (
           <>
-            <h1 lang="tr">
+            <h1 key={k} className="unfold" lang="tr">
               {k === 1
                 ? "Hangi modeli arıyorsunuz?"
                 : (s.model ? "Tabii, bakayım." : "Bu modeli biliyorum.") +
@@ -570,26 +596,65 @@ function App({ start }: { start: State }) {
   else if (path === "/cards")
     page = (
       <>
-        <h1>{t("Cards")}</h1>
+        <div className="title">
+          <h1>{t("Cards")}</h1>
+          <a href="#heard">
+            +{" "}
+            {s.language === "ar"
+              ? "إضافة"
+              : s.language === "tr"
+                ? "Ekle"
+                : "New"}
+          </a>
+        </div>
         {busy && <p role="status">Saving review…</p>}
         {card ? (
-          <section className="paper">
+          <section className="paper" key={active.id}>
             <small>
-              {card.deck || "Everyday Turkish"}　/　Recall before revealing
+              {card.deck || "Everyday Turkish"} · {pending.length} due
             </small>
-            <h2>{card.en}</h2>
-            {s.revealed === due ? (
+            {kind === "listening" ? (
               <>
-                <h2 lang="tr">{card.tr}</h2>
+                <h2>Listen and recall</h2>
                 {audio(card.tr)}
+              </>
+            ) : kind === "recognition" ? (
+              <>
+                <p>What does this mean?</p>
+                <h2 lang="tr">{card.tr}</h2>
+              </>
+            ) : kind === "cloze" ? (
+              <>
+                <p>Fill the gap</p>
+                <h2 lang="tr">{card.tr.replaceAll(card.cloze!, "______")}</h2>
+              </>
+            ) : (
+              <>
+                <p>Say it in Turkish</p>
+                <h2>{card.en}</h2>
+              </>
+            )}
+            {open ? (
+              <>
+                <h2 className="unfold" lang="tr" aria-live="polite">
+                  {card.tr}
+                </h2>
+                {kind !== "listening" && audio(card.tr)}
+                {kind !== "production" && <p>{card.en}</p>}
+                {card.pronunciation && <p>{card.pronunciation}</p>}
                 <p dir="rtl" lang="ar">
                   {card.ar}
                 </p>
                 <p>{card.example}</p>
+                {card.id.startsWith("lesson:") && (
+                  <Link to={"/unit/" + card.id.slice(7).split(".")[0]}>
+                    Return to lesson ↗
+                  </Link>
+                )}
                 {card.context && <p>{card.context}</p>}
                 <small>
-                  {card.reviews.length
-                    ? "FSRS · due " + schedule(card).due.toLocaleString()
+                  {active.at
+                    ? "FSRS · due " + schedule(card, kind).due.toLocaleString()
                     : "New · first review"}
                 </small>
                 <div className="grades">
@@ -602,6 +667,7 @@ function App({ start }: { start: State }) {
                           {
                             id: crypto.randomUUID(),
                             time,
+                            kind,
                             g,
                             elapsed: Math.max(0, time - s.started),
                           },
@@ -630,13 +696,13 @@ function App({ start }: { start: State }) {
                               String(g),
                             )
                           ) {
-                            U(due);
+                            U(updated.reviews.at(-1)!.id!);
                           }
                           saving(false);
                         }}
                       >
                         {["Again", "Hard", "Good", "Easy"][g - 1]} ·{" "}
-                        {interval(schedule(updated).due)}
+                        {interval(schedule(updated, kind).due)}
                       </button>
                     );
                   })}
@@ -644,12 +710,18 @@ function App({ start }: { start: State }) {
               </>
             ) : (
               button(t("Reveal"), () =>
-                save({ revealed: due, started: Date.now() }, "reveal"),
+                save(
+                  { revealed: due, revealId: active.id, started: Date.now() },
+                  "reveal",
+                ),
               )
             )}
           </section>
         ) : (
-          <p>All caught up.</p>
+          <section>
+            <p>All caught up.</p>
+            <Link to="/learn">Explore unit decks ↗</Link>
+          </section>
         )}
         {undo >= 0 &&
           button("Undo", async () => {
@@ -667,7 +739,9 @@ function App({ start }: { start: State }) {
                               id: crypto.randomUUID(),
                               time: Date.now(),
                               g: 1 as const,
-                              undo: history(c.reviews).at(-1)!.id,
+                              kind: c.reviews.find((r) => r.id === undoId)
+                                ?.kind,
+                              undo: undoId,
                             },
                           ],
                         }
@@ -677,9 +751,12 @@ function App({ start }: { start: State }) {
                 "undo " + undo,
               )
             )
-              U(-1);
+              U("");
           })}
-        <h2>{t("I heard this today")}</h2>
+        <h2 id="heard">{t("I heard this today")}</h2>
+        <small>
+          Personal guesses are unverified. Leave the meaning blank if unsure.
+        </small>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -688,10 +765,19 @@ function App({ start }: { start: State }) {
             if (
               await save(
                 {
-                  cards: add(
-                    String(f.get("tr")),
-                    String(f.get("en") || "Inbox · unverified"),
-                  ),
+                  cards: [
+                    ...s.cards,
+                    {
+                      id: crypto.randomUUID(),
+                      reviews: [],
+                      tr: String(f.get("tr")).trim(),
+                      en: String(f.get("en")).trim() || "Inbox · unverified",
+                      context: String(f.get("context")).trim(),
+                      example: String(f.get("example")).trim(),
+                      tags: "heard",
+                      deck: "Heard today",
+                    },
+                  ],
                 },
                 "capture",
               )
@@ -699,10 +785,44 @@ function App({ start }: { start: State }) {
               form.reset();
           }}
         >
-          <input required name="tr" placeholder="Turkish phrase" />
-          <input name="en" placeholder="Situation or guess (optional)" />
+          <input
+            required
+            pattern=".*\S.*"
+            name="tr"
+            lang="tr"
+            maxLength={500}
+            placeholder="Turkish phrase"
+            aria-label="Turkish phrase"
+          />
+          <input
+            name="en"
+            aria-label="My guess"
+            placeholder="Situation or guess (optional)"
+            maxLength={500}
+          />
+          <input
+            name="context"
+            aria-label="Where I heard it"
+            placeholder="Where I heard it (optional)"
+            maxLength={300}
+          />
+          <input
+            name="example"
+            lang="tr"
+            aria-label="My model reply"
+            placeholder="My model reply (optional)"
+            maxLength={500}
+          />
           <button type="submit">{t("Save card")}</button>
         </form>
+        {s.cards.some(
+          (c) =>
+            !c.deleted && !c.suspended && c.tags?.split(",").includes("heard"),
+        ) && (
+          <Link className="row" to="/practice#street">
+            Practise my replies ↗
+          </Link>
+        )}
         <Notes cards={s.cards} save={save} />
       </>
     );
@@ -711,7 +831,6 @@ function App({ start }: { start: State }) {
       <>
         <h1>{t("Learn")}</h1>
         <Library state={s} />
-        {route("/lab", "Suffix Lab · Neredesin?")}
         {route("/shop", "Finding items")}
         <h2>Field notes</h2>
         {[
@@ -815,6 +934,7 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>{t("Practice")}</h1>
+        <Street s={s} save={save} audio={audio} />
         <Tutor s={s} />
         <Studio
           session={s.studio}
@@ -837,13 +957,12 @@ function App({ start }: { start: State }) {
         {route("/shop", "Shop conversation")}
         {route("/lab", "Predict a suffix")}
         <AfterHours s={s} save={save} audio={audio} />
-        <h2>Mistake notebook</h2>
+        <h2 id="repairs">Mistake notebook</h2>
         {s.errors.length
           ? [...new Set(s.errors)].map((x) => (
               <details key={x}>
                 <summary>Recall · {x.slice(0, 3)}…</summary>
-                {x}
-                {audio(x)}
+                <Repair line={x} audio={audio} save={save} />
                 {button("Save to cards", () =>
                   save(
                     { cards: add(x, "Repair · " + x.slice(0, 3)) },
@@ -1009,9 +1128,11 @@ function App({ start }: { start: State }) {
           </Link>
         </header>
       )}
-      {page}
+      <div className="view" key={path}>
+        {page}
+      </div>
       {!shop && !path.startsWith("/unit/") && (
-        <nav>
+        <nav aria-label={t("Navigation")}>
           {["Today", "Learn", "Cards", "Practice"].map((x) => (
             <Link
               key={x}
@@ -1025,7 +1146,14 @@ function App({ start }: { start: State }) {
               onClick={() => {
                 F("");
               }}
-              to={"/" + x.toLowerCase()}
+              to={
+                x === "Learn" &&
+                path !== "/lab" &&
+                path !== "/learn" &&
+                sessionStorage.getItem("learnTab") === "/lab"
+                  ? "/lab"
+                  : "/" + x.toLowerCase()
+              }
             >
               <Icon name={x} />
               {t(x)}
@@ -1039,7 +1167,7 @@ function App({ start }: { start: State }) {
 boot()
   .then((start) =>
     createRoot(document.getElementById("root")!).render(
-      <BrowserRouter>
+      <BrowserRouter useTransitions={false}>
         <App
           start={{
             ...initial,

@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { catalog } from "./packLoader";
 import type { State } from "./main";
 import { grade } from "./logic";
-import { schedule } from "./reviews";
+import { queue } from "./reviews";
 type Props = {
   s: State;
   save: (
@@ -15,6 +15,9 @@ type Props = {
 };
 export const preferences = {
   minutes: 5,
+  quickStep: 0,
+  quickText: "",
+  quickFeedback: "",
   replayDay: 5,
   language: "en",
   goal: "Shopping",
@@ -26,6 +29,21 @@ export const preferences = {
   snooze: 0,
 };
 const labels: Record<string, string[]> = {
+  "Study plan": ["Study plan", "خطة الدراسة", "Çalışma planı"],
+  Navigation: ["Navigation", "التنقل", "Gezinme"],
+  "Continue learning": [
+    "Continue learning",
+    "تابع التعلّم",
+    "Öğrenmeye devam et",
+  ],
+  "Find a goal or form": [
+    "Find a goal or form",
+    "ابحث عن هدف أو صيغة",
+    "Hedef veya biçim ara",
+  ],
+  "Clear filters": ["Clear filters", "مسح عوامل التصفية", "Filtreleri temizle"],
+  All: ["All", "الكل", "Tümü"],
+  "No results": ["No results", "لا توجد نتائج", "Sonuç bulunamadı"],
   Today: ["Today", "اليوم", "Bugün"],
   Learn: ["Learn", "تعلّم", "Öğren"],
   Cards: ["Cards", "البطاقات", "Kartlar"],
@@ -239,7 +257,7 @@ export function Time({ s, save }: Pick<Props, "s" | "save">) {
 }
 export function Plan({ s, save }: Pick<Props, "s" | "save">) {
   const cards = s.cards.filter((c) => !c.deleted && !c.suspended);
-  const due = cards.filter((c) => +schedule(c).due <= Date.now());
+  const due = queue(cards, s.mute);
   const times = cards
     .flatMap((c) => c.reviews)
     .filter((r) => !r.undo && r.elapsed && r.elapsed < 120000)
@@ -281,8 +299,8 @@ export function Plan({ s, save }: Pick<Props, "s" | "save">) {
         </Link>
       )}
       {s.errors.length > 0 && (
-        <Link className="row" to="/practice">
-          Repair · {s.errors[0]}
+        <Link className="row" to="/practice#repairs">
+          Repair · {new Set(s.errors).size} saved
         </Link>
       )}
       {s.minutes === 2 ? (
@@ -305,9 +323,11 @@ export function Plan({ s, save }: Pick<Props, "s" | "save">) {
   );
 }
 export function Quick({ s, save }: Pick<Props, "s" | "save">) {
-  const [n, N] = useState(0),
-    [t, T] = useState(""),
-    [result, F] = useState("");
+  const nav = useNavigate(),
+    n = [0, 1, 2, 3].includes(s.quickStep) ? s.quickStep : 0,
+    t = s.quickText,
+    result = s.quickFeedback;
+  const [busy, B] = useState(false);
   const items = [
     ["Ask for a charger.", "Şarj aleti var mı?"],
     ["Ask where someone is.", "Neredesin?"],
@@ -315,22 +335,40 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
   ];
   return (
     <>
-      <h1>Two minutes</h1>
+      <div className="title">
+        <h1>Two minutes</h1>
+        <Link to="/today">Save &amp; exit</Link>
+      </div>
+      <progress aria-label="Quick practice" max={3} value={n} />
       {n === 3 ? (
         <>
           <h2>Başka şubenizde var mı?</h2>
           <p>Use this when the shelf is empty. Ask about another branch.</p>
-          <Link to="/today">Finish</Link>
+          <button
+            type="button"
+            className="go"
+            onClick={async () => {
+              if (
+                await save({ quickStep: 0, quickText: "", quickFeedback: "" })
+              )
+                nav("/today", { replace: true });
+            }}
+          >
+            Finish
+          </button>
         </>
       ) : (
         <>
-          <small>{n + 1}/3</small>
-          <h2>{items[n][0]}</h2>
+          <small>{n + 1} / 3</small>
+          <h2 className="unfold" key={n} aria-live="polite">
+            {items[n][0]}
+          </h2>
           <textarea
             lang="tr"
             aria-label="Quick answer"
             value={t}
-            onChange={(e) => T(e.target.value)}
+            readOnly={!!result || busy}
+            onChange={(e) => save({ quickText: e.target.value })}
           />
           {result ? (
             <>
@@ -338,11 +376,10 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
               <p lang="tr">{items[n][1]}</p>
               <button
                 type="button"
-                onClick={() => {
-                  T("");
-                  F("");
-                  N(n + 1);
-                }}
+                className="go"
+                onClick={() =>
+                  save({ quickText: "", quickFeedback: "", quickStep: n + 1 })
+                }
               >
                 Next
               </button>
@@ -350,17 +387,23 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
           ) : (
             <button
               type="button"
-              disabled={!t.trim()}
+              className="go"
+              disabled={!t.trim() || busy}
               onClick={async () => {
-                const g = grade(t, [items[n][1]]);
-                if (
-                  await save(
-                    g === "match" ? {} : { errors: [items[n][1], ...s.errors] },
-                    "quick " + items[n][1],
-                    t,
-                  )
-                )
-                  F(g);
+                B(true);
+                const expected = items[n][1],
+                  g = grade(t, [expected]);
+                await save(
+                  {
+                    quickFeedback: g,
+                    ...(g === "match"
+                      ? {}
+                      : { errors: [expected, ...s.errors] }),
+                  },
+                  "quick " + expected,
+                  t,
+                );
+                B(false);
               }}
             >
               Check
