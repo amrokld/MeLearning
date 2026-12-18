@@ -9,7 +9,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "e2e": "playwright test",
-    "integration": "node db-test.mjs"
+    "integration": "node db-test.mjs",
+    "test:account": "node account-test.mjs"
   },
   "keywords": [],
   "author": "",

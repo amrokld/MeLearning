@@ -26,3 +26,8 @@ npm test and build passed. npm run e2e passed 6/6 on Chromium and WebKit (instal
 
 ## Checkpoint 4
 Conversation studio in Practice. Shop, bus stop, café, flat viewing, interview and first shift each have 3 turns, repair and changed conditions, role reversal, transcript toggle, replay and two endings. npm test traversed 24 paths. npm run build and npm run e2e passed 8/8 (Chromium and WebKit) with mid-conversation reload and two bus stop endings. Draft dialogue language review outstanding. Inspected dark 390px screenshot. Sticky answer area can overlap expanded help while scrolling. Curriculum totals unchanged. No deployment. Next priority from checkpoint 3 remains account isolation and transport.
+
+## In progress after aea6674
+Checked baseline and migration. No local Supabase environment file. Implementing account-partitioned storage, email code flow, verified outbox and browser transport tests. Live provider checks remain separate.
+## Checkpoint 5
+Account transport and local isolation. npm run integration passed PostgreSQL 18 ownership, account-switch, RLS and idempotency tests. npm run test:account passed 2/2 in Chromium and WebKit with intercepted local API and service workers blocked for interception. It covers email form, guest copy, lost acknowledgement, retry, fresh browser and second account. npm test, build and npm run e2e -- shop.spec.ts passed 8/8 with service workers. See ACCOUNT.md. Live Supabase, email, physical device, simultaneous edit conflict handling, deletion, guest clearing and disaster recovery unverified or outstanding. Guest copy retained. Next build reviewable draft content packs and runner.

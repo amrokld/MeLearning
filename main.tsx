@@ -7,14 +7,22 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import Dexie from "dexie";
+import { useEffect } from "react";
+import {
+  db,
+  boot,
+  connect,
+  enqueue,
+  deltaFor,
+  queueSync,
+  owner,
+} from "./storage";
+import { Account } from "./Account";
 import { schedule, history, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
 import "./style.css";
 const deviceId = localStorage.getItem("device") || crypto.randomUUID();
 localStorage.setItem("device", deviceId);
-const db = new Dexie("MeLearnig");
-db.version(1).stores({ state: "id", events: "++seq,&uuid" });
 const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
   simple = "Şarj aleti var mı?",
   models = [
@@ -55,7 +63,7 @@ const initial = {
   days: [] as string[],
   wins: [] as string[],
 };
-type State = typeof initial;
+export type State = typeof initial;
 function AudioLine({ line }: { line: string }) {
   const [msg, set] = useState("");
   async function play(rate: number) {
@@ -107,19 +115,26 @@ function App({ start }: { start: State }) {
     path = useLocation().pathname,
     shop = path === "/shop" || (path === "/" && !s.done);
   document.documentElement.className = s.dark ? "dark" : "";
+
+  useEffect(
+    () =>
+      connect(start, (updated) => {
+        ref.current = updated;
+        set(updated);
+      }),
+    [],
+  );
   async function save(p: Partial<State>, action = "", answer = "") {
-    const next = { ...ref.current, ...p };
+    const before = ref.current;
+    const next = { ...before, ...p };
+
     ref.current = next;
     if (!action) set(next);
     try {
-      await db.transaction(
-        "rw",
-        db.table("state"),
-        db.table("events"),
-        async () => {
-          await db.table("state").put({ ...next, id: 1 });
-          if (action)
-            await db.table("events").add({
+      await db.transaction("rw", db.tables, async () => {
+        await db.table("state").put({ ...next, id: 1 });
+        const event = action
+          ? {
               uuid: crypto.randomUUID(),
               action,
               answer,
@@ -137,10 +152,13 @@ function App({ start }: { start: State }) {
                       next.cards[Number(action.split(" ")[1])].reviews.at(-1),
                   }
                 : undefined,
-              pending: true,
-            });
-        },
-      );
+              pending: false,
+            }
+          : undefined;
+        if (event) await db.table("events").add(event);
+        await enqueue(deltaFor(before, p), event);
+      });
+      queueSync();
       if (action) set(ref.current);
       error("");
       return true;
@@ -655,7 +673,7 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>Profile</h1>
-        <p>Guest · local only. Clearing storage can erase your progress.</p>
+        <Account state={s} />
         {button(s.dark ? "Light theme" : "Dark theme", () =>
           save({ dark: !s.dark }),
         )}
@@ -676,79 +694,82 @@ function App({ start }: { start: State }) {
           a.download = "MeLearnig.json";
           a.click();
         })}
-        <label>
-          Restore on a fresh browser
-          <input
-            type="file"
-            accept=".json"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              try {
-                const b = JSON.parse(await file.text()),
-                  a: State = { ...initial, ...b.state };
-                if (
-                  b.version !== 1 ||
-                  !b.state ||
-                  !a.studio ||
-                  ![0, 1, 2, 3].includes(a.studio.stage) ||
-                  ![0, 1].includes(a.studio.first) ||
-                  ![0, 1].includes(a.studio.last) ||
-                  typeof a.studio.repeat !== "string" ||
-                  !Array.isArray(b.state.cards) ||
-                  !Array.isArray(b.events) ||
-                  !Array.isArray(a.cards) ||
-                  !Number.isInteger(a.step) ||
-                  a.step < -1 ||
-                  a.step > 5 ||
-                  Object.keys(initial).some(
-                    (key) =>
-                      typeof a[key as keyof State] !==
-                      typeof initial[key as keyof State],
-                  ) ||
-                  ![a.days, a.errors, a.wins].every(
-                    (xs) =>
-                      Array.isArray(xs) &&
-                      xs.every((x) => typeof x === "string"),
-                  ) ||
-                  !a.cards.every(
-                    (c) =>
-                      typeof c.tr === "string" &&
-                      typeof c.en === "string" &&
-                      Array.isArray(c.reviews) &&
-                      c.reviews.every(
-                        (r) =>
-                          [1, 2, 3, 4].includes(r.g) && Number.isFinite(r.time),
-                      ),
-                  ) ||
-                  !b.events.every(
-                    (v: { uuid: string }) => typeof v.uuid === "string",
-                  )
-                )
-                  throw Error();
-                await db.transaction(
-                  "rw",
-                  db.table("state"),
-                  db.table("events"),
-                  async () => {
-                    if (
-                      (await db.table("state").count()) ||
-                      (await db.table("events").count())
+        {!owner && (
+          <label>
+            Restore on a fresh browser
+            <input
+              type="file"
+              accept=".json"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                  const b = JSON.parse(await file.text()),
+                    a: State = { ...initial, ...b.state };
+                  if (
+                    b.version !== 1 ||
+                    !b.state ||
+                    !a.studio ||
+                    ![0, 1, 2, 3].includes(a.studio.stage) ||
+                    ![0, 1].includes(a.studio.first) ||
+                    ![0, 1].includes(a.studio.last) ||
+                    typeof a.studio.repeat !== "string" ||
+                    !Array.isArray(b.state.cards) ||
+                    !Array.isArray(b.events) ||
+                    !Array.isArray(a.cards) ||
+                    !Number.isInteger(a.step) ||
+                    a.step < -1 ||
+                    a.step > 5 ||
+                    Object.keys(initial).some(
+                      (key) =>
+                        typeof a[key as keyof State] !==
+                        typeof initial[key as keyof State],
+                    ) ||
+                    ![a.days, a.errors, a.wins].every(
+                      (xs) =>
+                        Array.isArray(xs) &&
+                        xs.every((x) => typeof x === "string"),
+                    ) ||
+                    !a.cards.every(
+                      (c) =>
+                        typeof c.tr === "string" &&
+                        typeof c.en === "string" &&
+                        Array.isArray(c.reviews) &&
+                        c.reviews.every(
+                          (r) =>
+                            [1, 2, 3, 4].includes(r.g) &&
+                            Number.isFinite(r.time),
+                        ),
+                    ) ||
+                    !b.events.every(
+                      (v: { uuid: string }) => typeof v.uuid === "string",
                     )
-                      throw Error();
-                    await db.table("state").add({ ...a, id: 1 });
-                    await db.table("events").bulkAdd(b.events);
-                  },
-                );
-                window.location.assign("/today");
-              } catch {
-                error(
-                  "Restore failed. Use a version 1 backup in an empty browser profile.",
-                );
-              }
-            }}
-          />
-        </label>
+                  )
+                    throw Error();
+                  await db.transaction(
+                    "rw",
+                    db.table("state"),
+                    db.table("events"),
+                    async () => {
+                      if (
+                        (await db.table("state").count()) ||
+                        (await db.table("events").count())
+                      )
+                        throw Error();
+                      await db.table("state").add({ ...a, id: 1 });
+                      await db.table("events").bulkAdd(b.events);
+                    },
+                  );
+                  window.location.assign("/today");
+                } catch {
+                  error(
+                    "Restore failed. Use a version 1 backup in an empty browser profile.",
+                  );
+                }
+              }}
+            />
+          </label>
+        )}
         <p>In Safari use Share → Add to Home Screen. Keep a separate backup.</p>
       </>
     );
@@ -788,8 +809,7 @@ function App({ start }: { start: State }) {
     </main>
   );
 }
-db.table("state")
-  .get(1)
+boot()
   .then((start) =>
     createRoot(document.getElementById("root")!).render(
       <BrowserRouter>

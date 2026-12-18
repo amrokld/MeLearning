@@ -26,3 +26,12 @@ begin delete from study_events; raise exception 'could delete';exception when in
 begin update study_events set seq=2; raise exception 'could update';exception when insufficient_privilege then null;end;
 begin insert into study_events default values; raise exception 'could insert';exception when insufficient_privilege then null;end;
 end $$;
+reset role;
+\ir supabase/migrations/002_owner.sql
+set role authenticated;
+do $$begin
+begin perform append_owned('00000000-0000-0000-0000-000000000001','[]'); raise exception 'owner bypass';
+exception when raise_exception then if sqlerrm <> 'Account changed' then raise;end if;end;
+begin perform append_study('[]');raise exception 'old RPC exposed';exception when insufficient_privilege then null;end;
+perform append_owned(auth.uid(),'[]');
+end $$;
