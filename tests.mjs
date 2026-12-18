@@ -29,3 +29,16 @@ assert.deepEqual(
   history([two, { ...one, time: 99999999, received: 100000 }])[0].id,
   "a",
 );
+import { scenes, branch } from "./scenes.ts";
+assert.equal(scenes.length, 6);
+for (const i of scenes.keys()) {
+  const paths = new Set();
+  for (const a of [0, 1])
+    for (const b of [0, 1]) {
+      const lines = branch(i, a, b);
+      assert.equal(lines.length, 7);
+      assert.ok(lines.every((x) => x?.trim()));
+      paths.add(lines.join("|"));
+    }
+  assert.equal(paths.size, 4);
+}

@@ -90,3 +90,19 @@ test("responsive practice routes", async ({ page: p }) => {
     }
   }
 });
+test("studio repair and alternate ending", async ({ page: p }) => {
+  await p.goto("/practice");
+  await p.getByText("Bus stop", { exact: false }).first().click();
+  await p.getByText("Vapura yetişmem lazım.").click();
+  await p.getByText("Araba vapuruna mı?").waitFor();
+  await p.reload();
+  await p.getByText("Hayır, yeni yolcu iskelesine gidiyorum.").click();
+  await p.getByText("Minibüs nereden kalkıyor?").click();
+  await p.getByText("Switch roles").click();
+  await expect(p.getByText("Say your line, then check")).toHaveCount(4);
+  await p.getByText("Try another ending").click();
+  await p.getByText("Bu otobüs iskeleye gider mi?").click();
+  await p.getByText("Hayır, yeni yolcu iskelesine gidiyorum.").click();
+  await p.getByText("Yürüyerek kaç dakika sürer?").click();
+  await expect(p.locator("h2").filter({ hasText: "On dakika." })).toBeVisible();
+});

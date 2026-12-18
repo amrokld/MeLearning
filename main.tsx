@@ -1,3 +1,4 @@
+import { Studio, empty } from "./Studio";
 import { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -26,6 +27,7 @@ const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
     "Teşekkür ederim, iyi günler.",
   ];
 const initial = {
+  studio: empty,
   step: 0,
   revealed: -1,
   started: 0,
@@ -457,6 +459,8 @@ function App({ start }: { start: State }) {
                         disabled={busy}
                         onClick={async () => {
                           saving(true);
+                          updated.reviews[updated.reviews.length - 1].elapsed =
+                            Math.max(0, Date.now() - s.started);
                           updated.reviews[updated.reviews.length - 1].time =
                             Date.now();
                           if (
@@ -485,7 +489,7 @@ function App({ start }: { start: State }) {
               </>
             ) : (
               button("Reveal", () =>
-                save({ revealed: due, started: Date.now() }),
+                save({ revealed: due, started: Date.now() }, "reveal"),
               )
             )}
           </section>
@@ -611,6 +615,22 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>Practice</h1>
+        <Studio
+          session={s.studio}
+          audio={audio}
+          commit={(studio, answer) =>
+            save(
+              {
+                studio,
+                ...(studio.stage === 3
+                  ? { days: [...new Set([...s.days, date()])] }
+                  : {}),
+              },
+              "studio " + studio.scene + " " + studio.stage,
+              answer,
+            )
+          }
+        />
         {route("/shop", "Shop conversation")}
         {route("/lab", "Predict a suffix")}
         <h2>Mistake notebook</h2>
@@ -670,6 +690,11 @@ function App({ start }: { start: State }) {
                 if (
                   b.version !== 1 ||
                   !b.state ||
+                  !a.studio ||
+                  ![0, 1, 2, 3].includes(a.studio.stage) ||
+                  ![0, 1].includes(a.studio.first) ||
+                  ![0, 1].includes(a.studio.last) ||
+                  typeof a.studio.repeat !== "string" ||
                   !Array.isArray(b.state.cards) ||
                   !Array.isArray(b.events) ||
                   !Array.isArray(a.cards) ||
