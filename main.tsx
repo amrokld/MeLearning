@@ -7,9 +7,11 @@ import {
   useNavigate,
 } from "react-router-dom";
 import Dexie from "dexie";
-import { fsrs, createEmptyCard } from "ts-fsrs";
+import { schedule, history, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
 import "./style.css";
+const deviceId = localStorage.getItem("device") || crypto.randomUUID();
+localStorage.setItem("device", deviceId);
 const db = new Dexie("MeLearnig");
 db.version(1).stores({ state: "id", events: "++seq,&uuid" });
 const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
@@ -25,6 +27,8 @@ const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
   ];
 const initial = {
   step: 0,
+  revealed: -1,
+  started: 0,
   draft: "",
   model: 0,
   end: 0,
@@ -39,9 +43,10 @@ const initial = {
   mute: false,
   cards: [
     {
+      id: "shop-charger",
       tr: simple,
       en: "Do you have a charger?",
-      reviews: [] as { time: number; g: 1 | 2 | 3 | 4 }[],
+      reviews: [] as Review[],
     },
   ],
   errors: [] as string[],
@@ -49,13 +54,6 @@ const initial = {
   wins: [] as string[],
 };
 type State = typeof initial;
-const engine = fsrs({ request_retention: 0.9, enable_fuzz: false });
-function schedule(c: State["cards"][number]) {
-  return c.reviews.reduce<import("ts-fsrs").Card>(
-    (a, r) => engine.next(a, new Date(r.time), r.g).card,
-    createEmptyCard(new Date(0)),
-  );
-}
 function AudioLine({ line }: { line: string }) {
   const [msg, set] = useState("");
   async function play(rate: number) {
@@ -101,7 +99,7 @@ function App({ start }: { start: State }) {
     M = (mode: string) => save({ mode }),
     [feedback, F] = useState(""),
     root = s.labRoot,
-    [face, B] = useState(false),
+    [busy, saving] = useState(false),
     [undo, U] = useState(-1);
   const nav = useNavigate(),
     path = useLocation().pathname,
@@ -126,7 +124,17 @@ function App({ start }: { start: State }) {
               time: Date.now(),
               day: date(),
               zone: "Europe/Istanbul",
-              version: 1,
+              version: 2,
+              device: deviceId,
+              review: /^(review|undo) /.test(action)
+                ? {
+                    prompt: next.cards[Number(action.split(" ")[1])].id,
+                    version: 1,
+                    scheduler: "ts-fsrs@5.4.2",
+                    entry:
+                      next.cards[Number(action.split(" ")[1])].reviews.at(-1),
+                  }
+                : undefined,
               pending: true,
             });
         },
@@ -226,7 +234,7 @@ function App({ start }: { start: State }) {
     );
   }
   function add(tr: string, en: string) {
-    return [...s.cards, { tr, en, reviews: [] }];
+    return [...s.cards, { id: crypto.randomUUID(), tr, en, reviews: [] }];
   }
   const finish = () =>
     turn(5, {
@@ -419,11 +427,12 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>Cards</h1>
+        {busy && <p role="status">Saving review…</p>}
         {card ? (
           <section>
             <small>Recall before revealing</small>
             <h2>{card.en}</h2>
-            {face ? (
+            {s.revealed === due ? (
               <>
                 <h2 lang="tr">{card.tr}</h2>
                 {audio(card.tr)}
@@ -432,15 +441,28 @@ function App({ start }: { start: State }) {
                     let time = Date.now(),
                       updated = {
                         ...card,
-                        reviews: [...card.reviews, { time, g }],
+                        reviews: [
+                          ...card.reviews,
+                          {
+                            id: crypto.randomUUID(),
+                            time,
+                            g,
+                            elapsed: Math.max(0, time - s.started),
+                          },
+                        ],
                       };
                     return (
                       <button
                         key={g}
+                        disabled={busy}
                         onClick={async () => {
+                          saving(true);
+                          updated.reviews[updated.reviews.length - 1].time =
+                            Date.now();
                           if (
                             await save(
                               {
+                                revealed: -1,
                                 cards: s.cards.map((c, i) =>
                                   i === due ? updated : c,
                                 ),
@@ -450,8 +472,8 @@ function App({ start }: { start: State }) {
                             )
                           ) {
                             U(due);
-                            B(false);
                           }
+                          saving(false);
                         }}
                       >
                         {["Again", "Hard", "Good", "Easy"][g - 1]} ·{" "}
@@ -462,7 +484,9 @@ function App({ start }: { start: State }) {
                 </div>
               </>
             ) : (
-              button("Reveal", () => B(true))
+              button("Reveal", () =>
+                save({ revealed: due, started: Date.now() }),
+              )
             )}
           </section>
         ) : (
@@ -473,8 +497,22 @@ function App({ start }: { start: State }) {
             if (
               await save(
                 {
+                  revealed: -1,
                   cards: s.cards.map((c, i) =>
-                    i === undo ? { ...c, reviews: c.reviews.slice(0, -1) } : c,
+                    i === undo
+                      ? {
+                          ...c,
+                          reviews: [
+                            ...c.reviews,
+                            {
+                              id: crypto.randomUUID(),
+                              time: Date.now(),
+                              g: 1 as const,
+                              undo: history(c.reviews).at(-1)!.id,
+                            },
+                          ],
+                        }
+                      : c,
                   ),
                 },
                 "undo " + undo,
@@ -714,8 +752,6 @@ function App({ start }: { start: State }) {
               key={x}
               onClick={() => {
                 F("");
-
-                B(false);
               }}
               to={"/" + x.toLowerCase()}
             >
@@ -732,7 +768,18 @@ db.table("state")
   .then((start) =>
     createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
-        <App start={{ ...initial, ...start }} />
+        <App
+          start={{
+            ...initial,
+            ...start,
+            cards: (start?.cards ?? initial.cards).map(
+              (c: State["cards"][number], i: number) => ({
+                ...c,
+                id: c.id || "legacy-" + i,
+              }),
+            ),
+          }}
+        />
       </BrowserRouter>,
     ),
   )

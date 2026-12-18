@@ -19,7 +19,10 @@ test("offline", async ({ page: p, context }) => {
   await p.getByText("Phrase saved.").waitFor();
   await p.goto("/cards");
   await p.getByText("Reveal", { exact: true }).click();
+  await p.getByText("Good ·").waitFor();
+  await p.reload();
   await p.getByText("Good ·").click();
+  await p.getByText("Undo", { exact: true }).waitFor();
   await p.reload();
   await expect(p.getByText("Ask for headphones")).toBeVisible();
   await p.goto("/profile");
@@ -57,4 +60,33 @@ test("theme, isolated drafts and help persist", async ({ page: p }) => {
   );
   await p.getByText("Meaning & chunks").click();
   await p.screenshot({ path: "shop-dark.png", fullPage: true });
+});
+test("responsive practice routes", async ({ page: p }) => {
+  for (const [width, height] of [
+    [320, 568],
+    [375, 812],
+    [390, 844],
+    [430, 932],
+    [844, 390],
+    [768, 1024],
+    [1440, 900],
+  ]) {
+    await p.setViewportSize({ width, height });
+    for (const route of [
+      "shop",
+      "today",
+      "learn",
+      "lab",
+      "practice",
+      "cards",
+      "profile",
+    ]) {
+      await p.goto("/" + route);
+      await p.locator("main").waitFor();
+      expect(
+        await p.evaluate(() => document.documentElement.scrollWidth),
+        route + " " + width,
+      ).toBeLessThanOrEqual(width);
+    }
+  }
 });

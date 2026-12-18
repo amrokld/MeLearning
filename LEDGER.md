@@ -18,3 +18,8 @@ NEXT run npm run build then npm run e2e as baseline. Split main.tsx persistence 
 
 ## Checkpoint 2
 Public source authorized. Original private brief stays local. Production deployment pending. Build and npm test passed. Edge production tests 2/2 passed including offline JSON restore, dark theme persistence, independent lab/shop drafts, build mode and hint persistence. System theme sets first visit. Returning to root after completion now opens Today. Next implement Postgres event ingestion and RLS tests.
+
+PostgreSQL 18 npm run integration passed in a fresh isolated cluster. RLS owner read, direct write denial, duplicate and conflicting retransmissions tested with simulated auth.uid(). No live auth yet.
+
+## Checkpoint 3
+npm test and build passed. npm run e2e passed 6/6 on Chromium and WebKit (install via npx playwright install chromium webkit). Offline tests wait for Undo as commit acknowledgement before reloading. Forced termination before acknowledgement may lose the last tap. Seven widths across seven routes checked for horizontal overflow only. Review history now includes compensation, scheduler version in outbox, device and prompt IDs, plus deterministic replay tests for duplicate, reverse order, future skew and undo. This does not yet provide end-to-end sync. Next connect authenticated client partitions to append_study and test account migration, then finish checkpoint 2 in SPEC section 9.
