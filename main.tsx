@@ -175,6 +175,9 @@ function App({ start }: { start: State }) {
     if (target) target.scrollIntoView();
     else window.scrollTo(0, restore);
     const title = target ?? document.querySelector<HTMLElement>("main h1");
+    document.title =
+      (document.querySelector("main h1")?.textContent || "Study") +
+      " · MeLearnig";
     if (title) {
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
@@ -418,7 +421,8 @@ function App({ start }: { start: State }) {
           <Link to="/today">× {t("Save & exit")}</Link>
           <button
             type="button"
-            aria-label="Switch theme"
+            aria-label={t("Switch theme")}
+            aria-pressed={s.dark}
             onClick={() => save({ dark: !s.dark })}
           >
             {s.dark ? "☀" : "☾"}
@@ -615,22 +619,22 @@ function App({ start }: { start: State }) {
             </small>
             {kind === "listening" ? (
               <>
-                <h2>Listen and recall</h2>
+                <h2>{t("Listen and recall")}</h2>
                 {audio(card.tr)}
               </>
             ) : kind === "recognition" ? (
               <>
-                <p>What does this mean?</p>
+                <p>{t("What does this mean?")}</p>
                 <h2 lang="tr">{card.tr}</h2>
               </>
             ) : kind === "cloze" ? (
               <>
-                <p>Fill the gap</p>
+                <p>{t("Fill the gap")}</p>
                 <h2 lang="tr">{card.tr.replaceAll(card.cloze!, "______")}</h2>
               </>
             ) : (
               <>
-                <p>Say it in Turkish</p>
+                <p>{t("Say it in Turkish")}</p>
                 <h2>{card.en}</h2>
               </>
             )}
@@ -1110,6 +1114,19 @@ function App({ start }: { start: State }) {
       lang={s.language}
       dir={s.language === "ar" ? "rtl" : "ltr"}
     >
+      {!shop && !path.startsWith("/unit/") && (
+        <button
+          type="button"
+          className="skip"
+          onClick={() => {
+            document
+              .querySelector<HTMLAnchorElement>("nav a")
+              ?.focus({ preventScroll: true });
+          }}
+        >
+          {t("Skip to tabs")}
+        </button>
+      )}
       {warn && <p role="alert">{warn}</p>}
       {!shop && !path.startsWith("/unit/") && (
         <header>
@@ -1118,7 +1135,8 @@ function App({ start }: { start: State }) {
           </strong>
           <button
             type="button"
-            aria-label="Switch theme"
+            aria-label={t("Switch theme")}
+            aria-pressed={s.dark}
             onClick={() => save({ dark: !s.dark })}
           >
             {s.dark ? "☀" : "☾"}
@@ -1132,7 +1150,7 @@ function App({ start }: { start: State }) {
         {page}
       </div>
       {!shop && !path.startsWith("/unit/") && (
-        <nav aria-label={t("Navigation")}>
+        <nav id="tabs" tabIndex={-1} aria-label={t("Navigation")}>
           {["Today", "Learn", "Cards", "Practice"].map((x) => (
             <Link
               key={x}

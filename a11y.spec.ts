@@ -41,3 +41,41 @@ test("WCAG A and AA mobile checks", async ({ page }) => {
   }
   expect(failures).toEqual([]);
 });
+test("navigation, theme and reveal keep text opaque during motion", async ({
+  page,
+}) => {
+  await page.goto("/today");
+  await page.locator(".stats").waitFor();
+  await page.addStyleTag({
+    content:
+      "*,*::before,*::after {animation-play-state:paused !important;animation-delay:-40ms !important;}",
+  });
+  for (const theme of ["light", "dark"]) {
+    if (theme === "dark") await page.getByLabel("Switch theme").click();
+    await expect(page.getByLabel("Switch theme")).toHaveAttribute(
+      "aria-pressed",
+      String(theme === "dark"),
+    );
+    await expect(page.locator(".view")).toHaveCSS("opacity", "1");
+    const scan = await new AxeBuilder({ page })
+      .include(".view")
+      .withRules(["color-contrast"])
+      .analyze();
+    expect(scan.violations.map((v) => v.nodes.map((n) => n.target))).toEqual(
+      [],
+    );
+  }
+  await page.locator(".skip").focus();
+  await page.keyboard.press("Enter");
+
+  await expect(page.locator("nav a").first()).toBeFocused();
+  await page.locator("nav").getByText("Cards").click();
+  await page.getByRole("button", { name: "Reveal" }).click();
+  await expect(page.locator(".paper .unfold")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".grades")).toHaveCSS("opacity", "1");
+  await page.setViewportSize({ width: 390, height: 375 });
+  const phrase = page.getByPlaceholder("Turkish phrase");
+  await phrase.focus();
+  await expect(page.locator("nav")).toHaveCSS("position", "static");
+  await expect(phrase).toBeInViewport();
+});

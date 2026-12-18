@@ -224,6 +224,23 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     };
   }, [u, tries]);
   const q = state.course.unit === id ? state.course : { ...fresh, unit: id };
+  useEffect(() => {
+    if (!data) return;
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (heading) {
+      document.title =
+        data.id +
+        " · " +
+        (q.lesson + 1) +
+        " · " +
+        (q.step + 1) +
+        " · " +
+        heading.textContent +
+        " · MeLearnig";
+      heading.focus({ preventScroll: true });
+      if (heading.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+    }
+  }, [data, q.lesson, q.step]);
   const write = (v: Partial<typeof q>, event = "", answer = "") =>
     save({ course: { ...q, ...v } }, event, answer);
   if (!u) return <Link to="/learn">Unit unavailable · Back to Learn</Link>;
@@ -346,7 +363,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           </button>
         ))}
       </div>
-      <h1 className="unfold" key={l.id + k} aria-live="polite">
+      <h1 tabIndex={-1} className="unfold" key={l.id + k} aria-live="polite">
         {prompt}
       </h1>
       {k === 0 && (

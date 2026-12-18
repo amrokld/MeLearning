@@ -31,7 +31,10 @@ test("phone layouts in both themes", async ({ page: p }, info) => {
         if (await p.getByText("Reveal", { exact: true }).count())
           await p.getByText("Reveal", { exact: true }).click();
         await p.getByText("Good ·").waitFor();
-        await p.screenshot({ path: info.outputPath(theme + "-answer.png"), animations: "disabled" });
+        await p.screenshot({
+          path: info.outputPath(theme + "-answer.png"),
+          animations: "disabled",
+        });
       }
     }
   }

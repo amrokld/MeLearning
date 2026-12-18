@@ -47,7 +47,10 @@ test("desktop dashboard and phone layout", async ({ page: p }, info) => {
   await p.goto("/today");
   await p.locator(".agenda").waitFor();
   await p.evaluate(() => document.fonts.ready);
-  await expect(p.locator(".view")).toHaveCSS("animation-name", "enterPage");
+  await expect(p.locator("nav [aria-current] svg")).toHaveCSS(
+    "animation-name",
+    "confirmStep",
+  );
   const a = await p.locator(".agenda").boundingBox(),
     b = await p.locator(".hero").boundingBox();
   expect(a!.x).toBeGreaterThan(b!.x + b!.width);
