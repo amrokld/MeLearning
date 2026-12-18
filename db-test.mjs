@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { mkdtempSync, writeFileSync, unlinkSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const dir = mkdtempSync(join(tmpdir(), "melearnig-")),
@@ -31,17 +31,22 @@ try {
 } finally {
   unlinkSync(file);
 }
-run(
-  "pg_ctl",
-  "-D",
-  data,
-  "-l",
-  join(dir, "db.log"),
-  "-o",
-  "-p 56473 -h 127.0.0.1",
-  "-w",
-  "start",
-);
+try {
+  run(
+    "pg_ctl",
+    "-D",
+    data,
+    "-l",
+    join(dir, "db.log"),
+    "-o",
+    "-p 56473 -h 127.0.0.1" + (process.platform === "win32" ? "" : " -k ."),
+    "-w",
+    "start",
+  );
+} catch (error) {
+  console.error(readFileSync(join(dir, "db.log"), "utf8"));
+  throw error;
+}
 try {
   run(
     "psql",

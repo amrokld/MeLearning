@@ -31,7 +31,7 @@ test("download, offline reconstruction, saved draft and completion", async ({
   await p.fill("textarea", tr);
   await click("Check");
   await p.getByText("Recall without the model").waitFor();
-  await p.fill("textarea", tr);
+  await p.fill("textarea", "Merhaba, adım Ece. Yeni komşunuzum.");
   await click("Check");
   await expect(p.getByText("Try a new situation")).toBeVisible();
   await p.fill("textarea", "Ben Mert.");
@@ -77,6 +77,9 @@ test("every unit opens and every target loads", async ({ page: p }) => {
       await p.getByText("Lesson " + (i + 1), { exact: true }).click();
       await expect(p.locator("h2[lang=tr]").first()).toContainText(t);
       await expect(p.locator("p[lang=ar]").first()).toBeVisible();
+      await p.getByText(/In context/).click();
+      await expect(p.locator("details[open] div[lang=tr] p")).toHaveCount(2);
+      await p.getByText(/In context/).click();
     }
   }
 });

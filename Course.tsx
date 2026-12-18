@@ -214,7 +214,10 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       M(
         k === 1
           ? "Think about the speaker’s intention."
-          : grade(answer, [k === 4 ? l.key : l.tr]) +
+          : grade(
+              answer,
+              k === 6 ? [l.tr, l.scene[2]] : [k === 4 ? l.key : l.tr],
+            ) +
               " " +
               (k === 4 ? l.key : l.tr),
       );
@@ -248,6 +251,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     />
   );
   const key = k === 4 ? l.key : l.tr;
+  const keys = k === 6 ? [l.tr, l.scene[2]] : [key];
   return (
     <>
       <header>
@@ -282,6 +286,18 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           </small>
           <h2 lang="tr">{l.tr}</h2>
           {audio(l.tr)}
+          <details>
+            <summary>In context · في السياق</summary>
+            <div lang="tr" dir="ltr">
+              <p>{l.scene[0]}</p>
+              <strong>{l.tr}</strong>
+              <p>{l.scene[1]}</p>
+            </div>
+            <small>Another way to say it · صياغة أخرى</small>
+            <p lang="tr" dir="ltr">
+              {l.scene[2]}
+            </p>
+          </details>
           {translation}
           <p lang="tr">{l.chunks.join(" · ")}</p>
           <details>
@@ -372,7 +388,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           type="button"
           className="go"
           disabled={!q.text.trim() || busy}
-          onClick={() => attempt(q.text, grade(q.text, [key]) === "match")}
+          onClick={() => attempt(q.text, grade(q.text, keys) === "match")}
         >
           Check
         </button>
@@ -392,7 +408,12 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
         </section>
       )}
       <p role="status">{data.dialogue.includes(msg) ? "" : msg}</p>
-      {msg && !data.dialogue.includes(msg) && note}
+      {msg && !data.dialogue.includes(msg) && (
+        <>
+          {note}
+          {k === 6 && <p lang="tr">{l.scene[2]}</p>}
+        </>
+      )}
       {k === 7 && (
         <>
           <p>{l.task}</p>

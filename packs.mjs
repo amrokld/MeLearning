@@ -5,6 +5,13 @@ const ids = new Set(),
   unique = new Set(),
   index = [];
 mkdirSync("public/course", { recursive: true });
+const scenes = readFileSync("content/scenes.txt", "utf8")
+  .trim()
+  .split(/\r?\n/)
+  .map((row) => row.split("|"));
+assert.equal(scenes.length, 72);
+for (const col of [0, 1, 2])
+  assert.equal(new Set(scenes.map((x) => x[col])).size, 72);
 const dialogs = readFileSync("content/dialogues.txt", "utf8")
   .trim()
   .split(/\r?\n/);
@@ -64,6 +71,15 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
         lid,
       );
       assert.ok(task && example && example !== tr);
+      const scene = scenes[ids.size];
+      assert.ok(
+        scene.length === 3 &&
+          scene.every(
+            (part) =>
+              part.trim() && part !== tr && part === part.normalize("NFC"),
+          ),
+        lid,
+      );
       const l = {
         task,
         example,

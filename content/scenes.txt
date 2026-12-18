@@ -1,0 +1,72 @@
+Kapı açık, buyurun!|Hoş geldiniz Ece Hanım! Ben de üst katta oturuyorum.|Merhaba, adım Ece. Yeni komşunuzum.
+Birbirimizi tanımıyoruz galiba.|Ben Ece. Memnun oldum Mert Bey.|İsminiz ne? Benim adım Mert.
+Ece ve Mert sabah asansörde karşılaşır.|Asansör durunca birbirlerine iyi günler dilerler.|Nasılsınız? Teşekkür ederim, iyiyim.
+Buyurun, bugün domatesler çok güzel!|Kilosu otuz lira. Ne kadar vereyim?|Bir kilo domates kaç lira?
+Elmalar da torbada. Başka bir şey?|Elmalarla birlikte doksan lira.|İki kilo alayım. Toplam kaç lira?
+Şu çileklere de bakın.|Şu küçük kutular daha uygun.|Bunlar çok pahalı. Daha ucuz bir şey var mı?
+Telefonunuz için ne arıyorsunuz?|Evet. Hangi modeli kullanıyorsunuz?|Şarj aletiniz var mı?
+Bu kablonun siyahını istiyorum.|O zaman beyazını alayım.|Siyahı yok fakat beyazı var.
+Son siyah kabloyu az önce sattık.|Bir dakika, Moda şubesini arayayım.|Diğer şubenizde var mı?
+Ece, seni göremiyorum.|Ben hâlâ duraktayım. Beş dakikaya oradayım.|Şimdi parktayım. Sen neredesin?
+Parka buradan nasıl giderim?|Sağa, tamam. Sonra?|Duraktan çıkınca sağa dönünüz.
+Köşede mi döneceğim?|Anladım, meydanda buluşalım.|Meydana kadar dümdüz gidin.
+Ne içersiniz?|Tabii. Limon ister misiniz?|Açık bir çay alabilir miyim?
+Sandviçler bu dolapta.|Elbette, iki dakika sürer.|Şu sandviçi ısıtabilir misiniz?
+Hesabınız burada.|Tabii, önce kim ödemek ister?|Hesabı ayrı ayrı ödeyebilir miyiz?
+İşe gitmek için kaçta çıkıyorsun?|O kadar erken mi? Ben sekizde çıkıyorum.|Sabah saat yedide evden çıkıyorum.
+Ofiste birlikte kahve içelim mi?|Tamam, yarın görüşürüz.|Bugün ofise gitmeyeceğim.
+Mert, akşam için plan yaparken Ada’ya döner.|Mert: Ece’ye selam söyle!|Akşam ne yapacaksın? Ece’yle buluşacağım.
+Fotoğrafta yanındaki kim?|Elif sana çok benziyor!|Bu kız kardeşim. Adı Elif.
+Ne arıyorsun? Çantan burada.|Evet, şarja taktım. Mutfakta.|Annemin telefonunu sen gördün mü?
+Dayın aradı. Neden geri dönüyoruz?|İyi ki yola çıkmadan aramış.|Dayımın evinde anahtarlar kalmış.
+Sabah erkenden karşıya geçmem gerek.|Altıda. İskele beş buçukta açılır.|İlk vapur saat kaçta kalkar?
+Her gün buraya nasıl gelirsin?|Yağmur yağınca ben otobüse biniyorum.|Genellikle metroya binerim, sonra yürürüm.
+Ekranda niye hiç otobüs yok?|O zaman metroya yürüyelim.|Pazarları bu hat çalışmaz.
+Dün sabah neden aramadın?|Ben de geç kaldın diye merak ettim.|Dün alarmın sesini duymadım.
+İşe neden koşarak geldin?|Bir dahaki sefere beni ara, seni alırım.|Evden geç çıktım, otobüsü kaçırdım.
+Toplantıya yetişebildiniz mi?|Neyse ki Ece not almış. Size gönderir.|Taksiyle geldik fakat toplantı bitmişti.
+Yarın sabah spor salonuna gidiyor musun?|Sahilde rüzgâr var. Montunu al.|Yarın sahilde Mert’le koşacağım.
+Ece sabahki koşudan bahsetti.|Evet, nerede buluşuyoruz?|Bize sen de katılacak mısın?
+Hava kötü olursa ne yapacaksınız?|O zaman filmi birlikte izleriz.|Yağmur yağarsa evde kalırız.
+Bu hafta iki boş saatimiz var.|Cuma sabahı saat dokuz uygun mu?|Cuma günü için randevu alabilir miyim?
+Sizi saat onda bekleyelim mi?|İkide bir randevu iptal oldu. İster misiniz?|Sabah gelemem. Öğleden sonra müsait misiniz?
+Merhaba, randevunuz birazdan başlıyor.|Olur, ama daha geç gelirseniz süre kısalır.|On dakika geciksem olur mu?
+Bu kez banyoda mı sorun var?|Altına bir kap koy. Vanayı kapatacağım.|Mutfak musluğu yine su damlatıyor.
+Yeni bir musluk mu alsak?|Peki, önce ustadan fiyat isteyelim.|Tamir etmek yenisini almaktan daha hesaplı.
+Usta yarın mahallede olacakmış.|Sorayım. Bugün başka bir işi olabilir.|Ustaya bugün bakmasını söyleyebilir misiniz?
+İyi günler, insan kaynakları. Size nasıl yardımcı olabilirim?|Evet, başvuruları cuma gününe kadar kabul ediyoruz.|İlanınızı gördüm. Pozisyon hâlâ boş mu?
+Özgeçmişinizde bir çağrı merkezi gördüm. Oradaki göreviniz nedir?|Peki, zor bir müşteriyle nasıl başa çıktığınıza örnek verir misiniz?|Üç senedir müşteri hizmetlerinde çalışıyorum.
+Burada hafta sonu dönüşümlü çalışıyoruz. Size uyar mı?|Cumartesi vardiyasını alırsanız pazar için başka birini bulabiliriz.|Vardiyalı çalışmaya alışığım ama pazar günleri müsait değilim.
+Müdürü bu hafta hiç görmedim. İzne mi ayrıldı?|O zaman haberi doğrulamadan müşterilere bir şey söylemeyelim.|Ece’nin dediğine göre müdür başka bir şubeye geçmiş.
+Toplantı odasının önünde neden bekliyorsun? Burası bugün boş.|Davet eski adrese gitmiş olabilir. Notları ileteyim.|Meğer toplantı dün yapılmış. Bugün sanıyordum.
+Ofisin girişinde bir kâğıt bulduğunu söyledin. İmza var mıydı?|Belki gece görevlisi görmüştür. Vardiya değişince soralım.|Kapıda bir not gördüm fakat kimin bıraktığını bilmiyorum.
+Sorun hangi aşamada çıktı? Baştan anlatır mısınız?|Kart bilgilerinizi girmiş miydiniz, yoksa sayfa daha önce mi kapandı?|Önce siparişi verdim, sonra ödeme ekranı kapandı.
+Sistemde aynı adrese iki sipariş görünüyor. İkisini de siz mi verdiniz?|Anladım. Şimdi banka hareketleriyle sipariş saatlerini karşılaştıralım.|Onay mesajı gelmediğinden işlemi tekrarladım.
+Hesap özetinize baktığınızda ne gördünüz?|İkinci işlem için iade talebi açıyorum. Size bir numara vereceğim.|Sonunda iki defa ödeme yaptığımı fark ettim.
+Dosyam hazır. Hemen başvuru sırasına girebilir miyim?|Adres kısmına güncel adresimi mi yazayım?|Başvurmadan önce bu formu doldurmanız lazım.
+Asıllarını teslim edince elimde hiçbir şey kalmayacak. Ne önerirsin?|Haklısın, hemen karşıdaki kırtasiyeye uğrayayım.|Ben olsam belgelerin bir kopyasını tutardım.
+Başvuru yarın kapanıyor. Listeyi bir kez daha kontrol edelim mi?|Tamam, sen imzaları kontrol et. Ben ekleri sayayım.|Eksik bir şey varsa bugün tamamlamamız gerekiyor.
+Yeni gelen kutuları doğrudan mağazaya götüreyim mi?|Peki, hasarlı çıkanları hangi rafa koyuyoruz?|Teslimatlar ilk olarak depoda kontrol edilir.
+Bu kutunun üstünde kırmızı bir işaret var. Ne yapmalıyım?|Soğukta saklayın yazıyor. Hemen dolaba kaldırıyorum.|Paketi açmadan önce etiketi okuyun.
+Yarın teslimden önce hem rapor hem de müdürün imzası gerekiyor.|Olur, müdür öğleden sonra ofiste. Raporu öğlene yetiştirir misiniz?|Raporu ben hazırlayacağım, siz onayı alır mısınız?
+Ece, kapıda biri seni soruyormuş. Tanıdık biri mi?|Demek seni bulmuş! Peki, yanında ne getirmiş?|Dün bana yardım eden kadın bugün tekrar geldi.
+Çantanı bulan kadın seni tanımıyormuş. Sana nasıl ulaştı?|Şoför de içindeki karttan adını bulup iş yerini aramış olmalı.|Otobüste unuttuğum çantayı sürücüye teslim etmiş.
+Çantan gişede seni bekliyormuş. İçinde önemli bir şey var mıydı?|Tahmin edebiliyorum. Pasaportunu yeniden çıkarmana gerek kalmadı.|Onu görünce ne kadar mutlu olduğumu anlatamam.
+Mert hastalandı. Bu akşam kapanışa kadar kalabilir misiniz? Başka kimseyi bulamadık.|Anlıyorum. Peki, ilk iki saati paylaşabileceğiniz birini bulursam durum değişir mi?|Yoğun olduğumuzu biliyorum ama bu değişikliği son anda yapmak beni zor durumda bırakır.
+Cumartesi açılışını yapacak birine ihtiyacımız var. Karşılığında hangi vardiyayı devretmek istersiniz?|Cuma günü altıdan sonra uygunum. Değişikliği çizelgeye işlemeden önce müdüre soralım.|Cuma akşamını siz alırsanız cumartesi sabahı ben gelebilirim.
+Deneme süresini kaldırıp yeni vardiya düzenine pazartesi geçelim diyorum. Bugün duyuralım mı?|Öyleyse yarın kısa bir toplantı yapıp itirazları yazılı olarak toplayalım.|Önerinize katılsam da önce ekibin görüşünü almayı tercih ederim.
+İskeledeki duyuruyu okuyamadım. Son vapur mu iptal edilmiş, yoksa sorun daha mı büyük?|O hâlde dönüş biletlerini değiştirmeden önce alternatif hatları öğrenmemiz gerekecek.|Bakım çalışmaları nedeniyle seferler ikinci bir duyuruya dek durdurulmuştur.
+Sayın başvuru sahibi, dosyanızın ön incelemesi tamamlanmıştır.|Belgeleri on iş günü içinde çevrim içi sistem üzerinden yükleyebilirsiniz.|Başvurunuzun değerlendirilebilmesi için eksik belgelerin gönderilmesi gerekmektedir.
+Sayın katılımcımız, eğitim tarihi değişmiştir. Kesin programı telefonla paylaşabiliriz.|Talebiniz kayda alınmıştır. Güncel program onaylandığında e-posta adresinize gönderilecektir.|Yeni tarihin bana yazılı olarak bildirilmesini rica ederim.
+Kampanya boyunca iki kat ürün sattık. Gelecek ay da aynı indirimi yapmamız gerektiği açık, değil mi?|Haklısınız, rakip mağaza da o hafta kapalıydı. Önce aynı dönemin geçen yılki rakamlarına bakalım.|Satışlar artmış olsa bile bunun tek nedeni indirim olmayabilir.
+Şikâyet sayısı düşmüş. Hizmet kalitesinin arttığını rapora kesin bir ifadeyle ekleyebilir miyiz?|Bu durumda yüz müşteri başına düşen şikâyet sayısını hesaplamak daha doğru olur.|Geçen aya göre daha az şikâyet aldık fakat müşteri sayımız da düştü.
+Anketi yalnızca ilk gün gelen on kişi yanıtladı. Yine de yeni uygulamaya devam edelim mi?|Bir hafta daha yanıt toplayıp farklı saatlerde gelen müşterileri de örnekleme katalım.|Bu verilere dayanarak kesin bir sonuca varmak için henüz erken.
+Depodan gelen mesajı kaçırdım. Müşteriye para iadesi yapmamız mı gerekiyor?|O zaman önce müşteriye yeni tarihi soralım. Beklemek istemezse iade seçeneğini sunarız.|Mert teslimatın ertelendiğini fakat siparişin iptal edilmediğini söyledi.
+Telefonu kapatırken bir tarih not ettiğini gördüm. Müşteri tam olarak ne öğrenmek istedi?|Stok sayımı bitmeden kesin tarih vermeyelim. Öğleden sonra kendisini yeniden ararız.|Müşteri ürünün ne zaman yollanacağını sordu.
+Ece iki kez aramış. Toplantı saatini mi değiştirmek istiyor, yoksa başka bir konu mu var?|Öyleyse gündemi dağıtmadan önce onunla konuş. Belki bir madde eklemek istiyordur.|Toplantıdan önce Ece kendisini aramamı istedi.
+Az önceki sözlerin ekibi biraz kırdı. Gecikmenin sorumlusu olarak bizi mi görüyorsun?|Açıklamana sevindim. Bundan sonra hangi aşamada desteğe ihtiyacımız olduğunu birlikte belirleyelim.|İşin ucunu kaçırdık derken kimseyi suçlamak niyetinde değildim.
+Bu öneriyi rafa kaldıralım. Bugünkü toplantıda bütçeyi bitirmemiz gerekiyor.|Evet, tümüyle vazgeçmiyoruz. Gelecek hafta maliyetleri öğrendiğimizde yeniden ele alacağız.|Yanlış anladıysam düzeltin, şimdilik bu konuya ara mı veriyoruz?
+Küçük bir yazım hatası için özür dileyen birine nasıl karşılık verirsin? Muhatabın kim olduğu fark eder mi?|İkinci ifade daha güven veriyor. Müşteriye hatanın düzeltildiğini de belirtelim.|Arkadaşıma boş ver derim ama müşteriye endişelenmenize gerek yok derim.
+Ece, müşteri hattı neden sabahtan beri bu kadar yoğun? Vardiya başında ne oldu?|Önce iki gönderinin de takip numarasını çıkaralım. Ardından alıcıların adreslerini tek tek doğrulayalım.|Sabah depoya ulaştığımda iki paketin yanlış adrese gönderildiğini öğrendim.
+Adresleri düzelttik ama normal dağıtım aracı yarın çıkacak. Bugün özel teslimat bütçeyi aşabilir.|Tek seferde iki paketi de götürebilecek bir kurye bulursak ek masrafı sınırlayabiliriz.|Maliyet biraz artsa da müşteriyi bekletmemek için kurye tutalım.
+Sayın müşterimiz, adres düzeltme işleminiz tamamlanmıştır. Paketiniz bugün saat 16.00 ile 17.00 arasında teslim edilecektir.|Gönderinizi aşağıdaki bağlantı üzerinden takip edebilirsiniz. Saygılarımızla, Ece.|Görüşmemiz doğrultusunda yeni teslimat saatini doğruluyor, gecikme için özür diliyoruz.

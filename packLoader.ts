@@ -1,3 +1,8 @@
+import source from "./content/scenes.txt?raw";
+const scenes = source
+  .trim()
+  .split(/\r?\n/)
+  .map((row) => row.split("|"));
 import catalog from "./catalog.json";
 export const localClips = new Map<string, string>();
 export type Pack = {
@@ -9,6 +14,7 @@ export type Pack = {
   checkpoint: string;
   lessons: {
     id: string;
+    scene: [string, string, string];
     task: string;
     example: string;
     prerequisite: string | null;
@@ -41,6 +47,11 @@ export async function pack(u: Unit, keep = false): Promise<Pack> {
   }
   const body = JSON.parse(new TextDecoder().decode(bytes));
   if (body.id !== u.id || body.version !== 1) throw Error();
+  // Keep installed v1 packs usable when the offline shell adds dialogue.
+  const offset = catalog.findIndex((item) => item.id === u.id) * 3;
+  body.lessons.forEach((lesson: Pack["lessons"][number], i: number) => {
+    lesson.scene = scenes[offset + i] as [string, string, string];
+  });
   if (keep) {
     await Promise.all(
       u.clips.map(async (url) => {
