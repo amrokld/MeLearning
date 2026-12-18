@@ -60,6 +60,7 @@ export function recall(e: Attempt) {
   if (e.action.startsWith("review ") && e.review?.prompt)
     return e.review.prompt;
   if (!e.answer?.trim()) return "";
+  if (e.action.startsWith("delayed ")) return e.action.split(" ")[1] + "/6";
   if (e.action.startsWith("quick ")) return e.action.slice(6);
   if (e.action.startsWith("attempt ")) return e.action.slice(8);
   const match = /^(?:pass|retry|recall) ([AB][12]-\d\.\d\/[3456]) /.exec(
@@ -94,5 +95,38 @@ export function performanceFor(events: Attempt[], today: string) {
     missed: recent
       .filter((e) => e.action.startsWith("retry"))
       .map((e) => e.action.split(" ")[1].split("/")[0]),
+  };
+}
+
+export function pairs(events: Attempt[], today: string) {
+  const early = new Map<string, Attempt>(),
+    completed = new Map<string, Attempt>();
+  for (const e of [...events].sort(
+    (a, b) => a.time - b.time || a.action.localeCompare(b.action),
+  )) {
+    if (e.day > today || !e.answer?.trim()) continue;
+    const first =
+      /^(?:retry|recall) ([AB][12]-[1-6]\.[1-3])\/6 independent$/.exec(
+        e.action,
+      );
+    if (first && !early.has(first[1])) early.set(first[1], e);
+    const id = /^delayed ([AB][12]-[1-6]\.[1-3]) (?:match|compare)$/.exec(
+      e.action,
+    )?.[1];
+    if (
+      id &&
+      early.has(id) &&
+      !completed.has(id) &&
+      e.day >= shift(early.get(id)!.day, 7)
+    )
+      completed.set(id, e);
+  }
+  return {
+    due: [...early]
+      .filter(([id, x]) => !completed.has(id) && shift(x.day, 7) <= today)
+      .map(([id, x]) => ({ id, early: x })),
+    done: [...completed]
+      .map(([id, later]) => ({ id, early: early.get(id)!, later }))
+      .reverse(),
   };
 }

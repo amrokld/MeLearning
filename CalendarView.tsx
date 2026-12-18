@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { db, type EventRow } from "./storage";
+import { Replay } from "./Replay";
 import { calendar, performanceFor, streak, zoneValid } from "./progress";
 import { date } from "./logic";
 import type { State } from "./main";
@@ -9,7 +10,11 @@ export function Progress({
   full = false,
 }: {
   state: State;
-  save: (p: Partial<State>) => Promise<boolean>;
+  save: (
+    p: Partial<State>,
+    action?: string,
+    answer?: string,
+  ) => Promise<boolean>;
   full?: boolean;
 }) {
   const [events, set] = useState<EventRow[]>([]),
@@ -27,7 +32,21 @@ export function Progress({
       ready = false;
     };
   }, [state]);
-  const today = date(new Date(), state.zone),
+  const [now, tick] = useState(() => new Date());
+  useEffect(() => {
+    const refresh = () => tick(new Date());
+    const timer = setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  useEffect(() => {
+    if (full && location.hash === "#replay" && events.length)
+      document.getElementById("replay")?.scrollIntoView();
+  }, [full, events.length]);
+  const today = date(now, state.zone),
     days = calendar(state.days, events),
     s = streak(days, today),
     r = performanceFor(events, today);
@@ -42,6 +61,15 @@ export function Progress({
         })}{" "}
         · {s.current} day streak · {s.active}/7 days
       </small>
+      {!full && (
+        <Replay
+          state={state}
+          save={save}
+          today={today}
+          events={events}
+          full={full}
+        />
+      )}
       {full && (
         <>
           <h2>Progress</h2>
@@ -83,6 +111,13 @@ export function Progress({
           </button>
           {bad && <p role="alert">Enter a valid IANA time zone.</p>}
           <h2>Weekly replay</h2>
+          <Replay
+            state={state}
+            save={save}
+            today={today}
+            events={events}
+            full={full}
+          />
           <p>
             {r.total
               ? r.correct +

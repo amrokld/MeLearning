@@ -1,3 +1,5 @@
+import { Reminders, ReminderNotice } from "./ReminderPanel";
+import { Tutor } from "./Tutor";
 import { Icon, interval } from "./Icons";
 import { preferences, Setup, Plan, Quick, label } from "./Setup";
 import { lazy, Suspense } from "react";
@@ -20,7 +22,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { useEffect } from "react";
+import { useLayoutEffect, useEffect } from "react";
 import {
   db,
   boot,
@@ -156,7 +158,7 @@ function App({ start }: { start: State }) {
       window.speechSynthesis?.cancel();
     }
   }, [s.mute]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const key = "scroll" + path;
     const restore = Number(sessionStorage.getItem(key) ?? 0);
     window.scrollTo(0, restore);
@@ -339,6 +341,7 @@ function App({ start }: { start: State }) {
         <Link to="/quick">2 min ↗</Link>
       </div>
       <Progress state={s} save={save} />
+      <ReminderNotice s={s} save={save} />
       <div className="hero">
         {art}
         <small>01　/　Kadıköy · Electronics</small>
@@ -812,6 +815,7 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>{t("Practice")}</h1>
+        <Tutor s={s} />
         <Studio
           session={s.studio}
           audio={audio}
@@ -856,6 +860,7 @@ function App({ start }: { start: State }) {
       <>
         <h1>{t("Profile")}</h1>
         <Setup s={s} save={save} audio={audio} />
+        <Reminders s={s} save={save} />
         <Progress full state={s} save={save} />
         <Account state={s} />
         {button(s.dark ? "Light theme" : "Dark theme", () =>

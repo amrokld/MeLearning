@@ -35,3 +35,20 @@ exception when raise_exception then if sqlerrm <> 'Account changed' then raise;e
 begin perform append_study('[]');raise exception 'old RPC exposed';exception when insufficient_privilege then null;end;
 perform append_owned(auth.uid(),'[]');
 end $$;
+reset role;
+create role service_role bypassrls;
+\ir supabase/migrations/003_optional.sql
+set role authenticated;
+insert into study_devices(device,subscription,zone,reminder,quiet_start,quiet_end) values('10000000-0000-0000-0000-000000000002','{"endpoint":"https://example.invalid/a"}','Europe/Istanbul','18:00','22:00','08:00');
+set app.uid='00000000-0000-0000-0000-000000000001';
+do $$begin
+if exists(select from study_devices) then raise exception 'push leak';end if;
+begin perform claim_turn(auth.uid()); raise exception 'quota bypass';exception when insufficient_privilege then null;end;
+begin insert into study_devices(owner,device,subscription,zone,reminder,quiet_start,quiet_end) values('00000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','{"endpoint":"https://example.invalid/a"}','Europe/Istanbul','18:00','22:00','08:00');raise exception 'foreign subscription';exception when insufficient_privilege then null;end;
+end $$;
+set role service_role;
+do $$begin
+for n in 1..11 loop
+if claim_turn('00000000-0000-0000-0000-000000000001') is distinct from (n<=10) then raise exception 'cap error';end if;
+end loop;
+end $$;

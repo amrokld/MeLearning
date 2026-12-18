@@ -19,7 +19,7 @@ test("adaptive placement, Arabic navigation, two minute practice", async ({
   await p.getByLabel("Language").selectOption("ar");
   await p.locator("nav").getByText("اليوم").click();
   await expect(p.locator("main")).toHaveAttribute("dir", "rtl");
-  await p.getByText("2 min", { exact: true }).click();
+  await p.getByRole("button", { name: "2 min", exact: true }).click();
   await p.getByText("Three quick attempts").click();
   for (const x of ["Şarj aleti var mı?", "Parkta", "Ne zaman gelir?"]) {
     await p.fill("textarea", x);
@@ -32,4 +32,27 @@ test("adaptive placement, Arabic navigation, two minute practice", async ({
   await expect(
     p.getByRole("button", { name: "2 min", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+});
+test("in-app reminder respects quiet hours, persistence and opt out", async ({
+  page: p,
+}) => {
+  await p.goto("/profile");
+  await p.getByText("Practice reminders").click();
+  await p.getByLabel("Local time").fill("23:00");
+  await p.getByText("Save in-app reminder").click();
+  await expect(
+    p
+      .getByRole("alert")
+      .or(p.getByText("Choose a reminder outside quiet hours.")),
+  ).toBeVisible();
+  await p.getByLabel("Local time").fill("12:30");
+  await p.getByText("Save in-app reminder").click();
+  await p.getByText("Reminder updated.").waitFor();
+  await p.reload();
+  await p.getByText("Practice reminders").click();
+  await expect(p.getByLabel("Local time")).toHaveValue("12:30");
+  await p.getByText("Snooze one hour").click();
+  await p.getByText("Reminder updated.").waitFor();
+  await p.getByText("Unsubscribe").click();
+  await expect(p.getByText("Reminders off.")).toBeVisible();
 });

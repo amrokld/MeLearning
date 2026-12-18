@@ -22,3 +22,11 @@ Reviewed 2026-12-18. The [Vercel Hobby plan](https://vercel.com/docs/plans/hobby
 [Supabase pricing](https://supabase.com/pricing) lists 500 MB of database storage, 1 GB file storage, 5 GB egress and 50,000 monthly active users for Free. Idle Free projects can pause after one week. Keep private events out of public storage and budget for database growth, SMTP, restore options, paid scheduling or any optional inference before choosing a plan. Verify limits again at launch. Local practice and synthesized packs need no paid provider.
 
 See [email authentication](https://supabase.com/docs/guides/auth/auth-email-passwordless) for code template configuration. Provider configuration and inbox delivery remain untested.
+
+## Optional services
+
+Apply migrations 001 through 003 in order, then set the two public Supabase variables from .env.example. Keep SUPABASE_SERVICE_ROLE_KEY in the server environment only. Test OTP and deletion with a disposable account on staging first.
+
+For reminders generate a unique VAPID pair with npx web-push generate-vapid-keys in a private terminal. Set VITE_VAPID_PUBLIC_KEY for the build and server. Store VAPID_PRIVATE_KEY, VAPID_CONTACT (mailto address) and a random CRON_SECRET on the server only. With a scheduler that supports five-minute execution, configure authenticated GET /api/dispatch using the cron secret as a bearer token. For Vercel Pro add "crons": [{"path":"/api/dispatch","schedule":"*/5 * * * *"}] to the root of vercel.json. Rebuild and opt in on an installed device. Confirm a single delivery, quiet hours, snooze, expiry and revocation. Delivery accepts only the Apple, Mozilla and Google endpoints listed in api/dispatch.mjs. No scheduler ships enabled.
+
+For optional feedback, configure TUTOR_URL for the chat completions endpoint plus TUTOR_MODEL and TUTOR_KEY on the server. Enable VITE_TUTOR_ENABLED at build time only after checking provider retention and spending limits. Verify the daily cap and offline fallback in staging. Leave unset for local-only practice.

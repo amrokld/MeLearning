@@ -482,7 +482,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
         </details>
       )}
       {done && (
-        <small>Practice completed · delayed recall still to check</small>
+        <small>Practice completed · see Profile for delayed recall</small>
       )}
     </>
   );

@@ -125,3 +125,28 @@ assert.equal(
   merge({ cards: [deleted] }, { cards: [original] }, 0).cards[0].deleted,
   true,
 );
+
+import { pairs } from "./progress.ts";
+const initialTry = {
+  day: "2026-12-26",
+  action: "retry A1-1.1/6 independent",
+  answer: "Ada",
+  time: 1,
+};
+const freshTry = {
+  day: "2027-01-02",
+  action: "delayed A1-1.1 compare",
+  answer: "Ben Ada",
+  time: 2,
+};
+assert.equal(pairs([initialTry], "2027-01-01").due.length, 0);
+assert.equal(pairs([initialTry, initialTry], freshTry.day).due.length, 1);
+assert.equal(
+  pairs([{ ...initialTry, action: "recall A1-1.1/6 aided" }], freshTry.day).due
+    .length,
+  0,
+);
+assert.equal(
+  pairs([freshTry, initialTry, freshTry], freshTry.day).done.length,
+  1,
+);

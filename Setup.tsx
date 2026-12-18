@@ -15,11 +15,14 @@ type Props = {
 };
 export const preferences = {
   minutes: 5,
+  replayDay: 5,
   language: "en",
   goal: "Shopping",
   placement: "A1-1",
   installHidden: false,
   reminder: "",
+  quietStart: "22:00",
+  quietEnd: "08:00",
   snooze: 0,
 };
 const labels: Record<string, string[]> = {

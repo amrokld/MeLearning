@@ -47,6 +47,20 @@ test("download, offline reconstruction, saved draft and completion", async ({
   await click("Hayır, kardeşimi ziyarete geldim.");
   await p.getByText("Anladım, ona selam söyleyin.").waitFor();
   p.setDefaultTimeout(7000);
+  await p.clock.setFixedTime(new Date(Date.now() + 8 * 86400000));
+  await p.goto("/profile");
+  await p.getByLabel("Replay day").selectOption("1");
+  await p
+    .getByLabel(/Greet the class/)
+    .fill("Merhaba, ben Ada. Yeni öğretmeninizim.");
+  await p.getByRole("button", { name: "Compare answers" }).click();
+  await expect(p.getByText(/1 . 1 delayed attempts/)).toBeVisible();
+  await p.reload();
+  await expect(p.getByLabel("Replay day")).toHaveValue("1");
+  await expect(p.getByText("Compare my answers")).toBeVisible();
+  await expect(p.getByRole("button", { name: "Compare answers" })).toHaveCount(
+    0,
+  );
   await p.goto("/learn");
   await click("Remove A1-1");
   await p.getByRole("button", { name: "Download A1-1" }).waitFor();

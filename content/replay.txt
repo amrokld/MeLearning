@@ -1,0 +1,72 @@
+Greet the class as Ada, their new teacher.|Merhaba, ben Ada. Yeni öğretmeninizim.
+Ask a visitor their name politely and give yours as Can.|Adınız ne? Benim adım Can.
+Say you’re tired and ask how your friend is.|Yorgunum. Sen nasılsın?
+Ask how much a kilo of potatoes costs.|Patatesin kilosu kaç lira?
+Take five kilos and ask how much it comes to.|Beş kilo alayım. Toplam ne kadar?
+Say those shoes cost too much and ask for something cheaper.|Bu ayakkabılar çok pahalı. Daha ucuzu var mı?
+Ask a café if they have lemonade.|Limonata var mı?
+Explain that you have blue but no white.|Beyaz yok ama mavi var.
+Ask if their Beşiktaş branch has it.|Beşiktaş şubenizde var mı?
+Tell a friend you’re at school and ask where they are.|Okuldayım. Sen neredesin?
+Tell a visitor to turn right after leaving the station.|İstasyondan çıkınca sağa dönün.
+Tell someone to go straight to the traffic lights.|Işıklara kadar düz gidin.
+Ask politely for a tea without sugar.|Şekersiz bir çay alabilir miyim?
+Ask someone politely to open that window.|Şu pencereyi açar mısınız?
+Ask if your group can pay in cash.|Nakit ödeyebilir miyiz?
+Say you reach work at nine every morning.|Her sabah dokuzda işe varıyorum.
+Say you’re not going out tonight.|Bu akşam dışarı çıkmıyorum.
+Ask what a friend is doing tonight and say you’re meeting Ece.|Bu akşam ne yapıyorsun? Ece’yle buluşuyorum.
+Introduce your older sister, Selin.|Bu benim ablam. Adı Selin.
+Ask a friend whether they saw your mother’s bag.|Annemin çantasını gördün mü?
+Say your phone apparently got left in your uncle’s car.|Telefonum dayımın arabasında kalmış.
+Ask when the first train departs.|İlk tren kaçta kalkar?
+Describe normally taking a bus and then the metro.|Genelde otobüse binerim, sonra metroya geçerim.
+Say the library does not open on Saturdays.|Kütüphane pazar günleri açılmaz.
+Say you didn’t hear the doorbell this morning.|Bu sabah zili duymadım.
+Say you left home late and missed the train.|Evden geç çıktım ve treni kaçırdım.
+Say you came by taxi but the meeting had begun.|Taksiyle geldik ama toplantı başlamıştı.
+Say you’ll work from home tomorrow.|Yarın evden çalışacağım.
+Ask a friend if they too will come to breakfast.|Sen de kahvaltıya gelecek misin?
+Say you’ll take a taxi together if the train is cancelled.|Tren iptal olursa taksiye bineceğiz.
+Ask to book for four on Friday.|Cuma için dört kişilik rezervasyon yapabilir miyim?
+Decline the morning and ask if they’re free at noon.|Sabah gelemem. Öğlen boş musunuz?
+Ask if it’s OK to come ten minutes late.|On dakika geç gelsem olur mu?
+Say the kitchen light isn’t working again.|Mutfaktaki lamba yine çalışmıyor.
+Explain that repairing the phone costs less than replacing it.|Telefonu tamir ettirmek yenisini almaktan daha ucuz.
+Ask someone to tell the electrician to come today.|Elektrikçiye bugün gelmesini söyler misiniz?
+Mention a newspaper advert and ask if interviews continue.|Gazetedeki ilanınızı gördüm. Görüşmeler devam ediyor mu?
+Say you’ve been working at a bank for three years.|Üç yıldır bir bankada çalışıyorum.
+Say you’re used to shifts but unavailable on Sundays.|Vardiyalı çalışmaya alışığım ancak cumartesi günleri müsait değilim.
+Report that according to Ada the concert was cancelled.|Ada’nın söylediğine göre konser iptal edilmiş.
+Say the meeting turned out to be tomorrow and you thought it was today.|Meğer toplantı yarınmış. Ben bugün sanıyordum.
+Say you found a note but don’t know who wrote it.|Bir not buldum ama kimin yazdığını bilmiyorum.
+Say you changed the password and then the account was locked.|Önce şifreyi değiştirdim, ardından hesabım kilitlendi.
+Explain you sent it again because the file wouldn’t open.|Dosya açılmadığı için tekrar gönderdim.
+Say you realised you entered the wrong address.|Yanlış adresi girdiğimi fark ettim.
+Tell guests to return the key before leaving.|Çıkmadan önce anahtarı teslim etmeniz gerekiyor.
+Advise a friend to check prices before buying.|Ben olsam almadan önce fiyatlara bakardım.
+Say the team must notify the passenger if there’s a delay.|Bir gecikme varsa yolcuya haber vermeliyiz.
+Explain that incoming parcels are kept in this room.|Gelen paketler bu odada saklanır.
+Ask a colleague to check the amount before payment is made.|Ödeme yapılmadan önce tutarı kontrol edin.
+Offer to prepare the report and ask them to present it.|Raporu ben hazırlayacağım, siz sunar mısınız?
+Identify the woman who helped you yesterday as your neighbour.|Dün bana yardım eden kadın komşumuz.
+Say a driver apparently found the bag you left on the bus.|Otobüste unuttuğum çantayı bir şoför bulmuş.
+Describe how happy you were when the news came.|Haberi alınca ne kadar sevindiğimi anlatamam.
+Acknowledge the budget is tight but warn that cutting staff risks quality.|Bütçenin kısıtlı olduğunu biliyorum ancak personeli azaltmak kaliteyi riske atar.
+Offer to handle delivery if they do the packing.|Paketlemeyi siz yaparsanız teslimatı ben üstlenebilirim.
+Agree but ask to see the contract before signing.|Size katılmakla birlikte imzalamadan önce sözleşmeyi görmek isterim.
+Announce that the pool will be closed for maintenance until Monday.|Bakım nedeniyle havuzumuz pazartesiye kadar kapalı olacaktır.
+State that ID verification is required to activate an account.|Hesabınızın etkinleştirilmesi için kimliğinizin doğrulanması gerekmektedir.
+Request written notification of the delivery date.|Teslim tarihinin tarafıma yazılı olarak bildirilmesini rica ederim.
+Question whether price alone caused falling sales.|Satışlar düşmüş olsa da bunun tek nedeni fiyat olmayabilir.
+Compare more orders but lower profit to last month.|Geçen aya kıyasla daha çok sipariş aldık fakat kârımız azaldı.
+Explain why a single survey cannot justify a firm conclusion.|Tek bir anketten yola çıkarak kesin bir sonuca varmak doğru olmaz.
+Relay that Can said the venue changed but the time did not.|Can yerin değiştiğini ama saatin değişmediğini söyledi.
+Report a customer asking when the parcel will arrive.|Müşteri paketin ne zaman ulaşacağını sordu.
+Say the manager asked you to share the report with the team.|Müdür raporu ekiple paylaşmamı istedi.
+Clarify that by taking a break you didn’t mean ending the meeting.|Ara verelim derken toplantıyı bitirelim demek istemedim.
+Politely check if the meeting was moved forward.|Yanlış anladıysam düzeltin, toplantı öne alındı mı?
+Ask a customer formally to complete a form.|Formu doldurmanızı rica ederim.
+Say you noticed the payment hadn’t arrived when you checked the account.|Hesabı kontrol ettiğimde ödemenin gelmediğini fark ettim.
+Suggest making a copy to avoid data loss even if it takes time.|Zaman alsa bile veri kaybını önlemek için bir kopya oluşturalım.
+Close an email attaching an updated contract and apologising for the delay.|Görüşmemiz doğrultusunda güncellenmiş sözleşmeyi ekte sunuyor, gecikme için özür diliyoruz.

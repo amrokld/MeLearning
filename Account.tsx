@@ -211,6 +211,63 @@ export function Account({ state }: { state: State }) {
       >
         Sign out on this device
       </button>
+      <details>
+        <summary>Manage sessions and delete account</summary>
+        <button
+          type="button"
+          onClick={() =>
+            run(async () => {
+              const { error } = await cloud!.auth.signOut({ scope: "others" });
+              if (error) throw error;
+              M(
+                "Other sessions signed out. Existing tokens may work until expiry.",
+              );
+            })
+          }
+        >
+          Sign out other sessions
+        </button>
+        <p>
+          Sign in again within five minutes of deletion. Export first. Removing
+          the account permanently erases cloud data and this account’s local
+          copy. Guest data and files you exported are separate.
+        </p>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            run(async () => {
+              if (
+                prompt(
+                  "Type DELETE to permanently remove this account and its history.",
+                ) !== "DELETE"
+              )
+                return;
+              const session = (await cloud!.auth.getSession()).data.session;
+              if (!session || session.user.id !== owner) throw Error();
+              const response = await fetch("/api/delete-account", {
+                method: "POST",
+                headers: {
+                  authorization: "Bearer " + session.access_token,
+                  "content-type": "application/json",
+                },
+                body: JSON.stringify({ confirm: "DELETE" }),
+              });
+              if (response.status !== 204) {
+                M(
+                  "Could not delete. Check the service configuration and sign in again.",
+                );
+                return;
+              }
+              await db.delete();
+              await cloud!.auth.signOut({ scope: "local" });
+              window.location.replace("/profile");
+            })
+          }
+        >
+          Delete my account
+        </button>
+      </details>
       <p role="status">{message}</p>
     </section>
   );

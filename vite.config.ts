@@ -22,6 +22,7 @@ export default defineConfig({
         ),
       },
       workbox: {
+        importScripts: ["/push.js"],
         navigateFallbackDenylist: [/^\/api\//, /\./],
         globIgnores: ["course/**"],
         runtimeCaching: [
@@ -43,4 +44,3 @@ export default defineConfig({
     }),
   ],
 });
-

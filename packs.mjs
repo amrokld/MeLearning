@@ -13,6 +13,13 @@ const transfer = readFileSync("content/transfer.txt", "utf8")
   .trim()
   .split(/\r?\n/);
 assert.equal(new Set(transfer).size, 72);
+const replays = readFileSync("content/replay.txt", "utf8")
+  .trim()
+  .split(/\r?\n/)
+  .map((x) => x.split("|"));
+assert.equal(replays.length, 72);
+for (const col of [0, 1])
+  assert.equal(new Set(replays.map((row) => row[col])).size, 72);
 const voices = JSON.parse(readFileSync("voices.json", "utf8"));
 function clip(hash) {
   assert.match(hash, /^[a-f0-9]{64}$/);
@@ -51,6 +58,11 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
       const lid = id + "." + (n + 1);
       assert.ok(!ids.has(lid) && (!prior || ids.has(prior)));
       const [task, example] = transfer[ids.size].split("|");
+      const [cue, model] = replays[ids.size];
+      assert.ok(
+        cue && model && cue !== task && model !== tr && model !== example,
+        lid,
+      );
       assert.ok(task && example && example !== tr);
       const l = {
         task,

@@ -11,6 +11,6 @@ Reference only. No copied course material or redistribution permission assumed. 
 - LOC · Turkish Textbook, Turkish locative case, https://www.turkishtextbook.com/at-in-and-on-da-de/ · checked sections on personal endings and the eight voiceless consonants. Supports parkta vs okulda. Does not validate all person forms.
 - ALSO · Türk Dil Kurumu, Bağlaç Olan da / de’nin Yazılışı, https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/ · conjunction written separately. Never changes to ta/te. Location is different.
 - HARM · TDK, Sesler ve Ses Uyumları, https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html · search excerpt only, front-vowel suffix exception for saat. Direct access failed. Also failed to access https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html directly.
-- OUT · Council of Europe, CEFR Descriptors, https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors · descriptor background only. No level certification.
-- CONTEXT · Yunus Emre Institute, Turkish teaching catalogue, https://www.yee.org.tr/sites/default/files/yayin/katalogagustos2015.pdf#page=8 · search excerpt on CEFR context. Original teaching page unavailable.
+- OUT · Council of Europe, CEFR Companion Volume (2020), https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4 · descriptor background only. No level certification.
+- CONTEXT · Yunus Emre Institute, Yedi Iklim A1 course listing, https://yee.org.tr/tr/yayinlar/yedi-iklim-turkce-a1-ders-kitabi · level context only. Replaces a retired catalogue.
 - Remaining question forms, ownership, tense, modality, voice, nominalisation, reporting, idiom and register notes need individual checks. No draft pack has publication approval.

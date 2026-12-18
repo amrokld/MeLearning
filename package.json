@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --experimental-strip-types --test tests.mjs",
+    "test": "node --experimental-strip-types --test tests.mjs service-tests.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
@@ -15,7 +15,9 @@
     "prebuild": "node packs.mjs",
     "predev": "node packs.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "biome lint --diagnostic-level=error ."
+    "lint": "biome lint --diagnostic-level=error .",
+    "check": "npm run audit:content && npm run lint && npm run typecheck && npm test && npm run build",
+    "links": "node links.mjs"
   },
   "keywords": [],
   "author": "",
@@ -36,12 +38,18 @@
     "ts-fsrs": "5.4.2",
     "typescript": "7.1.2",
     "vite": "8.4.4",
-    "vite-plugin-pwa": "2.0.0"
+    "vite-plugin-pwa": "2.0.0",
+    "web-push": "4.0.0"
   },
   "type": "module",
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.11",
     "prettier": "3.10.3"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.6"
+    }
   }
 }
