@@ -1,0 +1,72 @@
+Introduce yourself to a new coworker as Mert.|Merhaba, ben Mert. Yeni iş arkadaşınızım.
+Ask a receptionist their name and give yours as Ece.|Adınız ne? Benim adım Ece.
+A friend asks how you are. Answer and ask back informally.|İyiyim, teşekkür ederim. Sen nasılsın?
+Ask for the price of a kilo of apples.|Elmanın kilosu kaç lira?
+Order three kilos and ask for the total.|Üç kilo alayım. Toplam ne kadar?
+Those coats cost too much. Ask for a cheaper one.|Bu montlar çok pahalı. Daha ucuzu var mı?
+Ask a hardware store for batteries.|Pil var mı?
+Explain that there’s no small size but you have medium.|Küçük beden yok ama orta beden var.
+Ask whether the product is available at their Kadıköy branch.|Kadıköy şubenizde var mı?
+Tell a friend you’re at work and ask their location.|Şu an işteyim. Sen neredesin?
+Tell a visitor to turn left on leaving the metro.|Metrodan çıkınca sola dönün.
+Give directions straight ahead as far as the bridge.|Köprüye kadar düz gidin.
+Ask politely for a black coffee without sugar.|Şekersiz bir sade kahve alabilir miyim?
+Ask someone to slice that loaf.|Şu ekmeği keser misiniz?
+Ask whether your group can pay by card.|Kartla ödeyebilir miyiz?
+Say when you arrive at school each morning.|Sabah sekizde okula varıyorum.
+Tell a friend you are not working this evening.|Bu akşam çalışmıyorum.
+Ask about plans for tomorrow and mention meeting Mert.|Yarın ne yapıyorsun? Mert’le buluşuyorum.
+Introduce your brother by name.|Bu benim erkek kardeşim. Adı Ali.
+Ask whether a friend saw your father’s glasses.|Babamın gözlüğünü gördün mü?
+Explain where you discovered your wallet had been left.|Cüzdanım teyzemin evinde kalmış.
+Ask when the last bus departs.|Son otobüs kaçta kalkar?
+Explain your usual commute by ferry and bus.|Genelde vapura binerim, sonra otobüse geçerim.
+Tell a tourist the museum doesn’t open on Mondays.|Müze pazartesi günleri açılmaz.
+Explain you didn’t see yesterday’s message.|Dün mesajını görmedim.
+Report leaving work late and missing the ferry.|İşten geç çıktım ve vapuru kaçırdım.
+Say you arrived on foot after the film had started.|Yürüyerek geldik ama film başlamıştı.
+Tell someone where you will study tomorrow.|Yarın kütüphanede ders çalışacağım.
+Invite a friend to join you at dinner.|Sen de akşam yemeğine gelecek misin?
+Explain your plan if the ferry is cancelled.|Vapur iptal olursa otobüse bineceğiz.
+Request a reservation for two on Tuesday.|Salı için iki kişilik rezervasyon yapabilir miyim?
+Decline an evening slot and ask about the morning.|Akşam gelemem. Sabah boş musunuz?
+Ask to leave a meeting five minutes early.|Beş dakika erken çıksam olur mu?
+Describe the broken heater in the living room.|Salondaki kalorifer yine çalışmıyor.
+Compare replacing a part with buying a new appliance.|Parçayı değiştirmek yeni bir cihaz almaktan daha ucuz.
+Ask a landlord to tell the plumber to call tomorrow.|Tesisatçıya yarın aramasını söyler misiniz?
+Refer to an online advert and check if applications are open.|İnternetteki ilanınızı gördüm. Başvurular devam ediyor mu?
+Describe an ongoing two-year job in a hotel.|İki yıldır bir otelde çalışıyorum.
+Explain your experience with teamwork and a schedule limit.|Ekip çalışmasına alışığım ancak akşamları müsait değilim.
+Tell a friend what Mert heard about the opening date.|Mert’in söylediğine göre açılış ertelenmiş.
+Explain the class was online when you expected it in person.|Meğer ders çevrim içiymiş. Ben yüz yüze sanıyordum.
+Mention an email you saw but whose sender you don’t know.|Bir e-posta gördüm ama kimin gönderdiğini bilmiyorum.
+Describe two steps leading to a lost reservation.|Önce tarihi değiştirdim, ardından rezervasyonum silindi.
+Explain why you called again after a dropped call.|Bağlantı kesildiği için tekrar aradım.
+Say you realised you had selected the wrong size.|Yanlış bedeni seçtiğimi fark ettim.
+Explain what visitors must do before entering.|İçeri girmeden önce kimliğinizi göstermeniz gerekiyor.
+Advise a friend to check a timetable before leaving.|Ben olsam çıkmadan önce sefer saatlerine bakardım.
+Explain what the team should do if a customer complains.|Bir şikâyet varsa müşteriyi hemen aramalıyız.
+Describe where incoming forms are stored.|Gelen formlar bu dolapta saklanır.
+Tell a colleague to confirm the address before shipping.|Paket gönderilmeden önce adresi doğrulayın.
+Divide the work of writing and sending an email.|E-postayı ben yazacağım, siz gönderir misiniz?
+Identify the person who called you this morning.|Sabah beni arayan kişi yeni müdürümüz.
+Describe what happened to the book you forgot at the café.|Kafede unuttuğum kitabı bir müşteri bulmuş.
+Describe your relief when the keys turned up.|Anahtarları bulunca ne kadar rahatladığımı anlatamam.
+Acknowledge a deadline but explain a last-minute change is risky.|Sürenin daraldığını biliyorum ancak şimdi planı değiştirmek teslimatı riske atar.
+Offer to cover the evening if a colleague opens.|Sabah açılışı siz yaparsanız akşam vardiyasını ben üstlenebilirim.
+Agree in principle but ask to see the budget before deciding.|Önerinize katılmakla birlikte karar vermeden önce bütçeyi görmek isterim.
+Write a notice about temporary closure due to renovation.|Tadilat nedeniyle mağazamız ikinci bir duyuruya kadar kapalı olacaktır.
+State what is required for confirmation of a booking.|Rezervasyonunuzun onaylanması için ödemenin tamamlanması gerekmektedir.
+Request written confirmation of the refund amount.|İade tutarının tarafıma yazılı olarak bildirilmesini rica ederim.
+Question whether a new advert alone caused higher demand.|Talep artmış olsa da bunun tek nedeni yeni reklam olmayabilir.
+Compare visitor numbers and purchases with last year.|Geçen yıla kıyasla daha çok ziyaretçi geldi fakat satışlar azaldı.
+Explain why one customer comment is insufficient evidence.|Tek bir yorumdan yola çıkarak kesin bir sonuca varmak doğru olmaz.
+Relay a colleague’s statement about a date change without cancellation.|Ece tarihin değiştiğini ama etkinliğin iptal edilmediğini söyledi.
+Report a guest’s question about when the room will be ready.|Misafir odanın ne zaman hazır olacağını sordu.
+Tell your team what the manager asked you to send.|Müdür toplantı notlarını herkese göndermemi istedi.
+Clarify that shelving an idea does not mean cancelling it.|Rafa kaldıralım derken projeyi iptal edelim demek istemedim.
+Politely check whether a deadline was extended.|Yanlış anladıysam düzeltin, teslim tarihi uzatıldı mı?
+Replace a casual request to wait with a formal customer-facing one.|Biraz bekle yerine kısa bir süre beklemenizi rica ederim derdim.
+Describe discovering an error when you opened the shop.|Mağazayı açtığımda alarmın devreye girmediğini fark ettim.
+Defend a backup plan even if it takes longer.|Biraz daha uzun sürse bile hata yapmamak için belgeleri yeniden kontrol edelim.
+Write a closing email confirming a corrected invoice and apologising.|Görüşmemiz doğrultusunda düzeltilmiş faturayı ekte sunuyor, hata için özür diliyoruz.

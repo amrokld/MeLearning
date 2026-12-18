@@ -1,0 +1,68 @@
+import { test, expect } from "@playwright/test";
+import catalog from "./catalog.json" with { type: "json" };
+test("download, offline reconstruction, saved draft and completion", async ({
+  page: p,
+  context,
+}) => {
+  p.setDefaultTimeout(7000);
+  await p.goto("/learn");
+  await p.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  const click = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
+  await click("Download A1-1");
+  await p.getByRole("button", { name: "Remove A1-1" }).waitFor();
+  await context.setOffline(true);
+  await p.goto("/unit/A1-1");
+  await click("Start practice");
+  await p.getByRole("button", { name: /Hello, I’m Ece/ }).click();
+  await click("komşunuzum");
+  for (const c of ["Merhaba, ben Ece.", "Yeni", "komşunuzum.", "Check"])
+    await click(c);
+  await p.fill("textarea", "komşu");
+  await p.waitForTimeout(350);
+  await p.reload();
+  await expect(p.locator("textarea")).toHaveValue("komşu");
+  await p.fill("textarea", "komşunuzum");
+  await click("Check");
+  await click("Quiet alternative");
+  const tr = "Merhaba, ben Ece. Yeni komşunuzum.";
+  await p.fill("textarea", tr);
+  await click("Check");
+  await p.getByText("Recall without the model").waitFor();
+  await p.fill("textarea", tr);
+  await click("Check");
+  await expect(p.getByText("Try a new situation")).toBeVisible();
+  await p.fill("textarea", "Ben Mert.");
+  await p.getByText("Self-check").click();
+  await expect(
+    p.getByText("Merhaba, ben Mert. Yeni iş arkadaşınızım."),
+  ).toBeVisible();
+  await click("Save response");
+  await p.getByText("Response saved for self-review.").waitFor();
+  await p.getByText("Listen & respond").click();
+  await click("Evet, ikinci kattayım.");
+  await p.getByText("O zaman alt komşumuz sizsiniz!").waitFor();
+  await click("Hayır, kardeşimi ziyarete geldim.");
+  await p.getByText("Anladım, ona selam söyleyin.").waitFor();
+  p.setDefaultTimeout(7000);
+  await p.goto("/learn");
+  await click("Remove A1-1");
+  await p.getByRole("button", { name: "Download A1-1" }).waitFor();
+  await p.goto("/unit/A1-1");
+  await expect(p.getByRole("alert")).toBeVisible();
+});
+test("every unit opens and every target loads", async ({ page: p }) => {
+  test.setTimeout(100000);
+  p.setDefaultTimeout(7000);
+  for (const u of catalog) {
+    await p.goto("/unit/" + u.id);
+    await p.getByText("Discover the phrase").waitFor();
+    for (const [i, t] of u.topics.entries()) {
+      await p.getByText("Lesson " + (i + 1), { exact: true }).click();
+      await expect(p.locator("h2[lang=tr]").first()).toContainText(t);
+      await expect(p.locator("p[lang=ar]").first()).toBeVisible();
+    }
+  }
+});

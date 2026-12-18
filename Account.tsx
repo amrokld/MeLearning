@@ -149,6 +149,7 @@ export function Account({ state }: { state: State }) {
                   }));
                   const patch = {
                     cards,
+                    completed: local.completed ?? [],
                     days: local.days,
                     wins: local.wins,
                     errors: local.errors,

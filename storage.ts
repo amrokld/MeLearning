@@ -53,14 +53,12 @@ export async function enqueue(delta: Partial<State>, event?: EventRow) {
     device = crypto.randomUUID();
     await db.table("meta").put({ key: "device", value: device });
   }
-  await db
-    .table("outbox")
-    .add({
-      id: event?.uuid ?? crypto.randomUUID(),
-      device,
-      occurred: new Date(event?.time ?? Date.now()).toISOString(),
-      body: { v: 1, delta, event },
-    });
+  await db.table("outbox").add({
+    id: event?.uuid ?? crypto.randomUUID(),
+    device,
+    occurred: new Date(event?.time ?? Date.now()).toISOString(),
+    body: { v: 1, delta, event },
+  });
 }
 export function deltaFor(before: State, p: Partial<State>) {
   const delta = { ...p };
@@ -72,7 +70,7 @@ export function deltaFor(before: State, p: Partial<State>) {
       if (prior === c) return [];
       return [{ ...c, reviews: c.reviews.slice(prior?.reviews.length ?? 0) }];
     });
-  for (const key of ["errors", "wins", "days"] as const)
+  for (const key of ["errors", "wins", "days", "completed"] as const)
     if (p[key]) delta[key] = p[key].filter((x) => !before[key].includes(x));
   return delta;
 }
@@ -81,7 +79,13 @@ export function merge(state: State, p: Partial<State>, received: number) {
   for (const key of Object.keys(state) as (keyof State)[]) {
     const value = p[key];
     if (value === undefined) continue;
-    if (key === "cards" || key === "errors" || key === "wins" || key === "days")
+    if (
+      key === "completed" ||
+      key === "cards" ||
+      key === "errors" ||
+      key === "wins" ||
+      key === "days"
+    )
       continue;
     if (typeof value !== typeof state[key] || value === null)
       throw Error("Bad patch");
@@ -100,9 +104,17 @@ export function merge(state: State, p: Partial<State>, received: number) {
       !["ev", "okul", "park", "iş"].includes(String(value))
     )
       throw Error("Bad root");
+    if (
+      key === "course" &&
+      (!p.course ||
+        ![0, 1, 2].includes(p.course.lesson) ||
+        ![0, 1, 2, 3, 4, 5, 6, 7].includes(p.course.step) ||
+        typeof p.course.text !== "string")
+    )
+      throw Error("Bad course");
     Object.assign(next, { [key]: value });
   }
-  for (const key of ["days", "wins", "errors"] as const)
+  for (const key of ["days", "wins", "errors", "completed"] as const)
     if (p[key]) {
       if (!Array.isArray(p[key]) || !p[key].every((x) => typeof x === "string"))
         throw Error("Bad list");

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "A1-1",
+    "name": "Introductions",
+    "ar": "التعارف",
+    "goal": "Greet a neighbour and exchange names.",
+    "hash": "00748f35a76010e6d20d83bd02e5b56b636e5907f9510ecabf6351f62739a814",
+    "url": "/course/A1-1-00748f35a760.json",
+    "bytes": 2093,
+    "topics": [
+      "komşunuzum",
+      "adım",
+      "İyiyim"
+    ]
+  },
+  {
+    "id": "A1-2",
+    "name": "Market prices",
+    "ar": "أسعار السوق",
+    "goal": "Check a price and buy a quantity.",
+    "hash": "6d7cfed195316a0458ca9a5fbe37803561f903c5e7c149ef4e629ba7cfe0676b",
+    "url": "/course/A1-2-6d7cfed19531.json",
+    "bytes": 1986,
+    "topics": [
+      "kilosu",
+      "kilo",
+      "Bunlar"
+    ]
+  },
+  {
+    "id": "A1-3",
+    "name": "Finding an item",
+    "ar": "البحث عن غرض",
+    "goal": "Ask for stock and respond to a shortage.",
+    "hash": "f31c04ec49ae19e5baba8be9d9d33c00d6c837633506dac1b9db4fa81879d3a8",
+    "url": "/course/A1-3-f31c04ec49ae.json",
+    "bytes": 1953,
+    "topics": [
+      "var mı",
+      "yok",
+      "şubenizde"
+    ]
+  },
+  {
+    "id": "A1-4",
+    "name": "Directions",
+    "ar": "الاتجاهات",
+    "goal": "Report where you are and find a route.",
+    "hash": "879abd20efb91363695932a7fb0a421609938e836c9237a5846da5467fd3d9d2",
+    "url": "/course/A1-4-879abd20efb9.json",
+    "bytes": 2074,
+    "topics": [
+      "parktayım",
+      "Duraktan",
+      "Meydana"
+    ]
+  },
+  {
+    "id": "A1-5",
+    "name": "Café orders",
+    "ar": "الطلب في المقهى",
+    "goal": "Order politely and specify an item.",
+    "hash": "f65471cd08efbb53ed59beee206874c6477b5d722bbc980616c0f57354594a13",
+    "url": "/course/A1-5-f65471cd08ef.json",
+    "bytes": 1959,
+    "topics": [
+      "alabilir miyim",
+      "sandviçi",
+      "Hesabı"
+    ]
+  },
+  {
+    "id": "A1-6",
+    "name": "Daily routines",
+    "ar": "الروتين اليومي",
+    "goal": "Describe a routine and a change.",
+    "hash": "ae0e98ffaa4cdd27b3dbfb977c76245f9618a6d279fb00bfc02d5292029a7356",
+    "url": "/course/A1-6-ae0e98ffaa4c.json",
+    "bytes": 2137,
+    "topics": [
+      "yedide",
+      "gitmiyorum",
+      "yapıyorsun"
+    ]
+  },
+  {
+    "id": "A2-1",
+    "name": "Family",
+    "ar": "العائلة",
+    "goal": "Explain relationships and ownership.",
+    "hash": "6c08a7e2ac296b855a33e64b7607bb34cf5d1ab035227b516cdaa35524ae22b3",
+    "url": "/course/A2-1-6c08a7e2ac29.json",
+    "bytes": 2060,
+    "topics": [
+      "kardeşim",
+      "telefonunu",
+      "evinde"
+    ]
+  },
+  {
+    "id": "A2-2",
+    "name": "Commuting",
+    "ar": "المواصلات",
+    "goal": "Understand departures and transfers.",
+    "hash": "5031d546306daf60e4478c522a1ab9dc319dbdbd72ba24b4a6965cbb9af75d88",
+    "url": "/course/A2-2-5031d546306d.json",
+    "bytes": 2080,
+    "topics": [
+      "kaçta",
+      "metroya",
+      "çalışmaz"
+    ]
+  },
+  {
+    "id": "A2-3",
+    "name": "What happened",
+    "ar": "ماذا حدث",
+    "goal": "Explain a delay in order.",
+    "hash": "4d5906abc3fd52c7daf4c1cd2d3bde0417cd996dd341fe12a167c36c12de4419",
+    "url": "/course/A2-3-4d5906abc3fd.json",
+    "bytes": 2067,
+    "topics": [
+      "duymadım",
+      "çıktım",
+      "geldik"
+    ]
+  },
+  {
+    "id": "A2-4",
+    "name": "Making plans",
+    "ar": "وضع الخطط",
+    "goal": "Propose and revise a weekend plan.",
+    "hash": "8c9203e19854f0645c2b7b393e520754d5d21b29d8e5aa294856eb63fbab3344",
+    "url": "/course/A2-4-8c9203e19854.json",
+    "bytes": 2082,
+    "topics": [
+      "koşacağım",
+      "Sen de",
+      "kalacağız"
+    ]
+  },
+  {
+    "id": "A2-5",
+    "name": "Appointments",
+    "ar": "المواعيد",
+    "goal": "Request a time and ask permission.",
+    "hash": "870e057317488d15ce7d39744f90e5f305ccee6521fc4465e74b070376813d7c",
+    "url": "/course/A2-5-870e05731748.json",
+    "bytes": 2161,
+    "topics": [
+      "miyim",
+      "gelemem",
+      "kalsam"
+    ]
+  },
+  {
+    "id": "A2-6",
+    "name": "Home repairs",
+    "ar": "صيانة المنزل",
+    "goal": "Describe a fault and compare estimates.",
+    "hash": "d52d52b4254a882be2a373c045fdd3e2f7001d5f3d47ba049cd502b269429ec1",
+    "url": "/course/A2-6-d52d52b4254a.json",
+    "bytes": 2243,
+    "topics": [
+      "Mutfaktaki",
+      "almaktan",
+      "Ustaya"
+    ]
+  },
+  {
+    "id": "B1-1",
+    "name": "Looking for work",
+    "ar": "البحث عن عمل",
+    "goal": "Present relevant experience and availability.",
+    "hash": "c627b90c0dfb8fc9a791481251a41dd973b495a3fe84214398e45b3267385156",
+    "url": "/course/B1-1-c627b90c0dfb.json",
+    "bytes": 2646,
+    "topics": [
+      "İlanınızı",
+      "yıldır",
+      "çalışmaya"
+    ]
+  },
+  {
+    "id": "B1-2",
+    "name": "Second-hand news",
+    "ar": "الأخبار المنقولة",
+    "goal": "Separate hearsay from what you witnessed.",
+    "hash": "6fb6db7e552928d20f7ee832794667311380d358472475e400d211c4abec1eef",
+    "url": "/course/B1-2-6fb6db7e5529.json",
+    "bytes": 2639,
+    "topics": [
+      "geçmiş",
+      "yapılmış",
+      "kimin"
+    ]
+  },
+  {
+    "id": "B1-3",
+    "name": "Explaining problems",
+    "ar": "شرح المشكلات",
+    "goal": "Give a sequence of events and a cause.",
+    "hash": "aa4ede8a55f1ed7a01a2951510d57686542166b67517c9c3c2e7f5085fd7c28e",
+    "url": "/course/B1-3-aa4ede8a55f1.json",
+    "bytes": 2529,
+    "topics": [
+      "kapandı",
+      "gelmediği",
+      "yaptığımı"
+    ]
+  },
+  {
+    "id": "B1-4",
+    "name": "Advice and obligations",
+    "ar": "النصيحة والالتزامات",
+    "goal": "Distinguish a requirement from advice.",
+    "hash": "debedda7574a77bd7a8f01c0fafcf87ac70e3ccf2e3745f2d4ea1ce74d276339",
+    "url": "/course/B1-4-debedda7574a.json",
+    "bytes": 2436,
+    "topics": [
+      "doldurmanız",
+      "olsam",
+      "tamamlamalıyız"
+    ]
+  },
+  {
+    "id": "B1-5",
+    "name": "Workplace instructions",
+    "ar": "تعليمات العمل",
+    "goal": "Confirm responsibility for a handover.",
+    "hash": "6d10fea1989bdf98b75181e03880207b72e7ddb43572536ca89ae5d7c1577caa",
+    "url": "/course/B1-5-6d10fea1989b.json",
+    "bytes": 2369,
+    "topics": [
+      "edilir",
+      "açılmadan",
+      "alır mısınız"
+    ]
+  },
+  {
+    "id": "B1-6",
+    "name": "Connected stories",
+    "ar": "سرد مترابط",
+    "goal": "Identify people and objects in a past event.",
+    "hash": "c480e65c57b538e3167bbea2cda7069d385670d2a59ca5353c2ab6e7d76fba4c",
+    "url": "/course/B1-6-c480e65c57b5.json",
+    "bytes": 2434,
+    "topics": [
+      "eden",
+      "unuttuğum",
+      "görünce"
+    ]
+  },
+  {
+    "id": "B2-1",
+    "name": "Negotiating shifts",
+    "ar": "التفاوض بشأن المناوبات",
+    "goal": "Propose a compromise and disagree respectfully.",
+    "hash": "2affd6d31fae1cc232fec0c36567e0f659339bac6bc9e4f61e14c5b233bec838",
+    "url": "/course/B2-1-2affd6d31fae.json",
+    "bytes": 2961,
+    "topics": [
+      "olduğumuzu",
+      "üstlenirseniz",
+      "katılmakla"
+    ]
+  },
+  {
+    "id": "B2-2",
+    "name": "Formal notices",
+    "ar": "الإعلانات الرسمية",
+    "goal": "Interpret a service notice and request clarification.",
+    "hash": "26cddad4f74472058964706a186942e55e69407072136e597530d32ebbe52961",
+    "url": "/course/B2-2-26cddad4f744.json",
+    "bytes": 2951,
+    "topics": [
+      "durdurulmuştur",
+      "iletilmesi",
+      "bildirilmesini"
+    ]
+  },
+  {
+    "id": "B2-3",
+    "name": "Weighing evidence",
+    "ar": "تقييم الأدلة",
+    "goal": "Separate observations from tentative conclusions.",
+    "hash": "8c159c92acb2688c888d75fe62207a2f4114766aab92281f1f5a1bfd872cc96c",
+    "url": "/course/B2-3-8c159c92acb2.json",
+    "bytes": 2919,
+    "topics": [
+      "olsa da",
+      "aya",
+      "sonuca"
+    ]
+  },
+  {
+    "id": "B2-4",
+    "name": "Reporting speech",
+    "ar": "نقل الكلام",
+    "goal": "Relay a request and its timing accurately.",
+    "hash": "893c3084eaf173529bac9c82e460a36e8f0216a68aa30183dca0ce55003b76b4",
+    "url": "/course/B2-4-893c3084eaf1.json",
+    "bytes": 2761,
+    "topics": [
+      "edilmediğini",
+      "gönderileceğini",
+      "aramamı"
+    ]
+  },
+  {
+    "id": "B2-5",
+    "name": "Repairing misunderstandings",
+    "ar": "تصحيح سوء الفهم",
+    "goal": "Clarify an idiom and adjust register.",
+    "hash": "2cce982689ff1998f0bc4b1f21ed8c38bdf5a21fe3b30559ae306b05b6720006",
+    "url": "/course/B2-5-2cce982689ff.json",
+    "bytes": 2965,
+    "topics": [
+      "kimseyi",
+      "anladıysam",
+      "endişelenmenize"
+    ]
+  },
+  {
+    "id": "B2-6",
+    "name": "A full workday",
+    "ar": "يوم عمل كامل",
+    "goal": "Discuss a delay and write a reasoned handover.",
+    "hash": "cdaf0a307083e9991a1a05c5928675b4248827b5947f712bbf151b874fc7b122",
+    "url": "/course/B2-6-cdaf0a307083.json",
+    "bytes": 3244,
+    "topics": [
+      "vardığımda",
+      "bekletmemek",
+      "diliyoruz"
+    ]
+  }
+]

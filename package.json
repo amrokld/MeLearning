@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "e2e": "playwright test",
     "integration": "node db-test.mjs",
-    "test:account": "node account-test.mjs"
+    "test:account": "node account-test.mjs",
+    "audit:content": "node packs.mjs",
+    "prebuild": "node packs.mjs",
+    "predev": "node packs.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",

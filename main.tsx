@@ -1,3 +1,4 @@
+import { Library, UnitPage, fresh } from "./Course";
 import { Studio, empty } from "./Studio";
 import { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -35,6 +36,8 @@ const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
     "Teşekkür ederim, iyi günler.",
   ];
 const initial = {
+  course: fresh,
+  completed: [] as string[],
   studio: empty,
   step: 0,
   revealed: -1,
@@ -572,6 +575,7 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>Learn</h1>
+        <Library state={s} />
         {route("/lab", "Suffix Lab · Neredesin?")}
         {route("/shop", "Finding items")}
         <h2>Field notes</h2>
@@ -588,6 +592,16 @@ function App({ start }: { start: State }) {
           <p key={x}>{x}</p>
         ))}
       </>
+    );
+  else if (path.startsWith("/unit/"))
+    page = (
+      <UnitPage
+        key={path}
+        id={path.slice(6)}
+        state={s}
+        save={save}
+        audio={audio}
+      />
     );
   else if (path === "/lab")
     page = (
@@ -709,6 +723,11 @@ function App({ start }: { start: State }) {
                   if (
                     b.version !== 1 ||
                     !b.state ||
+                    !a.course ||
+                    ![0, 1, 2].includes(a.course.lesson) ||
+                    ![0, 1, 2, 3, 4, 5, 6, 7].includes(a.course.step) ||
+                    typeof a.course.text !== "string" ||
+                    !Array.isArray(a.completed) ||
                     !a.studio ||
                     ![0, 1, 2, 3].includes(a.studio.stage) ||
                     ![0, 1].includes(a.studio.first) ||
@@ -776,7 +795,7 @@ function App({ start }: { start: State }) {
   return (
     <main>
       {warn && <p role="alert">{warn}</p>}
-      {!shop && (
+      {!shop && !path.startsWith("/unit/") && (
         <header>
           <strong>
             <img width="32" src="/mark.svg" alt="" /> MeLearnig
@@ -791,7 +810,7 @@ function App({ start }: { start: State }) {
         </header>
       )}
       {page}
-      {!shop && (
+      {!shop && !path.startsWith("/unit/") && (
         <nav>
           {["Today", "Learn", "Cards", "Practice"].map((x) => (
             <Link

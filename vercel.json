@@ -27,6 +27,10 @@
     {
       "source": "/cards",
       "destination": "/index.html"
+    },
+    {
+      "source": "/unit/:id",
+      "destination": "/index.html"
     }
   ],
   "headers": [
