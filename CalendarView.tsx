@@ -1,0 +1,112 @@
+import { useState, useEffect } from "react";
+import { db, type EventRow } from "./storage";
+import { calendar, performanceFor, streak, zoneValid } from "./progress";
+import { date } from "./logic";
+import type { State } from "./main";
+export function Progress({
+  state,
+  save,
+  full = false,
+}: {
+  state: State;
+  save: (p: Partial<State>) => Promise<boolean>;
+  full?: boolean;
+}) {
+  const [events, set] = useState<EventRow[]>([]),
+    [zone, Z] = useState(state.zone),
+    [bad, E] = useState(false);
+  useEffect(() => {
+    let ready = true;
+    db.table("events")
+      .toArray()
+      .then((rows) => {
+        if (ready) set(rows);
+      });
+    return () => {
+      ready = false;
+    };
+  }, [state]);
+  const today = date(new Date(), state.zone),
+    days = calendar(state.days, events),
+    s = streak(days, today),
+    r = performanceFor(events, today);
+  return (
+    <>
+      <small>
+        {today} · {s.current} day streak · {s.active}/7 days
+      </small>
+      {full && (
+        <>
+          <h2>Progress</h2>
+          <p>
+            Longest streak · {s.longest} days. Next milestone · {s.next}.
+          </p>
+          <p>
+            Finish a lesson, complete a scene or attempt three different recall
+            prompts in one day. Mistakes count. Reveals alone don’t.
+          </p>
+          <label>
+            Study time zone
+            <input
+              list="zones"
+              value={zone}
+              onChange={(e) => Z(e.target.value)}
+            />
+          </label>
+          <datalist id="zones">
+            {[
+              "Europe/Istanbul",
+              "Asia/Dubai",
+              "Asia/Beirut",
+              "Africa/Cairo",
+              "Europe/London",
+              "America/New_York",
+            ].map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </datalist>
+          <button
+            onClick={() => {
+              E(!zoneValid(zone));
+              if (zoneValid(zone)) save({ zone });
+            }}
+          >
+            Apply to future activity
+          </button>
+          {bad && <p role="alert">Enter a valid IANA time zone.</p>}
+          <h2>Weekly replay</h2>
+          <p>
+            {r.total
+              ? r.correct +
+                " / " +
+                r.total +
+                " independent first attempts matched this week."
+              : "Not enough evidence yet. Try a recall task without hints."}
+          </p>
+          {r.missed.length > 0 && <p>Review {r.missed.join(", ")}.</p>}
+          <p>
+            Next challenge · Ask for an unfamiliar item and listen for the reply
+            before checking a translation.
+          </p>
+          <details>
+            <summary>Study calendar · {days.length} days</summary>
+            {days
+              .slice()
+              .reverse()
+              .map((x) => (
+                <p key={x}>{x}</p>
+              ))}
+          </details>
+        </>
+      )}
+      <details>
+        <summary>Last seven days</summary>
+        {s.week.map((x) => (
+          <p key={x}>
+            {x} · {days.includes(x) ? "Studied" : "Rest"}
+          </p>
+        ))}
+      </details>
+    </>
+  );
+}

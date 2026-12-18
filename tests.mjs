@@ -42,3 +42,86 @@ for (const i of scenes.keys()) {
     }
   assert.equal(paths.size, 4);
 }
+import {
+  qualified,
+  streak,
+  zoneValid,
+  shift,
+  calendar,
+  performanceFor,
+} from "./progress.ts";
+const day = "2026-12-18",
+  a = {
+    day,
+    action: "review 0",
+    review: { prompt: "a" },
+    answer: "1",
+    time: 1,
+  };
+assert.deepEqual(calendar([], [a, a, { ...a, action: "reveal" }]), []);
+assert.deepEqual(
+  calendar(
+    [],
+    [a, { ...a, review: { prompt: "b" } }, { ...a, action: "attempt parkta" }],
+  ),
+  [day],
+);
+assert.equal(streak([day, day, shift(day, -1)], day).current, 2);
+assert.equal(streak([day], shift(day, 8)).current, 0);
+assert.equal(streak([day], shift(day, 8)).longest, 1);
+assert.equal(shift("2024-02-28", 1), "2024-02-29");
+assert.equal(zoneValid("Unknown/Town"), false);
+assert.equal(
+  date(new Date("2026-01-01T21:00Z"), "Europe/London"),
+  "2026-01-01",
+);
+assert.equal(
+  performanceFor(
+    [
+      { ...a, action: "retry A1-2.1/6 independent" },
+      { ...a, action: "recall A1-2.1/6 independent", time: 2 },
+    ],
+    day,
+  ).correct,
+  0,
+);
+import { parseCSV, exportNotes, mapNotes } from "./csv.ts";
+const note = {
+  tr: "İstanbul, ışık",
+  en: '"hello"\nworld',
+  ar: "مرحباً",
+  deck: "=2+2",
+  tags: "@x",
+};
+const csv = exportNotes([note]);
+assert.ok(csv.includes("'=2+2"));
+assert.ok(csv.includes("'@x"));
+assert.deepEqual(
+  mapNotes(parseCSV(csv), { tr: 0, en: 1, ar: 2, deck: 3, tags: 4 })[0],
+  note,
+);
+assert.throws(() => parseCSV('tr,en\na,"b'));
+assert.throws(() => mapNotes([["t"], ["x"]], { tr: 0, en: 0 }));
+import { merge } from "./merge.ts";
+const original = { tr: "Çay", en: "Tea", id: "tea", reviews: [] };
+const left = { ...original, tr: "Çay!", revision: "a", base: "original" };
+const right = { ...original, en: "Black tea", revision: "b", base: "original" };
+for (const [first, second] of [
+  [left, right],
+  [right, left],
+]) {
+  const merged = merge({ cards: [first] }, { cards: [second] }, 0).cards;
+  assert.equal(merged.find((x) => x.id === "tea").en, "Black tea");
+  assert.equal(merged.find((x) => x.suspended).tr, "Çay!");
+}
+const deleted = { ...left, deleted: true };
+assert.equal(
+  merge({ cards: [deleted] }, { cards: [right] }, 0).cards.find(
+    (x) => x.id === "tea",
+  ).deleted,
+  true,
+);
+assert.equal(
+  merge({ cards: [deleted] }, { cards: [original] }, 0).cards[0].deleted,
+  true,
+);

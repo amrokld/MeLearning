@@ -31,7 +31,7 @@ test("offline", async ({ page: p, context }) => {
   const file = await (await download).path();
   const fresh = await context.browser()!.newPage();
   await fresh.goto("http://localhost:4173/profile");
-  await fresh.locator("input").setInputFiles(file);
+  await fresh.locator("input[type=file]").setInputFiles(file);
   await fresh.waitForURL("**/today");
   await fresh.goto("http://localhost:4173/cards");
   await expect(fresh.getByText("Ask for headphones")).toBeVisible();
@@ -105,4 +105,25 @@ test("studio repair and alternate ending", async ({ page: p }) => {
   await p.getByText("Hayır, yeni yolcu iskelesine gidiyorum.").click();
   await p.getByText("Yürüyerek kaç dakika sürer?").click();
   await expect(p.locator("h2").filter({ hasText: "On dakika." })).toBeVisible();
+});
+test("story choices and prospective timezone", async ({ page: p }) => {
+  await p.goto("/practice");
+  const story = p
+    .locator("section")
+    .filter({ hasText: "Istanbul after hours" });
+  for (const i of [1, 2, 3, 4]) {
+    await story.getByText("0" + i, { exact: true }).click();
+    await story.locator("button.row").first().click();
+    await story.getByText("Try another ending").click();
+    await story.locator("button.row").last().click();
+    await story.getByText("Try another ending").waitFor();
+  }
+  await p.reload();
+  await story.getByText("Try another ending").waitFor();
+  await p.goto("/profile");
+  await p.getByLabel("Study time zone").fill("Europe/London");
+  await p.getByText("Apply to future activity").click();
+  await p.waitForTimeout(400);
+  await p.reload();
+  await expect(p.getByLabel("Study time zone")).toHaveValue("Europe/London");
 });

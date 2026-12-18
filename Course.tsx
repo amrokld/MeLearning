@@ -370,7 +370,9 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
                 await save(
                   {
                     completed: [...new Set([...state.completed, l.id])],
-                    days: [...new Set([...state.days, date()])],
+                    days: [
+                      ...new Set([...state.days, date(new Date(), state.zone)]),
+                    ],
                     course: { ...fresh, unit: id, lesson: (q.lesson + 1) % 3 },
                   },
                   "transfer " + l.id,

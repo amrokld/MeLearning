@@ -163,3 +163,25 @@ nav a {
     animation: none !important;
   }
 }
+select {
+  color: var(--fg);
+  background: var(--bg);
+  font: inherit;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+article {
+  border-bottom: 1px solid #809891;
+  padding: 12px 0;
+}
+main:has(details[open]) .dock {
+  position: static;
+}
+@media (max-height: 520px) {
+  .dock {
+    position: static;
+  }
+}

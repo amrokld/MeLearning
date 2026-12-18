@@ -1,3 +1,8 @@
+import { Notes } from "./Notes";
+import type { Note } from "./csv";
+import { Progress } from "./CalendarView";
+import { AfterHours } from "./AfterHours";
+import { shift, zoneValid } from "./progress";
 import { Library, UnitPage, fresh } from "./Course";
 import { Studio, empty } from "./Studio";
 import { useState, useRef } from "react";
@@ -36,6 +41,8 @@ const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
     "Teşekkür ederim, iyi günler.",
   ];
 const initial = {
+  zone: "Europe/Istanbul",
+  story: [-1, -1, -1, -1],
   course: fresh,
   completed: [] as string[],
   studio: empty,
@@ -61,7 +68,7 @@ const initial = {
       en: "Do you have a charger?",
       reviews: [] as Review[],
     },
-  ],
+  ] as (Note & { id: string; reviews: Review[] })[],
   errors: [] as string[],
   days: [] as string[],
   wins: [] as string[],
@@ -142,8 +149,8 @@ function App({ start }: { start: State }) {
               action,
               answer,
               time: Date.now(),
-              day: date(),
-              zone: "Europe/Istanbul",
+              day: date(new Date(), before.zone),
+              zone: before.zone,
               version: 2,
               device: deviceId,
               review: /^(review|undo) /.test(action)
@@ -196,7 +203,9 @@ function App({ start }: { start: State }) {
       src="/shop.svg"
     />
   );
-  const due = s.cards.findIndex((c) => +schedule(c).due <= Date.now()),
+  const due = s.cards.findIndex(
+      (c) => !c.suspended && !c.deleted && +schedule(c).due <= Date.now(),
+    ),
     card = s.cards[due];
   const button = (label: string, fn: () => unknown) => (
     <button className="go" onClick={fn}>
@@ -263,8 +272,8 @@ function App({ start }: { start: State }) {
     turn(5, {
       done: true,
       cards: add(target, k === 3 ? "Ask for headphones" : "Ask for a battery"),
-      days: [...new Set([...s.days, date()])],
-      tomorrow: k === 3 ? date(new Date(Date.now() + 86400000)) : "",
+      days: [...new Set([...s.days, date(new Date(), s.zone)])],
+      tomorrow: k === 3 ? shift(date(new Date(), s.zone), 1) : "",
     });
   const next = () => (k < 1 ? turn(k + 1) : finish());
   const route = (to: string, label: string) => (
@@ -274,36 +283,35 @@ function App({ start }: { start: State }) {
   );
   let page = (
     <>
-      <small>
-        {date()} · {s.days.length} study days
-      </small>
+      <Progress state={s} save={save} />
       <h1>Today</h1>
       {art}
       <h2>Hangi modeli arıyorsunuz?</h2>
       <p>Handle a follow-up in a shop.</p>
       {button(
-        s.tomorrow && date() >= s.tomorrow
+        s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
           ? "Ask for batteries"
           : "Continue · 6 min",
         async () => {
-          if (k === 5) await turn(s.tomorrow && date() >= s.tomorrow ? 4 : 0);
+          if (k === 5)
+            await turn(
+              s.tomorrow && date(new Date(), s.zone) >= s.tomorrow ? 4 : 0,
+            );
           nav("/shop");
         },
       )}
       {route(
         "/cards",
         "Two minutes · " +
-          s.cards.filter((c) => +schedule(c).due <= Date.now()).length +
+          s.cards.filter(
+            (c) => !c.suspended && !c.deleted && +schedule(c).due <= Date.now(),
+          ).length +
           " due",
       )}
       {button("I said that today", () =>
         save({ wins: [first, ...s.wins] }, "win", first),
       )}
       {s.wins[0]}
-      <details>
-        <summary>Study calendar</summary>
-        {s.days.join(" · ")}
-      </details>
     </>
   );
   if (shop)
@@ -459,6 +467,16 @@ function App({ start }: { start: State }) {
               <>
                 <h2 lang="tr">{card.tr}</h2>
                 {audio(card.tr)}
+                <p dir="rtl" lang="ar">
+                  {card.ar}
+                </p>
+                <p>{card.example}</p>
+                {card.context && <p>{card.context}</p>}
+                <small>
+                  {card.reviews.length
+                    ? "FSRS · due " + schedule(card).due.toLocaleString()
+                    : "New · first review"}
+                </small>
                 <div>
                   {([1, 2, 3, 4] as const).map((g) => {
                     let time = Date.now(),
@@ -569,6 +587,7 @@ function App({ start }: { start: State }) {
           <input name="en" placeholder="Situation or guess (optional)" />
           <button>Save card</button>
         </form>
+        <Notes cards={s.cards} save={save} />
       </>
     );
   else if (path === "/learn")
@@ -655,7 +674,9 @@ function App({ start }: { start: State }) {
               {
                 studio,
                 ...(studio.stage === 3
-                  ? { days: [...new Set([...s.days, date()])] }
+                  ? {
+                      days: [...new Set([...s.days, date(new Date(), s.zone)])],
+                    }
                   : {}),
               },
               "studio " + studio.scene + " " + studio.stage,
@@ -665,6 +686,7 @@ function App({ start }: { start: State }) {
         />
         {route("/shop", "Shop conversation")}
         {route("/lab", "Predict a suffix")}
+        <AfterHours s={s} save={save} audio={audio} />
         <h2>Mistake notebook</h2>
         {s.errors.length
           ? s.errors.map((x, i) => (
@@ -687,6 +709,7 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>Profile</h1>
+        <Progress full state={s} save={save} />
         <Account state={s} />
         {button(s.dark ? "Light theme" : "Dark theme", () =>
           save({ dark: !s.dark }),
@@ -723,6 +746,10 @@ function App({ start }: { start: State }) {
                   if (
                     b.version !== 1 ||
                     !b.state ||
+                    !zoneValid(a.zone) ||
+                    !Array.isArray(a.story) ||
+                    a.story.length !== 4 ||
+                    !a.story.every((v) => [-1, 3, 5].includes(v)) ||
                     !a.course ||
                     ![0, 1, 2].includes(a.course.lesson) ||
                     ![0, 1, 2, 3, 4, 5, 6, 7].includes(a.course.step) ||

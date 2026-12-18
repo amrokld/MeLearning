@@ -1,3 +1,6 @@
+import { merge } from "./merge";
+export { merge };
+import { zoneValid } from "./progress";
 import Dexie from "dexie";
 import type { State } from "./main";
 export function openStore(user = "") {
@@ -44,10 +47,16 @@ export type EventRow = {
   zone: string;
   version: number;
   device: string;
-  review?: unknown;
+  review?: { prompt: string };
 };
 export async function enqueue(delta: Partial<State>, event?: EventRow) {
   if (!owner) return;
+  if (delta.cards && delta.cards.length > 1) {
+    const { cards, ...rest } = delta;
+    for (const card of cards) await enqueue({ cards: [card] });
+    if (event || Object.keys(rest).length) await enqueue(rest, event);
+    return;
+  }
   let device = (await db.table("meta").get("device"))?.value;
   if (!device) {
     device = crypto.randomUUID();
@@ -73,83 +82,6 @@ export function deltaFor(before: State, p: Partial<State>) {
   for (const key of ["errors", "wins", "days", "completed"] as const)
     if (p[key]) delta[key] = p[key].filter((x) => !before[key].includes(x));
   return delta;
-}
-export function merge(state: State, p: Partial<State>, received: number) {
-  const next = { ...state };
-  for (const key of Object.keys(state) as (keyof State)[]) {
-    const value = p[key];
-    if (value === undefined) continue;
-    if (
-      key === "completed" ||
-      key === "cards" ||
-      key === "errors" ||
-      key === "wins" ||
-      key === "days"
-    )
-      continue;
-    if (typeof value !== typeof state[key] || value === null)
-      throw Error("Bad patch");
-    if (
-      key === "studio" &&
-      (!p.studio ||
-        ![0, 1, 2, 3].includes(p.studio.stage) ||
-        ![0, 1].includes(p.studio.first) ||
-        ![0, 1].includes(p.studio.last) ||
-        typeof p.studio.repeat !== "string" ||
-        !Number.isInteger(p.studio.scene))
-    )
-      throw Error("Bad scene");
-    if (
-      key === "labRoot" &&
-      !["ev", "okul", "park", "iş"].includes(String(value))
-    )
-      throw Error("Bad root");
-    if (
-      key === "course" &&
-      (!p.course ||
-        ![0, 1, 2].includes(p.course.lesson) ||
-        ![0, 1, 2, 3, 4, 5, 6, 7].includes(p.course.step) ||
-        typeof p.course.text !== "string")
-    )
-      throw Error("Bad course");
-    Object.assign(next, { [key]: value });
-  }
-  for (const key of ["days", "wins", "errors", "completed"] as const)
-    if (p[key]) {
-      if (!Array.isArray(p[key]) || !p[key].every((x) => typeof x === "string"))
-        throw Error("Bad list");
-      next[key] = [...new Set([...p[key], ...state[key]])];
-    }
-  if (p.cards) {
-    const cards = new Map(state.cards.map((c) => [c.id, c]));
-    for (const c of p.cards) {
-      if (
-        !c.id ||
-        typeof c.id !== "string" ||
-        typeof c.tr !== "string" ||
-        typeof c.en !== "string" ||
-        !Array.isArray(c.reviews)
-      )
-        throw Error("Bad card");
-      const prior = cards.get(c.id);
-      const reviews = new Map(
-        (prior?.reviews ?? []).map((r, i) => [r.id ?? "legacy-" + i, r]),
-      );
-      c.reviews.forEach((r, i) => {
-        if (![1, 2, 3, 4].includes(r.g) || !Number.isFinite(r.time))
-          throw Error("Bad grade");
-        const id = r.id ?? "legacy-" + i;
-        reviews.set(id, {
-          ...r,
-          id,
-          received: reviews.get(id)?.received ?? received,
-        });
-      });
-      cards.set(c.id, { ...c, reviews: [...reviews.values()] });
-    }
-    next.cards = [...cards.values()];
-  }
-  return next;
 }
 let status = "",
   timer = 0,
