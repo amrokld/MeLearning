@@ -83,10 +83,12 @@ export function Notes({
           Search cards and decks
           <input value={query} onChange={(e) => Q(e.target.value)} />
         </label>
-        <button onClick={() => S(filtered.map((c) => c.id))}>
+        <button type="button" onClick={() => S(filtered.map((c) => c.id))}>
           Select results
         </button>
-        <button onClick={() => S([])}>Clear selection</button>
+        <button type="button" onClick={() => S([])}>
+          Clear selection
+        </button>
         {selected.length > 0 && (
           <section>
             <p>{selected.length} selected</p>
@@ -94,18 +96,27 @@ export function Notes({
               Destination deck
               <input value={deck} onChange={(e) => D(e.target.value)} />
             </label>
-            <button onClick={() => bulk(selected, { deck })}>Move</button>
-            <button onClick={() => bulk(selected, { suspended: true })}>
+            <button type="button" onClick={() => bulk(selected, { deck })}>
+              Move
+            </button>
+            <button
+              type="button"
+              onClick={() => bulk(selected, { suspended: true })}
+            >
               Suspend
             </button>
             <button
+              type="button"
               onClick={() =>
                 bulk(selected, { deleted: false, suspended: false })
               }
             >
               Restore
             </button>
-            <button onClick={() => bulk(selected, { deleted: true })}>
+            <button
+              type="button"
+              onClick={() => bulk(selected, { deleted: true })}
+            >
               Move to trash
             </button>
           </section>
@@ -113,6 +124,7 @@ export function Notes({
         {filtered.map((c) => (
           <article key={c.id}>
             <button
+              type="button"
               aria-pressed={selected.includes(c.id)}
               onClick={() =>
                 S(
@@ -132,7 +144,10 @@ export function Notes({
                 {c.deleted ? "· Trash" : c.suspended ? "· Suspended" : ""}
               </summary>
               {c.deleted ? (
-                <button onClick={() => bulk([c.id], { deleted: false })}>
+                <button
+                  type="button"
+                  onClick={() => bulk([c.id], { deleted: false })}
+                >
                   Undo deletion
                 </button>
               ) : (
@@ -192,14 +207,18 @@ export function Notes({
                         />
                       </label>
                     ))}
-                    <button className="go">Save changes</button>
+                    <button type="submit" className="go">
+                      Save changes
+                    </button>
                   </form>
                   <button
+                    type="button"
                     onClick={() => bulk([c.id], { favourite: !c.favourite })}
                   >
                     {c.favourite ? "Unfavourite" : "Favourite"}
                   </button>
                   <button
+                    type="button"
                     onClick={() =>
                       commit(
                         [
@@ -217,11 +236,15 @@ export function Notes({
                     Duplicate
                   </button>
                   <button
+                    type="button"
                     onClick={() => bulk([c.id], { suspended: !c.suspended })}
                   >
                     {c.suspended ? "Resume" : "Suspend"}
                   </button>
-                  <button onClick={() => bulk([c.id], { deleted: true })}>
+                  <button
+                    type="button"
+                    onClick={() => bulk([c.id], { deleted: true })}
+                  >
                     Delete
                   </button>
                 </>
@@ -237,6 +260,7 @@ export function Notes({
           review history.
         </p>
         <button
+          type="button"
           onClick={() => {
             const a = document.createElement("a");
             a.href = URL.createObjectURL(
@@ -291,14 +315,14 @@ export function Notes({
                 >
                   <option value="-1">Skip</option>
                   {rows[0].map((x, i) => (
-                    <option key={i} value={i}>
+                    <option key={x} value={i}>
                       {x}
                     </option>
                   ))}
                 </select>
               </label>
             ))}
-            <button onClick={() => C(!copies)}>
+            <button type="button" onClick={() => C(!copies)}>
               {copies ? "Keep duplicates" : "Skip duplicates"}
             </button>
             <p>
@@ -309,11 +333,17 @@ export function Notes({
                   " skipped"}
             </p>
             {incoming.slice(0, 5).map((c, i) => (
-              <p key={i}>
+              <p
+                key={
+                  JSON.stringify(c) +
+                  incoming.slice(0, i).filter((v) => v.tr === c.tr).length
+                }
+              >
                 {c.tr} · {c.en} <bdi lang="ar">{c.ar}</bdi>
               </p>
             ))}
             <button
+              type="button"
               disabled={!incoming.length}
               onClick={async () => {
                 if (

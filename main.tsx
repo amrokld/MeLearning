@@ -1,3 +1,4 @@
+import { Icon, interval } from "./Icons";
 import { preferences, Setup, Plan, Quick, label } from "./Setup";
 import { lazy, Suspense } from "react";
 import { localClips } from "./packLoader";
@@ -32,6 +33,7 @@ import {
 import { Account } from "./Account";
 import { schedule, history, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
+import "./fonts.css";
 import "./style.css";
 const deviceId = localStorage.getItem("device") || crypto.randomUUID();
 localStorage.setItem("device", deviceId);
@@ -120,8 +122,12 @@ function AudioLine({ line }: { line: string }) {
   }
   return (
     <>
-      <button onClick={() => play(1)}>▶ Listen</button>{" "}
-      <button onClick={() => play(0.7)}>Slow</button>
+      <button type="button" onClick={() => play(1)}>
+        ▶ Listen
+      </button>{" "}
+      <button type="button" onClick={() => play(0.7)}>
+        Slow
+      </button>
       {msg && (
         <p role="status">
           Audio unavailable · <bdi lang="tr">{msg}</bdi>
@@ -135,7 +141,7 @@ function App({ start }: { start: State }) {
     ref = useRef(s),
     [warn, error] = useState(""),
     mode = s.mode,
-    M = (mode: string) => save({ mode }),
+    chooseMode = (mode: string) => save({ mode }),
     [feedback, F] = useState(""),
     root = s.labRoot,
     [busy, saving] = useState(false),
@@ -150,6 +156,14 @@ function App({ start }: { start: State }) {
       window.speechSynthesis?.cancel();
     }
   }, [s.mute]);
+  useEffect(() => {
+    const key = "scroll" + path;
+    const restore = Number(sessionStorage.getItem(key) ?? 0);
+    window.scrollTo(0, restore);
+    const listener = () => sessionStorage.setItem(key, String(window.scrollY));
+    window.addEventListener("scroll", listener, { passive: true });
+    return () => window.removeEventListener("scroll", listener);
+  }, [path]);
   document.documentElement.className = s.dark ? "dark" : "";
 
   useEffect(
@@ -158,7 +172,7 @@ function App({ start }: { start: State }) {
         ref.current = updated;
         set(updated);
       }),
-    [],
+    [start],
   );
   async function save(p: Partial<State>, action = "", answer = "") {
     const before = ref.current;
@@ -207,7 +221,7 @@ function App({ start }: { start: State }) {
   const k = s.step,
     isLab = path === "/lab",
     hint = isLab ? s.labHint : s.shopHint,
-    H = (v: boolean) => save(isLab ? { labHint: v } : { shopHint: v }),
+    toggleHint = (v: boolean) => save(isLab ? { labHint: v } : { shopHint: v }),
     d = isLab ? s.labDraft : s.draft,
     write = (v: string) => save(isLab ? { labDraft: v } : { draft: v }),
     lab = loc(root),
@@ -234,7 +248,7 @@ function App({ start }: { start: State }) {
     ),
     card = s.cards[due];
   const button = (label: string, fn: () => unknown) => (
-    <button className="go" onClick={fn}>
+    <button type="button" className="go" onClick={fn}>
       {label}
     </button>
   );
@@ -263,6 +277,7 @@ function App({ start }: { start: State }) {
       <div className="keys">
         {[..."çğıİöşü"].map((c) => (
           <button
+            type="button"
             key={c}
             onClick={() => {
               let a = document.querySelector("textarea")!,
@@ -284,6 +299,10 @@ function App({ start }: { start: State }) {
       ...(line === first ? ["Benim için kontrol eder misiniz?"] : []),
     ]);
     if (g === "match") return ok();
+    if (!d.trim()) {
+      F("Try an answer or open the hint for a model.");
+      return;
+    }
     save({ errors: [line, ...s.errors] }, "attempt " + line, d);
     F(
       d.toLocaleLowerCase("tr") === "parkda"
@@ -302,6 +321,12 @@ function App({ start }: { start: State }) {
       tomorrow: k === 3 ? shift(date(new Date(), s.zone), 1) : "",
     });
   const next = () => (k < 1 ? turn(k + 1) : finish());
+  const roots = ["ev", "okul", "park", "iş"];
+  const changeRoot = (x: string) => {
+    save({ labRoot: x, labDraft: "", labHint: false });
+    F("");
+  };
+  const meaning = ["home", "school", "park", "work"][roots.indexOf(root)];
   const route = (to: string, label: string) => (
     <Link className="row" to={to}>
       {label} ↗
@@ -309,38 +334,52 @@ function App({ start }: { start: State }) {
   );
   let page = (
     <>
+      <div className="title">
+        <h1>{t("Today")}</h1>
+        <Link to="/quick">2 min ↗</Link>
+      </div>
       <Progress state={s} save={save} />
-      <h1>{t("Today")}</h1>
-      {art}
-      <h2 lang="tr" dir="ltr">
-        Hangi modeli arıyorsunuz?
-      </h2>
-      <p>Handle a follow-up in a shop.</p>
-      {button(
-        s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
-          ? "Ask for batteries"
-          : "Continue · 6 min",
-        async () => {
-          if (k === 5)
-            await turn(
-              s.tomorrow && date(new Date(), s.zone) >= s.tomorrow ? 4 : 0,
-            );
-          nav("/shop");
-        },
-      )}
-      {route(
-        "/cards",
-        "Two minutes · " +
-          s.cards.filter(
-            (c) => !c.suspended && !c.deleted && +schedule(c).due <= Date.now(),
-          ).length +
-          " due",
-      )}
-      {button("I said that today", () =>
-        save({ wins: [first, ...s.wins] }, "win", first),
-      )}
-      {s.wins[0]}
+      <div className="hero">
+        {art}
+        <small>01　/　Kadıköy · Electronics</small>
+        <h2 lang="tr">Hangi modeli arıyorsunuz?</h2>
+        <p>Handle a follow-up in a shop.</p>
+        {button(
+          s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
+            ? "Ask for batteries"
+            : "Continue · 6 min",
+          async () => {
+            if (k === 5)
+              await turn(
+                s.tomorrow && date(new Date(), s.zone) >= s.tomorrow ? 4 : 0,
+              );
+            nav("/shop");
+          },
+        )}
+      </div>
+      <div className="title">
+        <h2>Study plan</h2>
+        <Link to="/cards">
+          {
+            s.cards.filter(
+              (c) =>
+                !c.suspended && !c.deleted && +schedule(c).due <= Date.now(),
+            ).length
+          }{" "}
+          due ↗
+        </Link>
+      </div>
       <Plan s={s} save={save} />
+      <aside className="life">
+        <small>Out in Istanbul</small>
+        <p lang="tr">{s.wins[0] || first}</p>
+        <button
+          type="button"
+          onClick={() => save({ wins: [first, ...s.wins] }, "win", first)}
+        >
+          {s.wins.length ? "✓ Logged · I said it again" : "I said that today"}
+        </button>
+      </aside>
     </>
   );
   if (shop)
@@ -349,12 +388,17 @@ function App({ start }: { start: State }) {
         <header>
           <Link to="/today">× {t("Save & exit")}</Link>
           <button
+            type="button"
             aria-label="Switch theme"
             onClick={() => save({ dark: !s.dark })}
           >
             {s.dark ? "☀" : "☾"}
           </button>
-          <progress max="5" value={Math.max(0, k) + 1} />
+          <progress
+            aria-label="Scene progress"
+            max="5"
+            value={Math.max(0, k) + 1}
+          />
         </header>
         <small>01　/　Kadıköy · Electronics</small>
         {k < 1 && art}
@@ -376,6 +420,7 @@ function App({ start }: { start: State }) {
             </p>
             {(k === 1 ? models : ends).map((x, i) => (
               <button
+                type="button"
                 className="row"
                 key={x}
                 onClick={() =>
@@ -428,9 +473,13 @@ function App({ start }: { start: State }) {
               </p>
             )}
             {k < 1 && audio(target)}{" "}
-            <button onClick={() => H(!hint)}>{t("Hint")}</button>
+            <button type="button" onClick={() => toggleHint(!hint)}>
+              {t("Hint")}
+            </button>
             {k === 0 && (
-              <button onClick={() => turn(-1)}>{t("Too hard")}</button>
+              <button type="button" onClick={() => turn(-1)}>
+                {t("Too hard")}
+              </button>
             )}
             {(hint || feedback || mode === "Aloud") && (
               <section>
@@ -455,24 +504,46 @@ function App({ start }: { start: State }) {
               </section>
             )}
             <div className="dock">
-              {["Type", "Build", "Aloud"].map((x) => (
-                <button key={x} aria-pressed={mode === x} onClick={() => M(x)}>
-                  {t(x)}
-                </button>
-              ))}
+              <div className="segment">
+                {["Type", "Build", "Aloud"].map((x) => (
+                  <button
+                    type="button"
+                    key={x}
+                    aria-pressed={mode === x}
+                    onClick={() => chooseMode(x)}
+                  >
+                    {t(x)}
+                  </button>
+                ))}
+              </div>
               {mode === "Build" && (
-                <div>
+                <div className="tokens" lang="tr">
                   {target
                     .split(" ")
                     .reverse()
                     .map((x) => (
                       <button
+                        type="button"
                         key={x}
-                        onClick={() => save({ draft: (d + " " + x).trim() })}
+                        disabled={d.split(" ").includes(x)}
+                        onClick={() => {
+                          F("");
+                          save({ draft: (d + " " + x).trim() });
+                        }}
                       >
                         {x}
                       </button>
                     ))}
+                  <button
+                    type="button"
+                    lang="en"
+                    disabled={!d}
+                    onClick={() =>
+                      write(d.trim().split(" ").slice(0, -1).join(" "))
+                    }
+                  >
+                    ↶ Undo word
+                  </button>
                 </div>
               )}
               {mode !== "Aloud" ? (
@@ -499,8 +570,10 @@ function App({ start }: { start: State }) {
         <h1>{t("Cards")}</h1>
         {busy && <p role="status">Saving review…</p>}
         {card ? (
-          <section>
-            <small>Recall before revealing</small>
+          <section className="paper">
+            <small>
+              {card.deck || "Everyday Turkish"}　/　Recall before revealing
+            </small>
             <h2>{card.en}</h2>
             {s.revealed === due ? (
               <>
@@ -516,7 +589,7 @@ function App({ start }: { start: State }) {
                     ? "FSRS · due " + schedule(card).due.toLocaleString()
                     : "New · first review"}
                 </small>
-                <div>
+                <div className="grades">
                   {([1, 2, 3, 4] as const).map((g) => {
                     let time = Date.now(),
                       updated = {
@@ -533,6 +606,7 @@ function App({ start }: { start: State }) {
                       };
                     return (
                       <button
+                        type="button"
                         key={g}
                         disabled={busy}
                         onClick={async () => {
@@ -559,7 +633,7 @@ function App({ start }: { start: State }) {
                         }}
                       >
                         {["Again", "Hard", "Good", "Easy"][g - 1]} ·{" "}
-                        {schedule(updated).due.toLocaleString()}
+                        {interval(schedule(updated).due)}
                       </button>
                     );
                   })}
@@ -624,7 +698,7 @@ function App({ start }: { start: State }) {
         >
           <input required name="tr" placeholder="Turkish phrase" />
           <input name="en" placeholder="Situation or guess (optional)" />
-          <button>{t("Save card")}</button>
+          <button type="submit">{t("Save card")}</button>
         </form>
         <Notes cards={s.cards} save={save} />
       </>
@@ -665,38 +739,71 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>{t("Suffix Lab")}</h1>
-        <h2>Neredesin?</h2>
-        {["ev", "okul", "park", "iş"].map((x) => (
-          <button
-            key={x}
-            aria-pressed={root === x}
-            onClick={() => {
-              save({ labRoot: x, labDraft: "", labHint: false });
-              F("");
-            }}
-          >
-            {x}
-          </button>
-        ))}
+        <section className="question">
+          <small>LOCATION　/　FIRST PERSON</small>
+          <h2 lang="tr">Neredesin?</h2>
+          <span>
+            Tell a friend you’re{" "}
+            {root === "park" ? "in the park" : "at " + meaning}.
+          </span>
+        </section>
+        <div className="segment">
+          {roots.map((x) => (
+            <button
+              type="button"
+              key={x}
+              lang="tr"
+              aria-pressed={root === x}
+              onClick={() => changeRoot(x)}
+            >
+              {x}
+            </button>
+          ))}
+        </div>
         <p>
           Last vowel <mark>{lab.v}</mark> · final letter <mark>{lab.last}</mark>
         </p>
         {field}
-        {button("Predict", () => check(labLine, () => F("Correct")))}
+        {button("Predict", () =>
+          check(labLine, async () => {
+            if (await save({}, "quick " + labLine, d))
+              F("Correct · " + labLine);
+          }),
+        )}
         <p role="status">{feedback}</p>
-        <button onClick={() => H(!hint)}>Unfold</button>
+        <button type="button" onClick={() => toggleHint(!hint)}>
+          Unfold
+        </button>
         {(feedback || hint) && (
           <section>
             <h2>{labLine}</h2>
             {audio(labLine)}
-            <h2>{lab.parts.join(" + ")}</h2>Place + location + connector + I
+            <div className="morph" dir="ltr" key={root}>
+              {lab.parts.map((x, i) => (
+                <span key={x} style={{ animationDelay: i * 45 + "ms" }}>
+                  <b lang="tr">{x}</b>
+                  <small>{[meaning, "location", "link", "I"][i]}</small>
+                </span>
+              ))}
+            </div>
             <p>
-              After k or ş here use t. The vowel pair is a / ı after a or u
-              here, e / i after e or i.
+              {["k", "ş"].includes(lab.last)
+                ? "After " + lab.last + " use t here. Compare okulda."
+                : "Keep d after " + lab.last + " here. Compare parkta."}{" "}
+              {lab.parts[1].endsWith("a")
+                ? "The last vowel selects a, then ı in the personal ending."
+                : "The last vowel selects e, then i in the personal ending."}
             </p>
             <a href="https://www.turkishtextbook.com/at-in-and-on-da-de/">
               Source · location
             </a>
+            <button
+              type="button"
+              className="go"
+              onClick={() => changeRoot(roots[(roots.indexOf(root) + 1) % 4])}
+            >
+              Try {roots[(roots.indexOf(root) + 1) % 4]}
+            </button>
           </section>
         )}
       </>
@@ -728,8 +835,8 @@ function App({ start }: { start: State }) {
         <AfterHours s={s} save={save} audio={audio} />
         <h2>Mistake notebook</h2>
         {s.errors.length
-          ? s.errors.map((x, i) => (
-              <details key={i}>
+          ? [...new Set(s.errors)].map((x) => (
+              <details key={x}>
                 <summary>Recall · {x.slice(0, 3)}…</summary>
                 {x}
                 {audio(x)}
@@ -863,7 +970,10 @@ function App({ start }: { start: State }) {
                 In Safari use Share → Add to Home Screen. Keep a separate
                 backup.
               </p>
-              <button onClick={() => save({ installHidden: true })}>
+              <button
+                type="button"
+                onClick={() => save({ installHidden: true })}
+              >
                 Dismiss installation tip
               </button>
             </section>
@@ -871,7 +981,11 @@ function App({ start }: { start: State }) {
       </>
     );
   return (
-    <main lang={s.language} dir={s.language === "ar" ? "rtl" : "ltr"}>
+    <main
+      data-route={shop ? "shop" : path.split("/")[1] || "today"}
+      lang={s.language}
+      dir={s.language === "ar" ? "rtl" : "ltr"}
+    >
       {warn && <p role="alert">{warn}</p>}
       {!shop && !path.startsWith("/unit/") && (
         <header>
@@ -879,12 +993,15 @@ function App({ start }: { start: State }) {
             <img width="32" src="/mark.svg" alt="" /> MeLearnig
           </strong>
           <button
+            type="button"
             aria-label="Switch theme"
             onClick={() => save({ dark: !s.dark })}
           >
             {s.dark ? "☀" : "☾"}
           </button>
-          <Link to="/profile">{t("Profile")}</Link>
+          <Link aria-label={t("Profile")} to="/profile">
+            <Icon name="Profile" />
+          </Link>
         </header>
       )}
       {page}
@@ -892,12 +1009,20 @@ function App({ start }: { start: State }) {
         <nav>
           {["Today", "Learn", "Cards", "Practice"].map((x) => (
             <Link
-              key={t(x)}
+              key={x}
+              aria-current={
+                path === "/" + x.toLowerCase() ||
+                (path === "/" && x === "Today") ||
+                (path === "/lab" && x === "Learn")
+                  ? "page"
+                  : undefined
+              }
               onClick={() => {
                 F("");
               }}
               to={"/" + x.toLowerCase()}
             >
+              <Icon name={x} />
               {t(x)}
             </Link>
           ))}

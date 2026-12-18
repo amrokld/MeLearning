@@ -15,6 +15,7 @@ export function Progress({
   const [events, set] = useState<EventRow[]>([]),
     [zone, Z] = useState(state.zone),
     [bad, E] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh event evidence on a new persisted state
   useEffect(() => {
     let ready = true;
     db.table("events")
@@ -32,8 +33,14 @@ export function Progress({
     r = performanceFor(events, today);
   return (
     <>
-      <small>
-        {today} · {s.current} day streak · {s.active}/7 days
+      <small className="stats">
+        {new Date(today + "T12:00Z").toLocaleDateString("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          timeZone: "UTC",
+        })}{" "}
+        · {s.current} day streak · {s.active}/7 days
       </small>
       {full && (
         <>
@@ -66,6 +73,7 @@ export function Progress({
             ))}
           </datalist>
           <button
+            type="button"
             onClick={() => {
               E(!zoneValid(zone));
               if (zoneValid(zone)) save({ zone });

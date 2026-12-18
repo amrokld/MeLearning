@@ -38,8 +38,9 @@ export default defineConfig({
             },
           },
         ],
-        globPatterns: ["**/*.{html,js,css,svg,png,mp3}"],
+        globPatterns: ["**/*.{html,js,css,svg,png,mp3,woff2}"],
       },
     }),
   ],
 });
+

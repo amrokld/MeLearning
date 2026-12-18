@@ -91,7 +91,9 @@ let status = "",
 const listeners = new Set<() => void>();
 function report(text: string) {
   status = text;
-  listeners.forEach((fn) => fn());
+  listeners.forEach((fn) => {
+    fn();
+  });
 }
 export const subscribe = (fn: () => void) => {
   listeners.add(fn);

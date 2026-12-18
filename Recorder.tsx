@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 export default function Recorder() {
   const rec = useRef<MediaRecorder | null>(null),
     live = useRef(true),
@@ -6,13 +6,15 @@ export default function Recorder() {
     [status, S] = useState(""),
     [active, A] = useState(false),
     [url, U] = useState("");
-  function stop() {
+  const stop = useCallback(() => {
     const r = rec.current;
     if (!r) return;
     if (r.state !== "inactive") r.stop();
-    r.stream.getTracks().forEach((t) => t.stop());
+    r.stream.getTracks().forEach((t) => {
+      t.stop();
+    });
     rec.current = null;
-  }
+  }, []);
   function clear() {
     if (clip.current) URL.revokeObjectURL(clip.current);
     clip.current = "";
@@ -31,7 +33,7 @@ export default function Recorder() {
       document.removeEventListener("visibilitychange", interrupt);
       if (clip.current) URL.revokeObjectURL(clip.current);
     };
-  }, []);
+  }, [stop]);
   async function start() {
     clear();
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
@@ -43,7 +45,9 @@ export default function Recorder() {
       S("Waiting for microphone…");
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!live.current || document.hidden) {
-        stream.getTracks().forEach((t) => t.stop());
+        stream.getTracks().forEach((t) => {
+          t.stop();
+        });
         return;
       }
       const r = new MediaRecorder(stream);
@@ -53,7 +57,9 @@ export default function Recorder() {
         if (e.data.size) chunks.push(e.data);
       };
       r.onstop = () => {
-        r.stream.getTracks().forEach((t) => t.stop());
+        r.stream.getTracks().forEach((t) => {
+          t.stop();
+        });
         if (!live.current) return;
         A(false);
         if (!chunks.length) {
@@ -73,7 +79,9 @@ export default function Recorder() {
         if (rec.current === r) stop();
       }, 30000);
     } catch {
-      stream?.getTracks().forEach((t) => t.stop());
+      stream?.getTracks().forEach((t) => {
+        t.stop();
+      });
       S(
         "Microphone unavailable. Continue by typing or speaking without recording.",
       );
@@ -86,17 +94,26 @@ export default function Recorder() {
         when you leave the exercise.
       </p>
       {active ? (
-        <button onClick={stop}>Stop recording</button>
+        <button type="button" onClick={stop}>
+          Stop recording
+        </button>
       ) : (
-        <button disabled={status.startsWith("Waiting")} onClick={start}>
+        <button
+          type="button"
+          disabled={status.startsWith("Waiting")}
+          onClick={start}
+        >
           Record my voice
         </button>
       )}
       <p role="status">{status}</p>
       {url && (
         <>
+          {/* biome-ignore lint/a11y/useMediaCaption: transient learner recording has no supplied transcript */}
           <audio controls src={url} aria-label="My recording" />
-          <button onClick={clear}>Delete recording</button>
+          <button type="button" onClick={clear}>
+            Delete recording
+          </button>
         </>
       )}
     </div>

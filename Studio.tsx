@@ -1,3 +1,4 @@
+import { Icon } from "./Icons";
 import { useState, type ReactNode } from "react";
 import { scenes, branch } from "./scenes";
 export const empty = { scene: -1, first: 0, last: 0, stage: 0, repeat: "" };
@@ -30,13 +31,20 @@ export function Studio({
         <h2>Conversation studio</h2>
         {scenes.map(([name, goal], i) => (
           <button
+            type="button"
             key={name}
-            className="row"
+            className="row scene"
             onClick={() => go({ ...empty, scene: i }, "start")}
           >
-            {name}
-            <br />
-            <small>{goal}</small>
+            <span>
+              <Icon name={name} />
+            </span>
+            <div>
+              {name}
+              <br />
+              <small>{goal}</small>
+            </div>{" "}
+            <span aria-hidden="true">›</span>
           </button>
         ))}
       </>
@@ -47,13 +55,19 @@ export function Studio({
     q.stage === 0 ? [x[3], x[5]] : q.stage === 1 ? [x[7]] : [x[9], x[11]];
   return (
     <section>
-      <button onClick={() => go(empty, "exit")}>← All scenes</button>
+      <button type="button" onClick={() => go(empty, "exit")}>
+        ← All scenes
+      </button>
       <h2>{x[0]}</h2>
       <p>{x[1]}</p>
       {q.stage < 3 ? (
         <>
-          <progress value={q.stage + 1} max="3" />
-          <button onClick={() => Q(!show)}>
+          <progress
+            aria-label="Conversation progress"
+            value={q.stage + 1}
+            max="3"
+          />
+          <button type="button" onClick={() => Q(!show)}>
             {show ? "Hide transcript" : "Show transcript"}
           </button>
           {q.repeat && <p lang="tr">↳ {q.repeat}</p>}
@@ -61,6 +75,7 @@ export function Studio({
           {audio(line)}
           {options.map((t, i) => (
             <button
+              type="button"
               className="row"
               key={t}
               disabled={busy}
@@ -89,6 +104,7 @@ export function Studio({
               "Biraz daha yavaş konuşabilir misiniz?",
             ].map((t) => (
               <button
+                type="button"
                 key={t}
                 onClick={() => {
                   Q(true);
@@ -105,11 +121,11 @@ export function Studio({
         <>
           <h2 lang="tr">{line}</h2>
           {audio(line)}
-          <button onClick={() => V(!reverse)}>
+          <button type="button" onClick={() => V(!reverse)}>
             {reverse ? "Show dialogue" : "Switch roles"}
           </button>
           {lines.map((t, i) => (
-            <div key={i}>
+            <div key={t}>
               <small>{Boolean(i % 2) !== reverse ? "You" : "Partner"}</small>
               {reverse && !(i % 2) ? (
                 <details>
@@ -126,6 +142,7 @@ export function Studio({
             </div>
           ))}
           <button
+            type="button"
             className="go"
             onClick={() => go({ ...empty, scene: q.scene }, "retry")}
           >

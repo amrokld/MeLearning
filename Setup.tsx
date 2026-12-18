@@ -132,7 +132,7 @@ export function Setup({ s, save, audio }: Props) {
         </select>
       </label>
       <Time s={s} save={save} />
-      <button onClick={() => save({ mute: !s.mute })}>
+      <button type="button" onClick={() => save({ mute: !s.mute })}>
         {s.mute ? "Sound off · enable" : "Sound on · disable"}
       </button>
       <details>
@@ -146,7 +146,10 @@ export function Setup({ s, save, audio }: Props) {
             {i === 0 && (
               <>
                 {audio(item[4])}
-                <button onClick={() => record("Listening skipped")}>
+                <button
+                  type="button"
+                  onClick={() => record("Listening skipped")}
+                >
                   Skip audio
                 </button>
               </>
@@ -154,6 +157,7 @@ export function Setup({ s, save, audio }: Props) {
             {i < 3 ? (
               ([1, 2].includes(i) ? [3, 2] : [2, 3]).map((n) => (
                 <button
+                  type="button"
                   key={item[n]}
                   disabled={i === 0 && s.mute}
                   className="row"
@@ -170,6 +174,7 @@ export function Setup({ s, save, audio }: Props) {
                   onChange={(e) => T(e.target.value)}
                 />
                 <button
+                  type="button"
                   onClick={() =>
                     record(
                       grade(text, [item[2], "Diğer şubenizde var mı?"]) ===
@@ -183,25 +188,30 @@ export function Setup({ s, save, audio }: Props) {
                 </button>
               </>
             )}
-            <button onClick={() => record("Unknown")}>I don’t know</button>
+            <button type="button" onClick={() => record("Unknown")}>
+              I don’t know
+            </button>
           </>
         ) : (
           <>
             <h2>Try {unit}</h2>
             <p>Starting suggestion only. You can select any unit above.</p>
             {scores.map((x, n) => (
-              <p key={n}>
+              <p key={questions[n][0]}>
                 {questions[n][0]} · {x}
               </p>
             ))}
             <button
+              type="button"
               onClick={() =>
                 save({ placement: unit }, "placement", scores.join(", "))
               }
             >
               Use {unit}
             </button>
-            <button onClick={() => answer([])}>Retake</button>
+            <button type="button" onClick={() => answer([])}>
+              Retake
+            </button>
           </>
         )}
       </details>
@@ -210,9 +220,10 @@ export function Setup({ s, save, audio }: Props) {
 }
 export function Time({ s, save }: Pick<Props, "s" | "save">) {
   return (
-    <div>
+    <div className="segment">
       {[2, 5, 10, 20].map((n) => (
         <button
+          type="button"
           key={n}
           aria-pressed={s.minutes === n}
           onClick={() => save({ minutes: n })}
@@ -272,7 +283,7 @@ export function Plan({ s, save }: Pick<Props, "s" | "save">) {
         </Link>
       )}
       {s.minutes === 2 ? (
-        <Link className="go" to="/quick">
+        <Link className="row" to="/quick">
           Three quick attempts
         </Link>
       ) : due.length > 20 ? (
@@ -323,6 +334,7 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
               <p role="status">{result}</p>
               <p lang="tr">{items[n][1]}</p>
               <button
+                type="button"
                 onClick={() => {
                   T("");
                   F("");
@@ -334,6 +346,7 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
             </>
           ) : (
             <button
+              type="button"
               disabled={!t.trim()}
               onClick={async () => {
                 const g = grade(t, [items[n][1]]);

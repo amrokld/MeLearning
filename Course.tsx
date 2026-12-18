@@ -32,27 +32,31 @@ function Download({ u }: { u: Unit }) {
       .catch(() => set("Retry"));
   }, [u]);
   return (
-    <button
-      disabled={label === "Saving…"}
-      aria-label={label + " " + u.id}
-      onClick={async () => {
-        try {
-          if (label === "Remove") {
-            const c = await caches.open(cacheName);
-            await Promise.all([u.url, ...u.clips].map((x) => c.delete(x)));
-            set("Download");
-          } else {
-            set("Saving…");
-            await pack(u, true);
-            set("Remove");
+    <div className="download">
+      <button
+        type="button"
+        disabled={label === "Saving…"}
+        aria-label={label + " " + u.id}
+        onClick={async () => {
+          try {
+            if (label === "Remove") {
+              const c = await caches.open(cacheName);
+              await Promise.all([u.url, ...u.clips].map((x) => c.delete(x)));
+              set("Download");
+            } else {
+              set("Saving…");
+              await pack(u, true);
+              set("Remove");
+            }
+          } catch {
+            set("Retry");
           }
-        } catch {
-          set("Retry");
-        }
-      }}
-    >
-      {label} · {(u.bytes / 1024).toFixed(1)} KB
-    </button>
+        }}
+      >
+        {label}
+      </button>
+      <small>{(u.bytes / 1024).toFixed(1)} KB · text & audio</small>
+    </div>
   );
 }
 export function Library({ state }: { state: State }) {
@@ -66,21 +70,39 @@ export function Library({ state }: { state: State }) {
       )
       .catch(() => {});
   }, []);
-  const next = catalog.find((u) =>
-    u.topics.some((_, i) => !state.completed.includes(u.id + "." + (i + 1))),
-  );
+  const next = catalog
+    .slice(
+      Math.max(
+        0,
+        catalog.findIndex((u) => u.id === state.placement),
+      ),
+    )
+    .find((u) =>
+      u.topics.some((_, i) => !state.completed.includes(u.id + "." + (i + 1))),
+    );
   return (
     <>
-      <h2>Field guide</h2>
-      <p>
-        Draft lessons · language review pending. Download before going offline.
-      </p>
-      {state.course.unit && (
-        <Link className="go" to={"/unit/" + state.course.unit}>
-          Resume {state.course.unit} · {state.course.lesson + 1}
+      <section className="next">
+        <small>FIELD GUIDE　/　{state.completed.length} of 72 practised</small>
+        <h2>
+          {state.course.unit
+            ? "Resume " + state.course.unit
+            : (next?.name ?? "Review your course")}
+        </h2>
+        <p>
+          {catalog.find((u) => u.id === state.course.unit)?.goal ?? next?.goal}
+        </p>
+        <Link
+          className="go"
+          to={"/unit/" + (state.course.unit || next?.id || "A1-1")}
+        >
+          Continue learning
         </Link>
-      )}
-      {next && <p>Next unit · {next.name}</p>}
+      </section>
+      <details>
+        <summary>Draft course · offline access</summary>Language review pending.
+        Save units to study offline.<p>{size}</p>
+      </details>
       <label>
         Find a goal or form
         <input
@@ -89,7 +111,7 @@ export function Library({ state }: { state: State }) {
           placeholder="park, travel, randevu…"
         />
       </label>
-      <small>{size}</small>
+
       {catalog
         .filter((u) =>
           [u.id, u.name, u.ar, u.goal, ...u.topics]
@@ -98,9 +120,9 @@ export function Library({ state }: { state: State }) {
             .includes(query.toLocaleLowerCase("tr")),
         )
         .map((u) => (
-          <article key={u.id}>
+          <article className="chapter" key={u.id}>
             <Link className="row" to={"/unit/" + u.id}>
-              {u.id} · {u.name} ↗<br />
+              <small>{u.id}</small> {u.name} ↗<br />
               <bdi lang="ar" dir="rtl">
                 {u.ar}
               </bdi>
@@ -122,6 +144,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     [tries, R] = useState(0),
     [msg, M] = useState(""),
     [busy, B] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tries explicitly triggers a manual retry
   useEffect(() => {
     if (!u) return;
     let current = true;
@@ -145,7 +168,9 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     return error ? (
       <>
         <p role="alert">Can’t load this unit. Reconnect or check free space.</p>
-        <button onClick={() => R(tries + 1)}>Retry</button>
+        <button type="button" onClick={() => R(tries + 1)}>
+          Retry
+        </button>
         <Link to="/learn">Learn</Link>
       </>
     ) : (
@@ -227,7 +252,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     <>
       <header>
         <Link to="/learn">× Save & exit</Link>
-        <progress value={k} max={7} />
+        <progress aria-label="Lesson progress" value={k} max={7} />
       </header>
       <small>
         {id} · {u.name} · Draft
@@ -235,6 +260,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       <div>
         {data.lessons.map((t, i) => (
           <button
+            type="button"
             key={t.id}
             aria-pressed={q.lesson === i}
             onClick={() => {
@@ -262,7 +288,11 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             <summary>Why?</summary>
             {note}
           </details>
-          <button className="go" onClick={() => attempt("", true)}>
+          <button
+            type="button"
+            className="go"
+            onClick={() => attempt("", true)}
+          >
             Start practice
           </button>
         </>
@@ -272,6 +302,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           <h2 lang="tr">{l.tr}</h2>
           {data.lessons.map((t) => (
             <button
+              type="button"
               key={t.id}
               className="row"
               onClick={() => attempt(t.en, t.id === l.id)}
@@ -291,6 +322,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           <h2 lang="tr">{l.tr.replace(l.key, "…")}</h2>
           {[l.key, l.other].sort().map((x) => (
             <button
+              type="button"
               className="row"
               key={x}
               onClick={() => attempt(x, x === l.key)}
@@ -306,6 +338,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           <section lang="tr">{q.text || "… "}</section>
           {[2, 0, 1].map((i) => (
             <button
+              type="button"
               key={i}
               onClick={() =>
                 write({ text: (q.text + " " + l.chunks[i]).trim() })
@@ -314,14 +347,19 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
               {l.chunks[i]}
             </button>
           ))}
-          <button onClick={() => write({ text: "" })}>Clear</button>
+          <button type="button" onClick={() => write({ text: "" })}>
+            Clear
+          </button>
         </>
       )}
       {k === 4 && <h2 lang="tr">{l.tr.replace(l.key, "…")}</h2>}
       {k === 5 && (
         <>
           {audio(l.tr)}
-          <button onClick={() => write({ hint: true, assisted: true })}>
+          <button
+            type="button"
+            onClick={() => write({ hint: true, assisted: true })}
+          >
             Quiet alternative
           </button>
           {q.hint && translation}
@@ -331,6 +369,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       {k >= 4 && k <= 6 && input}
       {k >= 3 && k <= 6 && (
         <button
+          type="button"
           className="go"
           disabled={!q.text.trim() || busy}
           onClick={() => attempt(q.text, grade(q.text, [key]) === "match")}
@@ -339,7 +378,10 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
         </button>
       )}
       {k > 0 && k < 7 && (
-        <button onClick={() => write({ hint: !q.hint, assisted: true })}>
+        <button
+          type="button"
+          onClick={() => write({ hint: !q.hint, assisted: true })}
+        >
           Hint
         </button>
       )}
@@ -364,6 +406,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             <p lang="tr">{l.example}</p>
           </details>
           <button
+            type="button"
             className="go"
             disabled={!q.text.trim()}
             onClick={async () => {
@@ -399,6 +442,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
         <h2 lang="tr">{data.dialogue[2]}</h2>
         {[3, 5].map((i) => (
           <button
+            type="button"
             key={i}
             className="row"
             lang="tr"
@@ -433,7 +477,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             }}
           >
             <textarea name="answer" required aria-label="Checkpoint response" />
-            <button>Save checkpoint</button>
+            <button type="submit">Save checkpoint</button>
           </form>
         </details>
       )}

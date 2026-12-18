@@ -55,7 +55,12 @@ export function AfterHours({
       <small>Weekly story</small>
       <h2>Istanbul after hours</h2>
       {episodes.map((ep, n) => (
-        <button key={ep[0]} aria-pressed={i === n} onClick={() => I(n)}>
+        <button
+          type="button"
+          key={ep[0]}
+          aria-pressed={i === n}
+          onClick={() => I(n)}
+        >
           0{n + 1}
         </button>
       ))}
@@ -82,6 +87,7 @@ export function AfterHours({
       {a === -1 ? (
         [3, 5].map((j) => (
           <button
+            type="button"
             key={j}
             className="row"
             lang="tr"
@@ -102,6 +108,7 @@ export function AfterHours({
           <h2 lang="tr">{x[a + 1]}</h2>
           {audio(x[a + 1])}
           <button
+            type="button"
             onClick={() =>
               save(
                 { story: s.story.map((v, k) => (k === i ? -1 : v)) },

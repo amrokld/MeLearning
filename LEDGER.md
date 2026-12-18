@@ -42,3 +42,8 @@ npm test, production builds, 2/2 mocked account and 16/16 guest browser tests pa
 
 ## Checkpoint 8
 Added synthetic Turkish audio, recording, diagnostic and preferences. Build, strict types, 18/18 audio and shop tests and 8/8 setup, course and notes tests passed. Browser suites cover 200 MP3 hashes and loads, all waveforms in Chromium, WebKit metadata, offline slow playback, unit downloads with audio and removal, denial and fallback, Chromium synthetic stream playback and deletion. WebKit on Windows lacked Web Audio so physical mic and iPhone checks remain. Placement evidence is a short suggestion. Arabic and Turkish coverage limited to core navigation and some actions. Planner estimates and quick practice are initial. Advanced adaptive pacing, end-to-end translations, source review, push, delayed mastery and release checks outstanding. Next inspect primary screens and improve daily flow.
+
+## UX work in progress
+Followed the existing GitHub redirect to amrokld/MeLearning and verified origin/main. Product spelling unchanged. Self-hosted DM Sans, Fraunces and Noto Sans Arabic with licence files. Active tabs, course continuation, quieter Today, shorter FSRS intervals, tap-to-undo word building, labelled suffix pieces and improved focus visibility. Chromium and WebKit checks 22/22 including axe on 8 routes in both themes. 18 screenshots in previews. Lint and unit tests passed after explicit button types. Final audio and account rerun in progress.
+
+Checkpoint 9. npm run lint passed. npm test passed. npm run test:account 2/2 passed and rebuilt guest mode. Guest e2e with two workers 30 passed, two mock-only account cases skipped by design. No physical iPhone or hosted sign-off. Next implement reminder and optional provider functions.

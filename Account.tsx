@@ -21,6 +21,7 @@ export function Account({ state }: { state: State }) {
     [busy, B] = useState(false),
     [last, T] = useState("");
   const status = useSyncExternalStore(subscribe, snapshot);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reload local import and sync metadata on sync transitions
   useEffect(() => {
     if (owner) {
       guest.table("state").get(1).then(L);
@@ -99,12 +100,13 @@ export function Account({ state }: { state: State }) {
               />
             </label>
           )}
-          <button disabled={busy}>
+          <button type="submit" disabled={busy}>
             {sent ? "Verify code" : "Send sign-in code"}
           </button>
         </form>
         {sent && (
           <button
+            type="button"
             onClick={() => {
               C("");
               S(false);
@@ -121,7 +123,9 @@ export function Account({ state }: { state: State }) {
       <h2>Account</h2>
       <p role="status">{status || "Checking…"}</p>
       {last && <small>Last sync · {last}</small>}
-      <button onClick={() => sync()}>Retry sync</button>
+      <button type="button" onClick={() => sync()}>
+        Retry sync
+      </button>
       {local && (
         <details>
           <summary>Review guest progress</summary>
@@ -134,6 +138,7 @@ export function Account({ state }: { state: State }) {
             copy stays on this device. Only merge your own data.
           </p>
           <button
+            type="button"
             disabled={busy}
             onClick={() =>
               run(async () => {
@@ -188,6 +193,7 @@ export function Account({ state }: { state: State }) {
         </details>
       )}
       <button
+        type="button"
         disabled={busy}
         onClick={() =>
           run(async () => {

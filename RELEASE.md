@@ -1,0 +1,24 @@
+# Release checklist
+Status is development. No production deployment has been authorized.
+
+Use Node 22.21.0, npm ci, npx playwright install chromium webkit, and PostgreSQL 18 client and server tools on PATH. Run npm run audit:content, npm test, npm run integration, npm run test:account, npm run build and npm run e2e. The mock account harness owns its own build. Stop other local previews before browser tests. The ordinary build needs no secrets. Account deployment instructions are in ACCOUNT.md.
+
+For a future authorized Vercel project, import the repository with Vite, use npm ci and npm run build and serve dist. Set only the public account variables described in ACCOUNT.md. Keep test and production Supabase projects separate. Enable HTTPS on one stable domain. Verify /shop, /unit/A1-1, /cards and /profile from a fresh browser. Check that missing assets and API paths do not receive the app shell. Before promotion install from Safari and run the physical checks below.
+
+Use a separate staging database for recovery. Export before a migration and restrict backup access. Restore into an isolated matching project, verify auth IDs against event owners, then compare per-owner counts and UUIDs. Run RLS tests with two staging accounts. Compare scheduled dates against a local JSON backup before reconnecting the production client. Keep the original database until validation succeeds. Recovery has not been rehearsed on a hosted database.
+
+On regression, pause promotion, retain the database, restore the last tested deployment from the hosting dashboard and test a fresh tab plus an existing standalone session. Keep migrations backward compatible. Never clear a learner’s local storage as an upgrade step. Confirm every pending upload and check an offline restore before retiring the old release.
+
+## Physical device checks pending
+- Safari installation, launch standalone, isolated guest and email code session
+- Keyboard open, zoom, VoiceOver, mixed Arabic and Turkish, rotation
+- Playback, microphone permission, record, interrupt by screen lock, replay and delete
+- Airplane mode, course and card reload, reconnect twice and verify one upload
+- Notification deep link and release update while an unfinished answer is present
+
+## Hosting and capacity
+Reviewed 2026-12-18. The [Vercel Hobby plan](https://vercel.com/docs/plans/hobby) includes 100 GB of fast data transfer and 10 GB of fast origin transfer. [Scheduled function limits](https://vercel.com/docs/cron-jobs/usage-and-pricing) restrict Hobby to daily runs. Pro permits minute-level schedules. Do not use a daily trigger for reminders promised at arbitrary local times.
+
+[Supabase pricing](https://supabase.com/pricing) lists 500 MB of database storage, 1 GB file storage, 5 GB egress and 50,000 monthly active users for Free. Idle Free projects can pause after one week. Keep private events out of public storage and budget for database growth, SMTP, restore options, paid scheduling or any optional inference before choosing a plan. Verify limits again at launch. Local practice and synthesized packs need no paid provider.
+
+See [email authentication](https://supabase.com/docs/guides/auth/auth-email-passwordless) for code template configuration. Provider configuration and inbox delivery remain untested.
