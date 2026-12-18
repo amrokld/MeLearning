@@ -1,0 +1,357 @@
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { catalog } from "./packLoader";
+import type { State } from "./main";
+import { grade } from "./logic";
+import { schedule } from "./reviews";
+type Props = {
+  s: State;
+  save: (
+    patch: Partial<State>,
+    action?: string,
+    answer?: string,
+  ) => Promise<boolean>;
+  audio: (line: string) => ReactNode;
+};
+export const preferences = {
+  minutes: 5,
+  language: "en",
+  goal: "Shopping",
+  placement: "A1-1",
+  installHidden: false,
+  reminder: "",
+  snooze: 0,
+};
+const labels: Record<string, string[]> = {
+  Today: ["Today", "اليوم", "Bugün"],
+  Learn: ["Learn", "تعلّم", "Öğren"],
+  Cards: ["Cards", "البطاقات", "Kartlar"],
+  Practice: ["Practice", "تدرّب", "Pratik"],
+  Profile: ["Profile", "الملف الشخصي", "Profil"],
+  "Check answer": ["Check answer", "تحقق من الإجابة", "Kontrol et"],
+  "Save & exit": ["Save & exit", "احفظ واخرج", "Kaydet ve çık"],
+  Hint: ["Hint", "تلميح", "İpucu"],
+  "Too hard": ["Too hard", "صعب جداً", "Çok zor"],
+  Type: ["Type", "اكتب", "Yaz"],
+  Build: ["Build", "رتّب", "Sırala"],
+  Aloud: ["Aloud", "بصوت عالٍ", "Sesli"],
+  "Save card": ["Save card", "احفظ البطاقة", "Kartı kaydet"],
+  Reveal: ["Reveal", "أظهر الإجابة", "Göster"],
+  "I heard this today": [
+    "I heard this today",
+    "سمعت هذا اليوم",
+    "Bugün duydum",
+  ],
+  "Suffix Lab": ["Suffix Lab", "مختبر اللواحق", "Ek atölyesi"],
+};
+export const label = (code: string, text: string) =>
+  labels[text]?.[["en", "ar", "tr"].indexOf(code)] ?? text;
+const questions = [
+  [
+    "Listening",
+    "Which detail does the staff member ask for?",
+    "The model",
+    "The price",
+    "Hangi modeli arıyorsunuz?",
+  ],
+  [
+    "Meaning",
+    "Şu an elimizde yok.",
+    "Not in stock right now",
+    "Available at every branch",
+    "",
+  ],
+  [
+    "Form",
+    "Where am I? Choose the correct location.",
+    "Parktayım.",
+    "Parkdayım.",
+    "",
+  ],
+  [
+    "Production",
+    "Ask whether they have it in another branch.",
+    "Başka şubenizde var mı?",
+    "",
+    "",
+  ],
+];
+export function Setup({ s, save, audio }: Props) {
+  const [scores, answer] = useState<string[]>([]),
+    [text, T] = useState(""),
+    i = scores.length;
+  const hard = i === 2 && scores.filter((x) => x === "Matched").length === 2;
+  const item = hard
+    ? [
+        "Form",
+        "Choose the reported shipment question.",
+        "Ne zaman gönderileceğini sordu.",
+        "Ne zaman gönderilecek sordu.",
+        "",
+      ]
+    : questions[i];
+  const total = scores.filter((x) => x === "Matched").length;
+  const unit = ["A1-1", "A1-2", "A1-3", "A1-5", "A2-1"][total];
+  function record(score: string) {
+    answer([...scores, score]);
+    T("");
+  }
+  return (
+    <details>
+      <summary>Study preferences · الإعدادات · Ayarlar</summary>
+      <label>
+        Language
+        <select
+          value={s.language}
+          onChange={(e) => save({ language: e.target.value })}
+        >
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </label>
+      <label>
+        Goal
+        <select value={s.goal} onChange={(e) => save({ goal: e.target.value })}>
+          {["Shopping", "Commuting", "Work", "Everyday life"].map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Starting unit
+        <select
+          value={s.placement}
+          onChange={(e) => save({ placement: e.target.value })}
+        >
+          {catalog.map((u) => (
+            <option value={u.id} key={u.id}>
+              {u.id} · {u.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <Time s={s} save={save} />
+      <button onClick={() => save({ mute: !s.mute })}>
+        {s.mute ? "Sound off · enable" : "Sound on · disable"}
+      </button>
+      <details>
+        <summary>Optional placement check</summary>
+        {item ? (
+          <>
+            <small>
+              {i + 1} / 4 · {item[0]}
+            </small>
+            <p>{item[1]}</p>
+            {i === 0 && (
+              <>
+                {audio(item[4])}
+                <button onClick={() => record("Listening skipped")}>
+                  Skip audio
+                </button>
+              </>
+            )}
+            {i < 3 ? (
+              ([1, 2].includes(i) ? [3, 2] : [2, 3]).map((n) => (
+                <button
+                  key={item[n]}
+                  disabled={i === 0 && s.mute}
+                  className="row"
+                  onClick={() => record(n === 2 ? "Matched" : "Review")}
+                >
+                  {item[n]}
+                </button>
+              ))
+            ) : (
+              <>
+                <textarea
+                  aria-label="Placement answer"
+                  value={text}
+                  onChange={(e) => T(e.target.value)}
+                />
+                <button
+                  onClick={() =>
+                    record(
+                      grade(text, [item[2], "Diğer şubenizde var mı?"]) ===
+                        "match"
+                        ? "Matched"
+                        : "Compare · " + item[2],
+                    )
+                  }
+                >
+                  Check placement
+                </button>
+              </>
+            )}
+            <button onClick={() => record("Unknown")}>I don’t know</button>
+          </>
+        ) : (
+          <>
+            <h2>Try {unit}</h2>
+            <p>Starting suggestion only. You can select any unit above.</p>
+            {scores.map((x, n) => (
+              <p key={n}>
+                {questions[n][0]} · {x}
+              </p>
+            ))}
+            <button
+              onClick={() =>
+                save({ placement: unit }, "placement", scores.join(", "))
+              }
+            >
+              Use {unit}
+            </button>
+            <button onClick={() => answer([])}>Retake</button>
+          </>
+        )}
+      </details>
+    </details>
+  );
+}
+export function Time({ s, save }: Pick<Props, "s" | "save">) {
+  return (
+    <div>
+      {[2, 5, 10, 20].map((n) => (
+        <button
+          key={n}
+          aria-pressed={s.minutes === n}
+          onClick={() => save({ minutes: n })}
+        >
+          {n} min
+        </button>
+      ))}
+    </div>
+  );
+}
+export function Plan({ s, save }: Pick<Props, "s" | "save">) {
+  const cards = s.cards.filter((c) => !c.deleted && !c.suspended);
+  const due = cards.filter((c) => +schedule(c).due <= Date.now());
+  const times = cards
+    .flatMap((c) => c.reviews)
+    .filter((r) => !r.undo && r.elapsed && r.elapsed < 120000)
+    .sort((a, b) => b.time - a.time)
+    .slice(0, 20);
+  const seconds = times.length
+    ? Math.max(
+        8,
+        Math.round(
+          times.reduce((sum, x) => sum + x.elapsed!, 0) / times.length / 1000,
+        ),
+      )
+    : 20;
+  const count = Math.min(
+    due.length,
+    Math.max(1, Math.floor((20 * s.minutes) / seconds)),
+  );
+  const unit = catalog
+    .slice(
+      Math.max(
+        0,
+        catalog.findIndex((u) => u.id === s.placement),
+      ),
+    )
+    .find((u) =>
+      u.topics.some((_, i) => !s.completed.includes(u.id + "." + (i + 1))),
+    );
+  const next = s.course.unit && s.course.step ? s.course.unit : unit?.id;
+  return (
+    <>
+      <Time s={s} save={save} />
+      <small>
+        {s.goal} · {due.length} due · {seconds} seconds per review{" "}
+        {times.length ? "recent average" : "starting estimate"}
+      </small>
+      {count > 0 && (
+        <Link className="row" to="/cards">
+          Recall {count} of {due.length}
+        </Link>
+      )}
+      {s.errors.length > 0 && (
+        <Link className="row" to="/practice">
+          Repair · {s.errors[0]}
+        </Link>
+      )}
+      {s.minutes === 2 ? (
+        <Link className="go" to="/quick">
+          Three quick attempts
+        </Link>
+      ) : due.length > 20 ? (
+        <p>Work through a small review batch before adding new material.</p>
+      ) : (
+        next && (
+          <Link className="row" to={"/unit/" + next}>
+            Next lesson · {next}
+          </Link>
+        )
+      )}
+      <Link className="row" to="/practice">
+        Try a fresh conversation
+      </Link>
+    </>
+  );
+}
+export function Quick({ s, save }: Pick<Props, "s" | "save">) {
+  const [n, N] = useState(0),
+    [t, T] = useState(""),
+    [result, F] = useState("");
+  const items = [
+    ["Ask for a charger.", "Şarj aleti var mı?"],
+    ["Ask where someone is.", "Neredesin?"],
+    ["Ask when it will arrive.", "Ne zaman gelir?"],
+  ];
+  return (
+    <>
+      <h1>Two minutes</h1>
+      {n === 3 ? (
+        <>
+          <h2>Başka şubenizde var mı?</h2>
+          <p>Use this when the shelf is empty. Ask about another branch.</p>
+          <Link to="/today">Finish</Link>
+        </>
+      ) : (
+        <>
+          <small>{n + 1}/3</small>
+          <h2>{items[n][0]}</h2>
+          <textarea
+            lang="tr"
+            aria-label="Quick answer"
+            value={t}
+            onChange={(e) => T(e.target.value)}
+          />
+          {result ? (
+            <>
+              <p role="status">{result}</p>
+              <p lang="tr">{items[n][1]}</p>
+              <button
+                onClick={() => {
+                  T("");
+                  F("");
+                  N(n + 1);
+                }}
+              >
+                Next
+              </button>
+            </>
+          ) : (
+            <button
+              disabled={!t.trim()}
+              onClick={async () => {
+                const g = grade(t, [items[n][1]]);
+                if (
+                  await save(
+                    g === "match" ? {} : { errors: [items[n][1], ...s.errors] },
+                    "quick " + items[n][1],
+                    t,
+                  )
+                )
+                  F(g);
+              }}
+            >
+              Check
+            </button>
+          )}
+        </>
+      )}
+    </>
+  );
+}

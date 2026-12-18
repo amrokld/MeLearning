@@ -38,7 +38,8 @@ function Download({ u }: { u: Unit }) {
       onClick={async () => {
         try {
           if (label === "Remove") {
-            await (await caches.open(cacheName)).delete(u.url);
+            const c = await caches.open(cacheName);
+            await Promise.all([u.url, ...u.clips].map((x) => c.delete(x)));
             set("Download");
           } else {
             set("Saving…");

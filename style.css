@@ -185,3 +185,19 @@ main:has(details[open]) .dock {
     position: static;
   }
 }
+audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+[lang="tr"],
+textarea {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+main[dir="rtl"] .row {
+  text-align: right;
+}
+main[dir="rtl"] .keys {
+  direction: ltr;
+}

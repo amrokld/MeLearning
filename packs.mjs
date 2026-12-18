@@ -13,6 +13,17 @@ const transfer = readFileSync("content/transfer.txt", "utf8")
   .trim()
   .split(/\r?\n/);
 assert.equal(new Set(transfer).size, 72);
+const voices = JSON.parse(readFileSync("voices.json", "utf8"));
+function clip(hash) {
+  assert.match(hash, /^[a-f0-9]{64}$/);
+  const file = readFileSync("audio-source/" + hash + ".mp3");
+  assert.equal(createHash("sha256").update(file).digest("hex"), hash);
+  assert.ok(file.length > 1000);
+  return file;
+}
+mkdirSync("public/voice", { recursive: true });
+for (const h of Object.values(voices.starter))
+  writeFileSync("public/voice/" + h + ".mp3", clip(h));
 let prior = null;
 for (const band of ["A1", "A2", "B1", "B2"]) {
   const groups = readFileSync("content/" + band.toLowerCase() + ".txt", "utf8")
@@ -63,7 +74,22 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
     assert.equal(dialogue.length, 7);
     assert.equal(new Set(dialogue).size, 7);
     assert.ok(dialogue.every((t) => t.trim()));
+    let media = 0;
+    const clips = [...lessons.map((l) => l.tr), dialogue[0]].map((t) => {
+      const h = voices.course[t],
+        bytes = clip(h),
+        url = "/course/" + h + ".mp3";
+      media += bytes.length;
+      writeFileSync("public" + url, bytes);
+      return url;
+    });
     const data = JSON.stringify({
+      audio: Object.fromEntries(
+        [...lessons.map((l) => l.tr), dialogue[0]].map((t) => [
+          t,
+          "/course/" + voices.course[t] + ".mp3",
+        ]),
+      ),
       dialogue,
       id,
       version: 1,
@@ -81,13 +107,14 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
       goal,
       hash,
       url,
-      bytes: Buffer.byteLength(data),
+      clips,
+      bytes: Buffer.byteLength(data) + media,
       topics: lessons.map((l) => l.key),
     });
   }
   console.log(
     band,
-    "6 draft units, 18 unique targets, 0 reviewed, 0 recordings",
+    "6 draft units, 18 unique targets, 0 reviewed, 24 synthetic clips, 0 human recordings",
   );
 }
 assert.equal(unique.size, 72);

@@ -1,3 +1,9 @@
+import { preferences, Setup, Plan, Quick, label } from "./Setup";
+import { lazy, Suspense } from "react";
+import { localClips } from "./packLoader";
+import voices from "./voices.json";
+const Recorder = lazy(() => import("./Recorder"));
+let playing: HTMLAudioElement | undefined;
 import { Notes } from "./Notes";
 import type { Note } from "./csv";
 import { Progress } from "./CalendarView";
@@ -41,6 +47,7 @@ const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
     "Teşekkür ederim, iyi günler.",
   ];
 const initial = {
+  ...preferences,
   zone: "Europe/Istanbul",
   story: [-1, -1, -1, -1],
   course: fresh,
@@ -77,14 +84,26 @@ export type State = typeof initial;
 function AudioLine({ line }: { line: string }) {
   const [msg, set] = useState("");
   async function play(rate: number) {
+    set("");
+    playing?.pause();
     const s = window.speechSynthesis;
+    s?.cancel();
+    const hash = (voices.starter as Record<string, string>)[line];
+    const url =
+      localClips.get(line) ??
+      (typeof hash === "string" ? "/voice/" + hash + ".mp3" : undefined);
+    if (url)
+      try {
+        const player = new Audio(url);
+        playing = player;
+        player.playbackRate = rate;
+        await player.play();
+        return;
+      } catch {}
     for (let i = 0; s && i < 12; i++) {
       const voice = s
         .getVoices()
-        .find(
-          (x) =>
-            /^tr[-_]TR$/i.test(x.lang) && (navigator.onLine || x.localService),
-        );
+        .find((x) => /^tr[-_]TR$/i.test(x.lang) && x.localService);
       if (voice) {
         s.cancel();
         let a = new SpeechSynthesisUtterance(line);
@@ -121,9 +140,16 @@ function App({ start }: { start: State }) {
     root = s.labRoot,
     [busy, saving] = useState(false),
     [undo, U] = useState(-1);
+  const t = (x: string) => label(s.language, x);
   const nav = useNavigate(),
     path = useLocation().pathname,
     shop = path === "/shop" || (path === "/" && !s.done);
+  useEffect(() => {
+    if (s.mute) {
+      playing?.pause();
+      window.speechSynthesis?.cancel();
+    }
+  }, [s.mute]);
   document.documentElement.className = s.dark ? "dark" : "";
 
   useEffect(
@@ -284,9 +310,11 @@ function App({ start }: { start: State }) {
   let page = (
     <>
       <Progress state={s} save={save} />
-      <h1>Today</h1>
+      <h1>{t("Today")}</h1>
       {art}
-      <h2>Hangi modeli arıyorsunuz?</h2>
+      <h2 lang="tr" dir="ltr">
+        Hangi modeli arıyorsunuz?
+      </h2>
       <p>Handle a follow-up in a shop.</p>
       {button(
         s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
@@ -312,13 +340,14 @@ function App({ start }: { start: State }) {
         save({ wins: [first, ...s.wins] }, "win", first),
       )}
       {s.wins[0]}
+      <Plan s={s} save={save} />
     </>
   );
   if (shop)
     page = (
       <>
         <header>
-          <Link to="/today">× Save & exit</Link>
+          <Link to="/today">× {t("Save & exit")}</Link>
           <button
             aria-label="Switch theme"
             onClick={() => save({ dark: !s.dark })}
@@ -377,7 +406,8 @@ function App({ start }: { start: State }) {
                 ? "Tomorrow you’ll ask for a different item."
                 : "You handled another item."}
             </p>
-            {route("/today", "Today")}
+            <Setup s={s} save={save} audio={audio} />
+            {route("/today", t("Today"))}
             {route("/profile", "Preferences & backup")}
           </>
         ) : (
@@ -398,8 +428,10 @@ function App({ start }: { start: State }) {
               </p>
             )}
             {k < 1 && audio(target)}{" "}
-            <button onClick={() => H(!hint)}>Hint</button>
-            {k === 0 && <button onClick={() => turn(-1)}>Too hard</button>}
+            <button onClick={() => H(!hint)}>{t("Hint")}</button>
+            {k === 0 && (
+              <button onClick={() => turn(-1)}>{t("Too hard")}</button>
+            )}
             {(hint || feedback || mode === "Aloud") && (
               <section>
                 <h2 lang="tr">{target}</h2>
@@ -425,7 +457,7 @@ function App({ start }: { start: State }) {
             <div className="dock">
               {["Type", "Build", "Aloud"].map((x) => (
                 <button key={x} aria-pressed={mode === x} onClick={() => M(x)}>
-                  {x}
+                  {t(x)}
                 </button>
               ))}
               {mode === "Build" && (
@@ -443,10 +475,16 @@ function App({ start }: { start: State }) {
                     ))}
                 </div>
               )}
-              {mode !== "Aloud" && field}
+              {mode !== "Aloud" ? (
+                field
+              ) : (
+                <Suspense fallback={<p>Loading recorder…</p>}>
+                  <Recorder key={target} />
+                </Suspense>
+              )}
               <p role="status">{feedback}</p>
               {button(
-                mode === "Aloud" ? "I repeated it" : "Check answer",
+                mode === "Aloud" ? "I repeated it" : t("Check answer"),
                 () => (mode === "Aloud" ? next() : check(target, next)),
               )}
             </div>
@@ -454,10 +492,11 @@ function App({ start }: { start: State }) {
         )}
       </>
     );
+  else if (path === "/quick") page = <Quick s={s} save={save} />;
   else if (path === "/cards")
     page = (
       <>
-        <h1>Cards</h1>
+        <h1>{t("Cards")}</h1>
         {busy && <p role="status">Saving review…</p>}
         {card ? (
           <section>
@@ -527,7 +566,7 @@ function App({ start }: { start: State }) {
                 </div>
               </>
             ) : (
-              button("Reveal", () =>
+              button(t("Reveal"), () =>
                 save({ revealed: due, started: Date.now() }, "reveal"),
               )
             )}
@@ -563,7 +602,7 @@ function App({ start }: { start: State }) {
             )
               U(-1);
           })}
-        <h2>I heard this today</h2>
+        <h2>{t("I heard this today")}</h2>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -585,7 +624,7 @@ function App({ start }: { start: State }) {
         >
           <input required name="tr" placeholder="Turkish phrase" />
           <input name="en" placeholder="Situation or guess (optional)" />
-          <button>Save card</button>
+          <button>{t("Save card")}</button>
         </form>
         <Notes cards={s.cards} save={save} />
       </>
@@ -593,7 +632,7 @@ function App({ start }: { start: State }) {
   else if (path === "/learn")
     page = (
       <>
-        <h1>Learn</h1>
+        <h1>{t("Learn")}</h1>
         <Library state={s} />
         {route("/lab", "Suffix Lab · Neredesin?")}
         {route("/shop", "Finding items")}
@@ -625,7 +664,7 @@ function App({ start }: { start: State }) {
   else if (path === "/lab")
     page = (
       <>
-        <h1>Suffix Lab</h1>
+        <h1>{t("Suffix Lab")}</h1>
         <h2>Neredesin?</h2>
         {["ev", "okul", "park", "iş"].map((x) => (
           <button
@@ -665,7 +704,7 @@ function App({ start }: { start: State }) {
   else if (path === "/practice")
     page = (
       <>
-        <h1>Practice</h1>
+        <h1>{t("Practice")}</h1>
         <Studio
           session={s.studio}
           audio={audio}
@@ -708,7 +747,8 @@ function App({ start }: { start: State }) {
   else if (path === "/profile")
     page = (
       <>
-        <h1>Profile</h1>
+        <h1>{t("Profile")}</h1>
+        <Setup s={s} save={save} audio={audio} />
         <Progress full state={s} save={save} />
         <Account state={s} />
         {button(s.dark ? "Light theme" : "Dark theme", () =>
@@ -816,11 +856,22 @@ function App({ start }: { start: State }) {
             />
           </label>
         )}
-        <p>In Safari use Share → Add to Home Screen. Keep a separate backup.</p>
+        {!s.installHidden &&
+          !matchMedia("(display-mode: standalone)").matches && (
+            <section>
+              <p>
+                In Safari use Share → Add to Home Screen. Keep a separate
+                backup.
+              </p>
+              <button onClick={() => save({ installHidden: true })}>
+                Dismiss installation tip
+              </button>
+            </section>
+          )}
       </>
     );
   return (
-    <main>
+    <main lang={s.language} dir={s.language === "ar" ? "rtl" : "ltr"}>
       {warn && <p role="alert">{warn}</p>}
       {!shop && !path.startsWith("/unit/") && (
         <header>
@@ -833,7 +884,7 @@ function App({ start }: { start: State }) {
           >
             {s.dark ? "☀" : "☾"}
           </button>
-          <Link to="/profile">Profile</Link>
+          <Link to="/profile">{t("Profile")}</Link>
         </header>
       )}
       {page}
@@ -841,13 +892,13 @@ function App({ start }: { start: State }) {
         <nav>
           {["Today", "Learn", "Cards", "Practice"].map((x) => (
             <Link
-              key={x}
+              key={t(x)}
               onClick={() => {
                 F("");
               }}
               to={"/" + x.toLowerCase()}
             >
-              {x}
+              {t(x)}
             </Link>
           ))}
         </nav>

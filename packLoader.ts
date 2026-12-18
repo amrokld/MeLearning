@@ -1,5 +1,7 @@
 import catalog from "./catalog.json";
+export const localClips = new Map<string, string>();
 export type Pack = {
+  audio: Record<string, string>;
   id: string;
   version: number;
   mission: string;
@@ -39,6 +41,32 @@ export async function pack(u: Unit, keep = false): Promise<Pack> {
   }
   const body = JSON.parse(new TextDecoder().decode(bytes));
   if (body.id !== u.id || body.version !== 1) throw Error();
-  if (keep) await cache.put(u.url, response);
+  if (keep) {
+    await Promise.all(
+      u.clips.map(async (url) => {
+        const clip =
+          (await cache.match(url)) ??
+          (await fetch(url, { credentials: "omit" }));
+        if (clip.status !== 200) throw Error();
+        const digest = Array.from(
+          new Uint8Array(
+            await crypto.subtle.digest(
+              "SHA-256",
+              await clip.clone().arrayBuffer(),
+            ),
+          ),
+          (n) => n.toString(16).padStart(2, "0"),
+        ).join("");
+        if (url !== "/course/" + digest + ".mp3") {
+          await cache.delete(url);
+          throw Error();
+        }
+        await cache.put(url, clip);
+      }),
+    );
+    await cache.put(u.url, response);
+  }
+  for (const [tr, url] of Object.entries((body as Pack).audio))
+    localClips.set(tr, url);
   return body;
 }

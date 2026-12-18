@@ -31,6 +31,10 @@
     {
       "source": "/unit/:id",
       "destination": "/index.html"
+    },
+    {
+      "source": "/quick",
+      "destination": "/index.html"
     }
   ],
   "headers": [

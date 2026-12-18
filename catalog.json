@@ -4,9 +4,15 @@
     "name": "Introductions",
     "ar": "التعارف",
     "goal": "Greet a neighbour and exchange names.",
-    "hash": "00748f35a76010e6d20d83bd02e5b56b636e5907f9510ecabf6351f62739a814",
-    "url": "/course/A1-1-00748f35a760.json",
-    "bytes": 2093,
+    "hash": "2ac99c47e4985f6fdd7d92d91c6458716dcd6b9a55c3ec71e8eb3cd1854e4d09",
+    "url": "/course/A1-1-2ac99c47e498.json",
+    "clips": [
+      "/course/6e092b48de13f76fbcf7b9e9848c1532674c1aff669d9c0cbfe571596a83b86a.mp3",
+      "/course/4c0c807ac404946ab21db8d737da7af7f2e5cb997d6622b81f51ce4fc36437a1.mp3",
+      "/course/b5728df43fd6b6e44a791565f2c3e669febef6dc4a5a6565bd90b62a3a671e41.mp3",
+      "/course/531b725fa8a745f44801eb346287e7d04451c6bd9f51ce142dde4f85ca4debba.mp3"
+    ],
+    "bytes": 154999,
     "topics": [
       "komşunuzum",
       "adım",
@@ -18,9 +24,15 @@
     "name": "Market prices",
     "ar": "أسعار السوق",
     "goal": "Check a price and buy a quantity.",
-    "hash": "6d7cfed195316a0458ca9a5fbe37803561f903c5e7c149ef4e629ba7cfe0676b",
-    "url": "/course/A1-2-6d7cfed19531.json",
-    "bytes": 1986,
+    "hash": "831a2f355da72022766792802d4eae168b7610e92cda45904b9226df3cd99a95",
+    "url": "/course/A1-2-831a2f355da7.json",
+    "clips": [
+      "/course/b855b98e16e2bbade1751b38c8ab7e493a77e0e3f6291f2cb6eb7d98b04f2420.mp3",
+      "/course/b378355860e9e57cd66b4f0503ed8aff3bec242e94d79be7768c656578594a6d.mp3",
+      "/course/93e31cc2c5f987ec4e84d7a029cd004204dd875c03fecf29def7314201da489e.mp3",
+      "/course/45279bc6e85356fdf9a9657a5cc93a3a6963aa31fa8e338808bceee961788459.mp3"
+    ],
+    "bytes": 132701,
     "topics": [
       "kilosu",
       "kilo",
@@ -32,9 +44,15 @@
     "name": "Finding an item",
     "ar": "البحث عن غرض",
     "goal": "Ask for stock and respond to a shortage.",
-    "hash": "f31c04ec49ae19e5baba8be9d9d33c00d6c837633506dac1b9db4fa81879d3a8",
-    "url": "/course/A1-3-f31c04ec49ae.json",
-    "bytes": 1953,
+    "hash": "ef739a97c9732a7bf975794e1bd174875e331fde206aae50c07a404d313b1623",
+    "url": "/course/A1-3-ef739a97c973.json",
+    "clips": [
+      "/course/ad15242d6a0803763dbdb73457995cd31bddf5d27620ad986374e55c8f62b429.mp3",
+      "/course/e5c56b5200172090d203f205426af4e92ab7118e4eeb82c84730e8c0355b0962.mp3",
+      "/course/b7a41cdf205632cee257254f4df1b4a05915409b8066a4a968410712f304ea2a.mp3",
+      "/course/3c3191a27061399ef9c2815eaed45f627594a90856a75635bc39a3a9d8275731.mp3"
+    ],
+    "bytes": 111964,
     "topics": [
       "var mı",
       "yok",
@@ -46,9 +64,15 @@
     "name": "Directions",
     "ar": "الاتجاهات",
     "goal": "Report where you are and find a route.",
-    "hash": "879abd20efb91363695932a7fb0a421609938e836c9237a5846da5467fd3d9d2",
-    "url": "/course/A1-4-879abd20efb9.json",
-    "bytes": 2074,
+    "hash": "b392d5be71773dcdb644165ad847e859a315f24fbc70754e5564e211338fbcbe",
+    "url": "/course/A1-4-b392d5be7177.json",
+    "clips": [
+      "/course/2f3c1abbb38019ccaff5a9d337b5455d5f787890d593328e8a43a0ffa5da6350.mp3",
+      "/course/191199df49cef3e79135357f586968bc70376a14bdd51e54159b00b2f47272f5.mp3",
+      "/course/7582eeec5ad41b5d84e9b0ca7bf10d35497c164267d6bb7ee2811a9c8805d9aa.mp3",
+      "/course/3a6c919fa177d8bc9d228950dab20b2c39794149342ef06316b1b33ea3d57a26.mp3"
+    ],
+    "bytes": 128823,
     "topics": [
       "parktayım",
       "Duraktan",
@@ -60,9 +84,15 @@
     "name": "Café orders",
     "ar": "الطلب في المقهى",
     "goal": "Order politely and specify an item.",
-    "hash": "f65471cd08efbb53ed59beee206874c6477b5d722bbc980616c0f57354594a13",
-    "url": "/course/A1-5-f65471cd08ef.json",
-    "bytes": 1959,
+    "hash": "572ed5483b92fdf7e4601a33b8f88c2415a483a390c0554d91c844339773eac6",
+    "url": "/course/A1-5-572ed5483b92.json",
+    "clips": [
+      "/course/b192ce95656f8beca53131e41b5703d487d79827bd8f9337e4b2d2d9bb6baccf.mp3",
+      "/course/3ff9b47310b3419483590e722a177dccb183a1bf5dec2936695b5f5288d93402.mp3",
+      "/course/66b4ab0f443045d3c712cec36b25b15ca568a0e3c8888fc23018de513092e2b5.mp3",
+      "/course/3f46f12661b16bd1f2711ed52aaf2454d06c9784a3582e1c80887d04b11c3904.mp3"
+    ],
+    "bytes": 118678,
     "topics": [
       "alabilir miyim",
       "sandviçi",
@@ -74,9 +104,15 @@
     "name": "Daily routines",
     "ar": "الروتين اليومي",
     "goal": "Describe a routine and a change.",
-    "hash": "ae0e98ffaa4cdd27b3dbfb977c76245f9618a6d279fb00bfc02d5292029a7356",
-    "url": "/course/A1-6-ae0e98ffaa4c.json",
-    "bytes": 2137,
+    "hash": "4c0bc8bb15abeb2f66107ca8cdd9544024aaab405a3aaea36e851109eb6a33a0",
+    "url": "/course/A1-6-4c0bc8bb15ab.json",
+    "clips": [
+      "/course/ab9f074ca606ce6c3ba6af70a2d47a9df9258537d7fbcaa9ed367246c8d18166.mp3",
+      "/course/756740d1d6e49ce5cadf706a8e2704e53e937051ac9568b43fad4be180c2ce97.mp3",
+      "/course/d50b12792cf08df61034cf92eac7f94d64da99a999e5cc9b0e74bdd4297ac761.mp3",
+      "/course/8a3e2b2626c96d40e1d696a709e5cf98ced1b84e6910484f32bb366ac0563eed.mp3"
+    ],
+    "bytes": 138731,
     "topics": [
       "yedide",
       "gitmiyorum",
@@ -88,9 +124,15 @@
     "name": "Family",
     "ar": "العائلة",
     "goal": "Explain relationships and ownership.",
-    "hash": "6c08a7e2ac296b855a33e64b7607bb34cf5d1ab035227b516cdaa35524ae22b3",
-    "url": "/course/A2-1-6c08a7e2ac29.json",
-    "bytes": 2060,
+    "hash": "1405997065dbe020d6772ce46961ad2b83daa5363a4e1290162dc8155b50b139",
+    "url": "/course/A2-1-1405997065db.json",
+    "clips": [
+      "/course/61499eeec61abb91b2a0d9c07fe2b4aad46b9f882e5847f3fe86c8c9fdf5b035.mp3",
+      "/course/c2e0e66650929b03f2ed8de6868dd850a558e9c19973e3e3648fbf82009f967d.mp3",
+      "/course/6a2a060de30b539878c88f135263ed1cfd4b8f3d8d9ca85686ddf16428111a45.mp3",
+      "/course/4fd2e677bfb9d7c375030cf3909d9b14791c17f056caf1a412549cba82b2b622.mp3"
+    ],
+    "bytes": 129867,
     "topics": [
       "kardeşim",
       "telefonunu",
@@ -102,9 +144,15 @@
     "name": "Commuting",
     "ar": "المواصلات",
     "goal": "Understand departures and transfers.",
-    "hash": "5031d546306daf60e4478c522a1ab9dc319dbdbd72ba24b4a6965cbb9af75d88",
-    "url": "/course/A2-2-5031d546306d.json",
-    "bytes": 2080,
+    "hash": "53af358a83168b020fb3778715202c4d89a8c1d8638b4d52919d87b965cf798c",
+    "url": "/course/A2-2-53af358a8316.json",
+    "clips": [
+      "/course/1172f9034b3618af7fd99708a0cfe05a4aeaeb3c8d06071ba81c7682267cd083.mp3",
+      "/course/92edb5b46a7c33230383c8e27ce1d2f1b88d2a2e93990f881a1c79a8b53a9953.mp3",
+      "/course/3dc7826c467a9f8966f85b592b489bf4d8b4f078c65b5fba61533bd639c7cecf.mp3",
+      "/course/40d024d283242d4b5280fbefebf7d9b9f78959de54d746246611505df38ded1d.mp3"
+    ],
+    "bytes": 142230,
     "topics": [
       "kaçta",
       "metroya",
@@ -116,9 +164,15 @@
     "name": "What happened",
     "ar": "ماذا حدث",
     "goal": "Explain a delay in order.",
-    "hash": "4d5906abc3fd52c7daf4c1cd2d3bde0417cd996dd341fe12a167c36c12de4419",
-    "url": "/course/A2-3-4d5906abc3fd.json",
-    "bytes": 2067,
+    "hash": "b3cbe3c042acde9403f8cab8f09e6d2f07ffaa06ee4efa10a376b9262fd6e12c",
+    "url": "/course/A2-3-b3cbe3c042ac.json",
+    "clips": [
+      "/course/5d60afaca4688d465380743dcb1e7fdf0d22dd8ee4b7d8b89d17e0d001220843.mp3",
+      "/course/4b823886d916054f1b881493202dff7f961e1d6af7c1c20b7d96f6cf8ca3c953.mp3",
+      "/course/37bd151b831dd0b481e7851ebe13ce10ced1f069b6ae99c4d321e499bc2965e6.mp3",
+      "/course/6418c80f6ffc5ca834312071e9dc58fc546f19f47807d467dca7e7cb7f25edd1.mp3"
+    ],
+    "bytes": 135537,
     "topics": [
       "duymadım",
       "çıktım",
@@ -130,9 +184,15 @@
     "name": "Making plans",
     "ar": "وضع الخطط",
     "goal": "Propose and revise a weekend plan.",
-    "hash": "8c9203e19854f0645c2b7b393e520754d5d21b29d8e5aa294856eb63fbab3344",
-    "url": "/course/A2-4-8c9203e19854.json",
-    "bytes": 2082,
+    "hash": "c9c273da888514bd01cb04e5d1b5280b7a24b17b4c69e7fb808ab1f737d2482a",
+    "url": "/course/A2-4-c9c273da8885.json",
+    "clips": [
+      "/course/5436be4b55a0884a74827042905b47112468b78dc111d8ef93ef8bba63b9274c.mp3",
+      "/course/c00ea2fcbde17296d4bddc9577dcc38dbb0fdbe20c686512be0963898847ecf0.mp3",
+      "/course/fd63ec6fce6449a59a5f38661170d18f61077fb0d7002d0cf2a684bac1cf7cb1.mp3",
+      "/course/c87db31dbf583f5e40dea53fa5a727ff7bfb1fd5c76e03840206096e4f1ff8b8.mp3"
+    ],
+    "bytes": 148934,
     "topics": [
       "koşacağım",
       "Sen de",
@@ -144,9 +204,15 @@
     "name": "Appointments",
     "ar": "المواعيد",
     "goal": "Request a time and ask permission.",
-    "hash": "870e057317488d15ce7d39744f90e5f305ccee6521fc4465e74b070376813d7c",
-    "url": "/course/A2-5-870e05731748.json",
-    "bytes": 2161,
+    "hash": "378a5f4ece2663fc6ffb59777626644ab81bfdb2b427440d813b700588216977",
+    "url": "/course/A2-5-378a5f4ece26.json",
+    "clips": [
+      "/course/b03d5a83dc77c05193769879700febaf55c6e3142d66739758d8cda8c7e21582.mp3",
+      "/course/65fa3f5d0e1fe45caf78c7e050f7d459193955d8f67276c3386d378143557767.mp3",
+      "/course/bbb4c68bf7a9053f7f2edfd2c23ae042d7a8fcbb12739b65cac9449a50b66269.mp3",
+      "/course/2540171066ba51b8003768403267f33abed4fe95cdecf16b40591a8499af0b65.mp3"
+    ],
+    "bytes": 154653,
     "topics": [
       "miyim",
       "gelemem",
@@ -158,9 +224,15 @@
     "name": "Home repairs",
     "ar": "صيانة المنزل",
     "goal": "Describe a fault and compare estimates.",
-    "hash": "d52d52b4254a882be2a373c045fdd3e2f7001d5f3d47ba049cd502b269429ec1",
-    "url": "/course/A2-6-d52d52b4254a.json",
-    "bytes": 2243,
+    "hash": "a31f26ddcecbb2dea337fc18084b23676d7bda32455e96db9be89f4cc2222d1c",
+    "url": "/course/A2-6-a31f26ddcecb.json",
+    "clips": [
+      "/course/cbbdc2a1d58012a289b03727b63e5478872142a65f6a50ac1955fae3bfeb46bb.mp3",
+      "/course/1dcf9f238e6c26da4f491f67ae34afafa84b48f929ece138f7bb2244d53e31fc.mp3",
+      "/course/851bfae1d44c1b600ed12c946c07e218fe64853e9b3997b147eb8d2c641f71ef.mp3",
+      "/course/992e8695812154771d23b8f2aef4879fb0d1d2211dc340130e1ba3aa2b64d449.mp3"
+    ],
+    "bytes": 162702,
     "topics": [
       "Mutfaktaki",
       "almaktan",
@@ -172,9 +244,15 @@
     "name": "Looking for work",
     "ar": "البحث عن عمل",
     "goal": "Present relevant experience and availability.",
-    "hash": "c627b90c0dfb8fc9a791481251a41dd973b495a3fe84214398e45b3267385156",
-    "url": "/course/B1-1-c627b90c0dfb.json",
-    "bytes": 2646,
+    "hash": "e384911a027355af2e7cb3cd45e0d5c05fb4beb5b1e93a974ee4dbfbf59af8ab",
+    "url": "/course/B1-1-e384911a0273.json",
+    "clips": [
+      "/course/8df4a0b7e920faf412645fbe87b619a6d102834c94f82d9ac0007382b5437191.mp3",
+      "/course/17a5e3325fc745d03c9e046f4a9b25222bf5d7c2d87131ae43f61494b4a89919.mp3",
+      "/course/bc1d7d73ab9f1a562f34f8e326a56d01a2faefd658de7e1b1b21020413d71970.mp3",
+      "/course/2ff9afdcc3e175f989b7730fad6ea90be875a362f7ba237125e168a7d53d2200.mp3"
+    ],
+    "bytes": 194319,
     "topics": [
       "İlanınızı",
       "yıldır",
@@ -186,9 +264,15 @@
     "name": "Second-hand news",
     "ar": "الأخبار المنقولة",
     "goal": "Separate hearsay from what you witnessed.",
-    "hash": "6fb6db7e552928d20f7ee832794667311380d358472475e400d211c4abec1eef",
-    "url": "/course/B1-2-6fb6db7e5529.json",
-    "bytes": 2639,
+    "hash": "364d8ec48d57db788ee7bdb8213db433dec0cb69690bbda0764d9258c0200247",
+    "url": "/course/B1-2-364d8ec48d57.json",
+    "clips": [
+      "/course/43e1ba4c84927339b4e762d69368ca1981a35cc1f2a03198a69fd0addcc2d6a0.mp3",
+      "/course/4cb1b6b65f5174a06c99462469427a715d6dd8e783ed22122eac785c02e1e1f3.mp3",
+      "/course/f02aaf9f4796307a65a5b4aa854554c8591b7185d66645bd7254854b9ec4b4c0.mp3",
+      "/course/f55dc73b22de683c633849644012dd44e0241a7ee638254269ccd55001546946.mp3"
+    ],
+    "bytes": 184675,
     "topics": [
       "geçmiş",
       "yapılmış",
@@ -200,9 +284,15 @@
     "name": "Explaining problems",
     "ar": "شرح المشكلات",
     "goal": "Give a sequence of events and a cause.",
-    "hash": "aa4ede8a55f1ed7a01a2951510d57686542166b67517c9c3c2e7f5085fd7c28e",
-    "url": "/course/B1-3-aa4ede8a55f1.json",
-    "bytes": 2529,
+    "hash": "695f17af10741077f2c9b20c19e01942709386f4252e18702897f93fcdb9d244",
+    "url": "/course/B1-3-695f17af1074.json",
+    "clips": [
+      "/course/c7daa2d0db5f7dea61a7d2ad7e5e08f66a5278bb40f27ff657f2d9de1d9bc872.mp3",
+      "/course/39392f90079030761dee52ea737f96165d7ebd4d562aefb6494b0f00a6107e3a.mp3",
+      "/course/f49e50563b5ecc5c92d4a8c6c5ff6eed762465417ecd4b1c2c8d46deb334e91c.mp3",
+      "/course/f9da0b486b9ca9c3db45b396ada29bb30ae6f88ce5084b52cef0adac004ba033.mp3"
+    ],
+    "bytes": 187486,
     "topics": [
       "kapandı",
       "gelmediği",
@@ -214,9 +304,15 @@
     "name": "Advice and obligations",
     "ar": "النصيحة والالتزامات",
     "goal": "Distinguish a requirement from advice.",
-    "hash": "debedda7574a77bd7a8f01c0fafcf87ac70e3ccf2e3745f2d4ea1ce74d276339",
-    "url": "/course/B1-4-debedda7574a.json",
-    "bytes": 2436,
+    "hash": "d8418acd0df600cb85e4d597313268cfb0e9e6c20346af7d73d6fbc2d436d806",
+    "url": "/course/B1-4-d8418acd0df6.json",
+    "clips": [
+      "/course/774601fc9ab13e54db14b878a7124fb58dd2a774026285585d18ac2849a7db53.mp3",
+      "/course/08d9d3011c48f0ba5d9c379acdb2c0068ed3839f8707a2497b9b7c03ec2fc877.mp3",
+      "/course/dd7447eaa39cc047cbf28301ef3b220987fd6867ac410a457d97376c91e1cd71.mp3",
+      "/course/bb1f62214888b54b5e67f9999df1755406831d3a41331cab97b380d3652e5100.mp3"
+    ],
+    "bytes": 184463,
     "topics": [
       "doldurmanız",
       "olsam",
@@ -228,9 +324,15 @@
     "name": "Workplace instructions",
     "ar": "تعليمات العمل",
     "goal": "Confirm responsibility for a handover.",
-    "hash": "6d10fea1989bdf98b75181e03880207b72e7ddb43572536ca89ae5d7c1577caa",
-    "url": "/course/B1-5-6d10fea1989b.json",
-    "bytes": 2369,
+    "hash": "29a2f9975f597fc3befa2a00b02995b7c48a4241f1329500d30e5a4c8f9156b1",
+    "url": "/course/B1-5-29a2f9975f59.json",
+    "clips": [
+      "/course/6e72987cb727a9085dfdd2847b51489bf9ad1b876a9d57ca59827c70cdd0ae56.mp3",
+      "/course/f7fee2e70aaf2a3c9c7ab75cb153b591ed9a9f71219eabc8889ff6aac8877a51.mp3",
+      "/course/c2eedac4773a88f37ca8f8a3febfb7496ff721456aa508817ab5307d1a3bf851.mp3",
+      "/course/fb623c8b1e82e08524a2bc565d11fcde1c8a8a6d6f62169da884d342bb60b8df.mp3"
+    ],
+    "bytes": 173293,
     "topics": [
       "edilir",
       "açılmadan",
@@ -242,9 +344,15 @@
     "name": "Connected stories",
     "ar": "سرد مترابط",
     "goal": "Identify people and objects in a past event.",
-    "hash": "c480e65c57b538e3167bbea2cda7069d385670d2a59ca5353c2ab6e7d76fba4c",
-    "url": "/course/B1-6-c480e65c57b5.json",
-    "bytes": 2434,
+    "hash": "174f81a55e32af6d78f11ce07f4f71d64f8894e0a4f63b3ed87b4ea6d189f956",
+    "url": "/course/B1-6-174f81a55e32.json",
+    "clips": [
+      "/course/249b6b4b931c3d7677cc753ae1a436b5588499bc7885e3ebd1bfd765b4e3da82.mp3",
+      "/course/f5d5c7601e628d0a63351bf5e2424cf09a128d5c540a4707462414f6411ad60e.mp3",
+      "/course/927ad237b418a1182251d22656925a2af17ad21d7ea5c9d91f5c6351c0e5d83e.mp3",
+      "/course/1eeb7ececa89de8b188a94a3f4830b236615f0ea266de8e097b5225422f5beb7.mp3"
+    ],
+    "bytes": 187193,
     "topics": [
       "eden",
       "unuttuğum",
@@ -256,9 +364,15 @@
     "name": "Negotiating shifts",
     "ar": "التفاوض بشأن المناوبات",
     "goal": "Propose a compromise and disagree respectfully.",
-    "hash": "2affd6d31fae1cc232fec0c36567e0f659339bac6bc9e4f61e14c5b233bec838",
-    "url": "/course/B2-1-2affd6d31fae.json",
-    "bytes": 2961,
+    "hash": "769aa7af1fbc093277a2066cb6dad2b6bd46fc8cf6d5500c207fb51208391b1a",
+    "url": "/course/B2-1-769aa7af1fbc.json",
+    "clips": [
+      "/course/9f92cdc3a646f49399e2704f6e2190fdd58415b0c176ee7b4e2fa8ae7855e82e.mp3",
+      "/course/544ec82ae7b9236ccd3e20ba3eb48f486f3b478cc561f1e02c17fbd35d34e49f.mp3",
+      "/course/c4d8ab9a51a05065cdde986bed34140291f92df03b825af9fe6158696a2ee600.mp3",
+      "/course/efbc5174120a32fd230095b86326956076c6307962b55e7e05fdbe5a3f57e08b.mp3"
+    ],
+    "bytes": 236498,
     "topics": [
       "olduğumuzu",
       "üstlenirseniz",
@@ -270,9 +384,15 @@
     "name": "Formal notices",
     "ar": "الإعلانات الرسمية",
     "goal": "Interpret a service notice and request clarification.",
-    "hash": "26cddad4f74472058964706a186942e55e69407072136e597530d32ebbe52961",
-    "url": "/course/B2-2-26cddad4f744.json",
-    "bytes": 2951,
+    "hash": "4676e218e66ad2fd3e103ff7d9a75190db7383ce67e637616d31b4afbc4185e0",
+    "url": "/course/B2-2-4676e218e66a.json",
+    "clips": [
+      "/course/d8c0b3510326bc295a4f96428ac529a31954937af59c15a14fce7124a82c902e.mp3",
+      "/course/df4a7dc2e8c90fafdb6c1f97d7a929412e66b08556a409679993c969e58d2eb2.mp3",
+      "/course/664f758721b52d554ec046c926f2458be02b4bc68aae7525aed51662e48e0289.mp3",
+      "/course/2fe4ec8793b8c30a4fae14c649d5dbcf5c28511c208efa59a233e05e55ff7857.mp3"
+    ],
+    "bytes": 251966,
     "topics": [
       "durdurulmuştur",
       "iletilmesi",
@@ -284,9 +404,15 @@
     "name": "Weighing evidence",
     "ar": "تقييم الأدلة",
     "goal": "Separate observations from tentative conclusions.",
-    "hash": "8c159c92acb2688c888d75fe62207a2f4114766aab92281f1f5a1bfd872cc96c",
-    "url": "/course/B2-3-8c159c92acb2.json",
-    "bytes": 2919,
+    "hash": "9f1abec48581a03b063f112ee269e1bd40eafc60f32d2509c0ef676f43bf097b",
+    "url": "/course/B2-3-9f1abec48581.json",
+    "clips": [
+      "/course/37c01a6b5abca4601a0501d68edf428b1a13de2110c929d393862eb07f98f22d.mp3",
+      "/course/cab8cb56c3abed51f0d881e831045bfc4239e63ce48f2fb21bdc2de41462be47.mp3",
+      "/course/8f2dd2d6974d150574385bb6d1c4e33af1ff2bba2c402449c4b9a97df58a0a94.mp3",
+      "/course/9b64a0192d2159cf463b6dbf33b72dd992ee4b4c54edbed9ed3f75fc5e559fb6.mp3"
+    ],
+    "bytes": 220333,
     "topics": [
       "olsa da",
       "aya",
@@ -298,9 +424,15 @@
     "name": "Reporting speech",
     "ar": "نقل الكلام",
     "goal": "Relay a request and its timing accurately.",
-    "hash": "893c3084eaf173529bac9c82e460a36e8f0216a68aa30183dca0ce55003b76b4",
-    "url": "/course/B2-4-893c3084eaf1.json",
-    "bytes": 2761,
+    "hash": "bb99d0f9d859dd82e8fcc508ed1e1f91a03dc492890f9342d5f4994c2e628660",
+    "url": "/course/B2-4-bb99d0f9d859.json",
+    "clips": [
+      "/course/46eec47449122c28218a4c87e12d8ad697c194aa79764d97f795da5a386d3e8b.mp3",
+      "/course/b67bf587d00aef1b2b971b57e6d0d1466d565151775ee210e6ea5b2f0728986a.mp3",
+      "/course/a50a799ea9ae42fc018fae88f9fcefac59371701714b140d8a7281c4293337cb.mp3",
+      "/course/e32918798300454b96a88f44d94e719a2622778943f42d5595d8eab0852dd740.mp3"
+    ],
+    "bytes": 210339,
     "topics": [
       "edilmediğini",
       "gönderileceğini",
@@ -312,9 +444,15 @@
     "name": "Repairing misunderstandings",
     "ar": "تصحيح سوء الفهم",
     "goal": "Clarify an idiom and adjust register.",
-    "hash": "2cce982689ff1998f0bc4b1f21ed8c38bdf5a21fe3b30559ae306b05b6720006",
-    "url": "/course/B2-5-2cce982689ff.json",
-    "bytes": 2965,
+    "hash": "46d31be00f8529607694a042fc2dec035279ccbfb7b7fc57454290f9f3132830",
+    "url": "/course/B2-5-46d31be00f85.json",
+    "clips": [
+      "/course/6035f30ea01e181c9d0e7f4960c6c734b2d521505b61bd8efe67f0e1b7b6aff8.mp3",
+      "/course/c26b5febd64322433a486b5fc7dda4874fa2e2bbf2e5a33fe7e2e7460573e840.mp3",
+      "/course/8f4021306b4ba83ac0c207a334569bc8b1fcff9efe75f0f81cb25e61eb8a4c1a.mp3",
+      "/course/5cd7a89cb53ae7b81c0598cd06f6cacb3879666c3e2b9ec84cee1d699b2a29aa.mp3"
+    ],
+    "bytes": 237529,
     "topics": [
       "kimseyi",
       "anladıysam",
@@ -326,9 +464,15 @@
     "name": "A full workday",
     "ar": "يوم عمل كامل",
     "goal": "Discuss a delay and write a reasoned handover.",
-    "hash": "cdaf0a307083e9991a1a05c5928675b4248827b5947f712bbf151b874fc7b122",
-    "url": "/course/B2-6-cdaf0a307083.json",
-    "bytes": 3244,
+    "hash": "399f83358f7370a1bb57fad647db792311c9baf245e3da0d546bd81e51ac4406",
+    "url": "/course/B2-6-399f83358f73.json",
+    "clips": [
+      "/course/e16bae31fbb9fa80094b3eda885531ba414cff9f40c0b95b84003132cf1afe8a.mp3",
+      "/course/43927a7046ab0acf99fe387b06106df6c9ba62ed26427465747692702618b0cd.mp3",
+      "/course/59a3d6b478612292aa20dc43e7de8aec15a34fdf42f6794a62d582159fd0b66a.mp3",
+      "/course/a1d6143a31b19ba73beff1f2d0990dbddefe36570561ca39b8b91a16d0260f1c.mp3"
+    ],
+    "bytes": 272141,
     "topics": [
       "vardığımda",
       "bekletmemek",

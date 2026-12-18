@@ -23,7 +23,22 @@ export default defineConfig({
       },
       workbox: {
         navigateFallbackDenylist: [/^\/api\//, /\./],
-        globPatterns: ["**/*.{html,js,css,svg,png}"],
+        globIgnores: ["course/**"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin &&
+              !url.search &&
+              /^\/course\/[a-f0-9]{64}\.mp3$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "MeLearnig-course-v1",
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
+        globPatterns: ["**/*.{html,js,css,svg,png,mp3}"],
       },
     }),
   ],
