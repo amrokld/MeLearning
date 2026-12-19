@@ -90,3 +90,7 @@ The final browser suite includes interrupted drafts, a simulated cache quota fai
 Outstanding engineering work includes broader language coverage across legacy UI and error states, deeper grammar and vocabulary content, more specific feedback for unseen free-form answers, real-device storage persistence and quota-pressure verification, expanded scheduling evidence across devices, and live performance testing. Session summaries cover the new study events and review attempts, not every historic interaction. Recall feedback compares Turkish letters, word order, omitted words and apostrophes against known answers. Open responses outside accepted variants are self-assessed. Speech is synthetic and no pronunciation score is claimed.
 
 No physical devices or hosted providers were verified in this pass. See [release and rollback instructions](RELEASE.md) for manual checks, the local-only Vite build, server-only credentials and staging configuration. Use npm ci and npm run build, publish dist only after authorisation and retain the last tested deployment. Rehearse recovery on a separate project. Keep promotion blocked pending the listed checks.
+
+## Subsequent Grammar Academy release candidate
+
+See [the separate Academy report](GRAMMAR_REPORT.md) for the added curriculum, research, browser results, tool boundaries and unresolved editorial work. The earlier measurements above describe the previous build.

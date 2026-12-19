@@ -1,0 +1,52 @@
+alphabet|A a · B b · C c · Ç ç · D d · E e · F f|Try c in cam (glass) and ç in çam (pine). The small mark changes the word.|قارن c في cam زجاج وç في çam صنوبر. العلامة الصغيرة تغيّر المعنى.
+alphabet|G g · Ğ ğ · H h · I ı · İ i · J j · K k|Compare kır (countryside) and kir (dirt). Keep the tongue farther back for ı.|قارن kır الريف وkir الوسخ. أرجع اللسان أكثر عند ı.
+alphabet|L l · M m · N n · O o · Ö ö · P p · R r|Say e with rounded lips to approach ö. Avoid adding an English glide at the end.|دوّر شفتيك وأنت تنطق e لتقترب من ö. لا تضف حركة انزلاقية في النهاية.
+alphabet|S s · Ş ş · T t · U u · Ü ü · V v · Y y · Z z|Try s in su (water), ş in şu (that). Round the lips for ü while holding the tongue forward.|جرّب s في su ماء وş في şu ذاك. دوّر الشفتين مع إبقاء اللسان للأمام في ü.
+syllables|gel·me ↔ gel·me|In isolation, first-syllable stress can signal the prohibition “don’t come”. Stress on the last syllable can mark the noun “coming”. Context matters.|قد يدل نبر الأول على النهي «لا تأت» ونبر الآخر على المصدر «المجيء». انتبه للسياق.
+questions|Ne zaman geliyor?|When is she coming? The time expression is the missing information.|متى تأتي؟ المعلومة المطلوبة هي الزمن.
+questions|Hangi hat merkeze gidiyor?|Which line goes downtown? Put hangi before the noun.|أي خط يذهب إلى المركز؟ ضع hangi قبل الاسم.
+questions|Neden bekliyorsunuz?|Why are you waiting? Ask for the reason without a second question particle.|لماذا تنتظرون؟ اسأل عن السبب دون أداة استفهام ثانية.
+particle|Ali mi geldi?|Was it Ali who came? You are checking the person.|هل علي هو الذي جاء؟ تتحقق من الشخص.
+particle|Ali geldi mi?|Did Ali come? You are checking the event.|هل جاء علي؟ تتحقق من الحدث.
+particle|Ali bugün mü geldi?|Was it today that Ali came? Bugün selects mü.|هل جاء علي اليوم تحديداً؟ تقتضي bugün الصيغة mü.
+locative|ev + de → evde|At home. Front e and voiced v select de.|في البيت. الحركة الأمامية e والصامت المجهور v يقتضيان de.
+locative|okul + da → okulda|At school. Back u and voiced l select da.|في المدرسة. الحركة الخلفية u والصامت المجهور l يقتضيان da.
+locative|park + ta → parkta|In the park. Back a and voiceless k select ta.|في الحديقة. الحركة الخلفية a والصامت المهموس k يقتضيان ta.
+locative|iş + te → işte|At work. Front i and voiceless ş select te.|في العمل. الحركة الأمامية i والصامت المهموس ş يقتضيان te.
+locative|Ben ev·de·y·im.|I am at home. Ben names the speaker, ev is home, de gives location, y links vowels, im agrees with ben.|أنا في المنزل. Ben المتكلم وev البيت وde المكان وy وصلة وim لاحقة المتكلم.
+possess|benim ev·im · senin ev·in|My house and your house. The short suffix is usually enough to identify the owner.|بيتي وبيتك. تكفي اللاحقة القصيرة غالباً لتحديد المالك.
+possess|onun ev·i · bizim ev·imiz|His or her house and our house. The possessive i can look like the accusative.|بيته أو بيتها وبيتنا. قد تشبه i الملكية علامة المفعول.
+possess|sizin ev·iniz · onların ev·leri|Your house and their houses. Their house can also be onların evi. Context determines number.|بيتكم وبيوتهم. ويقال onların evi لبيتهم. يحدد السياق العدد.
+object|Otobüs bekliyorum.|I am waiting for a bus. No particular bus is identified.|أنتظر حافلة دون تحديد حافلة بعينها.
+object|Otobüsü bekliyorum.|I am waiting for the bus. Both speakers know which one.|أنتظر الحافلة المعروفة للطرفين.
+object|Otobüse biniyorum.|I am boarding the bus. Binmek selects the dative.|أركب الحافلة. يتطلب binmek حالة الاتجاه.
+toward|Doktora sordum.|I asked the doctor. The recipient takes the dative.|سألت الطبيب. يأخذ المتلقي حالة الاتجاه.
+toward|Doktoru aradım.|I called the doctor. A specific direct object takes the accusative.|اتصلت بالطبيب. يأخذ المفعول المحدد حالة النصب.
+from|Senden hoşlanıyorum.|I like you. Hoşlanmak selects the ablative.|أنا معجب بك. يأخذ hoşlanmak حالة الانفصال.
+from|Seni seviyorum.|I love you. Sevmek takes a direct object.|أحبك. يتعدى sevmek إلى مفعول مباشر.
+links|Kütüphanede çalışıyorum.|I study at the library. The attached de marks place.|أدرس في المكتبة. تدل de المتصلة على المكان.
+links|Kütüphane de açık.|The library is open too. The separate de adds one more place.|المكتبة مفتوحة أيضاً. تضيف de المنفصلة مكاناً آخر.
+habit|alır · bilir · bulur · durur · gelir · görür|Common one-syllable exceptions. Read each as a habitual third person form.|شواذ شائعة من مقطع واحد. اقرأ كل صيغة على أنها عادة للمفرد الغائب.
+habit|kalır · olur · ölür · sanır · varır · verir · vurur|These also use the high vowel. Compare regular yazar and bakar.|تأخذ هذه أيضاً الحركة العالية. قارن yazar وbakar المنتظمتين.
+habit|Her gün çalışırım.|I work every day. A stable habit.|أعمل كل يوم. عادة ثابتة.
+habit|Bu hafta çalışıyorum.|I am working this week. A temporary frame.|أعمل هذا الأسبوع. إطار مؤقت.
+future|Yarın gidiyorum.|I am leaving tomorrow. The departure is arranged.|أغادر غداً. المغادرة مرتبة.
+future|Yarın gideceğim.|I will leave tomorrow. A forward-looking statement or commitment.|سأغادر غداً. خبر مستقبلي أو التزام.
+report|Müdür geldi.|The director arrived. The speaker presents it as established.|وصل المدير. يقدّم المتحدث الخبر كأمر ثابت.
+report|Müdür gelmiş.|Apparently the director has arrived. The speaker may have heard or inferred it.|يبدو أن المدير وصل. ربما سمع المتحدث الخبر أو استنتجه.
+need|Gelmemelisin.|You should not come. Negation belongs to the action.|ينبغي ألا تأتي. النفي للفعل.
+need|Gelmen gerekmiyor.|You do not have to come. The need itself is negated.|لا يلزمك المجيء. النفي للحاجة نفسها.
+ability|Gelemeyebilirim.|I may be unable to come. The possibility concerns inability.|قد لا أستطيع المجيء. الاحتمال للعجز.
+ability|Gelmeyebilirim.|I may not come. No inability is implied.|قد لا آتي. لا يلزم من ذلك العجز.
+relative|Müdürü arayan görevli|The clerk who called the director. The clerk is the caller.|الموظف الذي اتصل بالمدير. الموظف هو المتصل.
+relative|Müdürün aradığı görevli|The clerk whom the director called. The genitive identifies the caller.|الموظف الذي اتصل به المدير. تحدد الإضافة المتصل.
+embedded|“Yarın geleceğim,” dedi.|She said, “I will come tomorrow.” The quoted speaker uses first person.|قالت «سآتي غداً». تستخدم المتحدثة صيغة المتكلم.
+embedded|Ertesi gün geleceğini söyledi.|She said she would come the following day. Shift time and person to the reporter’s perspective.|قالت إنها ستأتي في اليوم التالي. غيّر الزمن والشخص وفق منظور الناقل.
+focus|Dosyayı dün Ece gönderdi.|Ece sent the file yesterday. Answer the question “who?” with Ece before the verb.|أرسلت إيجه الملف أمس. أجب عن «من؟» بوضع اسمها قبل الفعل.
+focus|Dosyayı Ece dün gönderdi.|Ece sent the file yesterday. The answer now foregrounds when.|أرسلت إيجه الملف أمس. يبرز الجواب الآن التوقيت.
+academic|Örneklem küçük olduğundan sonuçlar sınırlıdır.|The results are limited because the sample is small. The subordinate clause sets the scope of the claim.|النتائج محدودة لصغر العينة. تحدد الجملة التابعة نطاق الادعاء.
+academic|Bununla birlikte eğilim iki grupta da gözlenmiştir.|Nevertheless, the trend was observed in both groups. The connector qualifies the limitation and the passive foregrounds evidence.|مع ذلك لوحظ الاتجاه في المجموعتين. يستدرك الرابط على القيد ويبرز المبني للمجهول الدليل.
+register|Geliyorum. → Geliyom.|I’m coming. The second spelling represents casual pronunciation in messages. Use the full form in edited prose.|أنا قادم. تحاكي الكتابة الثانية النطق الدارج في الرسائل. استعمل الكاملة في النص المحرر.
+register|Başvurunuz incelenmektedir.|Your application is under review. A passive process with formal ongoing aspect suits a public office.|طلبكم قيد الدراسة. يناسب المبني للمجهول مع الاستمرار الرسمي دائرة حكومية.
+editing|Gün ağarırken iskeleye vardık. Son vapur çoktan kalkmıştı.|We reached the pier at dawn. The last ferry had already left. Anchor the timeline at vardık and place the departure earlier.|بلغنا الرصيف عند الفجر. كانت العبّارة الأخيرة قد غادرت. اتخذ vardık مرجعاً وضع المغادرة قبله.
+editing|Meğer beklediğimiz vapur başka iskeleden kalkıyormuş.|It turned out the ferry we were waiting for departed from another pier. Identify the head vapur, then recover the unexpected discovery from meğer and -muş.|اتضح أن العبّارة التي انتظرناها تنطلق من رصيف آخر. حدّد الاسم vapur ثم استخلص المفاجأة من meğer وmuş.

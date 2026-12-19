@@ -1,3 +1,4 @@
+import { GrammarBook } from "./GrammarBook";
 import { useUi } from "./Locale";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -513,7 +514,28 @@ export default function Academy(props: Props) {
         ‹ {t(mode === "listen" ? "Practice" : "Learn")}
       </Link>
       <h1 tabIndex={-1}>{title}</h1>
-      {mode === "vocabulary" ? (
+      {mode === "grammar" && (!key || key.startsWith("book")) && (
+        <GrammarBook
+          {...props}
+          topicKey={key}
+          rows={rows}
+          card={(ex, id) => (
+            <SaveWord
+              {...props}
+              word={{
+                ...ex,
+                id,
+                example: ex.tr,
+                title: "Grammar",
+                unit: "",
+                pos: "phrase",
+              }}
+            />
+          )}
+        />
+      )}
+      {mode === "grammar" && key?.startsWith("book") ? null : mode ===
+        "vocabulary" ? (
         <Vocabulary {...props} />
       ) : mode === "listen" ? (
         <>

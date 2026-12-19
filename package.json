@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --experimental-strip-types --test tests.mjs service-tests.mjs",
+    "test": "node --experimental-strip-types --test tests.mjs service-tests.mjs grammar-tests.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",

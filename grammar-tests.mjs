@@ -1,0 +1,139 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  decline,
+  harmony,
+  verbs,
+  persons,
+  nouns,
+  conjugate,
+  verbMeaning,
+  lookup,
+} from "./morphology.ts";
+import { evidence, plan } from "./study.ts";
+import { merge } from "./merge.ts";
+const book = JSON.parse(readFileSync("grammarBook.json", "utf8"));
+test("grammar graph and independent prompts", () => {
+  assert.equal(book.length, 100);
+  const seen = new Set();
+  for (const t of book) {
+    assert.ok(t.prerequisites.every((x) => seen.has(x)));
+    assert.ok(!seen.has(t.id));
+    seen.add(t.id);
+    assert.equal(t.exercises[3].answer, t.examples[2].tr);
+    assert.ok(t.examples.slice(0, 2).every((x) => x.tr !== t.examples[2].tr));
+    assert.match(t.slug, /^book[a-z]+$/);
+  }
+  assert.equal(lookup("İŞ"), "iş");
+  assert.equal(lookup("IŞIK"), "ışık");
+  assert.notEqual(lookup("sık"), lookup("sik"));
+});
+test("suffix order, lexical alternations and harmonic classes", () => {
+  for (const [s, caseNo, x] of [
+    ["park", 3, "parkta"],
+    ["ev", 3, "evde"],
+    ["iş", 3, "işte"],
+    ["okul", 3, "okulda"],
+    ["ağız", 1, "ağzı"],
+    ["ağaç", 2, "ağaca"],
+    ["kitap", 1, "kitabı"],
+    ["saat", 2, "saate"],
+    ["araba", 5, "arabanın"],
+    ["şehir", 1, "şehri"],
+    ["renk", 1, "rengi"],
+  ])
+    assert.equal(decline(s, false, false, caseNo).value, x);
+  assert.equal(decline("ev", true, true, 4).value, "evlerimizden");
+  assert.equal(decline("araba", false, true, 3).value, "arabamızda");
+  assert.equal(decline("kitap", false, true, 1).value, "kitabımızı");
+  assert.equal(harmony("göl").I, "ü");
+  assert.throws(() => decline("unknown", false, false, 0));
+  for (const [s] of nouns)
+    for (let i = 0; i < 7; i++)
+      for (let flags = 0; flags < 4; flags++) {
+        const a = decline(s, !!(flags & 1), !!(flags & 2), i);
+        assert.equal(a.parts.join(""), a.value);
+      }
+});
+test("conjugation fixtures and complete supported grid", () => {
+  for (const [name, t, p, n, q, x] of [
+    ["gel", 1, 1, 1, 1, "gelmedin mi?"],
+    ["yaz", 2, 0, 0, 1, "yazmış mıyım?"],
+    ["git", 3, 0, 0, 0, "gideceğim"],
+    ["git", 3, 3, 1, 0, "gitmeyeceğiz"],
+    ["de", 3, 2, 0, 0, "diyecek"],
+    ["ye", 0, 1, 0, 1, "yiyor musun?"],
+    ["git", 1, 5, 0, 1, "gittiler mi?"],
+    ["gel", 4, 3, 1, 0, "gelmeyiz"],
+    ["gel", 4, 0, 1, 1, "gelmez miyim?"],
+    ["al", 4, 0, 0, 0, "alırım"],
+    ["oku", 0, 2, 1, 0, "okumuyor"],
+    ["başla", 0, 0, 0, 0, "başlıyorum"],
+    ["et", 4, 2, 0, 0, "eder"],
+    ["ye", 3, 5, 0, 1, "yiyecekler mi?"],
+  ])
+    assert.equal(
+      conjugate(
+        verbs.findIndex((v) => v[1] === name),
+        t,
+        p,
+        !!n,
+        !!q,
+      ).value,
+      x,
+    );
+  for (const i of verbs.keys())
+    for (const j of persons.keys())
+      for (let t = 0; t < 5; t++)
+        for (let f = 0; f < 4; f++) {
+          const args = [i, t, j, !!(f & 1), !!(f & 2)];
+          const { parts, value } = conjugate(...args);
+          assert.equal(value, parts.join("") + (f & 2 ? "?" : ""));
+          const { en, ar } = verbMeaning(...args);
+          assert.match(ar, /[ء-ي]/u);
+          assert.doesNotMatch(en + ar + value, /undefined|NaN|  /);
+        }
+  assert.throws(() => conjugate(999, 0, 0, false, false));
+});
+test("evidence and planner handoff survive restore validation", () => {
+  const id = "booklocative";
+  const event = (day, independent) => ({
+    day,
+    answer: "okuldayım",
+    time: Date.parse(day),
+    action:
+      "study " +
+      id +
+      " pass " +
+      (independent ? "independent" : "guided") +
+      " translate",
+  });
+  const rows = [event("2026-02-08", false)];
+  assert.equal(evidence(rows, id).status, "Practising");
+  rows.push(event("2026-02-09", true));
+  assert.equal(evidence(rows, id).status, "Demonstrated independently");
+  rows.push(event("2026-02-10", true));
+  assert.equal(evidence(rows, id).status, "Retained over time");
+  const steps = plan(15, {
+    due: 0,
+    seconds: 20,
+    unit: "A1-1",
+    resume: false,
+    weak: id,
+    repair: false,
+    delayed: false,
+    recovery: false,
+    mute: false,
+    goal: "Work",
+  });
+  assert.ok(steps.some((s) => s.url === "/grammar/" + id));
+  const session = { started: 0, index: 0, end: 0, budget: 15, skips: 0, steps };
+  assert.doesNotThrow(() =>
+    merge(
+      { session, cards: [], errors: [], wins: [], days: [], completed: [] },
+      { session },
+      Date.now(),
+    ),
+  );
+});

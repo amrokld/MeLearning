@@ -1,0 +1,132 @@
+{
+  "M": {
+    "title": "Türkiye Maarif Vakfı, second edition",
+    "url": "https://kutuphane.turkiyemaarif.org/uploads/Turkcenin_Yabanci_Dil_Olarak_Ogretimi_Programi_2_Baski-xpsg9.pdf#page=83",
+    "note": "Institutional sequence. A2 tense and necessity, B1 voice and converbs, B2 compound forms and connectors."
+  },
+  "Y": {
+    "title": "Yunus Emre Enstitüsü, A1 contents",
+    "url": "https://tunus.yee.org.tr/sites/default/files/yayin/a1_calisma_kitabi.pdf#page=2",
+    "note": "Institutional beginner context and introduction order."
+  },
+  "C": {
+    "title": "Council of Europe, Companion Volume",
+    "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=132",
+    "note": "Official proficiency framework. Advanced accuracy concerns control in complex use, without prescribing Turkish suffixes."
+  },
+  "H": {
+    "title": "TDK, Sesler ve ses uyumları",
+    "url": "https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html",
+    "note": "Official sound classification and harmony. Some loans and invariant suffixes depart from native patterns."
+  },
+  "S": {
+    "title": "TDK, Bazı kelime ve eklerin yazılışı",
+    "url": "https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html",
+    "note": "Official spacing of questions, conjunctions and suffixes."
+  },
+  "P": {
+    "title": "TDK, Noktalama",
+    "url": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/",
+    "note": "Official punctuation, apostrophes and names."
+  },
+  "Z": {
+    "title": "Türkiye Türkçesinde vurgu",
+    "url": "https://dergipark.org.tr/tr/download/article-file/31986#page=3",
+    "note": "Academic stress discussion. Final stress is a tendency with exceptions."
+  },
+  "A": {
+    "title": "Written Expression Errors of Arab Students in Turkish",
+    "url": "https://dergipark.org.tr/tr/download/article-file/4247922#page=5",
+    "note": "Research sample highlights omitted or mischosen case. Avoid generalising to all speakers."
+  },
+  "L": {
+    "title": "Arabic teaching notes",
+    "url": "https://learnenglish.nu/turkish-language.php?turkish=416",
+    "note": "Supplementary terminology and beginner framing only. No normative authority."
+  },
+  "G": {
+    "title": "A Student Grammar of Turkish, contents",
+    "url": "https://www.cambridge.org/core/books/student-grammar-of-turkish/D0A828262BA02D073DC39FC155874B2B/listing",
+    "note": "Academic chapter index for forms and category boundaries. Public summaries only."
+  },
+  "R": {
+    "title": "A Student Grammar of Turkish, relative clauses",
+    "url": "https://www.cambridge.org/core/books/abs/student-grammar-of-turkish/relative-clauses/332B75F45919E65B15421F8E1653DAEF",
+    "note": "Academic summary. Participles before the head correspond to many English relative clauses."
+  },
+  "W": {
+    "title": "A Student Grammar of Turkish, word order",
+    "url": "https://www.cambridge.org/core/books/abs/student-grammar-of-turkish/word-order/BE1EF414A06CA27A2F1F96982B0F1927",
+    "note": "Academic summary on neutral order and information structure."
+  },
+  "B": {
+    "title": "A Student Grammar of Turkish, ability",
+    "url": "https://www.cambridge.org/core/books/abs/student-grammar-of-turkish/ability-and-possibility-with-yabil/7F2330F75DCF1C36E875B6D14B21812D",
+    "note": "Academic summary on ability and possibility readings."
+  },
+  "E": {
+    "title": "Aksu-Koç, evidentials and epistemics",
+    "url": "https://www.benjamins.com/catalog/slcs.175.09aks",
+    "note": "Research abstract. Source of evidence and speaker certainty are distinct."
+  },
+  "T": {
+    "title": "Turkish Textbook, word endings",
+    "url": "https://www.turkishtextbook.com/lesson/adding-word-endings-agglutination/",
+    "note": "Supplementary learner examples of successive suffixes."
+  },
+  "V": {
+    "title": "Turkish Textbook, passive and reflexive",
+    "url": "https://www.turkishtextbook.com/lesson/passive-and-reflexive-verbs/",
+    "note": "Teaching reference on overlapping voice markers."
+  },
+  "I": {
+    "title": "Turkish Textbook, continuous",
+    "url": "https://www.turkishtextbook.com/continuous-present-tense/",
+    "note": "Teaching reference for high vowels and stem changes."
+  },
+  "D": {
+    "title": "Turkish Textbook, future",
+    "url": "https://www.turkishtextbook.com/future-tense-acak-ecek/",
+    "note": "Teaching reference for future endings."
+  },
+  "N": {
+    "title": "Turkish Textbook, indirect past",
+    "url": "https://www.turkishtextbook.com/beginner-mis-forms/",
+    "note": "Supplementary report and discovery contexts."
+  },
+  "F": {
+    "title": "Elon, positive irregular aorist",
+    "url": "https://elon.io/learn-turkish/lesson/the-positive-irregular-aorist",
+    "note": "Teaching list of monosyllabic exceptions. The explorer explicitly stores each aorist."
+  },
+  "O": {
+    "title": "Turkish Textbook, accusative",
+    "url": "https://www.turkishtextbook.com/accusative-case-direct-object/",
+    "note": "Supplementary specific direct objects and vowel-final bases."
+  },
+  "U": {
+    "title": "Turkish Textbook, dative",
+    "url": "https://www.turkishtextbook.com/to-toward/",
+    "note": "Supplementary destinations and linking y."
+  },
+  "AL": {
+    "title": "TDK, Ses, Harf ve Alfabe",
+    "url": "https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/",
+    "note": "Official alphabet inventory and case pairs."
+  },
+  "ST": {
+    "title": "The phonological word and stress assignment in Turkish",
+    "url": "https://www.cambridge.org/core/journals/phonology/article/abs/phonological-word-and-stress-assignment-in-turkish/BB557577C93F9610853A01E16F0C26C0",
+    "note": "Academic abstract distinguishes regular and exceptional stress. Prosody needs spoken review."
+  },
+  "PO": {
+    "title": "Turkish Textbook, noun possession",
+    "url": "https://www.turkishtextbook.com/lesson/noun-possession/",
+    "note": "Supplementary owner and possessed noun agreement."
+  },
+  "PP": {
+    "title": "A Student Grammar of Turkish, postpositions",
+    "url": "https://www.cambridge.org/core/books/abs/student-grammar-of-turkish/postpositions/CF7602A392DB63C19896DD19C60A66B6",
+    "note": "Academic overview of the relation between postpositions and their complements."
+  }
+}

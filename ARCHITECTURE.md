@@ -13,3 +13,11 @@ Run npm run audit:content after editing course material. packs.mjs keeps the fir
 Locale.ts resolves interface text against interface.json. activity.ts resolves authored prompts against lessonLanguage.json. Both maps use the English source as the lookup key and store Arabic followed by Turkish. When changing a prompt, update the translation in the same edit. Keep keys and answer choices stable across language switches. Setup.tsx also retains earlier label sets. The lesson and grammar explanation setting is separate from the interface locale. The service worker stores only the most recent notification language in the study-preferences cache, shared by the browser profile. It defaults to English when unavailable.
 
 Persistence is optional and requested only after a learner chooses it under Learn. A grant does not protect against deliberate site-data removal. The browser space estimate is for the origin and can change between visits.
+
+## Grammar book
+
+The existing lazy Academy route recognises book-prefixed topic slugs. The prefix and lower-case identifiers keep saved planner paths compatible with the session validator. The roadmap, search and comparison tool consume generated grammarBook.json. GrammarLab uses closed lexical tables in morphology.ts. The same Workbox precache that stores the shell stores this chunk, with no network lookup for grammar.
+
+To add a topic, insert a row under the intended level in content/grammar.txt. Supply a stable ID, trilingual titles, two explanations, two segmented examples, an erroneous form and a bilingual contrast. The correction defaults to example one. Register second-example corrections and comparison pairs in grammar-build.mjs. Add the matching independent prompt and accepted alternatives to content/recall.txt. Optional tables and custom gaps use the same topic ID. Run npm run audit:content, examine GRAMMAR_COVERAGE.md and update explicit count tests when expanding the inventory. Do not rename shipped topic IDs.
+
+Attempt actions use study plus slug, result, support mode and exercise kind. Notes and bookmark events use the same event log and sync queue. The latest value by event time wins. The active response draft is device-local and included in backups. Profile, Today, cards and recovery require no second database.

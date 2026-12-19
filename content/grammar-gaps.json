@@ -1,0 +1,56 @@
+{
+  "locative": {
+    "en": "In the classroom · sınıf",
+    "ar": "في الصف · sınıf",
+    "prompt": "sınıf + -DA → ",
+    "answer": "sınıfta",
+    "model": "sınıf + ta → sınıfta",
+    "note": "The last vowel ı selects a and voiceless f selects t.",
+    "noteAr": "تحدد ı الحركة a ويفرض f حرف t."
+  },
+  "two": {
+    "en": "Doors",
+    "ar": "أبواب",
+    "prompt": "kapı + -lAr → ",
+    "answer": "kapılar",
+    "model": "kapı + lar → kapılar",
+    "note": "Back ı selects lar. The first vowel is not the test.",
+    "noteAr": "تختار ı الخلفية lar ولا نعتمد الحركة الأولى."
+  },
+  "four": {
+    "en": "The bus as a specific object",
+    "ar": "الحافلة مفعولاً محدداً",
+    "prompt": "otobüs + -I → ",
+    "answer": "otobüsü",
+    "model": "otobüs + ü → otobüsü",
+    "note": "The rounded front ü selects ü.",
+    "noteAr": "تختار ü الأمامية المدورة الحركة نفسها."
+  },
+  "past": {
+    "en": "We wrote.",
+    "ar": "كتبنا.",
+    "prompt": "yaz + -DI + biz → ",
+    "answer": "yazdık",
+    "model": "yaz + dı + k → yazdık",
+    "note": "Voiced z selects d, a selects ı and k marks we.",
+    "noteAr": "بعد z المجهورة نختار d وتفرض a الحركة ı وتدل k على المتكلمين."
+  },
+  "future": {
+    "en": "I will go.",
+    "ar": "سأذهب.",
+    "prompt": "git + -AcAk + ben → ",
+    "answer": "gideceğim",
+    "model": "gid + eceğ + im → gideceğim",
+    "note": "Both git and the future ending soften before a vowel.",
+    "noteAr": "يلين آخر git وآخر لاحقة المستقبل قبل حركة."
+  },
+  "habit": {
+    "en": "I buy.",
+    "ar": "أشتري.",
+    "prompt": "al + geniş zaman + ben → ",
+    "answer": "alırım",
+    "model": "al + ır + ım → alırım",
+    "note": "Al is an exception to the one-syllable rule.",
+    "noteAr": "الفعل al استثناء من قاعدة المقطع الواحد."
+  }
+}

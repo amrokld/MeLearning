@@ -80,7 +80,7 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
     .sort((a, b) => b.time - a.time);
   const weak = attempts.find(
     (a, i) =>
-      /^[a-z]+-\d+$/.test(a.id) &&
+      /^(?:[a-z]+-\d+|book[a-z]+)$/.test(a.id) &&
       !a.correct &&
       attempts.findIndex((b) => a.id === b.id) === i,
   );
@@ -95,7 +95,9 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
       ),
   );
   const last = events
-    .filter((e) => e.answer && e.day <= today)
+    .filter(
+      (e) => e.answer && !/^(bookmark|note) /.test(e.action) && e.day <= today,
+    )
     .map((e) => e.day)
     .sort()
     .at(-1);

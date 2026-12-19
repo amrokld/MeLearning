@@ -37,3 +37,11 @@ In Learn, use Grammar Academy for a form, a practical sentence and a new one-wee
 Profile includes separate explanation preferences, progress evidence, privacy information and JSON backup preview. Use a fresh guest browser for a complete restore. In a nonempty guest profile only missing cards and their histories can be imported. Matching identifiers keep their existing data. Sign-in credentials and recordings are outside this backup.
 
 See [the current report](MVP_REPORT.md), [implementation gates](MVP_PLAN.md), [architecture](ARCHITECTURE.md) and [curriculum map](CURRICULUM.md). Run node preview.mjs after the production build with port 4173 free to refresh the [study previews](previews/study).
+
+## Grammar Academy
+
+Open /grammar from Learn. Start with Foundations or search across the Turkish, English and Arabic reference book. Switch explanation language independently on a topic. The Grammar lab offers noun and verb builders, and exercise history drives revision suggestions. See [implementation report](GRAMMAR_REPORT.md), [coverage](GRAMMAR_COVERAGE.md) and [research](GRAMMAR_RESEARCH.md). Text and examples are editorial drafts.
+
+Run npm run audit:content to regenerate the book. Use npm run check, npm run test:account and npm run e2e -- --workers=2 for verification. Run node grammar-preview.mjs after a normal production build to refresh Academy screenshots.
+
+Run node grammar-offline.mjs against the local production build to check all 100 topic pages in an offline Arabic profile at phone width.

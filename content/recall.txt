@@ -1,0 +1,100 @@
+alphabet|Çiçek|Flower|زهرة
+casing|İstanbul|Istanbul|إسطنبول
+vowels|Köy|Village|قرية
+sounds|Sınıf·ta|In class|في الصف
+syllables|Ka·pı|Door|باب
+writing|İzmir’·de|In Izmir|في إزمير
+roots|Okul·lar·ımız·dan|From our schools|من مدارسنا
+order|Ada su iç·ti.|Ada drank water.|شربت آدا الماء.
+people|Biz yorgun·uz.|We are tired.|نحن متعبون.
+show|Şu·n·lar güzel.|Those are beautiful.|تلك جميلة.
+questions|Kim ara·dı?|Who called?|من اتصل؟
+two|Kedi·ler|Cats|قطط
+four|Gül·ü|The rose (object)|الوردة مفعولاً
+harden|Sokak·ta|In the street|في الشارع
+soften|Ağac·ı|The tree (object)|الشجرة مفعولاً
+buffer|Kapı·y·a|To the door|إلى الباب
+plural|Üç elma al·dı·m.|I bought three apples.|اشتريت ثلاث تفاحات.
+nominal|Doktor·um.|I am a doctor.|أنا طبيب.
+negative|Hazır değil·im.|I am not ready.|لست مستعداً.
+particle|Yorgun mu·sun?|Are you tired?|هل أنت متعب؟
+adjective|Büyük bir ev|A large house|بيت كبير
+exist|Vakt·im yok.|I have no time.|ليس لدي وقت.
+possess|Kitab·ım|My book|كتابي
+genitive|Ali’·nin araba·sı|Ali’s car|سيارة علي
+compound|Çay bardağ·ı|Tea glass|كأس شاي
+bare|Ekmek al·dı·m.|I bought bread.|اشتريت خبزاً.
+object|Bu kitab·ı oku·du·m.|I read this book.|قرأت هذا الكتاب.
+toward|Okul·a gid·iyor·um.|I am going to school.|أذهب إلى المدرسة.
+locative|Okul·da·y·ım.|I am at school.|أنا في المدرسة.|Ben okuldayım.
+from|İş·ten gel·iyor·um.|I am coming from work.|آتي من العمل.
+with|Otobüs·le git·ti·k.|We went by bus.|ذهبنا بالحافلة.
+count|Üç·üncü kat|Third floor|الطابق الثالث
+infinitive|Yürü·mek isti·yor·um.|I want to walk.|أريد المشي.
+now|Bekli·yor·um.|I am waiting.|أنا أنتظر.
+nownegative|Çalış·mı·yor mu·sun?|Aren’t you working?|ألا تعمل؟
+command|Lütfen otur·un.|Please sit down (formal).|تفضلوا بالجلوس.
+links|Ali de gel·di.|Ali came too.|جاء علي أيضاً.
+clock|Saat beş·te buluş·alım.|Let’s meet at five.|لنلتق الساعة الخامسة.
+past|Dün dön·dü·k.|We returned yesterday.|عدنا أمس.
+report|Ali git·miş.|Apparently Ali left.|يبدو أن علياً غادر.
+future|Yarın gel·eceğ·im.|I will come tomorrow.|سآتي غداً.
+habit|Her sabah koş·ar·ım.|I run every morning.|أركض كل صباح.
+habitno|Kahve iç·me·y·iz.|We do not drink coffee.|لا نشرب القهوة.
+ability|Kapı·y·ı aç·abil·ir mi·sin?|Can you open the door?|هل تستطيع فتح الباب؟
+unable|Uyu·y·a·ma·dı·m.|I could not sleep.|لم أستطع النوم.
+need|Erken kalk·ma·m gerek.|I need to get up early.|يلزمني النهوض باكراً.|Erken kalkmam lazım.|Erken kalkmalıyım.
+wish|Gid·elim mi?|Shall we go?|هل نذهب؟
+if|Yağmur yağ·ar·sa kal.|Stay if it rains.|ابق إن أمطرت.
+compare|Tren otobüs·ten daha hızlı.|The train is faster than the bus.|القطار أسرع من الحافلة.|Tren otobüsten hızlı.
+adverb|Bazen erken kalk·ar·ım.|I sometimes get up early.|أنهض باكراً أحياناً.
+self|Kendi·n·i tanıt.|Introduce yourself.|عرّف بنفسك.
+amount|Birkaç bilet al·dı·k.|We bought a few tickets.|اشترينا بضع تذاكر.
+ki|Masa·da·ki kitap|The book on the table|الكتاب على الطاولة
+derive|Tuz·suz çorba|Soup without salt|حساء بلا ملح
+jobs|Kitap·çı|Bookseller|بائع كتب
+before|İş·ten sonra gel.|Come after work.|تعال بعد العمل.
+reason|Çalış·mak için gel·di·m.|I came to work.|جئت للعمل.
+copula|Dün ev·de·y·di·k.|We were home yesterday.|كنا في المنزل أمس.
+background|Kitap oku·yor·du·m.|I was reading a book.|كنت أقرأ كتاباً.
+used|Eskiden yüz·er·di·k.|We used to swim.|كنا نسبح قديماً.
+planned|Erken kalk·acak·tı·m.|I was going to get up early.|كنت سأنهض باكراً.
+hypothesis|Vakt·im ol·sa gel·ir·di·m.|If I had time I would come.|لو كان لدي وقت لجئت.
+passive|Mektup gönder·il·di.|The letter was sent.|أُرسلت الرسالة.
+cause|Saç·ım·ı kes·tir·di·m.|I had my hair cut.|طلبت قص شعري.
+voices|Biz yaz·ış·tı·k.|We corresponded.|تراسلنا.|Yazıştık.
+verbal|Gül·üş·ün güzel.|Your smile is beautiful.|ابتسامتك جميلة.
+subject|Bekle·y·en yolcu|The passenger who is waiting|الراكب المنتظر
+relative|Yaz·dığ·ım mektup|The letter I wrote|الرسالة التي كتبتها
+qualities|Piş·miş sebze|Cooked vegetables|خضار مطبوخة
+embedded|Nerede kal·dığ·ım·ı sor·du.|He asked where I stayed.|سأل أين أقمت.
+chain|Gül·erek cevap ver·di.|She answered with a smile.|أجابت مبتسمة.
+when|Ev·e gel·ince ara.|Call when you get home.|اتصل حين تصل إلى البيت.
+duration|Oku·dukça öğren·iyor·um.|I learn as I read.|أتعلم كلما قرأت.
+immediate|Var·ır var·maz ara.|Call as soon as you arrive.|اتصل فور وصولك.
+intention|Git·me·y·i düşünü·yor·uz.|We are thinking of going.|نفكر في الذهاب.
+layer|Film başla·mış·tı.|The film had started.|كان الفيلم قد بدأ.
+regret|Gör·se·y·di·m söyle·r·di·m.|Had I seen it I would have said so.|لو رأيت ذلك لقلت.
+stack|Belge imzala·t·ıl·dı.|Someone arranged for the document to be signed.|طُلب توقيع الوثيقة.
+nested|Ece’·nin al·dığ·ı ev·i gör·dü·m.|I saw the house Ece bought.|رأيت البيت الذي اشترته إيجه.
+whether|Gel·ip gel·me·diğ·in·i bil·mi·yor·um.|I do not know whether you came.|لا أعرف إن كنت قد جئت.
+concede|Soğuk ol·sa bile çık·acağ·ız.|Even if it is cold we will go out.|سنخرج حتى لو كان الجو بارداً.
+purpose|Geç kal·ma·y·alım diye koş·tu·k.|We ran so we would not be late.|ركضنا لكي لا نتأخر.
+limit|Gel·ince·y·e kadar bekle.|Wait until I come.|انتظر حتى آتي.
+focus|Kapı·y·ı Ali aç·tı.|It was Ali who opened the door.|علي هو من فتح الباب.
+negation|Bil·mi·yor değil·im.|It is not that I do not know.|ليس الأمر أنني لا أعرف.
+connectors|Küçük, üstelik pahalı.|It is small and expensive too.|إنه صغير وفوق ذلك غالٍ.
+morph|Sessiz·liğ·in neden·i|The reason for the silence|سبب الصمت
+loss|Redd·et·ti·k.|We rejected it.|رفضناه.
+embedding|Oku·duğ·un·u ve anla·dığ·ın·ı bil·iyor·um.|I know you read and understood it.|أعرف أنك قرأته وفهمته.
+modality|Eve dön·müş ol·malı.|She must have returned home.|لا بد أنها عادت إلى المنزل.
+aspect|Toplantı sür·mek·te·dir.|The meeting is in progress.|الاجتماع مستمر.
+presuppose|Yine erken gel·di.|She came early again.|جاءت باكراً مجدداً.
+academic|Bu sonuç değiş·ebil·ir.|This result may change.|قد تتغير هذه النتيجة.
+ambiguity|O·nun kitab·ı·n·ı al·dı·m.|I took her book.|أخذت كتابها.
+literary|Sus·tu bütün şehir.|The entire city fell silent, verb first.|صمتت المدينة كلها، ابدأ بالفعل.
+rhetoric|Kim bil·mez ki?|Who doesn’t know that?|ومن لا يعرف ذلك؟
+implicit|Biraz zaman·la bitir·ir·di·k.|With a little time we would have finished.|بقليل من الوقت لكنا انتهينا.
+idiom|Sor·ma·dan ed·e·me·di·m.|I couldn’t help asking.|لم أتمالك نفسي من السؤال.
+register|Yanıt·ınız·ı rica ed·er·im.|I kindly request your reply.|أرجو ردكم.
+editing|Ben yaz·dı·m, Ece oku·du.|I wrote it and Ece read it.|كتبته وقرأته إيجه.

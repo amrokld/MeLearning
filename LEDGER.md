@@ -122,3 +122,15 @@ Checkpoint 29 · Both WebKit locale tests initially selected the Sizi button twi
 Checkpoint 30 · 75 guest cases passed and the daily interruption test exposed a race on WebKit. Session position and language were visible before IndexedDB committed. Now those transitions wait for the transaction. The translated search test reopens Learn with a full navigation to check persisted language. Repeating the release checks.
 
 Checkpoint 31 · Release candidate verified locally. npm run check passed with five Node test groups. Disposable PostgreSQL and both mock account tests passed. The immediate reload cases passed 12/12, then 76 guest browser tests passed in 4.9 minutes with two account-only skips. Generated 35 previews and sampled four routes three times. See MVP_REPORT.md for bundle costs, measurements and remaining review. No live deployment. Professional language review, physical devices, hosted sync, push delivery, live tutor and field metrics remain open.
+
+Checkpoint 32 · Grammar Academy research and repository inspection. See GRAMMAR_RESEARCH.md for the sequence, terminology and source limitations. Preserve the legacy Academy, practice IDs and offline packs.
+
+Checkpoint 33 · 100 structured reading topics, 200 translated example records and six practice stages per page. Added a constrained morphology lab, comparisons, search, new study events, linked card saving and Today recommendations. Verification and second pass underway.
+
+Checkpoint 34 · Second pass corrected mismatched correction targets and added a distinct recall prompt per topic, bringing the total to 300 translated examples. Fixed desktop rail overlap and promoted mobile resume. All nine Node groups and the 14 earlier study and accessibility cases passed. New tests identified label and hidden-link selector issues.
+
+Checkpoint 35 · All six dedicated browser tests passed before the supplementary table pass. Both simulated account tests restored an Academy bookmark and note in a new session and verified separation from a second account. Research register now has 26 sources. Final build includes 52 annotated table rows and six bespoke construction prompts. Full release checks running.
+
+Checkpoint 36 · All 100 pages opened offline at 375 × 812 in Chromium with a dark Arabic profile. All headings, links, examples, widths and exercise counts passed. Reproduce with node grammar-offline.mjs. Lint passed after adding the script.
+
+Checkpoint 37 · Final local verification passed. Build, types, lint, nine Node groups, disposable PostgreSQL, two simulated account cases, 82 guest cases with two intentional skips and 100 offline Arabic routes. Six screenshots and local performance samples regenerated. See GRAMMAR_REPORT.md for release scope, curriculum limitations and pending review. No production deployment.
