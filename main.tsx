@@ -327,7 +327,7 @@ function App({ start }: { start: State }) {
       </div>
     </>
   );
-  function check(line: string, ok: () => unknown) {
+  async function check(line: string, ok: () => unknown) {
     const g = grade(d, [
       line,
       ...(line === first ? ["Benim için kontrol eder misiniz?"] : []),
@@ -337,7 +337,9 @@ function App({ start }: { start: State }) {
       F("Try an answer or open the hint for a model.");
       return;
     }
-    save({ errors: [line, ...s.errors] }, "attempt " + line, d);
+    // Learners may navigate away as soon as they see the correction.
+    const saved = await save({ errors: [line, ...s.errors] }, "attempt " + line, d);
+    if (!saved) return;
     F(
       d.toLocaleLowerCase("tr") === "parkda"
         ? "parkta · k makes d become t here. Compare okulda."
