@@ -1,11 +1,12 @@
 import { defineConfig } from "vite";
+import { productName, courseCache } from "./identity.ts";
 import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   plugins: [
     VitePWA({
       manifest: {
-        name: "MeLearnig",
-        short_name: "MeLearnig",
+        name: productName,
+        short_name: productName,
         id: "/",
         start_url: "/",
         scope: "/",
@@ -33,7 +34,7 @@ export default defineConfig({
               /^\/course\/[a-f0-9]{64}\.mp3$/.test(url.pathname),
             handler: "CacheFirst",
             options: {
-              cacheName: "MeLearnig-course-v1",
+              cacheName: courseCache,
               rangeRequests: true,
               cacheableResponse: { statuses: [200] },
             },

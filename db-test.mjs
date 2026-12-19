@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync, mkdtempSync, writeFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const dir = mkdtempSync(join(tmpdir(), "melearnig-")),
+const dir = mkdtempSync(join(tmpdir(), "melearning-")),
   data = join(dir, "db"),
   file = join(dir, "pw");
 const key = randomUUID();

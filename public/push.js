@@ -1,6 +1,6 @@
 self.addEventListener("push", (event) => {
   event.waitUntil(
-    self.registration.showNotification("MeLearnig", {
+    self.registration.showNotification("MeLearning", {
       body: "Your practice is ready.",
       icon: "/192.png",
       tag: "study",

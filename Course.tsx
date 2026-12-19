@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { catalog, pack, cacheName, type Pack, type Unit } from "./packLoader";
+import { productName } from "./identity";
 import { label } from "./Setup";
 import { grade, date } from "./logic";
 import type { State } from "./main";
@@ -236,7 +237,8 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
         (q.step + 1) +
         " · " +
         heading.textContent +
-        " · MeLearnig";
+        " · " +
+        productName;
       heading.focus({ preventScroll: true });
       if (heading.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
     }

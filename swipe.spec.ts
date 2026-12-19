@@ -13,7 +13,7 @@ const folder = (p: Page) => p.locator(".modes button").last();
 async function saved(p: Page) {
   return p.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((res, rej) => {
-      const r = indexedDB.open("MeLearnig");
+      const r = indexedDB.open("MeLearning");
       r.onsuccess = () => res(r.result);
       r.onerror = rej;
     });

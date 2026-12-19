@@ -7,7 +7,7 @@ for (const link of links) {
   try {
     const r = await fetch(link, {
       signal: AbortSignal.timeout(10000),
-      headers: { "User-Agent": "MeLearnig course link check" },
+      headers: { "User-Agent": "MeLearning course link check" },
     });
     console.log(r.status, link);
     await r.body?.cancel();

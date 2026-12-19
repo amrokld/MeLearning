@@ -3,8 +3,17 @@ export { merge };
 import { zoneValid } from "./progress";
 import Dexie from "dexie";
 import type { State } from "./main";
-export function openStore(user = "") {
-  const d = new Dexie(user ? "MeLearnig-account-" + user : "MeLearnig");
+import { productName, previousStorageKey } from "./identity";
+// Keep a returning profile on its original database. No copy, split history or lost outbox.
+async function openStore(user = "") {
+  const suffix = user ? "-account-" + user : "";
+  const name = productName + suffix,
+    previous = previousStorageKey + suffix;
+  const d = new Dexie(
+    (await Dexie.exists(name)) || !(await Dexie.exists(previous))
+      ? name
+      : previous,
+  );
   d.version(1).stores({ state: "id", events: "++seq,&uuid" });
   d.version(2).stores({
     state: "id",
@@ -14,15 +23,17 @@ export function openStore(user = "") {
   });
   return d;
 }
-export const guest = openStore();
+export let guest: Dexie;
 export const configured = Boolean(
   import.meta.env.VITE_SUPABASE_URL &&
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
 );
-export let db = guest;
+export let db: Dexie;
 export let owner = "";
 export let cloud: import("@supabase/supabase-js").SupabaseClient | undefined;
 export async function boot() {
+  guest = await openStore();
+  db = guest;
   if (configured) {
     const { createClient } = await import("@supabase/supabase-js");
     cloud = createClient(
@@ -30,7 +41,7 @@ export async function boot() {
       import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
     );
     owner = (await cloud.auth.getSession()).data.session?.user.id ?? "";
-    if (owner) db = openStore(owner);
+    if (owner) db = await openStore(owner);
     cloud.auth.onAuthStateChange((kind, session) => {
       if (kind !== "INITIAL_SESSION" && (session?.user.id ?? "") !== owner)
         window.location.replace("/profile");

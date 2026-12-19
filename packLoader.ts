@@ -3,6 +3,7 @@ const scenes = source
   .trim()
   .split(/\r?\n/)
   .map((row) => row.split("|"));
+import { courseCache, previousStorageKey } from "./identity";
 import catalog from "./catalog.json";
 export const localClips = new Map<string, string>();
 export type Pack = {
@@ -30,7 +31,32 @@ export type Pack = {
 };
 export { catalog };
 export type Unit = (typeof catalog)[number];
-export const cacheName = "MeLearnig-course-v1";
+
+export const cacheName = courseCache;
+// Copy only known public downloads. Interrupted copies retry on the next launch.
+export async function upgradeDownloads() {
+  if (!("caches" in window)) return;
+  const oldName = previousStorageKey + "-course-v1";
+  if (!(await caches.has(oldName))) return;
+  const old = await caches.open(oldName),
+    current = await caches.open(cacheName);
+  const paths = new Set(catalog.flatMap((u) => [u.url, ...u.clips]));
+  const keys = (await old.keys()).filter((k) => {
+    const u = new URL(k.url);
+    return u.origin === location.origin && paths.has(u.pathname) && !u.search;
+  });
+  for (const k of keys) {
+    const r = await old.match(k);
+    if (r?.ok && !(await current.match(k.url)))
+      await current.put(
+        k.url,
+        new Response(await r.arrayBuffer(), { headers: r.headers }),
+      );
+  }
+  // Retire only entries confirmed in the renamed cache. Keep unrelated files intact.
+  for (const k of keys) if (await current.match(k.url)) await old.delete(k.url);
+  if (!(await old.keys()).length) await caches.delete(oldName);
+}
 export async function pack(u: Unit, keep = false): Promise<Pack> {
   const cache = await caches.open(cacheName);
   const response =

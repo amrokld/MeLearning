@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { columns, exportNotes, parseCSV, mapNotes, type Note } from "./csv";
+import { productName } from "./identity";
 import { clean } from "./logic";
 import type { State } from "./main";
 type Card = State["cards"][number];
@@ -284,7 +285,7 @@ export function Notes({
                 type: "text/csv;charset=utf-8",
               }),
             );
-            a.download = "MeLearnig.csv";
+            a.download = productName + ".csv";
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 10000);
           }}

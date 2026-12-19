@@ -6,7 +6,8 @@ import { Deck } from "./Deck";
 import { Icon } from "./Icons";
 import { preferences, Setup, Plan, Quick, label } from "./Setup";
 import { lazy, Suspense } from "react";
-import { localClips } from "./packLoader";
+import { productName } from "./identity";
+import { localClips, upgradeDownloads } from "./packLoader";
 import voices from "./voices.json";
 const Recorder = lazy(() => import("./Recorder"));
 let playing: HTMLAudioElement | undefined;
@@ -173,7 +174,8 @@ function App({ start }: { start: State }) {
     const title = target ?? document.querySelector<HTMLElement>("main h1");
     document.title =
       (document.querySelector("main h1")?.textContent || "Study") +
-      " · MeLearnig";
+      " · " +
+      productName;
     if (title) {
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
@@ -838,7 +840,7 @@ function App({ start }: { start: State }) {
               }),
             ]),
           );
-          a.download = "MeLearnig.json";
+          a.download = productName + ".json";
           a.click();
         })}
         {!owner && (
@@ -966,7 +968,7 @@ function App({ start }: { start: State }) {
       {!shop && !path.startsWith("/unit/") && (
         <header>
           <strong>
-            <img width="32" src="/mark.svg" alt="" /> MeLearnig
+            <img width="32" src="/mark.svg" alt="" /> {productName}
           </strong>
           <button
             type="button"
@@ -1017,8 +1019,8 @@ function App({ start }: { start: State }) {
     </main>
   );
 }
-boot()
-  .then((start) =>
+Promise.all([boot(), upgradeDownloads().catch(() => undefined)])
+  .then(([start]) =>
     createRoot(document.getElementById("root")!).render(
       <BrowserRouter useTransitions={false}>
         <App

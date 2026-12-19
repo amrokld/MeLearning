@@ -28,8 +28,8 @@ save(
   mark(
     paths[0],
     undefined,
-    360,
-    '<text x="100" y="65" font-size="46" fill="white">MeLearnig</text>',
+    395,
+    '<text x="100" y="65" font-family="system-ui,sans-serif" font-weight="650" font-size="44" fill="white">MeLearning</text>',
   ),
 );
 save(
