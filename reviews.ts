@@ -1,5 +1,6 @@
 import { fsrs, createEmptyCard, type Card } from "ts-fsrs";
 export type Review = {
+  priorLearning?: boolean;
   kind?: Kind;
   id?: string;
   time: number;

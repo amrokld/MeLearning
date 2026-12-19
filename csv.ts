@@ -14,6 +14,7 @@ type Key = (typeof columns)[number];
 export type Note = Partial<Record<Key, string>> & {
   tr: string;
   en: string;
+  learning?: boolean;
   variants?: string;
   favourite?: boolean;
   suspended?: boolean;

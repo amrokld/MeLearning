@@ -2,7 +2,8 @@ import { Reminders, ReminderNotice } from "./ReminderPanel";
 import { Street, Win } from "./Street";
 import { Repair } from "./Repair";
 import { Tutor } from "./Tutor";
-import { Icon, interval } from "./Icons";
+import { Deck } from "./Deck";
+import { Icon } from "./Icons";
 import { preferences, Setup, Plan, Quick, label } from "./Setup";
 import { lazy, Suspense } from "react";
 import { localClips } from "./packLoader";
@@ -35,7 +36,7 @@ import {
   owner,
 } from "./storage";
 import { Account } from "./Account";
-import { schedule, history, queue, promptID, type Review } from "./reviews";
+import { queue, promptID, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
 import "./fonts.css";
 import "./style.css";
@@ -150,12 +151,7 @@ function App({ start }: { start: State }) {
     mode = s.mode,
     chooseMode = (mode: string) => save({ mode }),
     [feedback, F] = useState(""),
-    root = s.labRoot,
-    [busy, saving] = useState(false),
-    [undoId, U] = useState("");
-  const undo = undoId
-    ? s.cards.findIndex((c) => history(c.reviews).some((r) => r.id === undoId))
-    : -1;
+    root = s.labRoot;
   const t = (x: string) => label(s.language, x);
   const nav = useNavigate(),
     path = useLocation().pathname,
@@ -280,17 +276,9 @@ function App({ start }: { start: State }) {
     };
   }, []);
   const pending = useMemo(
-      () => queue(s.cards, s.mute, Math.max(Date.now(), clock)),
-      [s.cards, s.mute, clock],
-    ),
-    active =
-      (s.revealed >= 0 && pending.find((x) => x.id === s.revealId)) ||
-      pending[0],
-    due = active?.index ?? -1,
-    kind = active?.kind ?? "production",
-    card = s.cards[due];
-  const open =
-    !!card && s.revealed === due && (!s.revealId || active.id === s.revealId);
+    () => queue(s.cards, s.mute, Math.max(Date.now(), clock)),
+    [s.cards, s.mute, clock],
+  );
   const button = (label: string, fn: () => unknown) => (
     <button type="button" className="go" onClick={fn}>
       {label}
@@ -600,234 +588,81 @@ function App({ start }: { start: State }) {
   else if (path === "/cards")
     page = (
       <>
-        <div className="title">
-          <h1>{t("Cards")}</h1>
-          <a href="#heard">
-            +{" "}
-            {s.language === "ar"
-              ? "إضافة"
-              : s.language === "tr"
-                ? "Ekle"
-                : "New"}
-          </a>
-        </div>
-        {busy && <p role="status">Saving review…</p>}
-        {card ? (
-          <section className="paper" key={active.id}>
-            <small>
-              {card.deck || "Everyday Turkish"} · {pending.length} due
-            </small>
-            {kind === "listening" ? (
-              <>
-                <h2>{t("Listen and recall")}</h2>
-                {audio(card.tr)}
-              </>
-            ) : kind === "recognition" ? (
-              <>
-                <p>{t("What does this mean?")}</p>
-                <h2 lang="tr">{card.tr}</h2>
-              </>
-            ) : kind === "cloze" ? (
-              <>
-                <p>{t("Fill the gap")}</p>
-                <h2 lang="tr">{card.tr.replaceAll(card.cloze!, "______")}</h2>
-              </>
-            ) : (
-              <>
-                <p>{t("Say it in Turkish")}</p>
-                <h2>{card.en}</h2>
-              </>
-            )}
-            {open ? (
-              <>
-                <h2 className="unfold" lang="tr" aria-live="polite">
-                  {card.tr}
-                </h2>
-                {kind !== "listening" && audio(card.tr)}
-                {kind !== "production" && <p>{card.en}</p>}
-                {card.pronunciation && <p>{card.pronunciation}</p>}
-                <p dir="rtl" lang="ar">
-                  {card.ar}
-                </p>
-                <p>{card.example}</p>
-                {card.id.startsWith("lesson:") && (
-                  <Link to={"/unit/" + card.id.slice(7).split(".")[0]}>
-                    Return to lesson ↗
-                  </Link>
-                )}
-                {card.context && <p>{card.context}</p>}
-                <small>
-                  {active.at
-                    ? "FSRS · due " + schedule(card, kind).due.toLocaleString()
-                    : "New · first review"}
-                </small>
-                <div className="grades">
-                  {([1, 2, 3, 4] as const).map((g) => {
-                    let time = Date.now(),
-                      updated = {
-                        ...card,
-                        reviews: [
-                          ...card.reviews,
-                          {
-                            id: crypto.randomUUID(),
-                            time,
-                            kind,
-                            g,
-                            elapsed: Math.max(0, time - s.started),
-                          },
-                        ],
-                      };
-                    return (
-                      <button
-                        type="button"
-                        key={g}
-                        disabled={busy}
-                        onClick={async () => {
-                          saving(true);
-                          updated.reviews[updated.reviews.length - 1].elapsed =
-                            Math.max(0, Date.now() - s.started);
-                          updated.reviews[updated.reviews.length - 1].time =
-                            Date.now();
-                          if (
-                            await save(
-                              {
-                                revealed: -1,
-                                cards: s.cards.map((c, i) =>
-                                  i === due ? updated : c,
-                                ),
-                              },
-                              "review " + due,
-                              String(g),
-                            )
-                          ) {
-                            U(updated.reviews.at(-1)!.id!);
-                          }
-                          saving(false);
-                        }}
-                      >
-                        {["Again", "Hard", "Good", "Easy"][g - 1]} ·{" "}
-                        {interval(schedule(updated, kind).due)}
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            ) : (
-              button(t("Reveal"), () =>
-                save(
-                  { revealed: due, revealId: active.id, started: Date.now() },
-                  "reveal",
-                ),
+        <Deck s={s} pending={pending} audio={audio} save={save}>
+          <h2 id="heard">{t("I heard this today")}</h2>
+          <small>
+            Personal guesses are unverified. Leave the meaning blank if unsure.
+          </small>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const form = e.currentTarget,
+                f = new FormData(form);
+              if (
+                await save(
+                  {
+                    cards: [
+                      ...s.cards,
+                      {
+                        id: crypto.randomUUID(),
+                        reviews: [],
+                        tr: String(f.get("tr")).trim(),
+                        en: String(f.get("en")).trim() || "Inbox · unverified",
+                        context: String(f.get("context")).trim(),
+                        example: String(f.get("example")).trim(),
+                        tags: "heard",
+                        deck: "Heard today",
+                      },
+                    ],
+                  },
+                  "capture",
+                )
               )
-            )}
-          </section>
-        ) : (
-          <section>
-            <p>All caught up.</p>
-            <Link to="/learn">Explore unit decks ↗</Link>
-          </section>
-        )}
-        {undo >= 0 &&
-          button("Undo", async () => {
-            if (
-              await save(
-                {
-                  revealed: -1,
-                  cards: s.cards.map((c, i) =>
-                    i === undo
-                      ? {
-                          ...c,
-                          reviews: [
-                            ...c.reviews,
-                            {
-                              id: crypto.randomUUID(),
-                              time: Date.now(),
-                              g: 1 as const,
-                              kind: c.reviews.find((r) => r.id === undoId)
-                                ?.kind,
-                              undo: undoId,
-                            },
-                          ],
-                        }
-                      : c,
-                  ),
-                },
-                "undo " + undo,
-              )
-            )
-              U("");
-          })}
-        <h2 id="heard">{t("I heard this today")}</h2>
-        <small>
-          Personal guesses are unverified. Leave the meaning blank if unsure.
-        </small>
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const form = e.currentTarget,
-              f = new FormData(form);
-            if (
-              await save(
-                {
-                  cards: [
-                    ...s.cards,
-                    {
-                      id: crypto.randomUUID(),
-                      reviews: [],
-                      tr: String(f.get("tr")).trim(),
-                      en: String(f.get("en")).trim() || "Inbox · unverified",
-                      context: String(f.get("context")).trim(),
-                      example: String(f.get("example")).trim(),
-                      tags: "heard",
-                      deck: "Heard today",
-                    },
-                  ],
-                },
-                "capture",
-              )
-            )
-              form.reset();
-          }}
-        >
-          <input
-            required
-            pattern=".*\S.*"
-            name="tr"
-            lang="tr"
-            maxLength={500}
-            placeholder="Turkish phrase"
-            aria-label="Turkish phrase"
-          />
-          <input
-            name="en"
-            aria-label="My guess"
-            placeholder="Situation or guess (optional)"
-            maxLength={500}
-          />
-          <input
-            name="context"
-            aria-label="Where I heard it"
-            placeholder="Where I heard it (optional)"
-            maxLength={300}
-          />
-          <input
-            name="example"
-            lang="tr"
-            aria-label="My model reply"
-            placeholder="My model reply (optional)"
-            maxLength={500}
-          />
-          <button type="submit">{t("Save card")}</button>
-        </form>
-        {s.cards.some(
-          (c) =>
-            !c.deleted && !c.suspended && c.tags?.split(",").includes("heard"),
-        ) && (
-          <Link className="row" to="/practice#street">
-            Practise my replies ↗
-          </Link>
-        )}
-        <Notes cards={s.cards} save={save} />
+                form.reset();
+            }}
+          >
+            <input
+              required
+              pattern=".*\S.*"
+              name="tr"
+              lang="tr"
+              maxLength={500}
+              placeholder="Turkish phrase"
+              aria-label="Turkish phrase"
+            />
+            <input
+              name="en"
+              aria-label="My guess"
+              placeholder="Situation or guess (optional)"
+              maxLength={500}
+            />
+            <input
+              name="context"
+              aria-label="Where I heard it"
+              placeholder="Where I heard it (optional)"
+              maxLength={300}
+            />
+            <input
+              name="example"
+              lang="tr"
+              aria-label="My model reply"
+              placeholder="My model reply (optional)"
+              maxLength={500}
+            />
+            <button type="submit">{t("Save card")}</button>
+          </form>
+          {s.cards.some(
+            (c) =>
+              !c.deleted &&
+              !c.suspended &&
+              c.tags?.split(",").includes("heard"),
+          ) && (
+            <Link className="row" to="/practice#street">
+              Practise my replies ↗
+            </Link>
+          )}
+          <Notes cards={s.cards} save={save} />
+        </Deck>
       </>
     );
   else if (path === "/learn")

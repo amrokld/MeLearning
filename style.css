@@ -1001,3 +1001,166 @@ header button[aria-pressed="true"] {
     outline: 2px solid Highlight;
   }
 }
+
+/* Horizontal decisions stay physical in both reading directions. */
+[data-route="cards"] .view {
+  overflow-x: clip;
+  overflow-clip-margin: 6px;
+}
+.newNote,
+.undoGrade {
+  background: var(--soft);
+  border-radius: 24px;
+  padding-inline: 18px;
+}
+.modes button {
+  gap: 7px;
+}
+.swipeZone {
+  position: relative;
+  isolation: isolate;
+}
+.swipeZone::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px 10px 64px;
+  border-radius: 24px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.swipeZone .moving {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  cursor: grab;
+  margin: 0 0 22px;
+  min-height: 252px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.swipeZone .moving > button:not(.go) {
+  align-self: start;
+}
+.moving .go {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+.moving[data-drag="true"] {
+  cursor: grabbing;
+}
+.moving[data-vote="know"] {
+  border-color: var(--accent);
+}
+.moving[data-vote="learn"] {
+  border-color: #f36c46;
+}
+.stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 8px 18px;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 18px #102d2b26;
+  transform: rotate(6deg);
+  background: var(--soft);
+  color: var(--accent);
+  border: 2px solid currentColor;
+  border-radius: 14px;
+  pointer-events: none;
+}
+[data-vote="learn"] .stamp {
+  right: auto;
+  left: 18px;
+  background: var(--warm);
+  color: var(--fg);
+  transform: rotate(-6deg);
+}
+.votes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.votes button {
+  font-size: 1.06rem;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 6px;
+  min-height: 54px;
+  background: var(--soft);
+  border-radius: 18px;
+}
+.votes button:last-child {
+  background: var(--warm);
+  color: var(--fg);
+}
+.votes span {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.swipeHint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 12px auto 20px;
+}
+.statusLine {
+  color: var(--accent);
+  font-weight: 650;
+  margin: 8px 0;
+}
+.folderList,
+.customNote {
+  padding: 18px;
+  background: var(--face);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  margin-block: 16px 28px;
+}
+.folderList article,
+.include {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.folderList .single {
+  display: grid;
+  text-align: start;
+  flex: 1;
+  min-width: 0;
+  color: var(--fg);
+}
+.customNote label {
+  display: block;
+  margin-block: 16px;
+  font-weight: 600;
+}
+.customNote label.include {
+  display: flex;
+  justify-content: flex-start;
+}
+.include input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moving[data-drag="false"] {
+    transition: transform 0.18s ease-out;
+  }
+  .swipeZone {
+    animation: deal 0.2s ease-out;
+  }
+  .stamp {
+    animation: confirmStep 0.15s ease-out;
+  }
+  @keyframes deal {
+    from {
+      transform: translateY(6px) scale(0.985);
+    }
+  }
+}

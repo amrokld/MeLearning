@@ -19,3 +19,11 @@ The four draft bands each have six units, eighteen lessons, eighteen delayed cha
 - Use Today to log a phrase you have used, then follow the link to record the reply. No translation is required. Cards tagged heard appear in Practice for self-review. These are personal notes and can sync with a connected account.
 - To practise an error, open the repair link on Today and expand the phrase. The notebook shows the last attempt and a short drill. The three-minute label is an estimate. A worked example appears after two misses. Guided corrections are recorded separately from unaided matches.
 - The operating system’s reduced-motion setting disables interface animations. In Learn, switching back to the tab returns to the lab if it was open. Tap Learn again for the library.
+
+## Swipe review and I learn
+
+Open Cards and drag the card left for **I know** (Good) or right for **I learn** (Again plus a saved reference in the I learn folder). Both actions have visible buttons. The precise four ratings are available after Reveal. Undo reverses the last scheduled decision and its folder addition. A later Good rating keeps a saved card available until you remove it yourself.
+
+The folder is for voluntary practice at any time. Start a round or select one card. Left finishes that prompt for this round. Right puts it in a retry list for the end. Neither action changes a review interval or earns scheduled review credit. Remove only removes the reference. Deleted and suspended notes stay out of the folder until restored.
+
+Choose **+ New** for a custom prompt, Turkish answer, deck and optional example. The checkbox adds the same card to I learn. The original stays in its deck. JSON backup preserves membership, while CSV exports only the fields listed in the import tool.
