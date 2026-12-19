@@ -14,6 +14,7 @@ type Props = {
   audio: (line: string) => ReactNode;
 };
 export const preferences = {
+  explanation: "en",
   minutes: 5,
   quickStep: 0,
   quickText: "",
@@ -30,6 +31,96 @@ export const preferences = {
 };
 const labels: Record<string, string[]> = {
   "Study plan": ["Study plan", "خطة الدراسة", "Çalışma planı"],
+  "Grammar Academy": ["Grammar Academy", "أكاديمية القواعد", "Dil bilgisi"],
+  "Vocabulary Library": ["Vocabulary Library", "مكتبة المفردات", "Sözlük"],
+  "Listen and write": ["Listen and write", "استمع واكتب", "Dinle ve yaz"],
+  "Your answer": ["Your answer", "إجابتك", "Yanıtın"],
+  Check: ["Check", "تحقق", "Kontrol et"],
+  "Start today’s session": [
+    "Start today’s session",
+    "ابدأ جلسة اليوم",
+    "Bugünkü çalışmayı başlat",
+  ],
+  "Resume session": ["Resume session", "استأنف الجلسة", "Çalışmaya dön"],
+  "Next activity": ["Next activity", "النشاط التالي", "Sonraki etkinlik"],
+  Skip: ["Skip", "تخطّ", "Atla"],
+  "Finish early": ["Finish early", "إنهاء مبكر", "Erken bitir"],
+  "Review due cards": [
+    "Review due cards",
+    "راجع البطاقات المستحقة",
+    "Kartları tekrar et",
+  ],
+  "Grammar practice": [
+    "Grammar practice",
+    "تدريب القواعد",
+    "Dil bilgisi alıştırması",
+  ],
+  "Search Turkish, English or Arabic": [
+    "Search Turkish, English or Arabic",
+    "ابحث بالتركية أو الإنجليزية أو العربية",
+    "Türkçe, İngilizce veya Arapça ara",
+  ],
+  "Filter vocabulary": [
+    "Filter vocabulary",
+    "تصفية المفردات",
+    "Sözlüğü filtrele",
+  ],
+  "Practise now": ["Practise now", "تدرّب الآن", "Şimdi çalış"],
+  "More words": ["More words", "كلمات أخرى", "Daha fazla kelime"],
+  "All topics": ["All topics", "كل المواضيع", "Tüm konular"],
+  "Find a topic": ["Find a topic", "ابحث عن موضوع", "Konu ara"],
+  "Show transcript": ["Show transcript", "عرض النص", "Metni göster"],
+  "Show model": ["Show model", "عرض النموذج", "Örneği göster"],
+  Recording: ["Recording", "التسجيل", "Kayıt"],
+  "Speak and compare": [
+    "Speak and compare",
+    "تحدّث وقارن",
+    "Konuş ve karşılaştır",
+  ],
+  "Further attempts are guided.": [
+    "Further attempts are guided.",
+    "المحاولات التالية بمساعدة.",
+    "Sonraki denemeler destekli.",
+  ],
+  "Resume lesson": ["Resume lesson", "تابع الدرس", "Derse devam et"],
+  "Delayed writing": ["Delayed writing", "كتابة مؤجلة", "Gecikmeli yazma"],
+  "Revisit a difficult form": [
+    "Revisit a difficult form",
+    "راجع صيغة صعبة",
+    "Zorlandığın biçimi tekrarla",
+  ],
+  "Repair a mistake": ["Repair a mistake", "صحّح خطأ", "Bir hatayı düzelt"],
+  "Use vocabulary": ["Use vocabulary", "استخدم المفردات", "Kelimeleri kullan"],
+  "Shop conversation": [
+    "Shop conversation",
+    "حوار في المتجر",
+    "Mağazada konuşma",
+  ],
+  "Conversation studio": [
+    "Conversation studio",
+    "استوديو المحادثة",
+    "Konuşma stüdyosu",
+  ],
+  "Independent writing": [
+    "Independent writing",
+    "كتابة مستقلة",
+    "Bağımsız yazma",
+  ],
+  "Explore grammar": [
+    "Explore grammar",
+    "استكشف القواعد",
+    "Dil bilgisini keşfet",
+  ],
+  "Continue · 6 min": [
+    "Continue · 6 min",
+    "متابعة · ٦ دقائق",
+    "Devam et · 6 dk",
+  ],
+  "Handle a follow-up in a shop.": [
+    "Handle a follow-up in a shop.",
+    "أجب عن سؤال إضافي في المتجر.",
+    "Mağazada bir soruyu yanıtla.",
+  ],
   Navigation: ["Navigation", "التنقل", "Gezinme"],
   "Continue learning": [
     "Continue learning",
@@ -210,6 +301,16 @@ export function Setup({ s, save, audio }: Props) {
     <details>
       <summary>Study preferences · الإعدادات · Ayarlar</summary>
       <label>
+        Explanation preference
+        <select
+          value={s.explanation}
+          onChange={(e) => save({ explanation: e.target.value })}
+        >
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+      </label>
+      <label>
         Language
         <select
           value={s.language}
@@ -330,8 +431,8 @@ export function Setup({ s, save, audio }: Props) {
 }
 export function Time({ s, save }: Pick<Props, "s" | "save">) {
   return (
-    <div className="segment">
-      {[2, 5, 10, 20].map((n) => (
+    <div className="segment budgets">
+      {[2, 5, 10, 15, 20, 30, 45].map((n) => (
         <button
           type="button"
           key={n}

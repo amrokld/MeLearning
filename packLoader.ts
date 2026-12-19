@@ -57,10 +57,23 @@ export async function upgradeDownloads() {
   for (const k of keys) if (await current.match(k.url)) await old.delete(k.url);
   if (!(await old.keys()).length) await caches.delete(oldName);
 }
-export async function pack(u: Unit, keep = false): Promise<Pack> {
+export async function available(u: Unit) {
+  const c = await caches.open(cacheName);
+  if (!(await c.match(u.url))) return false;
+  return (await Promise.all(u.clips.map((path) => c.match(path)))).every(
+    (r) => r?.status === 200,
+  );
+}
+export async function pack(
+  u: Unit,
+  keep = false,
+  signal?: AbortSignal,
+  progress?: (n: number) => void,
+): Promise<Pack> {
   const cache = await caches.open(cacheName);
   const response =
-    (await cache.match(u.url)) ?? (await fetch(u.url, { credentials: "omit" }));
+    (await cache.match(u.url)) ??
+    (await fetch(u.url, { credentials: "omit", signal }));
   if (!response.ok) throw Error();
   const bytes = await response.clone().arrayBuffer();
   const digest = Array.from(
@@ -79,28 +92,31 @@ export async function pack(u: Unit, keep = false): Promise<Pack> {
     lesson.scene = scenes[offset + i] as [string, string, string];
   });
   if (keep) {
-    await Promise.all(
-      u.clips.map(async (url) => {
-        const clip =
-          (await cache.match(url)) ??
-          (await fetch(url, { credentials: "omit" }));
-        if (clip.status !== 200) throw Error();
-        const digest = Array.from(
-          new Uint8Array(
-            await crypto.subtle.digest(
-              "SHA-256",
-              await clip.clone().arrayBuffer(),
-            ),
+    let count = 0;
+    for (const url of u.clips) {
+      signal?.throwIfAborted();
+      const clip =
+        (await cache.match(url)) ??
+        (await fetch(url, { credentials: "omit", signal }));
+      if (clip.status !== 200) throw Error();
+      const digest = Array.from(
+        new Uint8Array(
+          await crypto.subtle.digest(
+            "SHA-256",
+            await clip.clone().arrayBuffer(),
           ),
-          (n) => n.toString(16).padStart(2, "0"),
-        ).join("");
-        if (url !== "/course/" + digest + ".mp3") {
-          await cache.delete(url);
-          throw Error();
-        }
-        await cache.put(url, clip);
-      }),
-    );
+        ),
+        (n) => n.toString(16).padStart(2, "0"),
+      ).join("");
+      if (url !== "/course/" + digest + ".mp3") {
+        await cache.delete(url);
+        throw Error();
+      }
+      signal?.throwIfAborted();
+      await cache.put(url, clip);
+      progress?.(++count);
+    }
+    signal?.throwIfAborted();
     await cache.put(u.url, response);
   }
   for (const [tr, url] of Object.entries((body as Pack).audio))

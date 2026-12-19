@@ -1,0 +1,89 @@
+# place|A1-4|Where things are|Use -da after a ı o u and -de after e i ö ü. After f s t k ç ş h p change d to t. Separate de means also.|للمكان نختار دا أو ده بحسب آخر حركة ويتحول الدال إلى تاء بعد الحروف المهموسة. أما de المنفصلة فتعني أيضاً.|HARM
+ev|house|بيت|noun|evde|at home|في البيت|Annem evde.
+okul|school|مدرسة|noun|okulda|at school|في المدرسة|Çocuklar okulda.
+park|park|حديقة|noun|parkta|in the park|في الحديقة|Kedi parkta.
+iş|work|عمل|noun|işte|at work|في العمل|Babam işte.
+# from|A1-4|Where you came from|Add n to the place ending for a starting point. Compare evde at home with evden from home.|أضف n إلى لاحقة المكان للدلالة على نقطة الانطلاق. قارن في البيت ومن البيت.|HARM
+durak|stop|محطة|noun|duraktan|from the stop|من المحطة|Duraktan yürüdük.
+market|grocery store|متجر|noun|marketten|from the grocery store|من المتجر|Marketten süt aldım.
+ev|house|بيت|noun|evden|from home|من البيت|Evden çalışıyorum.
+# to|A1-4|Give a destination|Use -a or -e for direction. Insert y after a vowel. Learn bana and sana separately.|للاتجاه أضف a أو e وبين حركتين ضع y. احفظ bana و sana كما هما.|HARM
+araba|car|سيارة|noun|arabaya|to the car|إلى السيارة|Arabaya bin.
+hastane|hospital|مستشفى|noun|hastaneye|to the hospital|إلى المستشفى|Hastaneye gidiyorum.
+ben|I|أنا|pronoun|bana|to me|إليّ|Bana bak.
+# plural|A1-2|Count at the market|Use -lar after back vowels and -ler after front vowels. Keep the noun singular after a number. Some loans like saat take front endings.|أضف lar أو ler للجمع واترك الاسم مفرداً بعد العدد. كلمة saat تأخذ ler.|HARM
+elma|apple|تفاحة|noun|elmalar|apples|تفاح|Elmalar taze.
+çiçek|flower|زهرة|noun|çiçekler|flowers|أزهار|Çiçekler güzel.
+saat|clock|ساعة|noun|saatler|clocks|ساعات|Saatler kaç lira?
+# object|A1-3|Point out a particular item|A specific direct object takes ı after a or ı, i after e or i, u after o or u, ü after ö or ü. Add y after vowels.|للمفعول المحدد اختر ı أو i أو u أو ü بحسب آخر حركة وأضف y بعد حرف متحرك.|HARM
+çanta|bag|حقيبة|noun|çantayı|the bag as object|الحقيبة كمفعول|Çantayı aldım.
+gül|rose|وردة|noun|gülü|the rose as object|الوردة كمفعول|Gülü gördün mü?
+telefon|phone|هاتف|noun|telefonu|the phone as object|الهاتف كمفعول|Telefonu aç.
+# soften|A1-3|Sound changes when ordering|Some final consonants soften before a vowel. Learn each pair. The p in top stays p.|قد يلين الحرف الأخير قبل حركة. احفظ كل زوج، ولا يتغير p في top.|HARM
+kitap|book|كتاب|noun|kitabı|the book as object|الكتاب كمفعول|Kitabı istiyorum.
+ağaç|tree|شجرة|noun|ağacı|the tree as object|الشجرة كمفعول|Ağacı görüyorum.
+top|ball|كرة|noun|topu|the ball as object|الكرة كمفعول|Topu ver.
+# ask|A1-3|Check what is available|Write mı mi mu mü separately and match the last vowel. Personal endings can attach to the question particle.|اكتب أداة السؤال منفصلة بحسب آخر حركة ويمكن وصل لاحقة الشخص بها.|SPELL
+var|available|موجود|phrase|var mı|is there|هل يوجد|Su var mı?
+yok|absent|غير موجود|phrase|yok mu|is there none|ألا يوجد|Çay yok mu?
+mümkün|possible|ممكن|adjective|mümkün mü|is it possible|هل يمكن|Değişim mümkün mü?
+# self|A1-1|Introduce yourself|For I am, use a high vowel plus m after a consonant. Insert y after a vowel. No separate present tense verb is needed.|للتعريف بالنفس نضيف حركة ثم m ونضع y بعد الحركة دون فعل مستقل.|HARM
+öğrenci|student|طالب|noun|öğrenciyim|I am a student|أنا طالب|Ben öğrenciyim.
+doktor|doctor|طبيب|noun|doktorum|I am a doctor|أنا طبيب|Ben doktorum.
+yeni|new|جديد|adjective|yeniyim|I am new|أنا جديد|Burada yeniyim.
+# family|A1-1|Introduce your family|For my, add m after a vowel or a harmonised high vowel and m after a consonant. Context distinguishes my from I am.|للملكية أضف m بعد حركة أو حركة متوافقة ثم m بعد ساكن. السياق يحدد المعنى.|HARM
+anne|mother|أم|noun|annem|my mother|أمي|Bu annem.
+baba|father|أب|noun|babam|my father|أبي|Babam evde.
+kardeş|sibling|أخ أو أخت|noun|kardeşim|my sibling|أخي أو أختي|Kardeşim burada.
+# now|A1-6|Say what you are doing|The progressive ending contains fixed yor. A final a or e often narrows. Compare ara and arıyorum.|تظل yor ثابتة وغالباً تضيق الحركة الأخيرة كما في ara و arıyorum.|HARM
+aramak|to look for|يبحث عن|verb|arıyorum|I am looking for|أبحث عن|Bir ev arıyorum.
+gelmek|to come|يأتي|verb|geliyorum|I am coming|أنا قادم|Şimdi geliyorum.
+okumak|to read|يقرأ|verb|okuyorum|I am reading|أقرأ|Gazete okuyorum.
+# negative|A1-1|Correct a misunderstanding|Put değil after a noun or adjective to deny it. Use yok for absence and a verb ending to negate an action.|لنفي صفة أو اسم أضف değil. استخدم yok لعدم الوجود ولاحقة لنفي الفعل.|SPELL
+açık|open|مفتوح|adjective|açık değil|is not open|ليس مفتوحاً|Banka açık değil.
+boş|vacant|فارغ|adjective|boş değil|is not vacant|ليس فارغاً|Bu koltuk boş değil.
+pahalı|expensive|غالٍ|adjective|pahalı değil|is not expensive|ليس غالياً|Bu pahalı değil.
+# time|A1-6|Agree on a time|Write the number as a word here. Use the place ending to say at a particular hour.|اكتب العدد بالحروف وأضف لاحقة المكان لتحديد الساعة.|HARM
+üç|three|ثلاثة|noun|üçte|at three|في الثالثة|Saat üçte görüşelim.
+altı|six|ستة|noun|altıda|at six|في السادسة|Altıda kalkıyorum.
+dokuz|nine|تسعة|noun|dokuzda|at nine|في التاسعة|Ders dokuzda.
+# request|A1-5|Make a polite request|For a polite request use the plural imperative. Insert y after a vowel. Add lütfen for please.|للطلب المهذب استخدم صيغة أمر الجمع وأدخل y بعد الحركة ويمكن إضافة lütfen.|HARM
+beklemek|to wait|ينتظر|verb|bekleyin|please wait|انتظروا|Lütfen bekleyin.
+bakmak|to look|ينظر|verb|bakın|please look|انظروا|Buraya bakın.
+oturmak|to sit|يجلس|verb|oturun|please sit|اجلسوا|Buyurun, oturun.
+# language|A1-1|Talk about languages|Learn language names with their conventional endings. Capitalise them and attach the ending directly.|احفظ أسماء اللغات بصيغها وابدأ بحرف كبير دون فاصلة قبل اللاحقة.|HARM
+Türk|Turk|تركي|noun|Türkçe|Turkish language|اللغة التركية|Türkçe öğreniyorum.
+Arap|Arab|عربي|noun|Arapça|Arabic language|اللغة العربية|Arapça biliyorum.
+İngiliz|English person|إنجليزي|noun|İngilizce|English language|اللغة الإنجليزية|İngilizce konuşuyor musunuz?
+# yesterday|A2-3|Report yesterday’s events|For a witnessed past event use -dı or a harmonic variant. After a voiceless consonant d becomes t. Add m for I.|للماضي المشهود استخدم dı وما يوافقها وتتحول d إلى t بعد ساكن مهموس. أضف m للمتكلم.|HARM
+çıkmak|to leave|يغادر|verb|çıktım|I left|غادرت|Erken çıktım.
+görmek|to see|يرى|verb|gördüm|I saw|رأيت|Seni gördüm.
+almak|to buy|يشتري|verb|aldım|I bought|اشتريت|Bilet aldım.
+# report|A2-3|Pass on news|Use -mış and its variants for reported or inferred information. Compare geldi with gelmiş.|استخدم mış وصيغها للخبر المنقول أو المستنتج وقارنها بالماضي المشهود.|HARM
+gelmek|to come|يأتي|verb|gelmiş|apparently arrived|يبدو أنه وصل|Paket gelmiş.
+bitmek|to finish|ينتهي|verb|bitmiş|apparently finished|يبدو أنه انتهى|Süt bitmiş.
+düşmek|to fall|يسقط|verb|düşmüş|apparently fell|يبدو أنه سقط|Telefon düşmüş.
+# future|A2-4|Promise a follow-up|Use -acak or -ecek. Before the first-person vowel k softens to ğ. A vowel stem takes y.|للمستقبل أضف acak أو ecek وتلين k قبل لاحقة المتكلم. بعد الحركة أضف y.|HARM
+aramak|to call|يتصل|verb|arayacağım|I will call|سأتصل|Yarın arayacağım.
+dönmek|to return|يعود|verb|döneceğim|I will return|سأعود|Akşam döneceğim.
+yazmak|to write|يكتب|verb|yazacağım|I will write|سأكتب|Size yazacağım.
+# habit|A2-2|Describe habits|The aorist describes habits. Learn the vowel with each short stem. Some short verbs such as gel take ir.|للعادة استخدم الزمن الواسع واحفظ حركة كل فعل قصير مثل gel مع ir.|HARM
+binmek|to board|يركب|verb|binerim|I usually board|أركب عادة|Otobüse binerim.
+gitmek|to go|يذهب|verb|giderim|I usually go|أذهب عادة|İşe erken giderim.
+yürümek|to walk|يمشي|verb|yürürüm|I usually walk|أمشي عادة|Her gün yürürüm.
+# ability|A2-5|Offer help|Attach -abil or -ebil for ability. In a polite question the personal ending follows the separate particle.|للاستطاعة استخدم abil أو ebil وفي السؤال تأتي لاحقة الشخص بعد أداة السؤال المنفصلة.|SPELL
+gelmek|to come|يأتي|verb|gelebilir miyim|may I come|هل يمكنني الحضور|Yarın gelebilir miyim?
+açmak|to open|يفتح|verb|açabilir miyim|may I open|هل يمكنني الفتح|Pencereyi açabilir miyim?
+ödemek|to pay|يدفع|verb|ödeyebilir miyim|may I pay|هل يمكنني الدفع|Kartla ödeyebilir miyim?
+# need|A2-5|Explain obligations|Use -malı or -meli for necessity. Insert y before the ending for I.|للضرورة أضف malı أو meli ثم y قبل لاحقة المتكلم.|HARM
+çalışmak|to work|يعمل|verb|çalışmalıyım|I must work|يجب أن أعمل|Bugün çalışmalıyım.
+dinlenmek|to rest|يرتاح|verb|dinlenmeliyim|I should rest|عليّ أن أرتاح|Biraz dinlenmeliyim.
+konuşmak|to speak|يتكلم|verb|konuşmalıyım|I must speak|يجب أن أتحدث|Müdürle konuşmalıyım.
+# compare|A2-6|Compare two offers|Put daha before an adjective. A comparison target can take the ending for from.|ضع daha قبل الصفة وأضف لاحقة الانطلاق إلى ما تقارن به.|HARM
+ucuz|cheap|رخيص|adjective|daha ucuz|cheaper|أرخص|Bu daha ucuz.
+hızlı|fast|سريع|adjective|daha hızlı|faster|أسرع|Tren daha hızlı.
+uygun|suitable|مناسب|adjective|daha uygun|more suitable|أنسب|Cuma daha uygun.
+# owner|A2-1|Identify the owner|For a named relationship mark the owner and the thing owned. Insert n before the owner ending after a vowel.|ضع علامة على المالك والمملوك وأدخل n قبل لاحقة المالك بعد الحركة.|HARM
+komşu|neighbour|جار|noun|komşunun|the neighbour’s|للجار|Komşunun kedisi burada.
+çocuk|child|طفل|noun|çocuğun|the child’s|للطفل|Çocuğun adı ne?
+öğretmen|teacher|معلّم|noun|öğretmenin|the teacher’s|للمعلّم|Öğretmenin masası boş.

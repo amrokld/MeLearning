@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "state": {
+    "cards": [
+      {
+        "id": "shop-charger",
+        "tr": "Değiştirme",
+        "en": "Never replace this card",
+        "reviews": []
+      },
+      {
+        "id": "legacy-red-pencil",
+        "tr": "Kırmızı kalem",
+        "en": "Red pencil",
+        "learning": true,
+        "reviews": [
+          {
+            "id": "test-first-review",
+            "g": 3,
+            "time": 1690000000000
+          }
+        ]
+      }
+    ]
+  },
+  "events": []
+}

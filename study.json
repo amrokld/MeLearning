@@ -1,0 +1,1858 @@
+{
+  "glossary": [
+    {
+      "id": "place",
+      "unit": "A1-4",
+      "title": "Where things are",
+      "en": "Use -da after a ı o u and -de after e i ö ü. After f s t k ç ş h p change d to t. Separate de means also.",
+      "ar": "للمكان نختار دا أو ده بحسب آخر حركة ويتحول الدال إلى تاء بعد الحروف المهموسة. أما de المنفصلة فتعني أيضاً.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "ev",
+          "meaning": "house",
+          "arabic": "بيت",
+          "pos": "noun",
+          "tr": "evde",
+          "en": "at home",
+          "ar": "في البيت",
+          "example": "Annem evde."
+        },
+        {
+          "root": "okul",
+          "meaning": "school",
+          "arabic": "مدرسة",
+          "pos": "noun",
+          "tr": "okulda",
+          "en": "at school",
+          "ar": "في المدرسة",
+          "example": "Çocuklar okulda."
+        },
+        {
+          "root": "park",
+          "meaning": "park",
+          "arabic": "حديقة",
+          "pos": "noun",
+          "tr": "parkta",
+          "en": "in the park",
+          "ar": "في الحديقة",
+          "example": "Kedi parkta."
+        },
+        {
+          "root": "iş",
+          "meaning": "work",
+          "arabic": "عمل",
+          "pos": "noun",
+          "tr": "işte",
+          "en": "at work",
+          "ar": "في العمل",
+          "example": "Babam işte."
+        }
+      ],
+      "application": {
+        "arabic": "وصف المكان",
+        "turkish": "Konum bildirme",
+        "en": "Tell a friend you are at the park.",
+        "ar": "أخبر صديقك أنك في الحديقة.",
+        "tr": "Parktayım.",
+        "alternative": "Ben parktayım.",
+        "later": "Elif is asking where your mother is. Say she is at work.",
+        "laterAr": "تسألك إليف عن مكان والدتك. قل إنها في العمل.",
+        "model": "Annem işte."
+      }
+    },
+    {
+      "id": "from",
+      "unit": "A1-4",
+      "title": "Where you came from",
+      "en": "Add n to the place ending for a starting point. Compare evde at home with evden from home.",
+      "ar": "أضف n إلى لاحقة المكان للدلالة على نقطة الانطلاق. قارن في البيت ومن البيت.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "durak",
+          "meaning": "stop",
+          "arabic": "محطة",
+          "pos": "noun",
+          "tr": "duraktan",
+          "en": "from the stop",
+          "ar": "من المحطة",
+          "example": "Duraktan yürüdük."
+        },
+        {
+          "root": "market",
+          "meaning": "grocery store",
+          "arabic": "متجر",
+          "pos": "noun",
+          "tr": "marketten",
+          "en": "from the grocery store",
+          "ar": "من المتجر",
+          "example": "Marketten süt aldım."
+        },
+        {
+          "root": "ev",
+          "meaning": "house",
+          "arabic": "بيت",
+          "pos": "noun",
+          "tr": "evden",
+          "en": "from home",
+          "ar": "من البيت",
+          "example": "Evden çalışıyorum."
+        }
+      ],
+      "application": {
+        "arabic": "مكان الانطلاق",
+        "turkish": "Çıkış noktası",
+        "en": "Say you are coming from school.",
+        "ar": "قل إنك قادم من المدرسة.",
+        "tr": "Okuldan geliyorum.",
+        "alternative": "Ben okuldan geliyorum.",
+        "later": "Tell your office that you are working from home today.",
+        "laterAr": "أخبر زملاءك أنك تعمل من البيت اليوم.",
+        "model": "Bugün evden çalışıyorum."
+      }
+    },
+    {
+      "id": "to",
+      "unit": "A1-4",
+      "title": "Give a destination",
+      "en": "Use -a or -e for direction. Insert y after a vowel. Learn bana and sana separately.",
+      "ar": "للاتجاه أضف a أو e وبين حركتين ضع y. احفظ bana و sana كما هما.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "araba",
+          "meaning": "car",
+          "arabic": "سيارة",
+          "pos": "noun",
+          "tr": "arabaya",
+          "en": "to the car",
+          "ar": "إلى السيارة",
+          "example": "Arabaya bin."
+        },
+        {
+          "root": "hastane",
+          "meaning": "hospital",
+          "arabic": "مستشفى",
+          "pos": "noun",
+          "tr": "hastaneye",
+          "en": "to the hospital",
+          "ar": "إلى المستشفى",
+          "example": "Hastaneye gidiyorum."
+        },
+        {
+          "root": "ben",
+          "meaning": "I",
+          "arabic": "أنا",
+          "pos": "pronoun",
+          "tr": "bana",
+          "en": "to me",
+          "ar": "إليّ",
+          "example": "Bana bak."
+        }
+      ],
+      "application": {
+        "arabic": "تحديد الوجهة",
+        "turkish": "Yönelme",
+        "en": "Tell the driver you are going to the hospital.",
+        "ar": "أخبر السائق أنك ذاهب إلى المستشفى.",
+        "tr": "Hastaneye gidiyorum.",
+        "alternative": "Ben hastaneye gidiyorum.",
+        "later": "Tell a friend that the children are going to school.",
+        "laterAr": "أخبر صديقاً أن الأطفال ذاهبون إلى المدرسة.",
+        "model": "Çocuklar okula gidiyor."
+      }
+    },
+    {
+      "id": "plural",
+      "unit": "A1-2",
+      "title": "Count at the market",
+      "en": "Use -lar after back vowels and -ler after front vowels. Keep the noun singular after a number. Some loans like saat take front endings.",
+      "ar": "أضف lar أو ler للجمع واترك الاسم مفرداً بعد العدد. كلمة saat تأخذ ler.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "elma",
+          "meaning": "apple",
+          "arabic": "تفاحة",
+          "pos": "noun",
+          "tr": "elmalar",
+          "en": "apples",
+          "ar": "تفاح",
+          "example": "Elmalar taze."
+        },
+        {
+          "root": "çiçek",
+          "meaning": "flower",
+          "arabic": "زهرة",
+          "pos": "noun",
+          "tr": "çiçekler",
+          "en": "flowers",
+          "ar": "أزهار",
+          "example": "Çiçekler güzel."
+        },
+        {
+          "root": "saat",
+          "meaning": "clock",
+          "arabic": "ساعة",
+          "pos": "noun",
+          "tr": "saatler",
+          "en": "clocks",
+          "ar": "ساعات",
+          "example": "Saatler kaç lira?"
+        }
+      ],
+      "application": {
+        "arabic": "الجمع في السوق",
+        "turkish": "Pazarda çoğul",
+        "en": "Ask how much the apples cost.",
+        "ar": "اسأل عن سعر التفاح.",
+        "tr": "Elmalar kaç lira?",
+        "alternative": "Elmalar ne kadar?",
+        "later": "At a florist say you want three roses. Remember the number.",
+        "laterAr": "عند بائع الزهور اطلب ثلاث وردات وانتبه إلى العدد.",
+        "model": "Üç gül istiyorum."
+      }
+    },
+    {
+      "id": "object",
+      "unit": "A1-3",
+      "title": "Point out a particular item",
+      "en": "A specific direct object takes ı after a or ı, i after e or i, u after o or u, ü after ö or ü. Add y after vowels.",
+      "ar": "للمفعول المحدد اختر ı أو i أو u أو ü بحسب آخر حركة وأضف y بعد حرف متحرك.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "çanta",
+          "meaning": "bag",
+          "arabic": "حقيبة",
+          "pos": "noun",
+          "tr": "çantayı",
+          "en": "the bag as object",
+          "ar": "الحقيبة كمفعول",
+          "example": "Çantayı aldım."
+        },
+        {
+          "root": "gül",
+          "meaning": "rose",
+          "arabic": "وردة",
+          "pos": "noun",
+          "tr": "gülü",
+          "en": "the rose as object",
+          "ar": "الوردة كمفعول",
+          "example": "Gülü gördün mü?"
+        },
+        {
+          "root": "telefon",
+          "meaning": "phone",
+          "arabic": "هاتف",
+          "pos": "noun",
+          "tr": "telefonu",
+          "en": "the phone as object",
+          "ar": "الهاتف كمفعول",
+          "example": "Telefonu aç."
+        }
+      ],
+      "application": {
+        "arabic": "تحديد المفعول",
+        "turkish": "Belirli nesne",
+        "en": "Say you bought the bag.",
+        "ar": "قل إنك اشتريت الحقيبة.",
+        "tr": "Çantayı aldım.",
+        "alternative": "Ben çantayı aldım.",
+        "later": "Ask a friend whether they saw the phone.",
+        "laterAr": "اسأل صديقاً هل رأى الهاتف.",
+        "model": "Telefonu gördün mü?"
+      }
+    },
+    {
+      "id": "soften",
+      "unit": "A1-3",
+      "title": "Sound changes when ordering",
+      "en": "Some final consonants soften before a vowel. Learn each pair. The p in top stays p.",
+      "ar": "قد يلين الحرف الأخير قبل حركة. احفظ كل زوج، ولا يتغير p في top.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "kitap",
+          "meaning": "book",
+          "arabic": "كتاب",
+          "pos": "noun",
+          "tr": "kitabı",
+          "en": "the book as object",
+          "ar": "الكتاب كمفعول",
+          "example": "Kitabı istiyorum."
+        },
+        {
+          "root": "ağaç",
+          "meaning": "tree",
+          "arabic": "شجرة",
+          "pos": "noun",
+          "tr": "ağacı",
+          "en": "the tree as object",
+          "ar": "الشجرة كمفعول",
+          "example": "Ağacı görüyorum."
+        },
+        {
+          "root": "top",
+          "meaning": "ball",
+          "arabic": "كرة",
+          "pos": "noun",
+          "tr": "topu",
+          "en": "the ball as object",
+          "ar": "الكرة كمفعول",
+          "example": "Topu ver."
+        }
+      ],
+      "application": {
+        "arabic": "تليين الحروف",
+        "turkish": "Ünsüz yumuşaması",
+        "en": "Point to a book and say you want that book.",
+        "ar": "أشر إلى كتاب وقل إنك تريد ذلك الكتاب.",
+        "tr": "Şu kitabı istiyorum.",
+        "alternative": "O kitabı istiyorum.",
+        "later": "Ask a child to bring the ball.",
+        "laterAr": "اطلب من طفل إحضار الكرة.",
+        "model": "Topu getir."
+      }
+    },
+    {
+      "id": "ask",
+      "unit": "A1-3",
+      "title": "Check what is available",
+      "en": "Write mı mi mu mü separately and match the last vowel. Personal endings can attach to the question particle.",
+      "ar": "اكتب أداة السؤال منفصلة بحسب آخر حركة ويمكن وصل لاحقة الشخص بها.",
+      "source": "SPELL",
+      "items": [
+        {
+          "root": "var",
+          "meaning": "available",
+          "arabic": "موجود",
+          "pos": "phrase",
+          "tr": "var mı",
+          "en": "is there",
+          "ar": "هل يوجد",
+          "example": "Su var mı?"
+        },
+        {
+          "root": "yok",
+          "meaning": "absent",
+          "arabic": "غير موجود",
+          "pos": "phrase",
+          "tr": "yok mu",
+          "en": "is there none",
+          "ar": "ألا يوجد",
+          "example": "Çay yok mu?"
+        },
+        {
+          "root": "mümkün",
+          "meaning": "possible",
+          "arabic": "ممكن",
+          "pos": "adjective",
+          "tr": "mümkün mü",
+          "en": "is it possible",
+          "ar": "هل يمكن",
+          "example": "Değişim mümkün mü?"
+        }
+      ],
+      "application": {
+        "arabic": "التحقق من التوفر",
+        "turkish": "Var mı?",
+        "en": "Ask whether tea is available.",
+        "ar": "اسأل إن كان الشاي متوفراً.",
+        "tr": "Çay var mı?",
+        "alternative": "Çayınız var mı?",
+        "later": "You expected water on the table. Ask if there is none.",
+        "laterAr": "توقعت وجود الماء على الطاولة. اسأل ألا يوجد ماء.",
+        "model": "Su yok mu?"
+      }
+    },
+    {
+      "id": "self",
+      "unit": "A1-1",
+      "title": "Introduce yourself",
+      "en": "For I am, use a high vowel plus m after a consonant. Insert y after a vowel. No separate present tense verb is needed.",
+      "ar": "للتعريف بالنفس نضيف حركة ثم m ونضع y بعد الحركة دون فعل مستقل.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "öğrenci",
+          "meaning": "student",
+          "arabic": "طالب",
+          "pos": "noun",
+          "tr": "öğrenciyim",
+          "en": "I am a student",
+          "ar": "أنا طالب",
+          "example": "Ben öğrenciyim."
+        },
+        {
+          "root": "doktor",
+          "meaning": "doctor",
+          "arabic": "طبيب",
+          "pos": "noun",
+          "tr": "doktorum",
+          "en": "I am a doctor",
+          "ar": "أنا طبيب",
+          "example": "Ben doktorum."
+        },
+        {
+          "root": "yeni",
+          "meaning": "new",
+          "arabic": "جديد",
+          "pos": "adjective",
+          "tr": "yeniyim",
+          "en": "I am new",
+          "ar": "أنا جديد",
+          "example": "Burada yeniyim."
+        }
+      ],
+      "application": {
+        "arabic": "التعريف بالنفس",
+        "turkish": "Kendini tanıtma",
+        "en": "Tell the receptionist that you are a student.",
+        "ar": "أخبر موظف الاستقبال أنك طالب.",
+        "tr": "Öğrenciyim.",
+        "alternative": "Ben öğrenciyim.",
+        "later": "Explain that you are new here.",
+        "laterAr": "اشرح أنك جديد هنا.",
+        "model": "Burada yeniyim."
+      }
+    },
+    {
+      "id": "family",
+      "unit": "A1-1",
+      "title": "Introduce your family",
+      "en": "For my, add m after a vowel or a harmonised high vowel and m after a consonant. Context distinguishes my from I am.",
+      "ar": "للملكية أضف m بعد حركة أو حركة متوافقة ثم m بعد ساكن. السياق يحدد المعنى.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "anne",
+          "meaning": "mother",
+          "arabic": "أم",
+          "pos": "noun",
+          "tr": "annem",
+          "en": "my mother",
+          "ar": "أمي",
+          "example": "Bu annem."
+        },
+        {
+          "root": "baba",
+          "meaning": "father",
+          "arabic": "أب",
+          "pos": "noun",
+          "tr": "babam",
+          "en": "my father",
+          "ar": "أبي",
+          "example": "Babam evde."
+        },
+        {
+          "root": "kardeş",
+          "meaning": "sibling",
+          "arabic": "أخ أو أخت",
+          "pos": "noun",
+          "tr": "kardeşim",
+          "en": "my sibling",
+          "ar": "أخي أو أختي",
+          "example": "Kardeşim burada."
+        }
+      ],
+      "application": {
+        "arabic": "التعريف بالعائلة",
+        "turkish": "Aileni tanıtma",
+        "en": "Point to your father in a photo and introduce him.",
+        "ar": "عرّف بوالدك في صورة.",
+        "tr": "Bu babam.",
+        "alternative": "Bu benim babam.",
+        "later": "Tell a visitor that your sibling is at home.",
+        "laterAr": "أخبر الزائر أن أخاك في المنزل.",
+        "model": "Kardeşim evde."
+      }
+    },
+    {
+      "id": "now",
+      "unit": "A1-6",
+      "title": "Say what you are doing",
+      "en": "The progressive ending contains fixed yor. A final a or e often narrows. Compare ara and arıyorum.",
+      "ar": "تظل yor ثابتة وغالباً تضيق الحركة الأخيرة كما في ara و arıyorum.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "aramak",
+          "meaning": "to look for",
+          "arabic": "يبحث عن",
+          "pos": "verb",
+          "tr": "arıyorum",
+          "en": "I am looking for",
+          "ar": "أبحث عن",
+          "example": "Bir ev arıyorum."
+        },
+        {
+          "root": "gelmek",
+          "meaning": "to come",
+          "arabic": "يأتي",
+          "pos": "verb",
+          "tr": "geliyorum",
+          "en": "I am coming",
+          "ar": "أنا قادم",
+          "example": "Şimdi geliyorum."
+        },
+        {
+          "root": "okumak",
+          "meaning": "to read",
+          "arabic": "يقرأ",
+          "pos": "verb",
+          "tr": "okuyorum",
+          "en": "I am reading",
+          "ar": "أقرأ",
+          "example": "Gazete okuyorum."
+        }
+      ],
+      "application": {
+        "arabic": "الأفعال الجارية",
+        "turkish": "Şu an yapılanlar",
+        "en": "Say you are reading a book.",
+        "ar": "قل إنك تقرأ كتاباً.",
+        "tr": "Kitap okuyorum.",
+        "alternative": "Bir kitap okuyorum.",
+        "later": "Tell the agent you are looking for a new home.",
+        "laterAr": "أخبر الوسيط أنك تبحث عن منزل جديد.",
+        "model": "Yeni bir ev arıyorum."
+      }
+    },
+    {
+      "id": "negative",
+      "unit": "A1-1",
+      "title": "Correct a misunderstanding",
+      "en": "Put değil after a noun or adjective to deny it. Use yok for absence and a verb ending to negate an action.",
+      "ar": "لنفي صفة أو اسم أضف değil. استخدم yok لعدم الوجود ولاحقة لنفي الفعل.",
+      "source": "SPELL",
+      "items": [
+        {
+          "root": "açık",
+          "meaning": "open",
+          "arabic": "مفتوح",
+          "pos": "adjective",
+          "tr": "açık değil",
+          "en": "is not open",
+          "ar": "ليس مفتوحاً",
+          "example": "Banka açık değil."
+        },
+        {
+          "root": "boş",
+          "meaning": "vacant",
+          "arabic": "فارغ",
+          "pos": "adjective",
+          "tr": "boş değil",
+          "en": "is not vacant",
+          "ar": "ليس فارغاً",
+          "example": "Bu koltuk boş değil."
+        },
+        {
+          "root": "pahalı",
+          "meaning": "expensive",
+          "arabic": "غالٍ",
+          "pos": "adjective",
+          "tr": "pahalı değil",
+          "en": "is not expensive",
+          "ar": "ليس غالياً",
+          "example": "Bu pahalı değil."
+        }
+      ],
+      "application": {
+        "arabic": "تصحيح سوء الفهم",
+        "turkish": "Olumsuzluk",
+        "en": "Tell the passenger the seat is not vacant.",
+        "ar": "أخبر الراكب أن المقعد ليس شاغراً.",
+        "tr": "Koltuk boş değil.",
+        "alternative": "Bu koltuk boş değil.",
+        "later": "Explain that the market is not open.",
+        "laterAr": "اشرح أن المتجر ليس مفتوحاً.",
+        "model": "Market açık değil."
+      }
+    },
+    {
+      "id": "time",
+      "unit": "A1-6",
+      "title": "Agree on a time",
+      "en": "Write the number as a word here. Use the place ending to say at a particular hour.",
+      "ar": "اكتب العدد بالحروف وأضف لاحقة المكان لتحديد الساعة.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "üç",
+          "meaning": "three",
+          "arabic": "ثلاثة",
+          "pos": "noun",
+          "tr": "üçte",
+          "en": "at three",
+          "ar": "في الثالثة",
+          "example": "Saat üçte görüşelim."
+        },
+        {
+          "root": "altı",
+          "meaning": "six",
+          "arabic": "ستة",
+          "pos": "noun",
+          "tr": "altıda",
+          "en": "at six",
+          "ar": "في السادسة",
+          "example": "Altıda kalkıyorum."
+        },
+        {
+          "root": "dokuz",
+          "meaning": "nine",
+          "arabic": "تسعة",
+          "pos": "noun",
+          "tr": "dokuzda",
+          "en": "at nine",
+          "ar": "في التاسعة",
+          "example": "Ders dokuzda."
+        }
+      ],
+      "application": {
+        "arabic": "تحديد الوقت",
+        "turkish": "Saat belirleme",
+        "en": "Suggest meeting at three.",
+        "ar": "اقترح اللقاء في الثالثة.",
+        "tr": "Saat üçte görüşelim.",
+        "alternative": "Üçte görüşelim.",
+        "later": "Say you get up at six.",
+        "laterAr": "قل إنك تستيقظ في السادسة.",
+        "model": "Saat altıda kalkıyorum."
+      }
+    },
+    {
+      "id": "request",
+      "unit": "A1-5",
+      "title": "Make a polite request",
+      "en": "For a polite request use the plural imperative. Insert y after a vowel. Add lütfen for please.",
+      "ar": "للطلب المهذب استخدم صيغة أمر الجمع وأدخل y بعد الحركة ويمكن إضافة lütfen.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "beklemek",
+          "meaning": "to wait",
+          "arabic": "ينتظر",
+          "pos": "verb",
+          "tr": "bekleyin",
+          "en": "please wait",
+          "ar": "انتظروا",
+          "example": "Lütfen bekleyin."
+        },
+        {
+          "root": "bakmak",
+          "meaning": "to look",
+          "arabic": "ينظر",
+          "pos": "verb",
+          "tr": "bakın",
+          "en": "please look",
+          "ar": "انظروا",
+          "example": "Buraya bakın."
+        },
+        {
+          "root": "oturmak",
+          "meaning": "to sit",
+          "arabic": "يجلس",
+          "pos": "verb",
+          "tr": "oturun",
+          "en": "please sit",
+          "ar": "اجلسوا",
+          "example": "Buyurun, oturun."
+        }
+      ],
+      "application": {
+        "arabic": "طلب مهذب",
+        "turkish": "Kibar rica",
+        "en": "Politely ask a group to wait here.",
+        "ar": "اطلب من مجموعة الانتظار هنا بأدب.",
+        "tr": "Lütfen burada bekleyin.",
+        "alternative": "Burada bekleyin lütfen.",
+        "later": "Ask visitors to sit down politely.",
+        "laterAr": "اطلب من الزوار الجلوس بأدب.",
+        "model": "Lütfen oturun."
+      }
+    },
+    {
+      "id": "language",
+      "unit": "A1-1",
+      "title": "Talk about languages",
+      "en": "Learn language names with their conventional endings. Capitalise them and attach the ending directly.",
+      "ar": "احفظ أسماء اللغات بصيغها وابدأ بحرف كبير دون فاصلة قبل اللاحقة.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "Türk",
+          "meaning": "Turk",
+          "arabic": "تركي",
+          "pos": "noun",
+          "tr": "Türkçe",
+          "en": "Turkish language",
+          "ar": "اللغة التركية",
+          "example": "Türkçe öğreniyorum."
+        },
+        {
+          "root": "Arap",
+          "meaning": "Arab",
+          "arabic": "عربي",
+          "pos": "noun",
+          "tr": "Arapça",
+          "en": "Arabic language",
+          "ar": "اللغة العربية",
+          "example": "Arapça biliyorum."
+        },
+        {
+          "root": "İngiliz",
+          "meaning": "English person",
+          "arabic": "إنجليزي",
+          "pos": "noun",
+          "tr": "İngilizce",
+          "en": "English language",
+          "ar": "اللغة الإنجليزية",
+          "example": "İngilizce konuşuyor musunuz?"
+        }
+      ],
+      "application": {
+        "arabic": "اللغات",
+        "turkish": "Diller",
+        "en": "Tell a neighbour you are learning Turkish.",
+        "ar": "أخبر جاراً أنك تتعلم التركية.",
+        "tr": "Türkçe öğreniyorum.",
+        "alternative": "Ben Türkçe öğreniyorum.",
+        "later": "Ask a stranger politely if they speak Arabic.",
+        "laterAr": "اسأل شخصاً بأدب إن كان يتحدث العربية.",
+        "model": "Arapça konuşuyor musunuz?"
+      }
+    },
+    {
+      "id": "yesterday",
+      "unit": "A2-3",
+      "title": "Report yesterday’s events",
+      "en": "For a witnessed past event use -dı or a harmonic variant. After a voiceless consonant d becomes t. Add m for I.",
+      "ar": "للماضي المشهود استخدم dı وما يوافقها وتتحول d إلى t بعد ساكن مهموس. أضف m للمتكلم.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "çıkmak",
+          "meaning": "to leave",
+          "arabic": "يغادر",
+          "pos": "verb",
+          "tr": "çıktım",
+          "en": "I left",
+          "ar": "غادرت",
+          "example": "Erken çıktım."
+        },
+        {
+          "root": "görmek",
+          "meaning": "to see",
+          "arabic": "يرى",
+          "pos": "verb",
+          "tr": "gördüm",
+          "en": "I saw",
+          "ar": "رأيت",
+          "example": "Seni gördüm."
+        },
+        {
+          "root": "almak",
+          "meaning": "to buy",
+          "arabic": "يشتري",
+          "pos": "verb",
+          "tr": "aldım",
+          "en": "I bought",
+          "ar": "اشتريت",
+          "example": "Bilet aldım."
+        }
+      ],
+      "application": {
+        "arabic": "رواية أحداث الأمس",
+        "turkish": "Dünü anlatma",
+        "en": "Say that you bought a ticket yesterday.",
+        "ar": "قل إنك اشتريت تذكرة أمس.",
+        "tr": "Dün bilet aldım.",
+        "alternative": "Dün bir bilet aldım.",
+        "later": "Tell a colleague that you left work early.",
+        "laterAr": "أخبر زميلاً أنك غادرت العمل مبكراً.",
+        "model": "İşten erken çıktım."
+      }
+    },
+    {
+      "id": "report",
+      "unit": "A2-3",
+      "title": "Pass on news",
+      "en": "Use -mış and its variants for reported or inferred information. Compare geldi with gelmiş.",
+      "ar": "استخدم mış وصيغها للخبر المنقول أو المستنتج وقارنها بالماضي المشهود.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "gelmek",
+          "meaning": "to come",
+          "arabic": "يأتي",
+          "pos": "verb",
+          "tr": "gelmiş",
+          "en": "apparently arrived",
+          "ar": "يبدو أنه وصل",
+          "example": "Paket gelmiş."
+        },
+        {
+          "root": "bitmek",
+          "meaning": "to finish",
+          "arabic": "ينتهي",
+          "pos": "verb",
+          "tr": "bitmiş",
+          "en": "apparently finished",
+          "ar": "يبدو أنه انتهى",
+          "example": "Süt bitmiş."
+        },
+        {
+          "root": "düşmek",
+          "meaning": "to fall",
+          "arabic": "يسقط",
+          "pos": "verb",
+          "tr": "düşmüş",
+          "en": "apparently fell",
+          "ar": "يبدو أنه سقط",
+          "example": "Telefon düşmüş."
+        }
+      ],
+      "application": {
+        "arabic": "نقل الأخبار",
+        "turkish": "Haber aktarma",
+        "en": "Relay that the parcel has apparently arrived.",
+        "ar": "انقل خبر وصول الطرد كما سمعت.",
+        "tr": "Paket gelmiş.",
+        "alternative": "Kargo gelmiş.",
+        "later": "Looking in the fridge, report that the milk has run out.",
+        "laterAr": "بعد النظر في الثلاجة قل إن الحليب قد نفد.",
+        "model": "Süt bitmiş."
+      }
+    },
+    {
+      "id": "future",
+      "unit": "A2-4",
+      "title": "Promise a follow-up",
+      "en": "Use -acak or -ecek. Before the first-person vowel k softens to ğ. A vowel stem takes y.",
+      "ar": "للمستقبل أضف acak أو ecek وتلين k قبل لاحقة المتكلم. بعد الحركة أضف y.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "aramak",
+          "meaning": "to call",
+          "arabic": "يتصل",
+          "pos": "verb",
+          "tr": "arayacağım",
+          "en": "I will call",
+          "ar": "سأتصل",
+          "example": "Yarın arayacağım."
+        },
+        {
+          "root": "dönmek",
+          "meaning": "to return",
+          "arabic": "يعود",
+          "pos": "verb",
+          "tr": "döneceğim",
+          "en": "I will return",
+          "ar": "سأعود",
+          "example": "Akşam döneceğim."
+        },
+        {
+          "root": "yazmak",
+          "meaning": "to write",
+          "arabic": "يكتب",
+          "pos": "verb",
+          "tr": "yazacağım",
+          "en": "I will write",
+          "ar": "سأكتب",
+          "example": "Size yazacağım."
+        }
+      ],
+      "application": {
+        "arabic": "وعد بالمتابعة",
+        "turkish": "Gelecek planı",
+        "en": "Promise a client you will call them tomorrow.",
+        "ar": "عِد عميلاً بالاتصال به غداً.",
+        "tr": "Yarın sizi arayacağım.",
+        "alternative": "Sizi yarın arayacağım.",
+        "later": "Tell a colleague you will return in the evening.",
+        "laterAr": "أخبر زميلاً أنك ستعود مساءً.",
+        "model": "Akşam döneceğim."
+      }
+    },
+    {
+      "id": "habit",
+      "unit": "A2-2",
+      "title": "Describe habits",
+      "en": "The aorist describes habits. Learn the vowel with each short stem. Some short verbs such as gel take ir.",
+      "ar": "للعادة استخدم الزمن الواسع واحفظ حركة كل فعل قصير مثل gel مع ir.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "binmek",
+          "meaning": "to board",
+          "arabic": "يركب",
+          "pos": "verb",
+          "tr": "binerim",
+          "en": "I usually board",
+          "ar": "أركب عادة",
+          "example": "Otobüse binerim."
+        },
+        {
+          "root": "gitmek",
+          "meaning": "to go",
+          "arabic": "يذهب",
+          "pos": "verb",
+          "tr": "giderim",
+          "en": "I usually go",
+          "ar": "أذهب عادة",
+          "example": "İşe erken giderim."
+        },
+        {
+          "root": "yürümek",
+          "meaning": "to walk",
+          "arabic": "يمشي",
+          "pos": "verb",
+          "tr": "yürürüm",
+          "en": "I usually walk",
+          "ar": "أمشي عادة",
+          "example": "Her gün yürürüm."
+        }
+      ],
+      "application": {
+        "arabic": "وصف العادات",
+        "turkish": "Alışkanlıklar",
+        "en": "Say you walk every day as a habit.",
+        "ar": "قل إنك تمشي كل يوم كعادة.",
+        "tr": "Her gün yürürüm.",
+        "alternative": "Ben her gün yürürüm.",
+        "later": "Explain that you usually go to work early.",
+        "laterAr": "اشرح أنك تذهب عادةً إلى العمل مبكراً.",
+        "model": "Genellikle işe erken giderim."
+      }
+    },
+    {
+      "id": "ability",
+      "unit": "A2-5",
+      "title": "Offer help",
+      "en": "Attach -abil or -ebil for ability. In a polite question the personal ending follows the separate particle.",
+      "ar": "للاستطاعة استخدم abil أو ebil وفي السؤال تأتي لاحقة الشخص بعد أداة السؤال المنفصلة.",
+      "source": "SPELL",
+      "items": [
+        {
+          "root": "gelmek",
+          "meaning": "to come",
+          "arabic": "يأتي",
+          "pos": "verb",
+          "tr": "gelebilir miyim",
+          "en": "may I come",
+          "ar": "هل يمكنني الحضور",
+          "example": "Yarın gelebilir miyim?"
+        },
+        {
+          "root": "açmak",
+          "meaning": "to open",
+          "arabic": "يفتح",
+          "pos": "verb",
+          "tr": "açabilir miyim",
+          "en": "may I open",
+          "ar": "هل يمكنني الفتح",
+          "example": "Pencereyi açabilir miyim?"
+        },
+        {
+          "root": "ödemek",
+          "meaning": "to pay",
+          "arabic": "يدفع",
+          "pos": "verb",
+          "tr": "ödeyebilir miyim",
+          "en": "may I pay",
+          "ar": "هل يمكنني الدفع",
+          "example": "Kartla ödeyebilir miyim?"
+        }
+      ],
+      "application": {
+        "arabic": "عرض المساعدة",
+        "turkish": "İzin isteme",
+        "en": "Ask if you may pay by card.",
+        "ar": "اسأل إن كان بإمكانك الدفع بالبطاقة.",
+        "tr": "Kartla ödeyebilir miyim?",
+        "alternative": "Kredi kartıyla ödeyebilir miyim?",
+        "later": "Ask whether you may come on Monday.",
+        "laterAr": "اسأل إن كان بإمكانك الحضور يوم الاثنين.",
+        "model": "Pazartesi gelebilir miyim?"
+      }
+    },
+    {
+      "id": "need",
+      "unit": "A2-5",
+      "title": "Explain obligations",
+      "en": "Use -malı or -meli for necessity. Insert y before the ending for I.",
+      "ar": "للضرورة أضف malı أو meli ثم y قبل لاحقة المتكلم.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "çalışmak",
+          "meaning": "to work",
+          "arabic": "يعمل",
+          "pos": "verb",
+          "tr": "çalışmalıyım",
+          "en": "I must work",
+          "ar": "يجب أن أعمل",
+          "example": "Bugün çalışmalıyım."
+        },
+        {
+          "root": "dinlenmek",
+          "meaning": "to rest",
+          "arabic": "يرتاح",
+          "pos": "verb",
+          "tr": "dinlenmeliyim",
+          "en": "I should rest",
+          "ar": "عليّ أن أرتاح",
+          "example": "Biraz dinlenmeliyim."
+        },
+        {
+          "root": "konuşmak",
+          "meaning": "to speak",
+          "arabic": "يتكلم",
+          "pos": "verb",
+          "tr": "konuşmalıyım",
+          "en": "I must speak",
+          "ar": "يجب أن أتحدث",
+          "example": "Müdürle konuşmalıyım."
+        }
+      ],
+      "application": {
+        "arabic": "التعبير عن الضرورة",
+        "turkish": "Gereklilik",
+        "en": "Say you must work today.",
+        "ar": "قل إن عليك العمل اليوم.",
+        "tr": "Bugün çalışmalıyım.",
+        "alternative": "Bugün çalışmam gerekiyor.",
+        "later": "Tell your colleague you must speak to the manager.",
+        "laterAr": "قل لزميلك إن عليك التحدث إلى المدير.",
+        "model": "Müdürle konuşmalıyım."
+      }
+    },
+    {
+      "id": "compare",
+      "unit": "A2-6",
+      "title": "Compare two offers",
+      "en": "Put daha before an adjective. A comparison target can take the ending for from.",
+      "ar": "ضع daha قبل الصفة وأضف لاحقة الانطلاق إلى ما تقارن به.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "ucuz",
+          "meaning": "cheap",
+          "arabic": "رخيص",
+          "pos": "adjective",
+          "tr": "daha ucuz",
+          "en": "cheaper",
+          "ar": "أرخص",
+          "example": "Bu daha ucuz."
+        },
+        {
+          "root": "hızlı",
+          "meaning": "fast",
+          "arabic": "سريع",
+          "pos": "adjective",
+          "tr": "daha hızlı",
+          "en": "faster",
+          "ar": "أسرع",
+          "example": "Tren daha hızlı."
+        },
+        {
+          "root": "uygun",
+          "meaning": "suitable",
+          "arabic": "مناسب",
+          "pos": "adjective",
+          "tr": "daha uygun",
+          "en": "more suitable",
+          "ar": "أنسب",
+          "example": "Cuma daha uygun."
+        }
+      ],
+      "application": {
+        "arabic": "المقارنة بين عرضين",
+        "turkish": "Karşılaştırma",
+        "en": "Explain that this one is cheaper.",
+        "ar": "اشرح أن هذا أرخص.",
+        "tr": "Bu daha ucuz.",
+        "alternative": "Bu daha ucuzdur.",
+        "later": "Suggest that Friday is more convenient for you.",
+        "laterAr": "اقترح أن الجمعة أنسب لك.",
+        "model": "Cuma benim için daha uygun."
+      }
+    },
+    {
+      "id": "owner",
+      "unit": "A2-1",
+      "title": "Identify the owner",
+      "en": "For a named relationship mark the owner and the thing owned. Insert n before the owner ending after a vowel.",
+      "ar": "ضع علامة على المالك والمملوك وأدخل n قبل لاحقة المالك بعد الحركة.",
+      "source": "HARM",
+      "items": [
+        {
+          "root": "komşu",
+          "meaning": "neighbour",
+          "arabic": "جار",
+          "pos": "noun",
+          "tr": "komşunun",
+          "en": "the neighbour’s",
+          "ar": "للجار",
+          "example": "Komşunun kedisi burada."
+        },
+        {
+          "root": "çocuk",
+          "meaning": "child",
+          "arabic": "طفل",
+          "pos": "noun",
+          "tr": "çocuğun",
+          "en": "the child’s",
+          "ar": "للطفل",
+          "example": "Çocuğun adı ne?"
+        },
+        {
+          "root": "öğretmen",
+          "meaning": "teacher",
+          "arabic": "معلّم",
+          "pos": "noun",
+          "tr": "öğretmenin",
+          "en": "the teacher’s",
+          "ar": "للمعلّم",
+          "example": "Öğretmenin masası boş."
+        }
+      ],
+      "application": {
+        "arabic": "تحديد المالك",
+        "turkish": "Sahiplik",
+        "en": "Ask what the child’s name is.",
+        "ar": "اسأل عن اسم الطفل.",
+        "tr": "Çocuğun adı ne?",
+        "alternative": "Çocuğun ismi ne?",
+        "later": "Explain that the neighbour’s cat is in the park.",
+        "laterAr": "اشرح أن قطة الجار في الحديقة.",
+        "model": "Komşunun kedisi parkta."
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "A1-1.1",
+      "tr": "Merhaba, ben Ece. Yeni komşunuzum.",
+      "en": "Hello, I’m Ece. I’m your new neighbour.",
+      "ar": "مرحباً، أنا إيجه، جارتكم الجديدة.",
+      "example": "Merhaba, ben Mert. Yeni iş arkadaşınızım.",
+      "unit": "A1-1",
+      "pos": "phrase",
+      "title": "Introductions"
+    },
+    {
+      "id": "A1-1.2",
+      "tr": "Adınız ne? Benim adım Mert.",
+      "en": "What’s your name? My name is Mert.",
+      "ar": "ما اسمكم؟ اسمي مرت.",
+      "example": "Adınız ne? Benim adım Ece.",
+      "unit": "A1-1",
+      "pos": "phrase",
+      "title": "Introductions"
+    },
+    {
+      "id": "A1-1.3",
+      "tr": "Nasılsınız? İyiyim, teşekkür ederim.",
+      "en": "How are you? I’m well, thank you.",
+      "ar": "كيف حالكم؟ أنا بخير، شكراً.",
+      "example": "İyiyim, teşekkür ederim. Sen nasılsın?",
+      "unit": "A1-1",
+      "pos": "phrase",
+      "title": "Introductions"
+    },
+    {
+      "id": "A1-2.1",
+      "tr": "Domatesin kilosu kaç lira?",
+      "en": "How much is a kilo of tomatoes?",
+      "ar": "بكم كيلو الطماطم؟",
+      "example": "Elmanın kilosu kaç lira?",
+      "unit": "A1-2",
+      "pos": "phrase",
+      "title": "Market prices"
+    },
+    {
+      "id": "A1-2.2",
+      "tr": "İki kilo alayım. Toplam ne kadar?",
+      "en": "I’ll take two kilos. How much altogether?",
+      "ar": "سآخذ كيلوين. كم المجموع؟",
+      "example": "Üç kilo alayım. Toplam ne kadar?",
+      "unit": "A1-2",
+      "pos": "phrase",
+      "title": "Market prices"
+    },
+    {
+      "id": "A1-2.3",
+      "tr": "Bunlar çok pahalı. Daha ucuzu var mı?",
+      "en": "These are very expensive. Is there a cheaper one?",
+      "ar": "هذه غالية جداً. هل يوجد أرخص منها؟",
+      "example": "Bu montlar çok pahalı. Daha ucuzu var mı?",
+      "unit": "A1-2",
+      "pos": "phrase",
+      "title": "Market prices"
+    },
+    {
+      "id": "A1-3.1",
+      "tr": "Şarj aleti var mı?",
+      "en": "Do you have a charger?",
+      "ar": "هل يوجد شاحن؟",
+      "example": "Pil var mı?",
+      "unit": "A1-3",
+      "pos": "phrase",
+      "title": "Finding an item"
+    },
+    {
+      "id": "A1-3.2",
+      "tr": "Siyahı yok ama beyazı var.",
+      "en": "There’s no black one, but we have white.",
+      "ar": "الأسود غير متوفر لكن الأبيض موجود.",
+      "example": "Küçük beden yok ama orta beden var.",
+      "unit": "A1-3",
+      "pos": "phrase",
+      "title": "Finding an item"
+    },
+    {
+      "id": "A1-3.3",
+      "tr": "Başka şubenizde var mı?",
+      "en": "Do you have it at another branch?",
+      "ar": "هل يتوفر في فرع آخر لكم؟",
+      "example": "Kadıköy şubenizde var mı?",
+      "unit": "A1-3",
+      "pos": "phrase",
+      "title": "Finding an item"
+    },
+    {
+      "id": "A1-4.1",
+      "tr": "Şu an parktayım. Sen neredesin?",
+      "en": "I’m at the park now. Where are you?",
+      "ar": "أنا في الحديقة الآن. أين أنت؟",
+      "example": "Şu an işteyim. Sen neredesin?",
+      "unit": "A1-4",
+      "pos": "phrase",
+      "title": "Directions"
+    },
+    {
+      "id": "A1-4.2",
+      "tr": "Duraktan çıkınca sağa dönün.",
+      "en": "Turn right when you leave the stop.",
+      "ar": "انعطفوا يميناً عند الخروج من المحطة.",
+      "example": "Metrodan çıkınca sola dönün.",
+      "unit": "A1-4",
+      "pos": "phrase",
+      "title": "Directions"
+    },
+    {
+      "id": "A1-4.3",
+      "tr": "Meydana kadar düz gidin.",
+      "en": "Go straight as far as the square.",
+      "ar": "تابعوا السير مباشرة حتى الساحة.",
+      "example": "Köprüye kadar düz gidin.",
+      "unit": "A1-4",
+      "pos": "phrase",
+      "title": "Directions"
+    },
+    {
+      "id": "A1-5.1",
+      "tr": "Bir açık çay alabilir miyim?",
+      "en": "Could I have a weak tea?",
+      "ar": "هل يمكنني طلب شاي خفيف؟",
+      "example": "Şekersiz bir sade kahve alabilir miyim?",
+      "unit": "A1-5",
+      "pos": "phrase",
+      "title": "Café orders"
+    },
+    {
+      "id": "A1-5.2",
+      "tr": "Şu sandviçi ısıtır mısınız?",
+      "en": "Would you warm up that sandwich?",
+      "ar": "هل تسخّنون تلك الشطيرة؟",
+      "example": "Şu ekmeği keser misiniz?",
+      "unit": "A1-5",
+      "pos": "phrase",
+      "title": "Café orders"
+    },
+    {
+      "id": "A1-5.3",
+      "tr": "Hesabı ayrı ödeyebilir miyiz?",
+      "en": "Could we pay the bill separately?",
+      "ar": "هل يمكننا دفع الحساب بشكل منفصل؟",
+      "example": "Kartla ödeyebilir miyiz?",
+      "unit": "A1-5",
+      "pos": "phrase",
+      "title": "Café orders"
+    },
+    {
+      "id": "A1-6.1",
+      "tr": "Sabah yedide evden çıkıyorum.",
+      "en": "I leave home at seven in the morning.",
+      "ar": "أخرج من البيت في السابعة صباحاً.",
+      "example": "Sabah sekizde okula varıyorum.",
+      "unit": "A1-6",
+      "pos": "phrase",
+      "title": "Daily routines"
+    },
+    {
+      "id": "A1-6.2",
+      "tr": "Bugün ofise gitmiyorum.",
+      "en": "I’m not going to the office today.",
+      "ar": "لن أذهب إلى المكتب اليوم.",
+      "example": "Bu akşam çalışmıyorum.",
+      "unit": "A1-6",
+      "pos": "phrase",
+      "title": "Daily routines"
+    },
+    {
+      "id": "A1-6.3",
+      "tr": "Akşam ne yapıyorsun? Ece’yle buluşuyorum.",
+      "en": "What are you doing tonight? I’m meeting Ece.",
+      "ar": "ماذا تفعل مساءً؟ سألتقي بإيجه.",
+      "example": "Yarın ne yapıyorsun? Mert’le buluşuyorum.",
+      "unit": "A1-6",
+      "pos": "phrase",
+      "title": "Daily routines"
+    },
+    {
+      "id": "A2-1.1",
+      "tr": "Bu benim kız kardeşim. Adı Elif.",
+      "en": "This is my younger sister. Her name is Elif.",
+      "ar": "هذه أختي الصغرى. اسمها إليف.",
+      "example": "Bu benim erkek kardeşim. Adı Ali.",
+      "unit": "A2-1",
+      "pos": "phrase",
+      "title": "Family"
+    },
+    {
+      "id": "A2-1.2",
+      "tr": "Annemin telefonunu gördün mü?",
+      "en": "Have you seen my mother’s phone?",
+      "ar": "هل رأيت هاتف أمي؟",
+      "example": "Babamın gözlüğünü gördün mü?",
+      "unit": "A2-1",
+      "pos": "phrase",
+      "title": "Family"
+    },
+    {
+      "id": "A2-1.3",
+      "tr": "Anahtarlar dayımın evinde kalmış.",
+      "en": "It turns out the keys were left at my uncle’s home.",
+      "ar": "يبدو أن المفاتيح بقيت في بيت خالي.",
+      "example": "Cüzdanım teyzemin evinde kalmış.",
+      "unit": "A2-1",
+      "pos": "phrase",
+      "title": "Family"
+    },
+    {
+      "id": "A2-2.1",
+      "tr": "İlk vapur kaçta kalkar?",
+      "en": "When does the first ferry leave?",
+      "ar": "متى تنطلق أول عبّارة؟",
+      "example": "Son otobüs kaçta kalkar?",
+      "unit": "A2-2",
+      "pos": "phrase",
+      "title": "Commuting"
+    },
+    {
+      "id": "A2-2.2",
+      "tr": "Genelde metroya binerim, sonra yürürüm.",
+      "en": "I usually take the metro and then walk.",
+      "ar": "عادة أستقل المترو ثم أمشي.",
+      "example": "Genelde vapura binerim, sonra otobüse geçerim.",
+      "unit": "A2-2",
+      "pos": "phrase",
+      "title": "Commuting"
+    },
+    {
+      "id": "A2-2.3",
+      "tr": "Pazar günleri bu hat çalışmaz.",
+      "en": "This line doesn’t run on Sundays.",
+      "ar": "لا يعمل هذا الخط أيام الأحد.",
+      "example": "Müze pazartesi günleri açılmaz.",
+      "unit": "A2-2",
+      "pos": "phrase",
+      "title": "Commuting"
+    },
+    {
+      "id": "A2-3.1",
+      "tr": "Dün alarmı duymadım.",
+      "en": "I didn’t hear the alarm yesterday.",
+      "ar": "لم أسمع المنبه أمس.",
+      "example": "Dün mesajını görmedim.",
+      "unit": "A2-3",
+      "pos": "phrase",
+      "title": "What happened"
+    },
+    {
+      "id": "A2-3.2",
+      "tr": "Evden geç çıktım ve otobüsü kaçırdım.",
+      "en": "I left home late and missed the bus.",
+      "ar": "خرجت متأخراً وفاتتني الحافلة.",
+      "example": "İşten geç çıktım ve vapuru kaçırdım.",
+      "unit": "A2-3",
+      "pos": "phrase",
+      "title": "What happened"
+    },
+    {
+      "id": "A2-3.3",
+      "tr": "Taksiyle geldik ama toplantı bitmişti.",
+      "en": "We came by taxi but the meeting had ended.",
+      "ar": "جئنا بسيارة أجرة لكن الاجتماع كان قد انتهى.",
+      "example": "Yürüyerek geldik ama film başlamıştı.",
+      "unit": "A2-3",
+      "pos": "phrase",
+      "title": "What happened"
+    },
+    {
+      "id": "A2-4.1",
+      "tr": "Yarın Mert’le sahilde koşacağım.",
+      "en": "I’ll run by the sea with Mert tomorrow.",
+      "ar": "سأركض مع مرت على الساحل غداً.",
+      "example": "Yarın kütüphanede ders çalışacağım.",
+      "unit": "A2-4",
+      "pos": "phrase",
+      "title": "Making plans"
+    },
+    {
+      "id": "A2-4.2",
+      "tr": "Sen de bize katılacak mısın?",
+      "en": "Will you join us too?",
+      "ar": "هل ستنضم إلينا أيضاً؟",
+      "example": "Sen de akşam yemeğine gelecek misin?",
+      "unit": "A2-4",
+      "pos": "phrase",
+      "title": "Making plans"
+    },
+    {
+      "id": "A2-4.3",
+      "tr": "Yağmur yağarsa evde kalacağız.",
+      "en": "If it rains we’ll stay home.",
+      "ar": "إذا أمطرت فسنبقى في البيت.",
+      "example": "Vapur iptal olursa otobüse bineceğiz.",
+      "unit": "A2-4",
+      "pos": "phrase",
+      "title": "Making plans"
+    },
+    {
+      "id": "A2-5.1",
+      "tr": "Cuma için randevu alabilir miyim?",
+      "en": "May I make an appointment for Friday?",
+      "ar": "هل يمكنني حجز موعد ليوم الجمعة؟",
+      "example": "Salı için iki kişilik rezervasyon yapabilir miyim?",
+      "unit": "A2-5",
+      "pos": "phrase",
+      "title": "Appointments"
+    },
+    {
+      "id": "A2-5.2",
+      "tr": "Sabah gelemem. Öğleden sonra boş musunuz?",
+      "en": "I can’t come in the morning. Are you free in the afternoon?",
+      "ar": "لا أستطيع الحضور صباحاً. هل أنتم متفرغون بعد الظهر؟",
+      "example": "Akşam gelemem. Sabah boş musunuz?",
+      "unit": "A2-5",
+      "pos": "phrase",
+      "title": "Appointments"
+    },
+    {
+      "id": "A2-5.3",
+      "tr": "On dakika geç kalsam olur mu?",
+      "en": "Would it be okay if I were ten minutes late?",
+      "ar": "هل من الممكن أن أتأخر عشر دقائق؟",
+      "example": "Beş dakika erken çıksam olur mu?",
+      "unit": "A2-5",
+      "pos": "phrase",
+      "title": "Appointments"
+    },
+    {
+      "id": "A2-6.1",
+      "tr": "Mutfaktaki musluk yine su damlatıyor.",
+      "en": "The kitchen tap is dripping again.",
+      "ar": "صنبور المطبخ يقطر مجدداً.",
+      "example": "Salondaki kalorifer yine çalışmıyor.",
+      "unit": "A2-6",
+      "pos": "phrase",
+      "title": "Home repairs"
+    },
+    {
+      "id": "A2-6.2",
+      "tr": "Tamir etmek yenisini almaktan daha ucuz.",
+      "en": "Repairing it is cheaper than buying a new one.",
+      "ar": "إصلاحه أرخص من شراء واحد جديد.",
+      "example": "Parçayı değiştirmek yeni bir cihaz almaktan daha ucuz.",
+      "unit": "A2-6",
+      "pos": "phrase",
+      "title": "Home repairs"
+    },
+    {
+      "id": "A2-6.3",
+      "tr": "Ustaya bugün bakmasını söyler misiniz?",
+      "en": "Would you ask the repairman to take a look today?",
+      "ar": "هل تطلبون من الفني أن يلقي نظرة اليوم؟",
+      "example": "Tesisatçıya yarın aramasını söyler misiniz?",
+      "unit": "A2-6",
+      "pos": "phrase",
+      "title": "Home repairs"
+    },
+    {
+      "id": "B1-1.1",
+      "tr": "İlanınızı gördüm. Pozisyon hâlâ açık mı?",
+      "en": "I saw your listing. Is the position still open?",
+      "ar": "رأيت إعلانكم. هل ما زالت الوظيفة شاغرة؟",
+      "example": "İnternetteki ilanınızı gördüm. Başvurular devam ediyor mu?",
+      "unit": "B1-1",
+      "pos": "phrase",
+      "title": "Looking for work"
+    },
+    {
+      "id": "B1-1.2",
+      "tr": "Üç yıldır müşteri hizmetlerinde çalışıyorum.",
+      "en": "I’ve worked in customer service for three years.",
+      "ar": "أعمل في خدمة العملاء منذ ثلاث سنوات.",
+      "example": "İki yıldır bir otelde çalışıyorum.",
+      "unit": "B1-1",
+      "pos": "phrase",
+      "title": "Looking for work"
+    },
+    {
+      "id": "B1-1.3",
+      "tr": "Vardiyalı çalışmaya alışığım ancak pazar günleri müsait değilim.",
+      "en": "I’m used to shifts but I’m unavailable on Sundays.",
+      "ar": "اعتدت العمل بنظام المناوبات لكنني غير متفرغ أيام الأحد.",
+      "example": "Ekip çalışmasına alışığım ancak akşamları müsait değilim.",
+      "unit": "B1-1",
+      "pos": "phrase",
+      "title": "Looking for work"
+    },
+    {
+      "id": "B1-2.1",
+      "tr": "Ece’nin söylediğine göre müdür başka bir şubeye geçmiş.",
+      "en": "According to Ece the manager moved to another branch.",
+      "ar": "بحسب ما قالته إيجه انتقل المدير إلى فرع آخر.",
+      "example": "Mert’in söylediğine göre açılış ertelenmiş.",
+      "unit": "B1-2",
+      "pos": "phrase",
+      "title": "Second-hand news"
+    },
+    {
+      "id": "B1-2.2",
+      "tr": "Meğer toplantı dün yapılmış. Ben bugün sanıyordum.",
+      "en": "It turns out the meeting was held yesterday. I thought it was today.",
+      "ar": "اتضح أن الاجتماع عُقد أمس. كنت أظنه اليوم.",
+      "example": "Meğer ders çevrim içiymiş. Ben yüz yüze sanıyordum.",
+      "unit": "B1-2",
+      "pos": "phrase",
+      "title": "Second-hand news"
+    },
+    {
+      "id": "B1-2.3",
+      "tr": "Kapıda bir not gördüm ama kimin bıraktığını bilmiyorum.",
+      "en": "I saw a note on the door but don’t know who left it.",
+      "ar": "رأيت ورقة على الباب لكنني لا أعرف من تركها.",
+      "example": "Bir e-posta gördüm ama kimin gönderdiğini bilmiyorum.",
+      "unit": "B1-2",
+      "pos": "phrase",
+      "title": "Second-hand news"
+    },
+    {
+      "id": "B1-3.1",
+      "tr": "Önce siparişi verdim, ardından ödeme ekranı kapandı.",
+      "en": "First I placed the order, then the payment screen closed.",
+      "ar": "قدمت الطلب أولاً ثم أُغلقت شاشة الدفع.",
+      "example": "Önce tarihi değiştirdim, ardından rezervasyonum silindi.",
+      "unit": "B1-3",
+      "pos": "phrase",
+      "title": "Explaining problems"
+    },
+    {
+      "id": "B1-3.2",
+      "tr": "Onay mesajı gelmediği için işlemi tekrarladım.",
+      "en": "I repeated the transaction because no confirmation arrived.",
+      "ar": "أعدت العملية لأن رسالة التأكيد لم تصل.",
+      "example": "Bağlantı kesildiği için tekrar aradım.",
+      "unit": "B1-3",
+      "pos": "phrase",
+      "title": "Explaining problems"
+    },
+    {
+      "id": "B1-3.3",
+      "tr": "Sonunda iki kez ödeme yaptığımı fark ettim.",
+      "en": "Finally I realised I’d paid twice.",
+      "ar": "أدركت في النهاية أنني دفعت مرتين.",
+      "example": "Yanlış bedeni seçtiğimi fark ettim.",
+      "unit": "B1-3",
+      "pos": "phrase",
+      "title": "Explaining problems"
+    },
+    {
+      "id": "B1-4.1",
+      "tr": "Başvurmadan önce bu formu doldurmanız gerekiyor.",
+      "en": "You need to fill in this form before applying.",
+      "ar": "يجب عليكم ملء هذه الاستمارة قبل التقديم.",
+      "example": "İçeri girmeden önce kimliğinizi göstermeniz gerekiyor.",
+      "unit": "B1-4",
+      "pos": "phrase",
+      "title": "Advice and obligations"
+    },
+    {
+      "id": "B1-4.2",
+      "tr": "Ben olsam belgelerin bir kopyasını saklardım.",
+      "en": "If I were you I’d keep a copy of the documents.",
+      "ar": "لو كنت مكانك لاحتفظت بنسخة من الوثائق.",
+      "example": "Ben olsam çıkmadan önce sefer saatlerine bakardım.",
+      "unit": "B1-4",
+      "pos": "phrase",
+      "title": "Advice and obligations"
+    },
+    {
+      "id": "B1-4.3",
+      "tr": "Eksik bir şey varsa bugün tamamlamalıyız.",
+      "en": "If anything is missing we should complete it today.",
+      "ar": "إن كان هناك نقص فعلينا استكماله اليوم.",
+      "example": "Bir şikâyet varsa müşteriyi hemen aramalıyız.",
+      "unit": "B1-4",
+      "pos": "phrase",
+      "title": "Advice and obligations"
+    },
+    {
+      "id": "B1-5.1",
+      "tr": "Teslimatlar önce depoda kontrol edilir.",
+      "en": "Deliveries are checked in the warehouse first.",
+      "ar": "تُفحص الشحنات أولاً في المستودع.",
+      "example": "Gelen formlar bu dolapta saklanır.",
+      "unit": "B1-5",
+      "pos": "phrase",
+      "title": "Workplace instructions"
+    },
+    {
+      "id": "B1-5.2",
+      "tr": "Paket açılmadan önce etiketi okuyun.",
+      "en": "Read the label before the package is opened.",
+      "ar": "اقرؤوا الملصق قبل فتح الطرد.",
+      "example": "Paket gönderilmeden önce adresi doğrulayın.",
+      "unit": "B1-5",
+      "pos": "phrase",
+      "title": "Workplace instructions"
+    },
+    {
+      "id": "B1-5.3",
+      "tr": "Raporu ben hazırlayacağım, onayı siz alır mısınız?",
+      "en": "I’ll prepare the report. Could you get approval?",
+      "ar": "سأعد التقرير، فهل تحصلون على الموافقة؟",
+      "example": "E-postayı ben yazacağım, siz gönderir misiniz?",
+      "unit": "B1-5",
+      "pos": "phrase",
+      "title": "Workplace instructions"
+    },
+    {
+      "id": "B1-6.1",
+      "tr": "Dün bana yardım eden kadın bugün yine geldi.",
+      "en": "The woman who helped me yesterday came again today.",
+      "ar": "عادت اليوم المرأة التي ساعدتني أمس.",
+      "example": "Sabah beni arayan kişi yeni müdürümüz.",
+      "unit": "B1-6",
+      "pos": "phrase",
+      "title": "Connected stories"
+    },
+    {
+      "id": "B1-6.2",
+      "tr": "Otobüste unuttuğum çantayı şoföre teslim etmiş.",
+      "en": "Apparently she handed the bag I left on the bus to the driver.",
+      "ar": "يبدو أنها سلّمت السائق الحقيبة التي نسيتها في الحافلة.",
+      "example": "Kafede unuttuğum kitabı bir müşteri bulmuş.",
+      "unit": "B1-6",
+      "pos": "phrase",
+      "title": "Connected stories"
+    },
+    {
+      "id": "B1-6.3",
+      "tr": "Onu görünce ne kadar sevindiğimi anlatamam.",
+      "en": "I can’t describe how happy I was to see her.",
+      "ar": "لا أستطيع وصف فرحتي عندما رأيتها.",
+      "example": "Anahtarları bulunca ne kadar rahatladığımı anlatamam.",
+      "unit": "B1-6",
+      "pos": "phrase",
+      "title": "Connected stories"
+    },
+    {
+      "id": "B2-1.1",
+      "tr": "Yoğun olduğumuzu biliyorum ancak bu değişikliği son anda yapmak beni zor durumda bırakır.",
+      "en": "I know we’re busy, but making this change at short notice would put me in a difficult position.",
+      "ar": "أعرف أننا مشغولون لكن هذا التغيير في اللحظة الأخيرة سيضعني في موقف صعب.",
+      "example": "Sürenin daraldığını biliyorum ancak şimdi planı değiştirmek teslimatı riske atar.",
+      "unit": "B2-1",
+      "pos": "phrase",
+      "title": "Negotiating shifts"
+    },
+    {
+      "id": "B2-1.2",
+      "tr": "Cuma akşamını siz üstlenirseniz cumartesi sabahı ben gelebilirim.",
+      "en": "If you cover Friday evening I can come on Saturday morning.",
+      "ar": "إذا توليتم مساء الجمعة فيمكنني الحضور صباح السبت.",
+      "example": "Sabah açılışı siz yaparsanız akşam vardiyasını ben üstlenebilirim.",
+      "unit": "B2-1",
+      "pos": "phrase",
+      "title": "Negotiating shifts"
+    },
+    {
+      "id": "B2-1.3",
+      "tr": "Önerinize katılmakla birlikte önce ekibin görüşünü almayı tercih ederim.",
+      "en": "Although I agree with your proposal I’d prefer to ask the team first.",
+      "ar": "مع أنني أوافق على اقتراحكم أفضّل أخذ رأي الفريق أولاً.",
+      "example": "Önerinize katılmakla birlikte karar vermeden önce bütçeyi görmek isterim.",
+      "unit": "B2-1",
+      "pos": "phrase",
+      "title": "Negotiating shifts"
+    },
+    {
+      "id": "B2-2.1",
+      "tr": "Bakım çalışmaları nedeniyle seferler ikinci bir duyuruya kadar durdurulmuştur.",
+      "en": "Services have been suspended until further notice due to maintenance.",
+      "ar": "أُوقفت الرحلات بسبب أعمال الصيانة حتى إشعار آخر.",
+      "example": "Tadilat nedeniyle mağazamız ikinci bir duyuruya kadar kapalı olacaktır.",
+      "unit": "B2-2",
+      "pos": "phrase",
+      "title": "Formal notices"
+    },
+    {
+      "id": "B2-2.2",
+      "tr": "Başvurunuzun değerlendirilebilmesi için eksik belgelerin iletilmesi gerekmektedir.",
+      "en": "The missing documents must be sent so your application can be assessed.",
+      "ar": "يلزم إرسال الوثائق الناقصة حتى يتسنى تقييم طلبكم.",
+      "example": "Rezervasyonunuzun onaylanması için ödemenin tamamlanması gerekmektedir.",
+      "unit": "B2-2",
+      "pos": "phrase",
+      "title": "Formal notices"
+    },
+    {
+      "id": "B2-2.3",
+      "tr": "Yeni tarihin tarafıma yazılı olarak bildirilmesini rica ederim.",
+      "en": "Please inform me of the new date in writing.",
+      "ar": "أرجو إبلاغي بالموعد الجديد خطياً.",
+      "example": "İade tutarının tarafıma yazılı olarak bildirilmesini rica ederim.",
+      "unit": "B2-2",
+      "pos": "phrase",
+      "title": "Formal notices"
+    },
+    {
+      "id": "B2-3.1",
+      "tr": "Satışlar artmış olsa da bunun tek nedeni indirim olmayabilir.",
+      "en": "Although sales rose the discount might not be the only reason.",
+      "ar": "رغم ارتفاع المبيعات قد لا يكون الخصم السبب الوحيد.",
+      "example": "Talep artmış olsa da bunun tek nedeni yeni reklam olmayabilir.",
+      "unit": "B2-3",
+      "pos": "phrase",
+      "title": "Weighing evidence"
+    },
+    {
+      "id": "B2-3.2",
+      "tr": "Geçen aya kıyasla daha az şikâyet aldık fakat müşteri sayımız da düştü.",
+      "en": "We received fewer complaints than last month, but our customer count also fell.",
+      "ar": "تلقينا شكاوى أقل من الشهر الماضي لكن عدد زبائننا انخفض أيضاً.",
+      "example": "Geçen yıla kıyasla daha çok ziyaretçi geldi fakat satışlar azaldı.",
+      "unit": "B2-3",
+      "pos": "phrase",
+      "title": "Weighing evidence"
+    },
+    {
+      "id": "B2-3.3",
+      "tr": "Bu verilerden yola çıkarak kesin bir sonuca varmak için henüz erken.",
+      "en": "It’s still too early to draw a firm conclusion from these data.",
+      "ar": "ما زال الوقت مبكراً لاستخلاص نتيجة قاطعة من هذه البيانات.",
+      "example": "Tek bir yorumdan yola çıkarak kesin bir sonuca varmak doğru olmaz.",
+      "unit": "B2-3",
+      "pos": "phrase",
+      "title": "Weighing evidence"
+    },
+    {
+      "id": "B2-4.1",
+      "tr": "Mert teslimatın ertelendiğini ama siparişin iptal edilmediğini söyledi.",
+      "en": "Mert said delivery was postponed but the order wasn’t cancelled.",
+      "ar": "قال مرت إن التسليم تأجل لكن الطلب لم يُلغَ.",
+      "example": "Ece tarihin değiştiğini ama etkinliğin iptal edilmediğini söyledi.",
+      "unit": "B2-4",
+      "pos": "phrase",
+      "title": "Reporting speech"
+    },
+    {
+      "id": "B2-4.2",
+      "tr": "Müşteri ürünün ne zaman gönderileceğini sordu.",
+      "en": "The customer asked when the product would be shipped.",
+      "ar": "سأل العميل متى سيُشحن المنتج.",
+      "example": "Misafir odanın ne zaman hazır olacağını sordu.",
+      "unit": "B2-4",
+      "pos": "phrase",
+      "title": "Reporting speech"
+    },
+    {
+      "id": "B2-4.3",
+      "tr": "Ece toplantıdan önce kendisini aramamı istedi.",
+      "en": "Ece asked me to call her before the meeting.",
+      "ar": "طلبت مني إيجه الاتصال بها قبل الاجتماع.",
+      "example": "Müdür toplantı notlarını herkese göndermemi istedi.",
+      "unit": "B2-4",
+      "pos": "phrase",
+      "title": "Reporting speech"
+    },
+    {
+      "id": "B2-5.1",
+      "tr": "İşin ucunu kaçırdık derken kimseyi suçlamak istemedim.",
+      "en": "When I said we’d let things get out of hand I didn’t mean to blame anyone.",
+      "ar": "حين قلت إن الأمور أفلتت من أيدينا لم أقصد لوم أحد.",
+      "example": "Rafa kaldıralım derken projeyi iptal edelim demek istemedim.",
+      "unit": "B2-5",
+      "pos": "phrase",
+      "title": "Repairing misunderstandings"
+    },
+    {
+      "id": "B2-5.2",
+      "tr": "Yanlış anladıysam düzeltin, bu konuya şimdilik ara mı veriyoruz?",
+      "en": "Correct me if I misunderstood. Are we putting this on hold for now?",
+      "ar": "صححوا لي إن كنت قد أسأت الفهم، هل نوقف النقاش مؤقتاً؟",
+      "example": "Yanlış anladıysam düzeltin, teslim tarihi uzatıldı mı?",
+      "unit": "B2-5",
+      "pos": "phrase",
+      "title": "Repairing misunderstandings"
+    },
+    {
+      "id": "B2-5.3",
+      "tr": "Arkadaşıma boş ver derim ama müşteriye endişelenmenize gerek yok derdim.",
+      "en": "I’d tell a friend to forget it but tell a customer there’s no need to worry.",
+      "ar": "أقول لصديقي دعك من الأمر، أما للعميل فأقول لا داعي للقلق.",
+      "example": "Biraz bekle yerine kısa bir süre beklemenizi rica ederim derdim.",
+      "unit": "B2-5",
+      "pos": "phrase",
+      "title": "Repairing misunderstandings"
+    },
+    {
+      "id": "B2-6.1",
+      "tr": "Sabah depoya vardığımda iki paketin yanlış adrese gönderildiğini öğrendim.",
+      "en": "When I got to the warehouse this morning I learned two parcels had gone to the wrong address.",
+      "ar": "عند وصولي المستودع صباحاً علمت أن طردين أُرسلا إلى عنوان خاطئ.",
+      "example": "Mağazayı açtığımda alarmın devreye girmediğini fark ettim.",
+      "unit": "B2-6",
+      "pos": "phrase",
+      "title": "A full workday"
+    },
+    {
+      "id": "B2-6.2",
+      "tr": "Maliyet biraz artsa bile müşteriyi bekletmemek için kurye tutalım.",
+      "en": "Even if it costs a bit more let’s hire a courier so we don’t keep the customer waiting.",
+      "ar": "لنتعاقد مع مندوب حتى لا نؤخر العميل ولو زادت التكلفة قليلاً.",
+      "example": "Biraz daha uzun sürse bile hata yapmamak için belgeleri yeniden kontrol edelim.",
+      "unit": "B2-6",
+      "pos": "phrase",
+      "title": "A full workday"
+    },
+    {
+      "id": "B2-6.3",
+      "tr": "Görüşmemiz doğrultusunda yeni teslimat saatini teyit ediyor, gecikme için özür diliyoruz.",
+      "en": "Following our discussion we confirm the revised delivery time and apologise for the delay.",
+      "ar": "بناءً على حديثنا نؤكد موعد التسليم الجديد ونعتذر عن التأخير.",
+      "example": "Görüşmemiz doğrultusunda düzeltilmiş faturayı ekte sunuyor, hata için özür diliyoruz.",
+      "unit": "B2-6",
+      "pos": "phrase",
+      "title": "A full workday"
+    }
+  ]
+}

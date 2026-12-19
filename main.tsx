@@ -9,13 +9,24 @@ import { lazy, Suspense } from "react";
 import { productName } from "./identity";
 import { localClips, upgradeDownloads } from "./packLoader";
 import voices from "./voices.json";
+import { blank } from "./study";
+import { Daily, EvidencePanel } from "./Daily";
+const Academy = lazy(() => import("./Academy"));
 const Recorder = lazy(() => import("./Recorder"));
 let playing: HTMLAudioElement | undefined;
+let generation = 0;
+function silence() {
+  generation++;
+  playing?.pause();
+  playing = undefined;
+  window.speechSynthesis?.cancel();
+}
 import { Notes } from "./Notes";
 import type { Note } from "./csv";
 import { Progress } from "./CalendarView";
 import { AfterHours } from "./AfterHours";
-import { shift, zoneValid } from "./progress";
+import { Recovery } from "./Recovery";
+import { shift } from "./progress";
 import { Library, UnitPage, fresh } from "./Course";
 import { Studio, empty } from "./Studio";
 import { useState, useRef, useMemo } from "react";
@@ -56,6 +67,13 @@ const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
   ];
 const initial = {
   ...preferences,
+  session: blank,
+  listening: "A1-1.1",
+  exercise: { id: "", text: "", aided: false, result: "", day: "" },
+  attempts: {} as Record<
+    string,
+    { id: string; text: string; aided: boolean; result: string; day: string }
+  >,
   zone: "Europe/Istanbul",
   story: [-1, -1, -1, -1],
   course: fresh,
@@ -94,9 +112,9 @@ function AudioLine({ line }: { line: string }) {
   const [msg, set] = useState("");
   async function play(rate: number) {
     set("");
-    playing?.pause();
+    silence();
+    const request = generation;
     const s = window.speechSynthesis;
-    s?.cancel();
     const hash = (voices.starter as Record<string, string>)[line];
     const clip = (voices.course as Record<string, string>)[line];
     const url =
@@ -112,6 +130,7 @@ function AudioLine({ line }: { line: string }) {
         return;
       } catch {}
     for (let i = 0; s && i < 12; i++) {
+      if (request !== generation) return;
       const voice = s
         .getVoices()
         .find((x) => /^tr[-_]TR$/i.test(x.lang) && x.localService);
@@ -121,13 +140,15 @@ function AudioLine({ line }: { line: string }) {
         a.voice = voice;
         a.lang = "tr-TR";
         a.rate = rate;
-        a.onerror = () => set(line);
+        a.onerror = () => {
+          if (request === generation) set(line);
+        };
         s.speak(a);
         return;
       }
       await new Promise((r) => setTimeout(r, 100));
     }
-    set(line);
+    if (request === generation) set(line);
   }
   return (
     <>
@@ -157,12 +178,15 @@ function App({ start }: { start: State }) {
   const nav = useNavigate(),
     path = useLocation().pathname,
     shop = path === "/shop" || (path === "/" && !s.done);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: navigation and mute changes stop pending playback
   useEffect(() => {
-    if (s.mute) {
-      playing?.pause();
-      window.speechSynthesis?.cancel();
-    }
-  }, [s.mute]);
+    silence();
+    const interrupt = () => {
+      if (document.hidden) silence();
+    };
+    document.addEventListener("visibilitychange", interrupt);
+    return () => document.removeEventListener("visibilitychange", interrupt);
+  }, [s.mute, path]);
   useLayoutEffect(() => {
     if (path === "/lab" || path === "/learn")
       sessionStorage.setItem("learnTab", path);
@@ -197,6 +221,8 @@ function App({ start }: { start: State }) {
   async function save(p: Partial<State>, action = "", answer = "") {
     const before = ref.current;
     const next = { ...before, ...p };
+    if (p.exercise)
+      next.attempts = { ...before.attempts, [p.exercise.id]: p.exercise };
 
     ref.current = next;
     if (!action) set(next);
@@ -237,7 +263,10 @@ function App({ start }: { start: State }) {
       error("");
       return true;
     } catch {
-      ref.current = s;
+      if (ref.current === next) {
+        ref.current = before;
+        set(before);
+      }
       error("Save failed. Check free space and retry.");
       return false;
     }
@@ -338,7 +367,11 @@ function App({ start }: { start: State }) {
       return;
     }
     // Learners may navigate away as soon as they see the correction.
-    const saved = await save({ errors: [line, ...s.errors] }, "attempt " + line, d);
+    const saved = await save(
+      { errors: [line, ...s.errors] },
+      "attempt " + line,
+      d,
+    );
     if (!saved) return;
     F(
       d.toLocaleLowerCase("tr") === "parkda"
@@ -376,16 +409,17 @@ function App({ start }: { start: State }) {
       </div>
       <Progress state={s} save={save} />
       <ReminderNotice s={s} save={save} />
+      <Daily s={s} save={save} />
       <div className="desk">
         <div className="hero">
           {art}
           <small>01　/　Kadıköy · Electronics</small>
           <h2 lang="tr">Hangi modeli arıyorsunuz?</h2>
-          <p>Handle a follow-up in a shop.</p>
+          <p>{t("Handle a follow-up in a shop.")}</p>
           {button(
             s.tomorrow && date(new Date(), s.zone) >= s.tomorrow
               ? "Ask for batteries"
-              : "Continue · 6 min",
+              : t("Continue · 6 min"),
             async () => {
               if (k === 5)
                 await turn(
@@ -669,10 +703,23 @@ function App({ start }: { start: State }) {
         </Deck>
       </>
     );
+  else if (
+    path === "/grammar" ||
+    path.startsWith("/grammar/") ||
+    path === "/vocabulary" ||
+    path === "/listen"
+  )
+    page = (
+      <Suspense fallback={<p role="status">…</p>}>
+        <Academy key={path} s={s} save={save} audio={audio} />
+      </Suspense>
+    );
   else if (path === "/learn")
     page = (
       <>
         <h1>{t("Learn")}</h1>
+        {route("/grammar", t("Grammar Academy"))}
+        {route("/vocabulary", t("Vocabulary Library"))}
         <Library state={s} />
         {route("/shop", "Finding items")}
         <h2>Field notes</h2>
@@ -777,10 +824,23 @@ function App({ start }: { start: State }) {
     page = (
       <>
         <h1>{t("Practice")}</h1>
+        {route("/listen", t("Listen and write"))}
+        {route("/grammar", t("Grammar Academy"))}
         <Street s={s} save={save} audio={audio} />
         <Tutor s={s} />
         <Studio
           session={s.studio}
+          savePhrase={async (tr) => {
+            if (s.cards.some((c) => !c.deleted && c.tr === tr))
+              return "Already in Cards";
+            return (await save(
+              { cards: add(tr, "Inbox · unverified") },
+              "studio phrase",
+              tr,
+            ))
+              ? "Saved · " + tr
+              : "Could not save";
+          }}
           audio={audio}
           commit={(studio, answer) =>
             save(
@@ -817,6 +877,35 @@ function App({ start }: { start: State }) {
           : "No corrections saved yet."}
       </>
     );
+  else if (path === "/privacy")
+    page = (
+      <>
+        <h1>Privacy & storage</h1>
+        <h2>On this device</h2>
+        <p>
+          Guest progress, cards and drafts live in this browser. Clearing site
+          storage can remove them. Downloaded course files are shared on this
+          device. Export a private JSON copy before clearing data.
+        </p>
+        <h2>Connected accounts</h2>
+        <p>
+          When signed in, your cards, study answers, notes and preferences can
+          synchronise with the configured Supabase project. Merge guest history
+          only if you want to upload it. Sign out before sharing this device.
+          Account deletion removes hosted account records. Keep exported copies
+          secure and erase unwanted copies separately.
+        </p>
+        <h2>Optional services</h2>
+        <p>
+          Microphone clips stay in the tab. With a configured tutor, sending a
+          message shares that message, level, explanation preference and study
+          goal with the provider. Push reminders use a browser subscription,
+          selected time and time zone. You can disable notifications in your
+          browser settings.
+        </p>
+        {route("/profile", "Back to Profile")}
+      </>
+    );
   else if (path === "/profile")
     page = (
       <>
@@ -824,112 +913,16 @@ function App({ start }: { start: State }) {
         <Setup s={s} save={save} audio={audio} />
         <Reminders s={s} save={save} />
         <Progress full state={s} save={save} />
+        <EvidencePanel s={s} />
         <Account state={s} />
+        {route("/privacy", "Privacy & storage")}
         {button(s.dark ? "Light theme" : "Dark theme", () =>
           save({ dark: !s.dark }),
         )}
         {button(s.mute ? "Enable sound" : "Mute", () =>
           save({ mute: !s.mute }),
         )}
-        {button("Export backup", async () => {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(
-            new Blob([
-              JSON.stringify({
-                version: 1,
-                state: s,
-                events: await db.table("events").toArray(),
-              }),
-            ]),
-          );
-          a.download = productName + ".json";
-          a.click();
-        })}
-        {!owner && (
-          <label>
-            Restore on a fresh browser
-            <input
-              type="file"
-              accept=".json"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                try {
-                  const b = JSON.parse(await file.text()),
-                    a: State = { ...initial, ...b.state };
-                  if (
-                    b.version !== 1 ||
-                    !b.state ||
-                    !zoneValid(a.zone) ||
-                    !Array.isArray(a.story) ||
-                    a.story.length !== 4 ||
-                    !a.story.every((v) => [-1, 3, 5].includes(v)) ||
-                    !a.course ||
-                    ![0, 1, 2].includes(a.course.lesson) ||
-                    ![0, 1, 2, 3, 4, 5, 6, 7].includes(a.course.step) ||
-                    typeof a.course.text !== "string" ||
-                    !Array.isArray(a.completed) ||
-                    !a.studio ||
-                    ![0, 1, 2, 3].includes(a.studio.stage) ||
-                    ![0, 1].includes(a.studio.first) ||
-                    ![0, 1].includes(a.studio.last) ||
-                    typeof a.studio.repeat !== "string" ||
-                    !Array.isArray(b.state.cards) ||
-                    !Array.isArray(b.events) ||
-                    !Array.isArray(a.cards) ||
-                    !Number.isInteger(a.step) ||
-                    a.step < -1 ||
-                    a.step > 5 ||
-                    Object.keys(initial).some(
-                      (key) =>
-                        typeof a[key as keyof State] !==
-                        typeof initial[key as keyof State],
-                    ) ||
-                    ![a.days, a.errors, a.wins].every(
-                      (xs) =>
-                        Array.isArray(xs) &&
-                        xs.every((x) => typeof x === "string"),
-                    ) ||
-                    !a.cards.every(
-                      (c) =>
-                        typeof c.tr === "string" &&
-                        typeof c.en === "string" &&
-                        Array.isArray(c.reviews) &&
-                        c.reviews.every(
-                          (r) =>
-                            [1, 2, 3, 4].includes(r.g) &&
-                            Number.isFinite(r.time),
-                        ),
-                    ) ||
-                    !b.events.every(
-                      (v: { uuid: string }) => typeof v.uuid === "string",
-                    )
-                  )
-                    throw Error();
-                  await db.transaction(
-                    "rw",
-                    db.table("state"),
-                    db.table("events"),
-                    async () => {
-                      if (
-                        (await db.table("state").count()) ||
-                        (await db.table("events").count())
-                      )
-                        throw Error();
-                      await db.table("state").add({ ...a, id: 1 });
-                      await db.table("events").bulkAdd(b.events);
-                    },
-                  );
-                  window.location.assign("/today");
-                } catch {
-                  error(
-                    "Restore failed. Use a version 1 backup in an empty browser profile.",
-                  );
-                }
-              }}
-            />
-          </label>
-        )}
+        <Recovery initial={initial} state={s} guest={!owner} />
         {!s.installHidden &&
           !matchMedia("(display-mode: standalone)").matches && (
             <section>
@@ -986,17 +979,30 @@ function App({ start }: { start: State }) {
         </header>
       )}
       <div className="view" key={path}>
+        {s.session.started > 0 &&
+          !s.session.end &&
+          !["/", "/today"].includes(path) && (
+            <Link className="sessionReturn" to="/today">
+              {t("Resume session")} · {s.session.index + 1}/
+              {s.session.steps.length}
+            </Link>
+          )}
         {page}
       </div>
       {!shop && !path.startsWith("/unit/") && (
         <nav id="tabs" tabIndex={-1} aria-label={t("Navigation")}>
-          {["Today", "Learn", "Cards", "Practice"].map((x) => (
+          {["Today", "Learn", "Practice", "Cards", "Profile"].map((x) => (
             <Link
               key={x}
               aria-current={
                 path === "/" + x.toLowerCase() ||
                 (path === "/" && x === "Today") ||
-                (path === "/lab" && x === "Learn")
+                (["lab", "grammar", "vocabulary"].includes(
+                  path.split("/")[1],
+                ) &&
+                  x === "Learn") ||
+                (path === "/listen" && x === "Practice") ||
+                (path === "/privacy" && x === "Profile")
                   ? "page"
                   : undefined
               }

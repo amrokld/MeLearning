@@ -25,7 +25,7 @@ export function Icon({ name }: { name: string }) {
       strokeLinejoin="round"
       strokeLinecap="round"
     >
-      <path d={strokes[name]} />
+      <path d={strokes[name] ?? strokes.Practice} />
     </svg>
   );
 }

@@ -45,6 +45,7 @@ export default function Recorder() {
       S("Waiting for microphone…");
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!live.current || document.hidden) {
+        if (live.current) S("Recording interrupted. Return and try again.");
         stream.getTracks().forEach((t) => {
           t.stop();
         });
@@ -70,7 +71,7 @@ export default function Recorder() {
           new Blob(chunks, { type: r.mimeType }),
         );
         U(clip.current);
-        S("Listen back, then compare with the model.");
+        S("Listen back, then compare with the model. Self-assessment only.");
       };
       r.start();
       A(true);

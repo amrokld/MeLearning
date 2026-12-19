@@ -1,7 +1,15 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useRef, useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { catalog, pack, cacheName, type Pack, type Unit } from "./packLoader";
+import {
+  catalog,
+  available,
+  pack,
+  cacheName,
+  type Pack,
+  type Unit,
+} from "./packLoader";
 import { productName } from "./identity";
+import related from "./related.json";
 import { label } from "./Setup";
 import { grade, date } from "./logic";
 import type { State } from "./main";
@@ -23,41 +31,59 @@ type Props = {
   audio: (line: string) => ReactNode;
 };
 function Download({ u }: { u: Unit }) {
-  const [label, set] = useState("Download");
+  const [label, set] = useState("Checking…"),
+    [count, C] = useState(0);
+  const controller = useRef<AbortController | null>(null);
   useEffect(() => {
-    caches
-      .open(cacheName)
-      .then((c) => c.match(u.url))
-      .then((hit) => {
-        if (hit) set("Remove");
+    let live = true;
+    available(u)
+      .then((ok) => {
+        if (live) set(ok ? "Remove" : "Download");
       })
       .catch(() => set("Retry"));
+    return () => {
+      live = false;
+      controller.current?.abort();
+    };
   }, [u]);
   return (
     <div className="download">
       <button
         type="button"
-        disabled={label === "Saving…"}
-        aria-label={label + " " + u.id}
+        disabled={label === "Checking…"}
+        aria-label={(label === "Saving…" ? "Cancel" : label) + " " + u.id}
         onClick={async () => {
           try {
+            if (label === "Saving…") {
+              controller.current?.abort();
+              return;
+            }
             if (label === "Remove") {
               const c = await caches.open(cacheName);
               await Promise.all([u.url, ...u.clips].map((x) => c.delete(x)));
               set("Download");
             } else {
               set("Saving…");
-              await pack(u, true);
+              C(0);
+              controller.current = new AbortController();
+              await pack(u, true, controller.current.signal, C);
               set("Remove");
             }
           } catch {
-            set("Retry");
+            set(controller.current?.signal.aborted ? "Download" : "Retry");
           }
         }}
       >
-        {label}
+        {label === "Saving…"
+          ? "Cancel · " + count + "/" + u.clips.length
+          : label}
       </button>
-      <small>{(u.bytes / 1024).toFixed(1)} KB · text & audio</small>
+      {label === "Retry" && (
+        <p role="alert">
+          Check connection and free space. Download incomplete.
+        </p>
+      )}
+      <small>{(u.bytes / 1024).toFixed(1)} KB · v1 · text & audio</small>
     </div>
   );
 }
@@ -116,7 +142,10 @@ export function Library({ state }: { state: State }) {
   return (
     <>
       <section className="next">
-        <small>FIELD GUIDE　/　{state.completed.length} of 72 practised</small>
+        <small>
+          FIELD GUIDE　/　{state.completed.length} of {catalog.length * 3}{" "}
+          practised
+        </small>
         <h2>
           {current ? "Resume " + current : (next?.name ?? "Review your course")}
         </h2>
@@ -174,7 +203,11 @@ export function Library({ state }: { state: State }) {
         {list.map((u) => (
           <article className="chapter" key={u.id}>
             <Link className="row" to={"/unit/" + u.id}>
-              <small>{u.id}</small> {u.name} ↗<br />
+              <small>
+                {u.id}
+                {u.id.startsWith("B") && " · Preview"}
+              </small>{" "}
+              {u.name} ↗<br />
               <bdi lang="ar" dir="rtl">
                 {u.ar}
               </bdi>
@@ -390,6 +423,26 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           </details>
           {translation}
           <p lang="tr">{l.chunks.join(" · ")}</p>
+          {related.some((topic) => topic.unit === u.id) && (
+            <details>
+              <summary>{label(state.language, "Grammar Academy")}</summary>
+              {related
+                .filter((topic) => topic.unit === u.id)
+                .map((topic) => (
+                  <Link
+                    className="row"
+                    key={topic.id}
+                    to={"/grammar/" + topic.id}
+                  >
+                    {state.language === "ar"
+                      ? topic.ar
+                      : state.language === "tr"
+                        ? topic.tr
+                        : topic.title}
+                  </Link>
+                ))}
+            </details>
+          )}
           <details>
             <summary>Why?</summary>
             {note}

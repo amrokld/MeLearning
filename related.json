@@ -1,0 +1,156 @@
+[
+  {
+    "id": "place",
+    "unit": "A1-4",
+    "title": "Where things are",
+    "ar": "وصف المكان",
+    "tr": "Konum bildirme"
+  },
+  {
+    "id": "from",
+    "unit": "A1-4",
+    "title": "Where you came from",
+    "ar": "مكان الانطلاق",
+    "tr": "Çıkış noktası"
+  },
+  {
+    "id": "to",
+    "unit": "A1-4",
+    "title": "Give a destination",
+    "ar": "تحديد الوجهة",
+    "tr": "Yönelme"
+  },
+  {
+    "id": "plural",
+    "unit": "A1-2",
+    "title": "Count at the market",
+    "ar": "الجمع في السوق",
+    "tr": "Pazarda çoğul"
+  },
+  {
+    "id": "object",
+    "unit": "A1-3",
+    "title": "Point out a particular item",
+    "ar": "تحديد المفعول",
+    "tr": "Belirli nesne"
+  },
+  {
+    "id": "soften",
+    "unit": "A1-3",
+    "title": "Sound changes when ordering",
+    "ar": "تليين الحروف",
+    "tr": "Ünsüz yumuşaması"
+  },
+  {
+    "id": "ask",
+    "unit": "A1-3",
+    "title": "Check what is available",
+    "ar": "التحقق من التوفر",
+    "tr": "Var mı?"
+  },
+  {
+    "id": "self",
+    "unit": "A1-1",
+    "title": "Introduce yourself",
+    "ar": "التعريف بالنفس",
+    "tr": "Kendini tanıtma"
+  },
+  {
+    "id": "family",
+    "unit": "A1-1",
+    "title": "Introduce your family",
+    "ar": "التعريف بالعائلة",
+    "tr": "Aileni tanıtma"
+  },
+  {
+    "id": "now",
+    "unit": "A1-6",
+    "title": "Say what you are doing",
+    "ar": "الأفعال الجارية",
+    "tr": "Şu an yapılanlar"
+  },
+  {
+    "id": "negative",
+    "unit": "A1-1",
+    "title": "Correct a misunderstanding",
+    "ar": "تصحيح سوء الفهم",
+    "tr": "Olumsuzluk"
+  },
+  {
+    "id": "time",
+    "unit": "A1-6",
+    "title": "Agree on a time",
+    "ar": "تحديد الوقت",
+    "tr": "Saat belirleme"
+  },
+  {
+    "id": "request",
+    "unit": "A1-5",
+    "title": "Make a polite request",
+    "ar": "طلب مهذب",
+    "tr": "Kibar rica"
+  },
+  {
+    "id": "language",
+    "unit": "A1-1",
+    "title": "Talk about languages",
+    "ar": "اللغات",
+    "tr": "Diller"
+  },
+  {
+    "id": "yesterday",
+    "unit": "A2-3",
+    "title": "Report yesterday’s events",
+    "ar": "رواية أحداث الأمس",
+    "tr": "Dünü anlatma"
+  },
+  {
+    "id": "report",
+    "unit": "A2-3",
+    "title": "Pass on news",
+    "ar": "نقل الأخبار",
+    "tr": "Haber aktarma"
+  },
+  {
+    "id": "future",
+    "unit": "A2-4",
+    "title": "Promise a follow-up",
+    "ar": "وعد بالمتابعة",
+    "tr": "Gelecek planı"
+  },
+  {
+    "id": "habit",
+    "unit": "A2-2",
+    "title": "Describe habits",
+    "ar": "وصف العادات",
+    "tr": "Alışkanlıklar"
+  },
+  {
+    "id": "ability",
+    "unit": "A2-5",
+    "title": "Offer help",
+    "ar": "عرض المساعدة",
+    "tr": "İzin isteme"
+  },
+  {
+    "id": "need",
+    "unit": "A2-5",
+    "title": "Explain obligations",
+    "ar": "التعبير عن الضرورة",
+    "tr": "Gereklilik"
+  },
+  {
+    "id": "compare",
+    "unit": "A2-6",
+    "title": "Compare two offers",
+    "ar": "المقارنة بين عرضين",
+    "tr": "Karşılaştırma"
+  },
+  {
+    "id": "owner",
+    "unit": "A2-1",
+    "title": "Identify the owner",
+    "ar": "تحديد المالك",
+    "tr": "Sahiplik"
+  }
+]

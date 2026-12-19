@@ -43,6 +43,14 @@ export function Deck({
     [msg, F] = useState(""),
     [again, A] = useState<string[]>([]);
   const guard = useRef(false);
+  const [since] = useState(() => Date.now());
+  const recent = s.cards.flatMap((c) =>
+    history(c.reviews)
+      .filter((r) => r.time >= since)
+      .map((r) => ({ c, r })),
+  );
+  const upcoming =
+    queue(s.cards, s.mute, Date.now() + 86400000).length - pending.length;
   const folder = s.cards.filter(
     (c) => c.learning && !c.deleted && !c.suspended,
   );
@@ -205,6 +213,27 @@ export function Deck({
           {t("I learn")} · {folder.length}
         </button>
       </div>
+      {mode === "due" && recent.length > 0 && (
+        <details>
+          <summary>Review summary · {recent.length} ratings</summary>
+          <p>
+            {new Set(recent.filter((x) => x.r.g <= 2).map((x) => x.c.id)).size}{" "}
+            difficult cards ·{" "}
+            {
+              new Set(
+                recent
+                  .filter((x) => history(x.c.reviews)[0]?.time >= since)
+                  .map((x) => x.c.id),
+              ).size
+            }{" "}
+            newly reviewed
+          </p>
+          <p>
+            {pending.length} due prompts · {Math.max(0, upcoming)} more over the
+            next 24 hours.
+          </p>
+        </details>
+      )}
       {msg && (
         <p className="statusLine" role="status">
           {msg}

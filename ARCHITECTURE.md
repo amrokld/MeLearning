@@ -1,0 +1,7 @@
+# Study architecture
+
+The React shell in main.tsx combines existing defaults with the selected Dexie profile. Navigation keeps React Router and explicit Vercel deep-link rewrites. Academy.tsx loads on demand with the generated study.json. A small related.json links lessons without importing the full library into the entry point. Workbox precaches the application chunks. Per-unit JSON and MP3 resources retain their original URLs.
+
+study.ts owns deterministic planning, search folding, answer evaluation, typed study event interpretation and evidence. Search may fold Turkish letters for discovery. Answer comparison preserves those distinctions. The new event action records a stable exercise ID, outcome, assistance state and comparison category. Existing progress readers continue handling older actions. Daily.tsx selects available activities, shows the current itinerary and summarises recorded work. Schedule computation is delegated to reviews.ts.
+
+Recovery.tsx handles the preview and transactional restore. backup.ts validates v1 data against defaults and the merge rules. Older profiles get an empty itinerary, no exercise drafts and an English explanation preference. New fields are additive. No database version, pack ID or review key changes. Device-local plans and drafts are excluded from ordinary account deltas. Backups are private user data. Never publish a real export as a test fixture.

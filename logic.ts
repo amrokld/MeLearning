@@ -3,6 +3,7 @@ export function clean(t: string) {
     .normalize("NFC")
     .toLocaleLowerCase("tr")
     .replace(/[’‘]/g, "'")
+    .trimEnd()
     .replace(/[.!?]+$/, "")
     .trim()
     .replace(/\s+/g, " ");

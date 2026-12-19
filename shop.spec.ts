@@ -32,6 +32,8 @@ test("offline", async ({ page: p, context }) => {
   const fresh = await context.browser()!.newPage();
   await fresh.goto("http://localhost:4173/profile");
   await fresh.locator("input[type=file]").setInputFiles(file);
+  await expect(fresh.getByText(/Backup preview/)).toBeVisible();
+  await fresh.getByRole("button", { name: "Restore backup" }).click();
   await fresh.waitForURL("**/today");
   await fresh.goto("http://localhost:4173/cards");
   await expect(fresh.getByText("Ask for headphones")).toBeVisible();

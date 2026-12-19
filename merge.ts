@@ -6,6 +6,48 @@ export function merge(state: State, p: Partial<State>, received: number) {
     const value = p[key];
     if (value === undefined) continue;
     if (
+      key === "session" &&
+      (!p.session ||
+        !Array.isArray(p.session.steps) ||
+        !Number.isInteger(p.session.index) ||
+        p.session.index < 0 ||
+        p.session.index > p.session.steps.length ||
+        !p.session.steps.every(
+          (x) =>
+            typeof x.title === "string" &&
+            typeof x.url === "string" &&
+            /^\/(?:unit\/[AB][12]-\d+|grammar(?:\/[a-z]+(?:\/\d+)?)?|practice(?:#repairs)?|profile#replay|cards|listen|quick|shop|vocabulary)$/.test(
+              x.url,
+            ) &&
+            Number.isFinite(x.minutes),
+        ))
+    )
+      throw Error("Bad plan");
+    if (
+      key === "attempts" &&
+      (!p.attempts ||
+        Array.isArray(p.attempts) ||
+        Object.entries(p.attempts).some(
+          ([id, x]) =>
+            !x ||
+            id !== x.id ||
+            typeof x.text !== "string" ||
+            typeof x.aided !== "boolean" ||
+            typeof x.result !== "string" ||
+            typeof x.day !== "string",
+        ))
+    )
+      throw Error("Bad exercise drafts");
+    if (
+      key === "exercise" &&
+      (!p.exercise ||
+        typeof p.exercise.id !== "string" ||
+        typeof p.exercise.text !== "string" ||
+        typeof p.exercise.aided !== "boolean" ||
+        typeof p.exercise.result !== "string")
+    )
+      throw Error("Bad exercise");
+    if (
       key === "completed" ||
       key === "cards" ||
       key === "errors" ||

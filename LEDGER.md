@@ -88,3 +88,16 @@ Renamed app header, page titles, PWA labels, notifications, JSON and CSV downloa
 
 Checkpoint 16 local verification passed. npm run check, npm run integration, 54 guest browser tests and two separate simulated account cases. Both engines tested the manifest, course titles, CSV and JSON filenames, guest draft reuse, stored course migration, offline opening and removal after reload. Regenerated previews and checked spelling across source and build. The legacy installation test uses a ready service worker before seeding downloads. Existing physical home screen labels may be cached by the OS.
 Checkpoint 16 follow-up. Linux CI passed the identity cases but exposed a lesson timeout and an immediate departure from the lab before a correction persisted. The lesson passed four local WebKit repeats and the Linux retry. Lab and shop now wait for the attempt transaction before displaying corrective feedback. Local check, PostgreSQL integration, 54 guest cases and two simulated account cases passed after the change.
+
+## Checkpoint 17 · production brief
+Local SPEC.md found. MVP_PLAN.md tracks the seven gates. Baseline started from cdeec78 using Node 22.21.0.
+
+Baseline passed for npm ci, audit:content, lint, typecheck, test, build, integration, test:account and 54 guest checks with two account skips. npm audit reported zero findings. Account teardown rebuilt during editing so the guest baseline was independently repeated against archived cdeec78 with 54 passes. First isolated retry hit the active preview port and was repeated once it closed.
+
+Checkpoint 18 · JSON preview, guarded imports, missing-card recovery, playback cancellation, interrupted permissions, missing audio detection, download cancellation, flexible lesson identifiers, case and whitespace handling. Regression suite passed 54 guest cases including v1 restore. Concurrent PostgreSQL test granted exactly ten of fourteen quota requests. A quoting error in its cleanup test was corrected and deletion cascades passed.
+
+Checkpoint 19 · 22 draft topics, 67 exercises, vocabulary, 72 dictation options, profile evidence and time-budget sessions. Added 15 branching scenarios, self-comparison and transcript capture. New route and recovery tests underway. No staging or production deployment.
+
+Checkpoint 20 · 22 applied sentence tasks with alternatives and one-week reassessment. Separate persistent drafts, linked lesson references and updated Arabic screens. The 62-case guest run and two mock account tests passed before this step. An expanded cross-item draft test revealed identical sibling React keys leaving stale forms, fixed by namespacing the comparison panel. The onboarding test now requires a one-day streak in Arabic after selecting Arabic. The English string it expected was intentionally localised. Final suite pending.
+
+Checkpoint 21 · local release checks passed. npm run check, npm run integration, npm run e2e -- --workers=2 (68 guest passes, two intentional skips), npm run test:account (two passes and normal rebuild), node preview.mjs (35 captures) and node performance.mjs. The new quota and legacy import fixtures passed in both engines. See MVP_REPORT.md for measurements, limitations and the remaining editorial, engineering, device and provider checks. No live deployment.

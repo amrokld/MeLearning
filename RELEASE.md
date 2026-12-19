@@ -33,3 +33,12 @@ For optional feedback, configure TUTOR_URL for the chat completions endpoint plu
 
 ## Local rendering measurements
 For checkpoint 13, Vite reported 179.11 kB gzip for the entry JavaScript. Three fresh headless Chromium 161.0.8219.4 contexts on Windows used a 390 × 844 viewport, localhost production preview, no network or CPU throttling, with other browser tests running concurrently. The shop route recorded LCP of 360, 360 and 700 ms and zero summed unexpected layout shifts in all three samples. Hint, text entry and checking an incomplete answer yielded maximum interaction event durations of 32, 32 and 40 ms. These are short lab samples. Field INP, production transport and physical phone performance remain unmeasured.
+
+## Study release gates
+
+- [ ] Check iPhone Safari and an installed phone PWA separately. Test a notch, home bar, 320 px layout, large text, VoiceOver, Arabic direction, keyboard focus and side swipes. Deny the microphone and background a pending request. Verify the recording indicator stops.
+- [ ] Save a lesson, cancel a download, simulate storage pressure, retry, launch offline from a closed app, then upgrade the shell and verify the saved unit. Compare a restored schedule and I Learn list. Recheck sound after suspension.
+- [ ] Repeat study and backup on Android Chrome, desktop Chromium and desktop Safari or WebKit. Verify tab order, reduced motion and both themes.
+- [ ] On authorised staging, use two real email codes and devices. Test lost acknowledgements, simultaneous edits, clock skew, deletion, sign out, guest isolation and account deletion. Confirm backup recovery before deleting any test account.
+- [ ] Test provider timeouts, concurrent tutor quota, malformed replies, push consent and delivery, quiet hours and opt out. Verify private endpoints and CSP requirements with the actual provider. Do not promote while blocking checks remain.
+- [ ] Verify direct navigation to /grammar/place/2, /vocabulary, /listen and /privacy. Exercise deployment rollback without clearing the local database. Measure LCP, CLS and INP under representative device and network conditions.

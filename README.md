@@ -27,3 +27,13 @@ Open Cards and drag the card left for **I know** (Good) or right for **I learn**
 The folder is for voluntary practice at any time. Start a round or select one card. Left finishes that prompt for this round. Right puts it in a retry list for the end. Neither action changes a review interval or earns scheduled review credit. Remove only removes the reference. Deleted and suspended notes stay out of the folder until restored.
 
 Choose **+ New** for a custom prompt, Turkish answer, deck and optional example. The checkbox adds the same card to I learn. The original stays in its deck. JSON backup preserves membership, while CSV exports only the fields listed in the import tool.
+
+## Daily practice
+
+Start at /today. Choose a time budget in Study plan and use Start today’s session. The itinerary stays on this device. Use the session link to return, skip or move forward. An activity estimate is a suggestion. Moving forward does not mark an exercise correct. The original two-minute Quick route remains available.
+
+In Learn, use Grammar Academy for a form, a practical sentence and a new one-week challenge. Use Vocabulary Library to look up a headword, inflection or phrase, add a note, or send a reference to I Learn. Personal notes use cards and can enter scheduled review. In Practice, Listen and write uses the existing recordings. Download the unit first for offline playback. During a conversation you can rehearse an answer before choosing an intention and save lines afterwards.
+
+Profile includes separate explanation preferences, progress evidence, privacy information and JSON backup preview. Use a fresh guest browser for a complete restore. In a nonempty guest profile only missing cards and their histories can be imported. Matching identifiers keep their existing data. Sign-in credentials and recordings are outside this backup.
+
+See [the current report](MVP_REPORT.md), [implementation gates](MVP_PLAN.md), [architecture](ARCHITECTURE.md) and [curriculum map](CURRICULUM.md). Run node preview.mjs after the production build with port 4173 free to refresh the [study previews](previews/study).

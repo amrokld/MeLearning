@@ -85,6 +85,9 @@ export function deltaFor(before: State, p: Partial<State>) {
   delete delta.revealed;
   delete delta.revealId;
   delete delta.started;
+  delete delta.session;
+  delete delta.exercise;
+  delete delta.attempts;
   if (p.cards)
     delta.cards = p.cards.flatMap((c) => {
       const prior = before.cards.find((a) => a.id === c.id);
@@ -186,7 +189,7 @@ export async function sync() {
           again = true;
           return;
         }
-        let state = (await db.table("state").get(1)) ?? initial;
+        let state = { ...initial, ...(await db.table("state").get(1)) };
         for (const row of data) {
           if (
             row.owner !== owner ||
@@ -215,7 +218,8 @@ export async function sync() {
     }
     if (!again) {
       const updated = await db.table("state").get(1);
-      if (updated && !again && !(await out.count())) refresh(updated);
+      if (updated && !again && !(await out.count()))
+        refresh({ ...initial, ...updated });
       const last = new Date().toLocaleString();
       await db.table("meta").put({ key: "last", value: last });
       report("Synced · " + last);

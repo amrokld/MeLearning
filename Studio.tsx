@@ -7,11 +7,17 @@ export function Studio({
   session: q,
   commit,
   audio,
+  savePhrase,
 }: {
   session: Session;
+  savePhrase: (line: string) => Promise<string>;
   commit: (p: Session, answer: string) => Promise<boolean>;
   audio: (t: string) => ReactNode;
 }) {
+  const [independent, D] = useState(false),
+    [draft, T] = useState(""),
+    [shown, H] = useState(false),
+    [message, M] = useState("");
   const [busy, set] = useState(false),
     [show, Q] = useState(true),
     [reverse, V] = useState(false);
@@ -19,7 +25,11 @@ export function Studio({
     if (busy) return;
     set(true);
     try {
-      await commit({ ...q, repeat: "", ...p }, answer);
+      if (await commit({ ...q, repeat: "", ...p }, answer)) {
+        T("");
+        H(false);
+        M("");
+      }
     } finally {
       set(false);
     }
@@ -29,6 +39,16 @@ export function Studio({
     return (
       <>
         <h2>Conversation studio</h2>
+        <label>
+          Practice style
+          <select
+            value={independent ? "independent" : "guided"}
+            onChange={(e) => D(e.target.value === "independent")}
+          >
+            <option value="guided">Guided choices</option>
+            <option value="independent">Try my own words first</option>
+          </select>
+        </label>
         {scenes.map(([name, goal], i) => (
           <button
             type="button"
@@ -77,30 +97,54 @@ export function Studio({
             </h2>
           )}
           {audio(line)}
-          {options.map((t, i) => (
-            <button
-              type="button"
-              className="row"
-              key={t}
-              disabled={busy}
-              lang="tr"
-              onClick={() =>
-                go(
-                  {
-                    stage: q.stage + 1,
-                    ...(q.stage === 0
-                      ? { first: i }
-                      : q.stage === 2
-                        ? { last: i }
-                        : {}),
-                  },
-                  t,
-                )
-              }
-            >
-              {t}
-            </button>
-          ))}
+          {independent && (
+            <>
+              <label>
+                What would you say?
+                <textarea
+                  dir="ltr"
+                  lang="tr"
+                  value={draft}
+                  onChange={(e) => T(e.target.value)}
+                />
+              </label>
+              {!shown ? (
+                <button type="button" onClick={() => H(true)}>
+                  Compare replies
+                </button>
+              ) : (
+                <p>
+                  Self-assessment · choose the closest intention to continue.
+                  Your wording may differ.
+                </p>
+              )}
+            </>
+          )}
+          {(!independent || shown) &&
+            options.map((t, i) => (
+              <button
+                type="button"
+                className="row"
+                key={t}
+                disabled={busy}
+                lang="tr"
+                onClick={() =>
+                  go(
+                    {
+                      stage: q.stage + 1,
+                      ...(q.stage === 0
+                        ? { first: i }
+                        : q.stage === 2
+                          ? { last: i }
+                          : {}),
+                    },
+                    t,
+                  )
+                }
+              >
+                {t}
+              </button>
+            ))}
           <details>
             <summary>Ask for help</summary>
             {[
@@ -128,6 +172,7 @@ export function Studio({
           <button type="button" onClick={() => V(!reverse)}>
             {reverse ? "Show dialogue" : "Switch roles"}
           </button>
+          <p role="status">{message}</p>
           {lines.map((t, i) => (
             <div key={t}>
               <small>{Boolean(i % 2) !== reverse ? "You" : "Partner"}</small>
@@ -143,6 +188,12 @@ export function Studio({
                   {audio(t)}
                 </>
               )}
+              <button
+                type="button"
+                onClick={async () => M(await savePhrase(t))}
+              >
+                Save phrase
+              </button>
             </div>
           ))}
           <button

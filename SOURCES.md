@@ -15,3 +15,9 @@ Reference only. No copied course material or redistribution permission assumed. 
 - OUT · Council of Europe, CEFR Companion Volume (2020), https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4 · descriptor background only. No level certification.
 - CONTEXT · Yunus Emre Institute, Yedi Iklim A1 course listing, https://yee.org.tr/tr/yayinlar/yedi-iklim-turkce-a1-ders-kitabi · level context only. Replaces a retired catalogue.
 - Remaining question forms, ownership, tense, modality, voice, nominalisation, reporting, idiom and register notes need individual checks. No draft pack has publication approval.
+
+## Academy register
+
+The source markers in content/foundations.txt refer to spelling evidence only. Each row in content/applications.txt inherits its topic marker. On this pass the TDK [vowel harmony section](https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html) was checked again for loanwords such as saat, and the [question particle section](https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html) for spacing and attached person endings. See LOC above for the place contrast. HARM and SPELL do not independently verify every tense, translation or pedagogical level.
+
+All new examples, tasks, alternate answers and conversation branches are drafts. Editorial review must check intended meaning, regional register, Arabic gender and number, diacritics, suffix segmentation, accepted answers, grammar sequencing, pronunciation and source fit per item. Record reviewer and date before changing status. No new recordings or external textbook passages were imported.

@@ -60,12 +60,13 @@ export function recall(e: Attempt) {
   if (e.action.startsWith("review ") && e.review?.prompt)
     return e.review.prompt;
   if (!e.answer?.trim()) return "";
+  if (e.action.startsWith("study ")) return e.action.split(" ")[1] ?? "";
   if (e.action.startsWith("delayed ")) return e.action.split(" ")[1] + "/6";
   if (e.action.startsWith("repair/"))
     return e.action.split("/").slice(0, 3).join("/");
   if (e.action.startsWith("quick ")) return e.action.slice(6);
   if (e.action.startsWith("attempt ")) return e.action.slice(8);
-  const match = /^(?:pass|retry|recall) ([AB][12]-\d\.\d\/[3456]) /.exec(
+  const match = /^(?:pass|retry|recall) ([AB][12]-\d+\.\d\/[3456]) /.exec(
     e.action,
   );
   return match?.[1] ?? "";
@@ -83,7 +84,7 @@ export function performanceFor(events: Attempt[], today: string) {
     (e) =>
       e.day >= shift(today, -6) &&
       e.day <= today &&
-      /^(retry|recall) [AB][12]-\d\.\d\/6 independent/.test(e.action) &&
+      /^(retry|recall) [AB][12]-\d+\.\d\/6 independent/.test(e.action) &&
       e.answer.trim(),
   );
   const unique = new Map<string, Attempt>();
@@ -108,11 +109,11 @@ export function pairs(events: Attempt[], today: string) {
   )) {
     if (e.day > today || !e.answer?.trim()) continue;
     const first =
-      /^(?:retry|recall) ([AB][12]-[1-6]\.[1-3])\/6 independent$/.exec(
+      /^(?:retry|recall) ([AB][12]-[1-9]\d*\.[1-3])\/6 independent$/.exec(
         e.action,
       );
     if (first && !early.has(first[1])) early.set(first[1], e);
-    const id = /^delayed ([AB][12]-[1-6]\.[1-3]) (?:match|compare)$/.exec(
+    const id = /^delayed ([AB][12]-[1-9]\d*\.[1-3]) (?:match|compare)$/.exec(
       e.action,
     )?.[1];
     if (

@@ -1164,3 +1164,71 @@ header button[aria-pressed="true"] {
     }
   }
 }
+
+.segment.budgets,
+.roots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.segment.budgets button {
+  flex: 1 0 58px;
+}
+.daily,
+.drill {
+  background: var(--soft);
+  padding: 18px;
+  border-radius: 20px;
+  margin: 16px 0;
+}
+.daily h2,
+.drill h2 {
+  margin: 6px 0 10px;
+}
+.daily button,
+.drill button,
+.roots button {
+  margin: 4px 4px 4px 0;
+  min-height: 44px;
+}
+.roots button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.sessionReturn {
+  display: block;
+  padding-block: 12px;
+  font-weight: 700;
+}
+textarea,
+input,
+select {
+  scroll-margin-block: 90px 165px;
+}
+main {
+  padding-bottom: calc(115px + env(safe-area-inset-bottom));
+}
+[lang="tr"] {
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 600px) {
+  nav {
+    gap: 0;
+    padding-inline: 2px;
+  }
+  nav a {
+    min-width: 0;
+    padding-inline: 1px;
+    font-size: clamp(0.68rem, 3.3vw, 0.79rem);
+  }
+  nav:dir(rtl) a {
+    font-size: 0.7rem;
+  }
+}
+@media (min-width: 940px) {
+  main[data-route="grammar"],
+  main[data-route="vocabulary"] {
+    max-width: 800px;
+  }
+}

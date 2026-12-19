@@ -17,10 +17,10 @@ export function Tutor({ s }: { s: State }) {
     <details>
       <summary>Optional tutor</summary>
       <p>
-        Only the sentence below, your starting band ({level}) and goal ({s.goal}
-        ) are shared with the configured tutor provider. No audio or notebooks.
-        Avoid personal details. AI suggestions can be wrong and do not change
-        your progress.
+        Only the sentence below, your starting band ({level}) explanation
+        language and goal ({s.goal}) are shared with the configured tutor
+        provider. No audio or notebooks. Avoid personal details. AI suggestions
+        can be wrong and do not change your progress.
       </p>
       <label>
         Message in Turkish
@@ -48,7 +48,12 @@ export function Tutor({ s }: { s: State }) {
                 authorization: "Bearer " + token,
                 "content-type": "application/json",
               },
-              body: JSON.stringify({ text, goal: s.goal, level }),
+              body: JSON.stringify({
+                text,
+                goal: s.goal,
+                level,
+                language: s.explanation,
+              }),
               signal: AbortSignal.timeout(12000),
             });
             if (!response.ok) throw Error();

@@ -30,7 +30,9 @@ test("adaptive placement, Arabic navigation, two minute practice", async ({
     await p.getByText("Next", { exact: true }).click();
   }
   await p.getByText("Finish", { exact: true }).click();
-  await expect(p.getByText(/1 day streak/)).toBeVisible();
+  await expect(
+    p.locator(".stats").filter({ hasText: /1 يوم من التعلّم المتواصل/ }),
+  ).toBeVisible();
   await p.reload();
   await expect(
     p.getByRole("button", { name: "2 min", exact: true }),

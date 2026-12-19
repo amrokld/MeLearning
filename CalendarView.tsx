@@ -53,13 +53,31 @@ export function Progress({
   return (
     <>
       <small className="stats">
-        {new Date(today + "T12:00Z").toLocaleDateString("en-GB", {
-          weekday: "short",
-          day: "numeric",
-          month: "short",
-          timeZone: "UTC",
-        })}{" "}
-        · {s.current} day streak · {s.active}/7 days
+        {new Date(today + "T12:00Z").toLocaleDateString(
+          state.language === "en" ? "en-GB" : state.language,
+          {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            timeZone: "UTC",
+          },
+        )}{" "}
+        · {s.current}{" "}
+        {state.language === "ar"
+          ? s.current === 1
+            ? "يوم من التعلّم المتواصل"
+            : s.current >= 3 && s.current <= 10
+              ? "أيام متتالية"
+              : "يومًا من التعلّم المتواصل"
+          : state.language === "tr"
+            ? "günlük seri"
+            : "day streak"}{" "}
+        · {s.active}/7{" "}
+        {state.language === "ar"
+          ? "أيام"
+          : state.language === "tr"
+            ? "gün"
+            : "days"}
       </small>
       {!full && (
         <Replay
@@ -143,7 +161,13 @@ export function Progress({
         </>
       )}
       <details>
-        <summary>Last seven days</summary>
+        <summary>
+          {state.language === "ar"
+            ? "آخر سبعة أيام"
+            : state.language === "tr"
+              ? "Son yedi gün"
+              : "Last seven days"}
+        </summary>
         <div className="week">
           {s.week.map((day) => (
             <div key={day} aria-current={today === day ? "date" : undefined}>

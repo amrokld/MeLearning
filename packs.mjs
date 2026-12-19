@@ -147,3 +147,127 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
 }
 assert.equal(unique.size, 72);
 writeFileSync("catalog.json", JSON.stringify(index, null, 2) + "\n");
+
+const topics = new Set(),
+  forms = new Set(),
+  glossary = [];
+for (const group of readFileSync("content/foundations.txt", "utf8")
+  .trim()
+  .split(/^# /m)
+  .slice(1)) {
+  const [head, ...rows] = group.trim().split(/\r?\n/);
+  const [id, unit, title, en, ar, source] = head.split("|");
+  assert.ok(
+    !topics.has(id) &&
+      /^[a-z]+$/.test(id) &&
+      index.some((u) => u.id === unit) &&
+      title &&
+      en &&
+      /[ء-ي]/u.test(ar) &&
+      ["SPELL", "HARM"].includes(source),
+  );
+  topics.add(id);
+  assert.ok(rows.length >= 3);
+  const items = rows.map((row) => {
+    const parts = row.split("|");
+    assert.ok(
+      parts.length === 8 &&
+        parts.every((p) => p.trim() && p.normalize("NFC") === p),
+      row,
+    );
+    const [root, meaning, arabic, pos, tr, translation, gloss, example] = parts;
+    assert.ok(
+      /[ء-ي]/u.test(arabic) &&
+        /[ء-ي]/u.test(gloss) &&
+        !forms.has(tr) &&
+        example.toLocaleLowerCase("tr").includes(tr.toLocaleLowerCase("tr")),
+      row,
+    );
+    forms.add(tr);
+    return {
+      root,
+      meaning,
+      arabic,
+      pos,
+      tr,
+      en: translation,
+      ar: gloss,
+      example,
+    };
+  });
+  glossary.push({ id, unit, title, en, ar, source, items });
+}
+const applications = readFileSync("content/applications.txt", "utf8")
+  .trim()
+  .split(/\r?\n/);
+assert.equal(applications.length, glossary.length);
+const tasks = new Set();
+for (const line of applications) {
+  const fields = line.split("|");
+  assert.ok(
+    fields.length === 10 &&
+      fields.every((x) => x.trim() && x === x.normalize("NFC")),
+    line,
+  );
+  const [id, arabic, turkish, en, ar, tr, alternative, later, laterAr, model] =
+    fields;
+  const topic = glossary.find((g) => g.id === id);
+  assert.ok(
+    topic &&
+      !topic.application &&
+      [arabic, ar, laterAr].every((x) => /[ء-ي]/u.test(x)) &&
+      tr !== alternative &&
+      model !== tr,
+  );
+  for (const prompt of [en, later]) {
+    assert.ok(!tasks.has(prompt));
+    tasks.add(prompt);
+  }
+  topic.application = {
+    arabic,
+    turkish,
+    en,
+    ar,
+    tr,
+    alternative,
+    later,
+    laterAr,
+    model,
+  };
+}
+const phrases = [];
+for (const u of index) {
+  const p = JSON.parse(readFileSync("public" + u.url, "utf8"));
+  for (const l of p.lessons)
+    phrases.push({
+      id: l.id,
+      tr: l.tr,
+      en: l.en,
+      ar: l.arabic,
+      example: l.scene?.[0] ?? l.example,
+      unit: u.id,
+      pos: "phrase",
+      title: u.name,
+    });
+}
+writeFileSync(
+  "study.json",
+  JSON.stringify({ glossary, phrases }, null, 2) + "\n",
+);
+console.log(
+  topics.size,
+  "draft topics",
+  forms.size,
+  "forms",
+  phrases.length,
+  "course phrases",
+);
+
+const related = glossary.map(({ id, unit, title, application }) => ({
+  id,
+  unit,
+  title,
+  ar: application.arabic,
+  tr: application.turkish,
+}));
+writeFileSync("related.json", JSON.stringify(related, null, 2) + "\n");

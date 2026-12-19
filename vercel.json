@@ -35,6 +35,30 @@
     {
       "source": "/quick",
       "destination": "/index.html"
+    },
+    {
+      "source": "/grammar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/grammar/:topic",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/grammar/:topic/:item",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/listen",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vocabulary",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -98,6 +122,27 @@
         {
           "key": "Cache-Control",
           "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), geolocation=(), microphone=(self)"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
         }
       ]
     }

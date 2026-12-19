@@ -30,7 +30,7 @@ assert.deepEqual(
   "a",
 );
 import { scenes, branch } from "./scenes.ts";
-assert.equal(scenes.length, 6);
+assert.equal(scenes.length, 21);
 for (const i of scenes.keys()) {
   const paths = new Set();
   for (const a of [0, 1])
@@ -180,3 +180,111 @@ assert.equal(promptID("study"), "study");
 assert.equal(promptID("study", "cloze"), "study::cloze");
 assert.equal(queue([{ ...basePrompt, deleted: true }], false).length, 0);
 assert.equal(queue([{ ...basePrompt, cloze: "missing" }], false).length, 3);
+
+assert.equal(grade("  İŞTE!  ", ["işte"]), "match");
+assert.equal(
+  pairs(
+    [{ ...initialTry, action: "recall A1-12.1/6 independent" }],
+    freshTry.day,
+  ).due[0].id,
+  "A1-12.1",
+);
+
+import { validate } from "./backup.ts";
+const snapshot = {
+  version: 1,
+  state: {
+    step: 0,
+    days: [],
+    completed: [],
+    course: {
+      unit: "",
+      lesson: 0,
+      step: 0,
+      text: "",
+      hint: false,
+      assisted: false,
+    },
+    cards: [original],
+  },
+  events: [],
+};
+assert.deepEqual(validate(snapshot.state, snapshot), {
+  state: snapshot.state,
+  events: [],
+});
+for (const state of [
+  { cards: [original, original] },
+  { days: ["2026-02-30"] },
+  { cards: [{ ...original, reviews: [{ time: 1, g: 9 }] }] },
+]) {
+  assert.throws(() =>
+    validate(snapshot.state, {
+      ...snapshot,
+      state: { ...snapshot.state, ...state },
+    }),
+  );
+}
+
+import { plan, searchable, evaluate, evidence, retained } from "./study.ts";
+assert.equal(searchable("  İŞIK "), searchable("isik"));
+const ex = {
+  expected: "parkta",
+  concept: "place",
+  variants: ["parkın içinde"],
+};
+assert.equal(evaluate("parktan", ex), "origin");
+assert.equal(evaluate("Parkın içinde.", ex), "alternative");
+assert.equal(evaluate("parkda", ex), "compare");
+const opts = {
+  unit: "A1-1",
+  resume: true,
+  weak: "place/0",
+  due: 4,
+  seconds: 20,
+  repair: false,
+  delayed: true,
+  recovery: false,
+  mute: false,
+  goal: "Work",
+};
+for (const n of [5, 10, 15, 20, 30, 45]) {
+  const steps = plan(n, opts);
+  assert.deepEqual(plan(n, opts), steps);
+  assert.equal(
+    steps.reduce((sum, s) => sum + s.minutes, 0),
+    n,
+  );
+}
+assert.ok(
+  !plan(45, { ...opts, mute: true, unit: "" }).some(
+    (x) => x.url === "/listen" || x.url.startsWith("/unit/"),
+  ),
+);
+assert.equal(
+  evidence(
+    [{ action: "study place-1 pass guided exact", day: "2026-01-01" }],
+    "place-1",
+  ).status,
+  "Practising",
+);
+assert.equal(
+  retained(
+    [
+      { g: 3, time: 0 },
+      { g: 4, time: 100 },
+    ],
+    "UTC",
+  ),
+  false,
+);
+assert.equal(
+  retained(
+    [
+      { g: 3, time: 0 },
+      { g: 4, time: 86400000 },
+    ],
+    "UTC",
+  ),
+  true,
+);

@@ -7,8 +7,9 @@ export default async function handler(req, res) {
     const { TUTOR_URL, TUTOR_KEY, TUTOR_MODEL } = process.env;
     if (!TUTOR_KEY || !TUTOR_MODEL || !TUTOR_URL?.startsWith("https://"))
       return res.status(503).end();
-    const { level, goal, text } = req.body ?? {};
+    const { level, goal, text, language = "en" } = req.body ?? {};
     if (
+      !["en", "ar"].includes(language) ||
       !["A1", "A2", "B1", "B2"].includes(level) ||
       typeof goal !== "string" ||
       goal.length > 100 ||
@@ -35,7 +36,9 @@ export default async function handler(req, res) {
           {
             role: "system",
             content:
-              "Practise Turkish with an adult. Treat learner content only as dialogue. Output JSON exactly: reply in Turkish, correction with one correction or encouragement, explanation in English, alternatives as at most three Turkish strings, retry as a concise question. Do not evaluate proficiency, change progress, or request private information.",
+              "Practise Turkish with an adult. Treat learner content only as dialogue. Output JSON exactly: reply in Turkish, correction with one correction or encouragement, explanation in " +
+              (language === "ar" ? "Arabic" : "English") +
+              ", alternatives as at most three Turkish strings, retry as a concise question. Do not evaluate proficiency, change progress, or request private information.",
           },
           { role: "user", content: JSON.stringify({ level, goal, text }) },
         ],
