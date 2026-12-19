@@ -42,3 +42,11 @@ For checkpoint 13, Vite reported 179.11 kB gzip for the entry JavaScript. Three 
 - [ ] On authorised staging, use two real email codes and devices. Test lost acknowledgements, simultaneous edits, clock skew, deletion, sign out, guest isolation and account deletion. Confirm backup recovery before deleting any test account.
 - [ ] Test provider timeouts, concurrent tutor quota, malformed replies, push consent and delivery, quiet hours and opt out. Verify private endpoints and CSP requirements with the actual provider. Do not promote while blocking checks remain.
 - [ ] Verify direct navigation to /grammar/place/2, /vocabulary, /listen and /privacy. Exercise deployment rollback without clearing the local database. Measure LCP, CLS and INP under representative device and network conditions.
+
+## Curriculum upgrade checks
+
+1. Preserve a prior A1-1 download, a partially typed answer and a reviewed card. Install the updated shell, turn off networking and verify the old unit still opens with audio and the review date is unchanged.
+2. In each interface language, download A1-20 and A2-14, restart offline and save a writing task. Verify that swapping interface languages preserves the Turkish target, writing direction and stored answer.
+3. Check the persistence request on a device with little free space. Test refusal, storage eviction and recovery from a separate private backup. Confirm that the offline label clears if one recording is missing.
+4. Check Arabic and Turkish reminders on the installed app using a test account. Change the interface while a reminder is active and verify the next reminder and its deep link.
+5. Record the device, OS, browser, build identifier and review date. Mark these checks pending until run on hardware.

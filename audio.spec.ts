@@ -48,7 +48,7 @@ test("offline play, slow replay, quiet controls and denied microphone", async ({
 });
 import voices from "./voices.json" with { type: "json" };
 import catalog from "./catalog.json" with { type: "json" };
-test("all 200 clips load, verify waveform when Web Audio is available", async ({
+test("all 288 clips load, verify waveform when Web Audio is available", async ({
   page,
 }) => {
   test.setTimeout(120000);
@@ -105,7 +105,7 @@ test("all 200 clips load, verify waveform when Web Audio is available", async ({
     },
     { catalog, voices },
   );
-  expect(count).toBe(200);
+  expect(count).toBe(288);
 });
 test("synthetic tone round trip or unsupported recorder fallback", async ({
   page: p,

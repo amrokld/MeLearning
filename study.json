@@ -1315,6 +1315,426 @@
       "title": "Daily routines"
     },
     {
+      "id": "A1-7.1",
+      "tr": "Adım Işıl, soyadım Çelik.",
+      "en": "My name is Işıl and my surname is Çelik.",
+      "ar": "اسمي إيشِل واسم عائلتي تشيليك.",
+      "example": "Adım Ömer, soyadım Şen.",
+      "unit": "A1-7",
+      "pos": "phrase",
+      "title": "Letters and sounds"
+    },
+    {
+      "id": "A1-7.2",
+      "tr": "İsmim büyük İ ile başlıyor.",
+      "en": "My name starts with a capital dotted İ.",
+      "ar": "يبدأ اسمي بحرف İ الكبير المنقوط.",
+      "example": "İlk harf Ş.",
+      "unit": "A1-7",
+      "pos": "phrase",
+      "title": "Letters and sounds"
+    },
+    {
+      "id": "A1-7.3",
+      "tr": "Lütfen harf harf söyler misiniz?",
+      "en": "Could you spell it out, please?",
+      "ar": "هل تتهجّاه حرفاً حرفاً من فضلك؟",
+      "example": "Daha yavaş tekrar eder misiniz?",
+      "unit": "A1-7",
+      "pos": "phrase",
+      "title": "Letters and sounds"
+    },
+    {
+      "id": "A1-8.1",
+      "tr": "Ben Mısırlıyım, sen nerelisin?",
+      "en": "I am Egyptian. Where are you from?",
+      "ar": "أنا مصري، من أين أنت؟",
+      "example": "Ankaralıyım.",
+      "unit": "A1-8",
+      "pos": "phrase",
+      "title": "People and languages"
+    },
+    {
+      "id": "A1-8.2",
+      "tr": "O Türkçe ve Arapça konuşuyor.",
+      "en": "He speaks Turkish and Arabic.",
+      "ar": "يتحدث التركية والعربية.",
+      "example": "İngilizce ve Türkçe konuşuyorum.",
+      "unit": "A1-8",
+      "pos": "phrase",
+      "title": "People and languages"
+    },
+    {
+      "id": "A1-8.3",
+      "tr": "Biz aynı sınıfta değiliz.",
+      "en": "We are not in the same class.",
+      "ar": "لسنا في الصف نفسه.",
+      "example": "Öğretmen değilim.",
+      "unit": "A1-8",
+      "pos": "phrase",
+      "title": "People and languages"
+    },
+    {
+      "id": "A1-9.1",
+      "tr": "Telefon numaramın sonu sıfır beş.",
+      "en": "My phone number ends in zero five.",
+      "ar": "ينتهي رقم هاتفي بصفر خمسة.",
+      "example": "Son iki rakam dokuz ve iki.",
+      "unit": "A1-9",
+      "pos": "phrase",
+      "title": "Numbers and contact details"
+    },
+    {
+      "id": "A1-9.2",
+      "tr": "Bina on dört, daire üç.",
+      "en": "Building fourteen, apartment three.",
+      "ar": "المبنى أربعة عشر والشقة ثلاثة.",
+      "example": "Bina yirmi, daire yedi.",
+      "unit": "A1-9",
+      "pos": "phrase",
+      "title": "Numbers and contact details"
+    },
+    {
+      "id": "A1-9.3",
+      "tr": "Hayır, elli değil, on beş.",
+      "en": "No, fifteen, not fifty.",
+      "ar": "لا، خمسة عشر وليس خمسين.",
+      "example": "Altmış değil, on altı.",
+      "unit": "A1-9",
+      "pos": "phrase",
+      "title": "Numbers and contact details"
+    },
+    {
+      "id": "A1-10.1",
+      "tr": "Bugün ayın kaçı?",
+      "en": "What is today’s date?",
+      "ar": "كم تاريخ اليوم؟",
+      "example": "Yarın hangi gün?",
+      "unit": "A1-10",
+      "pos": "phrase",
+      "title": "Dates and opening times"
+    },
+    {
+      "id": "A1-10.2",
+      "tr": "Banka sabah dokuzda açılıyor.",
+      "en": "The bank opens at nine in the morning.",
+      "ar": "يفتح البنك في التاسعة صباحاً.",
+      "example": "Dükkân altıda kapanıyor.",
+      "unit": "A1-10",
+      "pos": "phrase",
+      "title": "Dates and opening times"
+    },
+    {
+      "id": "A1-10.3",
+      "tr": "Çarşamba günü saat kaçta buluşalım?",
+      "en": "What time shall we meet on Wednesday?",
+      "ar": "في أي ساعة نلتقي يوم الأربعاء؟",
+      "example": "Cuma saat beşte buluşalım.",
+      "unit": "A1-10",
+      "pos": "phrase",
+      "title": "Dates and opening times"
+    },
+    {
+      "id": "A1-11.1",
+      "tr": "Bu benim ablam.",
+      "en": "This is my older sister.",
+      "ar": "هذه أختي الكبرى.",
+      "example": "Bu benim ağabeyim.",
+      "unit": "A1-11",
+      "pos": "phrase",
+      "title": "Family and belongings"
+    },
+    {
+      "id": "A1-11.2",
+      "tr": "Şu anahtar senin mi?",
+      "en": "Is that key yours?",
+      "ar": "هل ذلك المفتاح لك؟",
+      "example": "Bu cüzdan senin mi?",
+      "unit": "A1-11",
+      "pos": "phrase",
+      "title": "Family and belongings"
+    },
+    {
+      "id": "A1-11.3",
+      "tr": "Babamın gözlüğü masada.",
+      "en": "My father’s glasses are on the table.",
+      "ar": "نظارة أبي على الطاولة.",
+      "example": "Annemin çantası burada.",
+      "unit": "A1-11",
+      "pos": "phrase",
+      "title": "Family and belongings"
+    },
+    {
+      "id": "A1-12.1",
+      "tr": "Odada iki sandalye var.",
+      "en": "There are two chairs in the room.",
+      "ar": "يوجد كرسيان في الغرفة.",
+      "example": "Üç pencere var.",
+      "unit": "A1-12",
+      "pos": "phrase",
+      "title": "Rooms and furniture"
+    },
+    {
+      "id": "A1-12.2",
+      "tr": "Mutfakta buzdolabı yok.",
+      "en": "There is no fridge in the kitchen.",
+      "ar": "لا توجد ثلاجة في المطبخ.",
+      "example": "Yatak odasında masa yok.",
+      "unit": "A1-12",
+      "pos": "phrase",
+      "title": "Rooms and furniture"
+    },
+    {
+      "id": "A1-12.3",
+      "tr": "Kitaplar rafın üstünde.",
+      "en": "The books are on the shelf.",
+      "ar": "الكتب على الرف.",
+      "example": "Ayakkabılar yatağın altında.",
+      "unit": "A1-12",
+      "pos": "phrase",
+      "title": "Rooms and furniture"
+    },
+    {
+      "id": "A1-13.1",
+      "tr": "Kırmızı bir kazak arıyorum.",
+      "en": "I am looking for a red sweater.",
+      "ar": "أبحث عن كنزة حمراء.",
+      "example": "Mavi bir gömlek istiyorum.",
+      "unit": "A1-13",
+      "pos": "phrase",
+      "title": "Colours and clothes"
+    },
+    {
+      "id": "A1-13.2",
+      "tr": "Bu pantolon bana dar geliyor.",
+      "en": "These trousers feel tight on me.",
+      "ar": "هذا البنطال ضيق عليّ.",
+      "example": "Bu mont bana çok büyük.",
+      "unit": "A1-13",
+      "pos": "phrase",
+      "title": "Colours and clothes"
+    },
+    {
+      "id": "A1-13.3",
+      "tr": "Şu elbiseyi deneyebilir miyim?",
+      "en": "May I try on that dress?",
+      "ar": "هل يمكنني تجربة ذلك الفستان؟",
+      "example": "Ceketi deneyebilir miyim?",
+      "unit": "A1-13",
+      "pos": "phrase",
+      "title": "Colours and clothes"
+    },
+    {
+      "id": "A1-14.1",
+      "tr": "Bu otobüs merkeze gidiyor mu?",
+      "en": "Does this bus go to the centre?",
+      "ar": "هل تذهب هذه الحافلة إلى المركز؟",
+      "example": "Bu tren Ankara’ya gidiyor mu?",
+      "unit": "A1-14",
+      "pos": "phrase",
+      "title": "Getting around"
+    },
+    {
+      "id": "A1-14.2",
+      "tr": "Ben bir sonraki durakta ineceğim.",
+      "en": "I will get off at the next stop.",
+      "ar": "سأنزل في المحطة التالية.",
+      "example": "Meydanda ineceğim.",
+      "unit": "A1-14",
+      "pos": "phrase",
+      "title": "Getting around"
+    },
+    {
+      "id": "A1-14.3",
+      "tr": "Evden işe metroyla gidiyorum.",
+      "en": "I go from home to work by metro.",
+      "ar": "أذهب من البيت إلى العمل بالمترو.",
+      "example": "Okula otobüsle gidiyorum.",
+      "unit": "A1-14",
+      "pos": "phrase",
+      "title": "Getting around"
+    },
+    {
+      "id": "A1-15.1",
+      "tr": "Kahvaltıda peynir ve zeytin yiyorum.",
+      "en": "I eat cheese and olives for breakfast.",
+      "ar": "آكل الجبن والزيتون في الفطور.",
+      "example": "Kahvaltıda süt içiyorum.",
+      "unit": "A1-15",
+      "pos": "phrase",
+      "title": "Breakfast and preferences"
+    },
+    {
+      "id": "A1-15.2",
+      "tr": "Çayımı şekersiz içiyorum.",
+      "en": "I drink my tea without sugar.",
+      "ar": "أشرب الشاي بلا سكر.",
+      "example": "Sütsüz kahve lütfen.",
+      "unit": "A1-15",
+      "pos": "phrase",
+      "title": "Breakfast and preferences"
+    },
+    {
+      "id": "A1-15.3",
+      "tr": "Yumurta yemek istemiyorum.",
+      "en": "I do not want to eat eggs.",
+      "ar": "لا أريد أكل البيض.",
+      "example": "Kahve istemiyorum.",
+      "unit": "A1-15",
+      "pos": "phrase",
+      "title": "Breakfast and preferences"
+    },
+    {
+      "id": "A1-16.1",
+      "tr": "Ben burada çalışıyorum.",
+      "en": "I work here.",
+      "ar": "أعمل هنا.",
+      "example": "Otelde çalışıyorum.",
+      "unit": "A1-16",
+      "pos": "phrase",
+      "title": "At work"
+    },
+    {
+      "id": "A1-16.2",
+      "tr": "Ece Hanım bugün ofiste mi?",
+      "en": "Is Ms Ece in the office today?",
+      "ar": "هل السيدة إيجه في المكتب اليوم؟",
+      "example": "Ali Bey burada mı?",
+      "unit": "A1-16",
+      "pos": "phrase",
+      "title": "At work"
+    },
+    {
+      "id": "A1-16.3",
+      "tr": "Bana yardım eder misiniz?",
+      "en": "Could you help me?",
+      "ar": "هل تساعدني من فضلك؟",
+      "example": "Bana yardım eder misin?",
+      "unit": "A1-16",
+      "pos": "phrase",
+      "title": "At work"
+    },
+    {
+      "id": "A1-17.1",
+      "tr": "Bugün hava çok sıcak.",
+      "en": "It is very hot today.",
+      "ar": "الجو حار جداً اليوم.",
+      "example": "Bu akşam hava serin.",
+      "unit": "A1-17",
+      "pos": "phrase",
+      "title": "Weather and plans"
+    },
+    {
+      "id": "A1-17.2",
+      "tr": "Şimdi yağmur yağıyor.",
+      "en": "It is raining now.",
+      "ar": "تمطر الآن.",
+      "example": "Kar yağıyor.",
+      "unit": "A1-17",
+      "pos": "phrase",
+      "title": "Weather and plans"
+    },
+    {
+      "id": "A1-17.3",
+      "tr": "Yanına bir şemsiye al.",
+      "en": "Take an umbrella with you.",
+      "ar": "خذ مظلة معك.",
+      "example": "Yanına su al.",
+      "unit": "A1-17",
+      "pos": "phrase",
+      "title": "Weather and plans"
+    },
+    {
+      "id": "A1-18.1",
+      "tr": "Yarın boş musun?",
+      "en": "Are you free tomorrow?",
+      "ar": "هل أنت متفرغ غداً؟",
+      "example": "Yorgun musun?",
+      "unit": "A1-18",
+      "pos": "phrase",
+      "title": "A day out"
+    },
+    {
+      "id": "A1-18.2",
+      "tr": "Birlikte sinemaya gidelim mi?",
+      "en": "Shall we go to the cinema together?",
+      "ar": "هل نذهب إلى السينما معاً؟",
+      "example": "Parka gidelim mi?",
+      "unit": "A1-18",
+      "pos": "phrase",
+      "title": "A day out"
+    },
+    {
+      "id": "A1-18.3",
+      "tr": "Seni girişte bekliyorum.",
+      "en": "I am waiting for you at the entrance.",
+      "ar": "أنتظرك عند المدخل.",
+      "example": "Durakta bekliyorum.",
+      "unit": "A1-18",
+      "pos": "phrase",
+      "title": "A day out"
+    },
+    {
+      "id": "A1-19.1",
+      "tr": "Bir paket göndermek istiyorum.",
+      "en": "I want to send a parcel.",
+      "ar": "أريد إرسال طرد.",
+      "example": "Bir mektup almak istiyorum.",
+      "unit": "A1-19",
+      "pos": "phrase",
+      "title": "Everyday services"
+    },
+    {
+      "id": "A1-19.2",
+      "tr": "Adresi buraya mı yazayım?",
+      "en": "Should I write the address here?",
+      "ar": "هل أكتب العنوان هنا؟",
+      "example": "Buraya mı imza atayım?",
+      "unit": "A1-19",
+      "pos": "phrase",
+      "title": "Everyday services"
+    },
+    {
+      "id": "A1-19.3",
+      "tr": "Toplam ne kadar tutuyor?",
+      "en": "How much does it come to in total?",
+      "ar": "كم يبلغ المجموع؟",
+      "example": "Bilet ne kadar?",
+      "unit": "A1-19",
+      "pos": "phrase",
+      "title": "Everyday services"
+    },
+    {
+      "id": "A1-20.1",
+      "tr": "Hoş geldiniz, içeri buyurun.",
+      "en": "Welcome, please come in.",
+      "ar": "أهلاً وسهلاً، تفضلوا بالدخول.",
+      "example": "Hoş bulduk.",
+      "unit": "A1-20",
+      "pos": "phrase",
+      "title": "Welcoming visitors"
+    },
+    {
+      "id": "A1-20.2",
+      "tr": "Bir şey içer misiniz?",
+      "en": "Would you like something to drink?",
+      "ar": "هل ترغبون في شرب شيء؟",
+      "example": "Çay içer misiniz?",
+      "unit": "A1-20",
+      "pos": "phrase",
+      "title": "Welcoming visitors"
+    },
+    {
+      "id": "A1-20.3",
+      "tr": "Her şey için teşekkür ederim.",
+      "en": "Thank you for everything.",
+      "ar": "شكراً على كل شيء.",
+      "example": "Yemek için teşekkür ederim.",
+      "unit": "A1-20",
+      "pos": "phrase",
+      "title": "Welcoming visitors"
+    },
+    {
       "id": "A2-1.1",
       "tr": "Bu benim kız kardeşim. Adı Elif.",
       "en": "This is my younger sister. Her name is Elif.",
@@ -1493,6 +1913,246 @@
       "unit": "A2-6",
       "pos": "phrase",
       "title": "Home repairs"
+    },
+    {
+      "id": "A2-7.1",
+      "tr": "Önce bilet aldım, sonra perona gittim.",
+      "en": "First I bought a ticket, then I went to the platform.",
+      "ar": "اشتريت تذكرة أولاً ثم ذهبت إلى الرصيف.",
+      "example": "Önce telefon ettim, sonra evden çıktım.",
+      "unit": "A2-7",
+      "pos": "phrase",
+      "title": "Retelling a journey"
+    },
+    {
+      "id": "A2-7.2",
+      "tr": "Treni kaçırdım çünkü otobüs geç geldi.",
+      "en": "I missed the train because the bus arrived late.",
+      "ar": "فاتني القطار لأن الحافلة وصلت متأخرة.",
+      "example": "Geç kaldım çünkü geç uyandım.",
+      "unit": "A2-7",
+      "pos": "phrase",
+      "title": "Retelling a journey"
+    },
+    {
+      "id": "A2-7.3",
+      "tr": "Sonunda taksiyle otele ulaştık.",
+      "en": "Finally we reached the hotel by taxi.",
+      "ar": "في النهاية وصلنا إلى الفندق بسيارة أجرة.",
+      "example": "Eve geç döndük.",
+      "unit": "A2-7",
+      "pos": "phrase",
+      "title": "Retelling a journey"
+    },
+    {
+      "id": "A2-8.1",
+      "tr": "Dün kapıyı kendim kapattım.",
+      "en": "I closed the door myself yesterday.",
+      "ar": "أغلقت الباب بنفسي أمس.",
+      "example": "Pencereyi kendim kontrol ettim.",
+      "unit": "A2-8",
+      "pos": "phrase",
+      "title": "News and discoveries"
+    },
+    {
+      "id": "A2-8.2",
+      "tr": "Komşumuz başka bir şehre taşınmış.",
+      "en": "Apparently our neighbour moved to another city.",
+      "ar": "يبدو أن جارنا انتقل إلى مدينة أخرى.",
+      "example": "Toplantı bitmiş.",
+      "unit": "A2-8",
+      "pos": "phrase",
+      "title": "News and discoveries"
+    },
+    {
+      "id": "A2-8.3",
+      "tr": "Anahtarımı evde unutmuşum.",
+      "en": "I have just realised I left my key at home.",
+      "ar": "اكتشفت أنني نسيت مفتاحي في البيت.",
+      "example": "Cüzdanımı işte unutmuşum.",
+      "unit": "A2-8",
+      "pos": "phrase",
+      "title": "News and discoveries"
+    },
+    {
+      "id": "A2-9.1",
+      "tr": "Yarın biraz erken geleceğim.",
+      "en": "I will come a little early tomorrow.",
+      "ar": "سآتي مبكراً قليلاً غداً.",
+      "example": "Yarın erken çıkacağım.",
+      "unit": "A2-9",
+      "pos": "phrase",
+      "title": "Changing plans"
+    },
+    {
+      "id": "A2-9.2",
+      "tr": "Bu akşam toplantıya katılmayacağım.",
+      "en": "I will not attend the meeting tonight.",
+      "ar": "لن أحضر الاجتماع هذا المساء.",
+      "example": "Pazar günü çalışmayacağım.",
+      "unit": "A2-9",
+      "pos": "phrase",
+      "title": "Changing plans"
+    },
+    {
+      "id": "A2-9.3",
+      "tr": "Hafta sonu bizi ziyaret edecek misiniz?",
+      "en": "Will you visit us at the weekend?",
+      "ar": "هل ستزوروننا في عطلة نهاية الأسبوع؟",
+      "example": "Yarın gelecek misin?",
+      "unit": "A2-9",
+      "pos": "phrase",
+      "title": "Changing plans"
+    },
+    {
+      "id": "A2-10.1",
+      "tr": "Genellikle işe yürüyerek giderim.",
+      "en": "I usually walk to work.",
+      "ar": "عادة أذهب إلى العمل مشياً.",
+      "example": "Genellikle trene binerim.",
+      "unit": "A2-10",
+      "pos": "phrase",
+      "title": "Habits and choices"
+    },
+    {
+      "id": "A2-10.2",
+      "tr": "Akşamları kahve içmem.",
+      "en": "I do not drink coffee in the evenings.",
+      "ar": "لا أشرب القهوة في المساء عادة.",
+      "example": "Et yemem.",
+      "unit": "A2-10",
+      "pos": "phrase",
+      "title": "Habits and choices"
+    },
+    {
+      "id": "A2-10.3",
+      "tr": "Bugün ise evden çalışıyorum.",
+      "en": "Today, however, I am working from home.",
+      "ar": "أما اليوم فأعمل من البيت.",
+      "example": "Bugün ise taksiye biniyorum.",
+      "unit": "A2-10",
+      "pos": "phrase",
+      "title": "Habits and choices"
+    },
+    {
+      "id": "A2-11.1",
+      "tr": "Burada fotoğraf çekebilir miyim?",
+      "en": "May I take a photo here?",
+      "ar": "هل يمكنني التقاط صورة هنا؟",
+      "example": "Burada oturabilir miyim?",
+      "unit": "A2-11",
+      "pos": "phrase",
+      "title": "Permission and ability"
+    },
+    {
+      "id": "A2-11.2",
+      "tr": "Bugün erken çıkamam.",
+      "en": "I cannot leave early today.",
+      "ar": "لا أستطيع الخروج مبكراً اليوم.",
+      "example": "Yarın gelemem.",
+      "unit": "A2-11",
+      "pos": "phrase",
+      "title": "Permission and ability"
+    },
+    {
+      "id": "A2-11.3",
+      "tr": "Bu formu birlikte doldurabilir miyiz?",
+      "en": "Can we fill out this form together?",
+      "ar": "هل يمكننا ملء هذا النموذج معاً؟",
+      "example": "Birlikte çıkabilir miyiz?",
+      "unit": "A2-11",
+      "pos": "phrase",
+      "title": "Permission and ability"
+    },
+    {
+      "id": "A2-12.1",
+      "tr": "Bu raporu bugün bitirmeliyim.",
+      "en": "I must finish this report today.",
+      "ar": "يجب أن أنهي هذا التقرير اليوم.",
+      "example": "Müşteriyi aramalıyım.",
+      "unit": "A2-12",
+      "pos": "phrase",
+      "title": "Workplace obligations"
+    },
+    {
+      "id": "A2-12.2",
+      "tr": "Toplantıya geç kalmamalıyız.",
+      "en": "We must not be late to the meeting.",
+      "ar": "يجب ألا نتأخر عن الاجتماع.",
+      "example": "Anahtarı unutmamalıyım.",
+      "unit": "A2-12",
+      "pos": "phrase",
+      "title": "Workplace obligations"
+    },
+    {
+      "id": "A2-12.3",
+      "tr": "Yarın gelmene gerek yok.",
+      "en": "You do not need to come tomorrow.",
+      "ar": "لا داعي لأن تأتي غداً.",
+      "example": "Beklemene gerek yok.",
+      "unit": "A2-12",
+      "pos": "phrase",
+      "title": "Workplace obligations"
+    },
+    {
+      "id": "A2-13.1",
+      "tr": "Bu ev diğerinden daha büyük.",
+      "en": "This house is bigger than the other one.",
+      "ar": "هذا المنزل أكبر من الآخر.",
+      "example": "Tren otobüsten daha hızlı.",
+      "unit": "A2-13",
+      "pos": "phrase",
+      "title": "Comparing alternatives"
+    },
+    {
+      "id": "A2-13.2",
+      "tr": "İkinci daire birincisi kadar aydınlık değil.",
+      "en": "The second flat is not as bright as the first.",
+      "ar": "الشقة الثانية ليست مضيئة بقدر الأولى.",
+      "example": "Bugün dün kadar soğuk değil.",
+      "unit": "A2-13",
+      "pos": "phrase",
+      "title": "Comparing alternatives"
+    },
+    {
+      "id": "A2-13.3",
+      "tr": "İşe yakın olduğu için bu daireyi tercih ediyorum.",
+      "en": "I prefer this flat because it is close to work.",
+      "ar": "أفضل هذه الشقة لأنها قريبة من العمل.",
+      "example": "Çayı tercih ediyorum çünkü daha ucuz.",
+      "unit": "A2-13",
+      "pos": "phrase",
+      "title": "Comparing alternatives"
+    },
+    {
+      "id": "A2-14.1",
+      "tr": "Sizi daha sonra arayabilir miyim?",
+      "en": "May I call you back later?",
+      "ar": "هل يمكنني الاتصال بكم لاحقاً؟",
+      "example": "Seni bu akşam arayabilir miyim?",
+      "unit": "A2-14",
+      "pos": "phrase",
+      "title": "Phone messages"
+    },
+    {
+      "id": "A2-14.2",
+      "tr": "Mesajınızı kendisine ileteceğim.",
+      "en": "I will pass your message on to them.",
+      "ar": "سأنقل رسالتكم إليه أو إليها.",
+      "example": "Adresi size göndereceğim.",
+      "unit": "A2-14",
+      "pos": "phrase",
+      "title": "Phone messages"
+    },
+    {
+      "id": "A2-14.3",
+      "tr": "Toplantı ertelendi, bu yüzden yarın gelmeyin.",
+      "en": "The meeting was postponed, so do not come tomorrow.",
+      "ar": "تأجل الاجتماع، لذلك لا تأتوا غداً.",
+      "example": "Otobüs bozuldu, bu yüzden geç kaldım.",
+      "unit": "A2-14",
+      "pos": "phrase",
+      "title": "Phone messages"
     },
     {
       "id": "B1-1.1",
@@ -1853,6 +2513,6368 @@
       "unit": "B2-6",
       "pos": "phrase",
       "title": "A full workday"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "lex-6d657268616261",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "merhaba",
+      "en": "hello",
+      "ar": "مرحباً",
+      "example": "Merhaba, ben Ece. Yeni komşunuzum."
+    },
+    {
+      "id": "lex-73656c616d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "selam",
+      "en": "hi",
+      "ar": "أهلاً",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3bc6e617964c4b16e",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "günaydın",
+      "en": "good morning",
+      "ar": "صباح الخير",
+      "example": ""
+    },
+    {
+      "id": "lex-6979692067c3bc6e6c6572",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "iyi günler",
+      "en": "good day",
+      "ar": "نهارك سعيد",
+      "example": ""
+    },
+    {
+      "id": "lex-69796920616bc59f616d6c6172",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "iyi akşamlar",
+      "en": "good evening",
+      "ar": "مساء الخير",
+      "example": ""
+    },
+    {
+      "id": "lex-69796920676563656c6572",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "iyi geceler",
+      "en": "good night",
+      "ar": "تصبح على خير",
+      "example": ""
+    },
+    {
+      "id": "lex-686fc59fc3a761206b616c",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "hoşça kal",
+      "en": "goodbye to someone staying",
+      "ar": "مع السلامة لمن يبقى",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3bc6c652067c3bc6c65",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "güle güle",
+      "en": "goodbye to someone leaving",
+      "ar": "مع السلامة لمن يغادر",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b672c3bcc59fc3bc72c3bc7a",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "görüşürüz",
+      "en": "see you",
+      "ar": "إلى اللقاء",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6173c4b16c73c4b16e",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "nasılsın",
+      "en": "how are you",
+      "ar": "كيف حالك",
+      "example": "Nasılsınız? İyiyim, teşekkür ederim."
+    },
+    {
+      "id": "lex-69796979696d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "iyiyim",
+      "en": "I am well",
+      "ar": "أنا بخير",
+      "example": "Nasılsınız? İyiyim, teşekkür ederim."
+    },
+    {
+      "id": "lex-6d656d6e756e206f6c64756d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "memnun oldum",
+      "en": "pleased to meet you",
+      "ar": "تشرفت بمعرفتك",
+      "example": ""
+    },
+    {
+      "id": "lex-7465c59f656b6bc3bc726c6572",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "teşekkürler",
+      "en": "thanks",
+      "ar": "شكراً",
+      "example": ""
+    },
+    {
+      "id": "lex-726963612065646572696d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "rica ederim",
+      "en": "you are welcome",
+      "ar": "عفواً",
+      "example": ""
+    },
+    {
+      "id": "lex-6cc3bc7466656e",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "lütfen",
+      "en": "please",
+      "ar": "من فضلك",
+      "example": ""
+    },
+    {
+      "id": "lex-65766574",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "evet",
+      "en": "yes",
+      "ar": "نعم",
+      "example": ""
+    },
+    {
+      "id": "lex-686179c4b172",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "hayır",
+      "en": "no",
+      "ar": "لا",
+      "example": ""
+    },
+    {
+      "id": "lex-74616d616d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "tamam",
+      "en": "okay",
+      "ar": "حسناً",
+      "example": ""
+    },
+    {
+      "id": "lex-6166666564657273696e697a",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "affedersiniz",
+      "en": "excuse me",
+      "ar": "عذراً",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b67ac3bc722064696c6572696d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "phrase",
+      "tr": "özür dilerim",
+      "en": "I apologise",
+      "ar": "أعتذر",
+      "example": ""
+    },
+    {
+      "id": "lex-6164",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "ad",
+      "en": "name",
+      "ar": "اسم",
+      "example": "Adınız ne? Benim adım Mert."
+    },
+    {
+      "id": "lex-6973696d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "isim",
+      "en": "name",
+      "ar": "اسم",
+      "example": ""
+    },
+    {
+      "id": "lex-736f796164c4b1",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "soyadı",
+      "en": "surname",
+      "ar": "اسم العائلة",
+      "example": ""
+    },
+    {
+      "id": "lex-61726b616461c59f",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "arkadaş",
+      "en": "friend",
+      "ar": "صديق",
+      "example": ""
+    },
+    {
+      "id": "lex-696e73616e",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "insan",
+      "en": "person",
+      "ar": "إنسان",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6164c4b16e",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "kadın",
+      "en": "woman",
+      "ar": "امرأة",
+      "example": ""
+    },
+    {
+      "id": "lex-65726b656b",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "erkek",
+      "en": "man",
+      "ar": "رجل",
+      "example": ""
+    },
+    {
+      "id": "lex-68616ec4b16d",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "hanım",
+      "en": "lady",
+      "ar": "سيدة",
+      "example": ""
+    },
+    {
+      "id": "lex-626579",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "noun",
+      "tr": "bey",
+      "en": "gentleman",
+      "ar": "سيد",
+      "example": ""
+    },
+    {
+      "id": "lex-74616ec4b1c59f6d616b",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "verb",
+      "tr": "tanışmak",
+      "en": "to meet someone",
+      "ar": "يتعارف",
+      "example": ""
+    },
+    {
+      "id": "lex-73c3b6796c656d656b",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "verb",
+      "tr": "söylemek",
+      "en": "to say",
+      "ar": "يقول",
+      "example": ""
+    },
+    {
+      "id": "lex-616e6c616d616b",
+      "unit": "A1-1",
+      "title": "Introductions",
+      "pos": "verb",
+      "tr": "anlamak",
+      "en": "to understand",
+      "ar": "يفهم",
+      "example": ""
+    },
+    {
+      "id": "lex-70617a6172",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "pazar",
+      "en": "market",
+      "ar": "سوق",
+      "example": ""
+    },
+    {
+      "id": "lex-6d616e6176",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "manav",
+      "en": "greengrocer",
+      "ar": "بائع خضار",
+      "example": ""
+    },
+    {
+      "id": "lex-6d65797665",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "meyve",
+      "en": "fruit",
+      "ar": "فاكهة",
+      "example": ""
+    },
+    {
+      "id": "lex-7365627a65",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "sebze",
+      "en": "vegetable",
+      "ar": "خضار",
+      "example": ""
+    },
+    {
+      "id": "lex-61726d7574",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "armut",
+      "en": "pear",
+      "ar": "كمثرى",
+      "example": ""
+    },
+    {
+      "id": "lex-6d757a",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "muz",
+      "en": "banana",
+      "ar": "موز",
+      "example": ""
+    },
+    {
+      "id": "lex-706f7274616b616c",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "portakal",
+      "en": "orange",
+      "ar": "برتقال",
+      "example": ""
+    },
+    {
+      "id": "lex-6c696d6f6e",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "limon",
+      "en": "lemon",
+      "ar": "ليمون",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7696c656b",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "çilek",
+      "en": "strawberry",
+      "ar": "فراولة",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc7ac3bc6d",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "üzüm",
+      "en": "grapes",
+      "ar": "عنب",
+      "example": ""
+    },
+    {
+      "id": "lex-6b617270757a",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "karpuz",
+      "en": "watermelon",
+      "ar": "بطيخ",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6176756e",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "kavun",
+      "en": "melon",
+      "ar": "شمام",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f656674616c69",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "şeftali",
+      "en": "peach",
+      "ar": "خوخ",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6972617a",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "kiraz",
+      "en": "cherry",
+      "ar": "كرز",
+      "example": ""
+    },
+    {
+      "id": "lex-646f6d61746573",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "domates",
+      "en": "tomato",
+      "ar": "طماطم",
+      "example": "Domatesin kilosu kaç lira?"
+    },
+    {
+      "id": "lex-73616c6174616cc4b16b",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "salatalık",
+      "en": "cucumber",
+      "ar": "خيار",
+      "example": ""
+    },
+    {
+      "id": "lex-6269626572",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "biber",
+      "en": "pepper",
+      "ar": "فلفل",
+      "example": ""
+    },
+    {
+      "id": "lex-736fc49f616e",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "soğan",
+      "en": "onion",
+      "ar": "بصل",
+      "example": ""
+    },
+    {
+      "id": "lex-736172c4b16d73616b",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "sarımsak",
+      "en": "garlic",
+      "ar": "ثوم",
+      "example": ""
+    },
+    {
+      "id": "lex-70617461746573",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "patates",
+      "en": "potato",
+      "ar": "بطاطس",
+      "example": ""
+    },
+    {
+      "id": "lex-68617675c3a7",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "havuç",
+      "en": "carrot",
+      "ar": "جزر",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6172756c",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "marul",
+      "en": "lettuce",
+      "ar": "خس",
+      "example": ""
+    },
+    {
+      "id": "lex-7061746cc4b163616e",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "patlıcan",
+      "en": "aubergine",
+      "ar": "باذنجان",
+      "example": ""
+    },
+    {
+      "id": "lex-c4b17370616e616b",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "ıspanak",
+      "en": "spinach",
+      "ar": "سبانخ",
+      "example": ""
+    },
+    {
+      "id": "lex-6b696c6f",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "kilo",
+      "en": "kilogram",
+      "ar": "كيلوغرام",
+      "example": "Domatesin kilosu kaç lira?"
+    },
+    {
+      "id": "lex-6772616d",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "gram",
+      "en": "gram",
+      "ar": "غرام",
+      "example": ""
+    },
+    {
+      "id": "lex-74616e65",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "tane",
+      "en": "piece",
+      "ar": "حبة",
+      "example": ""
+    },
+    {
+      "id": "lex-6669796174",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "fiyat",
+      "en": "price",
+      "ar": "سعر",
+      "example": ""
+    },
+    {
+      "id": "lex-6c697261",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "noun",
+      "tr": "lira",
+      "en": "lira",
+      "ar": "ليرة",
+      "example": "Domatesin kilosu kaç lira?"
+    },
+    {
+      "id": "lex-74617a65",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "adjective",
+      "tr": "taze",
+      "en": "fresh",
+      "ar": "طازج",
+      "example": ""
+    },
+    {
+      "id": "lex-7461746cc4b1",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "adjective",
+      "tr": "tatlı",
+      "en": "sweet",
+      "ar": "حلو",
+      "example": ""
+    },
+    {
+      "id": "lex-656bc59f69",
+      "unit": "A1-2",
+      "title": "Market prices",
+      "pos": "adjective",
+      "tr": "ekşi",
+      "en": "sour",
+      "ar": "حامض",
+      "example": ""
+    },
+    {
+      "id": "lex-64c3bc6b6bc3a26e",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "dükkân",
+      "en": "shop",
+      "ar": "محل",
+      "example": ""
+    },
+    {
+      "id": "lex-6d61c49f617a61",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "mağaza",
+      "en": "store",
+      "ar": "متجر",
+      "example": ""
+    },
+    {
+      "id": "lex-616cc4b1c59f76657269c59f",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "alışveriş",
+      "en": "shopping",
+      "ar": "تسوّق",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc72c3bc6e",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "ürün",
+      "en": "product",
+      "ar": "منتج",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6f64656c",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "model",
+      "en": "model",
+      "ar": "طراز",
+      "example": ""
+    },
+    {
+      "id": "lex-72656e6b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "renk",
+      "en": "colour",
+      "ar": "لون",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f756265",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "şube",
+      "en": "branch",
+      "ar": "فرع",
+      "example": "Başka şubenizde var mı?"
+    },
+    {
+      "id": "lex-6b617361",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "kasa",
+      "en": "checkout",
+      "ar": "صندوق الدفع",
+      "example": ""
+    },
+    {
+      "id": "lex-6669c59f",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "fiş",
+      "en": "receipt",
+      "ar": "إيصال",
+      "example": ""
+    },
+    {
+      "id": "lex-70617261",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "para",
+      "en": "money",
+      "ar": "نقود",
+      "example": ""
+    },
+    {
+      "id": "lex-6e616b6974",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "nakit",
+      "en": "cash",
+      "ar": "نقد",
+      "example": ""
+    },
+    {
+      "id": "lex-626f7a756b2070617261",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "bozuk para",
+      "en": "loose change",
+      "ar": "فكة",
+      "example": ""
+    },
+    {
+      "id": "lex-6b72656469206b617274c4b1",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "kredi kartı",
+      "en": "credit card",
+      "ar": "بطاقة ائتمان",
+      "example": ""
+    },
+    {
+      "id": "lex-706fc59f6574",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "poşet",
+      "en": "shopping bag",
+      "ar": "كيس",
+      "example": ""
+    },
+    {
+      "id": "lex-7365706574",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "sepet",
+      "en": "basket",
+      "ar": "سلة",
+      "example": ""
+    },
+    {
+      "id": "lex-696e646972696d",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "indirim",
+      "en": "discount",
+      "ar": "خصم",
+      "example": ""
+    },
+    {
+      "id": "lex-6574696b6574",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "etiket",
+      "en": "label",
+      "ar": "ملصق",
+      "example": ""
+    },
+    {
+      "id": "lex-70696c",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "pil",
+      "en": "battery",
+      "ar": "بطارية",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f61726a20616c657469",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "şarj aleti",
+      "en": "charger",
+      "ar": "شاحن",
+      "example": ""
+    },
+    {
+      "id": "lex-6b756c616b6cc4b16b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "kulaklık",
+      "en": "headphones",
+      "ar": "سماعات",
+      "example": ""
+    },
+    {
+      "id": "lex-6b61626c6f",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "kablo",
+      "en": "cable",
+      "ar": "كابل",
+      "example": ""
+    },
+    {
+      "id": "lex-666f746fc49f726166",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "fotoğraf",
+      "en": "photo",
+      "ar": "صورة",
+      "example": ""
+    },
+    {
+      "id": "lex-686564697965",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "hediye",
+      "en": "gift",
+      "ar": "هدية",
+      "example": ""
+    },
+    {
+      "id": "lex-6f79756e63616b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "noun",
+      "tr": "oyuncak",
+      "en": "toy",
+      "ar": "لعبة",
+      "example": ""
+    },
+    {
+      "id": "lex-7361746d616b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "satmak",
+      "en": "to sell",
+      "ar": "يبيع",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b664656d656b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "ödemek",
+      "en": "to pay",
+      "ar": "يدفع",
+      "example": ""
+    },
+    {
+      "id": "lex-62756c6d616b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "bulmak",
+      "en": "to find",
+      "ar": "يجد",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b6737465726d656b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "göstermek",
+      "en": "to show",
+      "ar": "يري",
+      "example": ""
+    },
+    {
+      "id": "lex-697374656d656b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "istemek",
+      "en": "to want",
+      "ar": "يريد",
+      "example": ""
+    },
+    {
+      "id": "lex-6465c49f69c59f7469726d656b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "değiştirmek",
+      "en": "to exchange",
+      "ar": "يبدّل",
+      "example": ""
+    },
+    {
+      "id": "lex-7365c3a76d656b",
+      "unit": "A1-3",
+      "title": "Finding an item",
+      "pos": "verb",
+      "tr": "seçmek",
+      "en": "to choose",
+      "ar": "يختار",
+      "example": ""
+    },
+    {
+      "id": "lex-796f6c",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "yol",
+      "en": "road",
+      "ar": "طريق",
+      "example": ""
+    },
+    {
+      "id": "lex-736f6b616b",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "sokak",
+      "en": "street",
+      "ar": "شارع",
+      "example": ""
+    },
+    {
+      "id": "lex-6361646465",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "cadde",
+      "en": "avenue",
+      "ar": "جادة",
+      "example": ""
+    },
+    {
+      "id": "lex-6d657964616e",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "meydan",
+      "en": "square",
+      "ar": "ساحة",
+      "example": "Meydana kadar düz gidin."
+    },
+    {
+      "id": "lex-6bc3b6c59f65",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "köşe",
+      "en": "corner",
+      "ar": "زاوية",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc3b67072c3bc",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "köprü",
+      "en": "bridge",
+      "ar": "جسر",
+      "example": ""
+    },
+    {
+      "id": "lex-6d65726b657a",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "merkez",
+      "en": "centre",
+      "ar": "مركز",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6168616c6c65",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "mahalle",
+      "en": "neighbourhood",
+      "ar": "حي",
+      "example": ""
+    },
+    {
+      "id": "lex-62696e61",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "bina",
+      "en": "building",
+      "ar": "مبنى",
+      "example": ""
+    },
+    {
+      "id": "lex-67697269c59f",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "giriş",
+      "en": "entrance",
+      "ar": "مدخل",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7c4b16bc4b1c59f",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "çıkış",
+      "en": "exit",
+      "ar": "مخرج",
+      "example": ""
+    },
+    {
+      "id": "lex-7361c49f",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "sağ",
+      "en": "right",
+      "ar": "يمين",
+      "example": "Duraktan çıkınca sağa dönün."
+    },
+    {
+      "id": "lex-736f6c",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "sol",
+      "en": "left",
+      "ar": "يسار",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b66e",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "ön",
+      "en": "front",
+      "ar": "أمام",
+      "example": ""
+    },
+    {
+      "id": "lex-61726b61",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "arka",
+      "en": "back",
+      "ar": "خلف",
+      "example": ""
+    },
+    {
+      "id": "lex-79616e",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "yan",
+      "en": "side",
+      "ar": "جانب",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6172c59fc4b1",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "karşı",
+      "en": "opposite side",
+      "ar": "مقابل",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc7374",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "üst",
+      "en": "top",
+      "ar": "أعلى",
+      "example": ""
+    },
+    {
+      "id": "lex-616c74",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "alt",
+      "en": "bottom",
+      "ar": "أسفل",
+      "example": ""
+    },
+    {
+      "id": "lex-617261",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "ara",
+      "en": "space between",
+      "ar": "بين",
+      "example": ""
+    },
+    {
+      "id": "lex-69c3a7",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "iç",
+      "en": "inside",
+      "ar": "داخل",
+      "example": ""
+    },
+    {
+      "id": "lex-64c4b1c59f",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "dış",
+      "en": "outside",
+      "ar": "خارج",
+      "example": ""
+    },
+    {
+      "id": "lex-686172697461",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "harita",
+      "en": "map",
+      "ar": "خريطة",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc3bc74c3bc7068616e65",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "kütüphane",
+      "en": "library",
+      "ar": "مكتبة",
+      "example": ""
+    },
+    {
+      "id": "lex-6dc3bc7a65",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "müze",
+      "en": "museum",
+      "ar": "متحف",
+      "example": ""
+    },
+    {
+      "id": "lex-63616d69",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "cami",
+      "en": "mosque",
+      "ar": "مسجد",
+      "example": ""
+    },
+    {
+      "id": "lex-62616e6b61",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "banka",
+      "en": "bank",
+      "ar": "بنك",
+      "example": ""
+    },
+    {
+      "id": "lex-65637a616e65",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "noun",
+      "tr": "eczane",
+      "en": "pharmacy",
+      "ar": "صيدلية",
+      "example": ""
+    },
+    {
+      "id": "lex-79616bc4b16e",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "adjective",
+      "tr": "yakın",
+      "en": "near",
+      "ar": "قريب",
+      "example": ""
+    },
+    {
+      "id": "lex-757a616b",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "adjective",
+      "tr": "uzak",
+      "en": "far",
+      "ar": "بعيد",
+      "example": ""
+    },
+    {
+      "id": "lex-64c3b66e6d656b",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "verb",
+      "tr": "dönmek",
+      "en": "to turn or return",
+      "ar": "ينعطف أو يعود",
+      "example": "Duraktan çıkınca sağa dönün."
+    },
+    {
+      "id": "lex-6765c3a76d656b",
+      "unit": "A1-4",
+      "title": "Directions",
+      "pos": "verb",
+      "tr": "geçmek",
+      "en": "to pass",
+      "ar": "يمرّ",
+      "example": ""
+    },
+    {
+      "id": "lex-6b616665",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "kafe",
+      "en": "café",
+      "ar": "مقهى",
+      "example": ""
+    },
+    {
+      "id": "lex-6c6f6b616e7461",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "lokanta",
+      "en": "restaurant",
+      "ar": "مطعم",
+      "example": ""
+    },
+    {
+      "id": "lex-6d656ec3bc",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "menü",
+      "en": "menu",
+      "ar": "قائمة الطعام",
+      "example": ""
+    },
+    {
+      "id": "lex-676172736f6e",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "garson",
+      "en": "waiter",
+      "ar": "نادل",
+      "example": ""
+    },
+    {
+      "id": "lex-6865736170",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "hesap",
+      "en": "bill",
+      "ar": "حساب",
+      "example": ""
+    },
+    {
+      "id": "lex-6d617361",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "masa",
+      "en": "table",
+      "ar": "طاولة",
+      "example": ""
+    },
+    {
+      "id": "lex-62617264616b",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "bardak",
+      "en": "glass",
+      "ar": "كوب",
+      "example": ""
+    },
+    {
+      "id": "lex-66696e63616e",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "fincan",
+      "en": "cup",
+      "ar": "فنجان",
+      "example": ""
+    },
+    {
+      "id": "lex-746162616b",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "tabak",
+      "en": "plate",
+      "ar": "طبق",
+      "example": ""
+    },
+    {
+      "id": "lex-6b61c59fc4b16b",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "kaşık",
+      "en": "spoon",
+      "ar": "ملعقة",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a76174616c",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "çatal",
+      "en": "fork",
+      "ar": "شوكة",
+      "example": ""
+    },
+    {
+      "id": "lex-62c4b1c3a7616b",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "bıçak",
+      "en": "knife",
+      "ar": "سكين",
+      "example": ""
+    },
+    {
+      "id": "lex-7065c3a7657465",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "peçete",
+      "en": "napkin",
+      "ar": "منديل",
+      "example": ""
+    },
+    {
+      "id": "lex-7375",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "su",
+      "en": "water",
+      "ar": "ماء",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a76179",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "çay",
+      "en": "tea",
+      "ar": "شاي",
+      "example": "Bir açık çay alabilir miyim?"
+    },
+    {
+      "id": "lex-6b61687665",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "kahve",
+      "en": "coffee",
+      "ar": "قهوة",
+      "example": ""
+    },
+    {
+      "id": "lex-617972616e",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "ayran",
+      "en": "yogurt drink",
+      "ar": "عيران",
+      "example": ""
+    },
+    {
+      "id": "lex-6d657976652073757975",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "meyve suyu",
+      "en": "fruit juice",
+      "ar": "عصير فواكه",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a76f726261",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "çorba",
+      "en": "soup",
+      "ar": "حساء",
+      "example": ""
+    },
+    {
+      "id": "lex-73616c617461",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "salata",
+      "en": "salad",
+      "ar": "سلطة",
+      "example": ""
+    },
+    {
+      "id": "lex-70696c6176",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "pilav",
+      "en": "rice dish",
+      "ar": "أرز مطبوخ",
+      "example": ""
+    },
+    {
+      "id": "lex-6574",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "et",
+      "en": "meat",
+      "ar": "لحم",
+      "example": ""
+    },
+    {
+      "id": "lex-746176756b",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "tavuk",
+      "en": "chicken",
+      "ar": "دجاج",
+      "example": ""
+    },
+    {
+      "id": "lex-62616cc4b16b",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "balık",
+      "en": "fish",
+      "ar": "سمك",
+      "example": ""
+    },
+    {
+      "id": "lex-64c3b66e6572",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "döner",
+      "en": "döner kebab",
+      "ar": "شاورما تركية",
+      "example": ""
+    },
+    {
+      "id": "lex-6d616b61726e61",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "makarna",
+      "en": "pasta",
+      "ar": "معكرونة",
+      "example": ""
+    },
+    {
+      "id": "lex-646f6e6475726d61",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "dondurma",
+      "en": "ice cream",
+      "ar": "مثلجات",
+      "example": ""
+    },
+    {
+      "id": "lex-7061737461",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "pasta",
+      "en": "cake",
+      "ar": "كعكة",
+      "example": ""
+    },
+    {
+      "id": "lex-736970617269c59f",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "noun",
+      "tr": "sipariş",
+      "en": "order",
+      "ar": "طلب",
+      "example": ""
+    },
+    {
+      "id": "lex-6163c4b1",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "adjective",
+      "tr": "acı",
+      "en": "spicy",
+      "ar": "حار المذاق",
+      "example": ""
+    },
+    {
+      "id": "lex-6c657a7a65746c69",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "adjective",
+      "tr": "lezzetli",
+      "en": "delicious",
+      "ar": "لذيذ",
+      "example": ""
+    },
+    {
+      "id": "lex-73616465",
+      "unit": "A1-5",
+      "title": "Café orders",
+      "pos": "adjective",
+      "tr": "sade",
+      "en": "plain",
+      "ar": "سادة",
+      "example": ""
+    },
+    {
+      "id": "lex-7579616e6d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "uyanmak",
+      "en": "to wake up",
+      "ar": "يستيقظ",
+      "example": ""
+    },
+    {
+      "id": "lex-6b616c6b6d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "kalkmak",
+      "en": "to get up",
+      "ar": "ينهض",
+      "example": ""
+    },
+    {
+      "id": "lex-79c4b16b616e6d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "yıkanmak",
+      "en": "to wash oneself",
+      "ar": "يغتسل",
+      "example": ""
+    },
+    {
+      "id": "lex-676979696e6d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "giyinmek",
+      "en": "to get dressed",
+      "ar": "يرتدي ملابسه",
+      "example": ""
+    },
+    {
+      "id": "lex-68617ac4b1726c616e6d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "hazırlanmak",
+      "en": "to get ready",
+      "ar": "يستعد",
+      "example": ""
+    },
+    {
+      "id": "lex-6261c59f6c616d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "başlamak",
+      "en": "to start",
+      "ar": "يبدأ",
+      "example": ""
+    },
+    {
+      "id": "lex-62697469726d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "bitirmek",
+      "en": "to finish something",
+      "ar": "ينهي",
+      "example": ""
+    },
+    {
+      "id": "lex-64696e6c656d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "dinlemek",
+      "en": "to listen",
+      "ar": "يستمع",
+      "example": ""
+    },
+    {
+      "id": "lex-697a6c656d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "izlemek",
+      "en": "to watch",
+      "ar": "يشاهد",
+      "example": ""
+    },
+    {
+      "id": "lex-7579756d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "uyumak",
+      "en": "to sleep",
+      "ar": "ينام",
+      "example": ""
+    },
+    {
+      "id": "lex-74656d697a6c656d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "temizlemek",
+      "en": "to clean",
+      "ar": "ينظف",
+      "example": ""
+    },
+    {
+      "id": "lex-7961706d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "yapmak",
+      "en": "to do",
+      "ar": "يفعل",
+      "example": "Akşam ne yapıyorsun? Ece’yle buluşuyorum."
+    },
+    {
+      "id": "lex-6769746d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "gitmek",
+      "en": "to go",
+      "ar": "يذهب",
+      "example": "Bugün ofise gitmiyorum."
+    },
+    {
+      "id": "lex-6b616c6d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "kalmak",
+      "en": "to stay",
+      "ar": "يبقى",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6fc59f6d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "koşmak",
+      "en": "to run",
+      "ar": "يركض",
+      "example": ""
+    },
+    {
+      "id": "lex-6f7475726d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "oturmak",
+      "en": "to sit or live",
+      "ar": "يجلس أو يسكن",
+      "example": ""
+    },
+    {
+      "id": "lex-6f796e616d616b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "oynamak",
+      "en": "to play",
+      "ar": "يلعب",
+      "example": ""
+    },
+    {
+      "id": "lex-64696e6c656e6d656b",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "verb",
+      "tr": "dinlenmek",
+      "en": "to rest",
+      "ar": "يستريح",
+      "example": ""
+    },
+    {
+      "id": "lex-6865722067c3bc6e",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "her gün",
+      "en": "every day",
+      "ar": "كل يوم",
+      "example": ""
+    },
+    {
+      "id": "lex-67656e656c6c696b6c65",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "genellikle",
+      "en": "usually",
+      "ar": "عادةً",
+      "example": ""
+    },
+    {
+      "id": "lex-62617a656e",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "bazen",
+      "en": "sometimes",
+      "ar": "أحياناً",
+      "example": ""
+    },
+    {
+      "id": "lex-6461696d61",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "daima",
+      "en": "always",
+      "ar": "دائماً",
+      "example": ""
+    },
+    {
+      "id": "lex-6869c3a7",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "hiç",
+      "en": "ever or never",
+      "ar": "أبداً",
+      "example": ""
+    },
+    {
+      "id": "lex-65726b656e",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "erken",
+      "en": "early",
+      "ar": "مبكراً",
+      "example": ""
+    },
+    {
+      "id": "lex-6765c3a7",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "geç",
+      "en": "late",
+      "ar": "متأخراً",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b66e6365",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "önce",
+      "en": "before",
+      "ar": "قبل",
+      "example": ""
+    },
+    {
+      "id": "lex-736f6e7261",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "sonra",
+      "en": "after",
+      "ar": "بعد",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f696d6469",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "şimdi",
+      "en": "now",
+      "ar": "الآن",
+      "example": ""
+    },
+    {
+      "id": "lex-68656d656e",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "hemen",
+      "en": "immediately",
+      "ar": "فوراً",
+      "example": ""
+    },
+    {
+      "id": "lex-74656b726172",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "tekrar",
+      "en": "again",
+      "ar": "مجدداً",
+      "example": ""
+    },
+    {
+      "id": "lex-6269726c696b7465",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "birlikte",
+      "en": "together",
+      "ar": "معاً",
+      "example": ""
+    },
+    {
+      "id": "lex-79617661c59fc3a761",
+      "unit": "A1-6",
+      "title": "Daily routines",
+      "pos": "adverb",
+      "tr": "yavaşça",
+      "en": "slowly",
+      "ar": "ببطء",
+      "example": ""
+    },
+    {
+      "id": "lex-616c66616265",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "alfabe",
+      "en": "alphabet",
+      "ar": "أبجدية",
+      "example": ""
+    },
+    {
+      "id": "lex-68617266",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "harf",
+      "en": "letter of the alphabet",
+      "ar": "حرف",
+      "example": "Lütfen harf harf söyler misiniz?"
+    },
+    {
+      "id": "lex-736573",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "ses",
+      "en": "sound",
+      "ar": "صوت",
+      "example": ""
+    },
+    {
+      "id": "lex-6b656c696d65",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "kelime",
+      "en": "word",
+      "ar": "كلمة",
+      "example": ""
+    },
+    {
+      "id": "lex-63c3bc6d6c65",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "cümle",
+      "en": "sentence",
+      "ar": "جملة",
+      "example": ""
+    },
+    {
+      "id": "lex-736f7275",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "soru",
+      "en": "question",
+      "ar": "سؤال",
+      "example": ""
+    },
+    {
+      "id": "lex-6365766170",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "cevap",
+      "en": "answer",
+      "ar": "جواب",
+      "example": ""
+    },
+    {
+      "id": "lex-64657273",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "ders",
+      "en": "lesson",
+      "ar": "درس",
+      "example": ""
+    },
+    {
+      "id": "lex-73c4b16ec4b166",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "sınıf",
+      "en": "classroom",
+      "ar": "صف",
+      "example": ""
+    },
+    {
+      "id": "lex-7461687461",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "tahta",
+      "en": "board",
+      "ar": "سبورة",
+      "example": ""
+    },
+    {
+      "id": "lex-6b616c656d",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "kalem",
+      "en": "pen or pencil",
+      "ar": "قلم",
+      "example": ""
+    },
+    {
+      "id": "lex-646566746572",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "defter",
+      "en": "notebook",
+      "ar": "دفتر",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc3a2c49fc4b174",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "kâğıt",
+      "en": "paper",
+      "ar": "ورق",
+      "example": ""
+    },
+    {
+      "id": "lex-73696c6769",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "silgi",
+      "en": "eraser",
+      "ar": "ممحاة",
+      "example": ""
+    },
+    {
+      "id": "lex-7361796661",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "sayfa",
+      "en": "page",
+      "ar": "صفحة",
+      "example": ""
+    },
+    {
+      "id": "lex-73c3b67a6cc3bc6b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "sözlük",
+      "en": "dictionary",
+      "ar": "قاموس",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6574696e",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "metin",
+      "en": "text",
+      "ar": "نص",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b6726e656b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "örnek",
+      "en": "example",
+      "ar": "مثال",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b6646576",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "ödev",
+      "en": "homework",
+      "ar": "واجب",
+      "example": ""
+    },
+    {
+      "id": "lex-73c4b16e6176",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "sınav",
+      "en": "exam",
+      "ar": "امتحان",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc6e6cc3bc",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "ünlü",
+      "en": "vowel",
+      "ar": "حرف علّة",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc6e73c3bc7a",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "ünsüz",
+      "en": "consonant",
+      "ar": "حرف ساكن",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6f6b7461",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "nokta",
+      "en": "full stop",
+      "ar": "نقطة",
+      "example": ""
+    },
+    {
+      "id": "lex-76697267c3bc6c",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "noun",
+      "tr": "virgül",
+      "en": "comma",
+      "ar": "فاصلة",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b6c49f72656e6d656b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "öğrenmek",
+      "en": "to learn",
+      "ar": "يتعلّم",
+      "example": ""
+    },
+    {
+      "id": "lex-c3b6c49f7265746d656b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "öğretmek",
+      "en": "to teach",
+      "ar": "يعلّم",
+      "example": ""
+    },
+    {
+      "id": "lex-736f726d616b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "sormak",
+      "en": "to ask",
+      "ar": "يسأل",
+      "example": ""
+    },
+    {
+      "id": "lex-74656b7261726c616d616b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "tekrarlamak",
+      "en": "to repeat",
+      "ar": "يكرّر",
+      "example": ""
+    },
+    {
+      "id": "lex-686563656c656d656b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "hecelemek",
+      "en": "to spell out",
+      "ar": "يتهجّى",
+      "example": ""
+    },
+    {
+      "id": "lex-79617a6d616b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "yazmak",
+      "en": "to write",
+      "ar": "يكتب",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6b756d616b",
+      "unit": "A1-7",
+      "title": "Letters and sounds",
+      "pos": "verb",
+      "tr": "okumak",
+      "en": "to read",
+      "ar": "يقرأ",
+      "example": ""
+    },
+    {
+      "id": "lex-73656e",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "sen",
+      "en": "you informal",
+      "ar": "أنت",
+      "example": "Ben Mısırlıyım, sen nerelisin?"
+    },
+    {
+      "id": "lex-6f",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "o",
+      "en": "he she or it",
+      "ar": "هو أو هي",
+      "example": "O Türkçe ve Arapça konuşuyor."
+    },
+    {
+      "id": "lex-62697a",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "biz",
+      "en": "we",
+      "ar": "نحن",
+      "example": "Biz aynı sınıfta değiliz."
+    },
+    {
+      "id": "lex-73697a",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "siz",
+      "en": "you plural or formal",
+      "ar": "أنتم أو حضرتك",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e6c6172",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "onlar",
+      "en": "they",
+      "ar": "هم",
+      "example": ""
+    },
+    {
+      "id": "lex-6275",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "bu",
+      "en": "this",
+      "ar": "هذا",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f75",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "şu",
+      "en": "that one",
+      "ar": "ذاك",
+      "example": ""
+    },
+    {
+      "id": "lex-6b696d",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "kim",
+      "en": "who",
+      "ar": "من",
+      "example": ""
+    },
+    {
+      "id": "lex-6e65",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "ne",
+      "en": "what",
+      "ar": "ماذا",
+      "example": "Ben Mısırlıyım, sen nerelisin?"
+    },
+    {
+      "id": "lex-68616e6769",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "hangi",
+      "en": "which",
+      "ar": "أي",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6572656465",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "nerede",
+      "en": "where",
+      "ar": "أين",
+      "example": ""
+    },
+    {
+      "id": "lex-6e65726564656e",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "nereden",
+      "en": "from where",
+      "ar": "من أين",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6572657965",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "nereye",
+      "en": "where to",
+      "ar": "إلى أين",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6173c4b16c",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "nasıl",
+      "en": "how",
+      "ar": "كيف",
+      "example": ""
+    },
+    {
+      "id": "lex-6b61c3a7",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "kaç",
+      "en": "how many",
+      "ar": "كم",
+      "example": ""
+    },
+    {
+      "id": "lex-6865726b6573",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "pronoun",
+      "tr": "herkes",
+      "en": "everyone",
+      "ar": "الجميع",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc6c6b65",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "ülke",
+      "en": "country",
+      "ar": "بلد",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f65686972",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "şehir",
+      "en": "city",
+      "ar": "مدينة",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc3b679",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "köy",
+      "en": "village",
+      "ar": "قرية",
+      "example": ""
+    },
+    {
+      "id": "lex-64696c",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "dil",
+      "en": "language",
+      "ar": "لغة",
+      "example": ""
+    },
+    {
+      "id": "lex-54c3bc726b697965",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "Türkiye",
+      "en": "Türkiye",
+      "ar": "تركيا",
+      "example": ""
+    },
+    {
+      "id": "lex-4dc4b173c4b172",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "Mısır",
+      "en": "Egypt",
+      "ar": "مصر",
+      "example": "Ben Mısırlıyım, sen nerelisin?"
+    },
+    {
+      "id": "lex-416c6d616e7961",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "Almanya",
+      "en": "Germany",
+      "ar": "ألمانيا",
+      "example": ""
+    },
+    {
+      "id": "lex-c4b06e67696c74657265",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "İngiltere",
+      "en": "England",
+      "ar": "إنجلترا",
+      "example": ""
+    },
+    {
+      "id": "lex-4672616e7361",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "Fransa",
+      "en": "France",
+      "ar": "فرنسا",
+      "example": ""
+    },
+    {
+      "id": "lex-c4b074616c7961",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "İtalya",
+      "en": "Italy",
+      "ar": "إيطاليا",
+      "example": ""
+    },
+    {
+      "id": "lex-c4b07374616e62756c",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "İstanbul",
+      "en": "Istanbul",
+      "ar": "إسطنبول",
+      "example": ""
+    },
+    {
+      "id": "lex-416e6b617261",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "Ankara",
+      "en": "Ankara",
+      "ar": "أنقرة",
+      "example": ""
+    },
+    {
+      "id": "lex-c4b07a6d6972",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "İzmir",
+      "en": "Izmir",
+      "ar": "إزمير",
+      "example": ""
+    },
+    {
+      "id": "lex-6d696c6c69796574",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "noun",
+      "tr": "milliyet",
+      "en": "nationality",
+      "ar": "جنسية",
+      "example": ""
+    },
+    {
+      "id": "lex-62696c6d656b",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "verb",
+      "tr": "bilmek",
+      "en": "to know",
+      "ar": "يعرف",
+      "example": ""
+    },
+    {
+      "id": "lex-7961c59f616d616b",
+      "unit": "A1-8",
+      "title": "People and languages",
+      "pos": "verb",
+      "tr": "yaşamak",
+      "en": "to live",
+      "ar": "يعيش",
+      "example": ""
+    },
+    {
+      "id": "lex-73c4b166c4b172",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "sıfır",
+      "en": "zero",
+      "ar": "صفر",
+      "example": "Telefon numaramın sonu sıfır beş."
+    },
+    {
+      "id": "lex-626972",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "bir",
+      "en": "one",
+      "ar": "واحد",
+      "example": ""
+    },
+    {
+      "id": "lex-696b69",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "iki",
+      "en": "two",
+      "ar": "اثنان",
+      "example": ""
+    },
+    {
+      "id": "lex-64c3b67274",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "dört",
+      "en": "four",
+      "ar": "أربعة",
+      "example": "Bina on dört, daire üç."
+    },
+    {
+      "id": "lex-6265c59f",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "beş",
+      "en": "five",
+      "ar": "خمسة",
+      "example": "Telefon numaramın sonu sıfır beş."
+    },
+    {
+      "id": "lex-79656469",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "yedi",
+      "en": "seven",
+      "ar": "سبعة",
+      "example": ""
+    },
+    {
+      "id": "lex-73656b697a",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "sekiz",
+      "en": "eight",
+      "ar": "ثمانية",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on",
+      "en": "ten",
+      "ar": "عشرة",
+      "example": "Bina on dört, daire üç."
+    },
+    {
+      "id": "lex-6f6e20626972",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on bir",
+      "en": "eleven",
+      "ar": "أحد عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e20696b69",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on iki",
+      "en": "twelve",
+      "ar": "اثنا عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e20c3bcc3a7",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on üç",
+      "en": "thirteen",
+      "ar": "ثلاثة عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e2064c3b67274",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on dört",
+      "en": "fourteen",
+      "ar": "أربعة عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e206265c59f",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on beş",
+      "en": "fifteen",
+      "ar": "خمسة عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e20616c74c4b1",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on altı",
+      "en": "sixteen",
+      "ar": "ستة عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e2079656469",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on yedi",
+      "en": "seventeen",
+      "ar": "سبعة عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e2073656b697a",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on sekiz",
+      "en": "eighteen",
+      "ar": "ثمانية عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6e20646f6b757a",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "on dokuz",
+      "en": "nineteen",
+      "ar": "تسعة عشر",
+      "example": ""
+    },
+    {
+      "id": "lex-7969726d69",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "yirmi",
+      "en": "twenty",
+      "ar": "عشرون",
+      "example": ""
+    },
+    {
+      "id": "lex-6f74757a",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "otuz",
+      "en": "thirty",
+      "ar": "ثلاثون",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc4b1726b",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "kırk",
+      "en": "forty",
+      "ar": "أربعون",
+      "example": ""
+    },
+    {
+      "id": "lex-656c6c69",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "elli",
+      "en": "fifty",
+      "ar": "خمسون",
+      "example": "Hayır, elli değil, on beş."
+    },
+    {
+      "id": "lex-616c746dc4b1c59f",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "altmış",
+      "en": "sixty",
+      "ar": "ستون",
+      "example": ""
+    },
+    {
+      "id": "lex-7965746d69c59f",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "yetmiş",
+      "en": "seventy",
+      "ar": "سبعون",
+      "example": ""
+    },
+    {
+      "id": "lex-73656b73656e",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "seksen",
+      "en": "eighty",
+      "ar": "ثمانون",
+      "example": ""
+    },
+    {
+      "id": "lex-646f6b73616e",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "doksan",
+      "en": "ninety",
+      "ar": "تسعون",
+      "example": ""
+    },
+    {
+      "id": "lex-79c3bc7a",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "yüz",
+      "en": "hundred",
+      "ar": "مئة",
+      "example": ""
+    },
+    {
+      "id": "lex-62696e",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "number",
+      "tr": "bin",
+      "en": "thousand",
+      "ar": "ألف",
+      "example": "Bina on dört, daire üç."
+    },
+    {
+      "id": "lex-6e756d617261",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "noun",
+      "tr": "numara",
+      "en": "number",
+      "ar": "رقم",
+      "example": "Telefon numaramın sonu sıfır beş."
+    },
+    {
+      "id": "lex-6164726573",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "noun",
+      "tr": "adres",
+      "en": "address",
+      "ar": "عنوان",
+      "example": ""
+    },
+    {
+      "id": "lex-72616b616d",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "noun",
+      "tr": "rakam",
+      "en": "digit",
+      "ar": "رقم مفرد",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6174",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "noun",
+      "tr": "kat",
+      "en": "floor",
+      "ar": "طابق",
+      "example": ""
+    },
+    {
+      "id": "lex-6461697265",
+      "unit": "A1-9",
+      "title": "Numbers and contact details",
+      "pos": "noun",
+      "tr": "daire",
+      "en": "apartment",
+      "ar": "شقة",
+      "example": "Bina on dört, daire üç."
+    },
+    {
+      "id": "lex-70617a617274657369",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "pazartesi",
+      "en": "Monday",
+      "ar": "الاثنين",
+      "example": ""
+    },
+    {
+      "id": "lex-73616cc4b1",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "salı",
+      "en": "Tuesday",
+      "ar": "الثلاثاء",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a76172c59f616d6261",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "çarşamba",
+      "en": "Wednesday",
+      "ar": "الأربعاء",
+      "example": "Çarşamba günü saat kaçta buluşalım?"
+    },
+    {
+      "id": "lex-706572c59f656d6265",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "perşembe",
+      "en": "Thursday",
+      "ar": "الخميس",
+      "example": ""
+    },
+    {
+      "id": "lex-63756d61",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "cuma",
+      "en": "Friday",
+      "ar": "الجمعة",
+      "example": ""
+    },
+    {
+      "id": "lex-63756d617274657369",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "cumartesi",
+      "en": "Saturday",
+      "ar": "السبت",
+      "example": ""
+    },
+    {
+      "id": "lex-70617a61722067c3bc6ec3bc",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "pazar günü",
+      "en": "Sunday",
+      "ar": "يوم الأحد",
+      "example": ""
+    },
+    {
+      "id": "lex-6f63616b",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "ocak",
+      "en": "January",
+      "ar": "يناير",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f75626174",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "şubat",
+      "en": "February",
+      "ar": "فبراير",
+      "example": ""
+    },
+    {
+      "id": "lex-6d617274",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "mart",
+      "en": "March",
+      "ar": "مارس",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6973616e",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "nisan",
+      "en": "April",
+      "ar": "أبريل",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6179c4b173",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "mayıs",
+      "en": "May",
+      "ar": "مايو",
+      "example": ""
+    },
+    {
+      "id": "lex-68617a6972616e",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "haziran",
+      "en": "June",
+      "ar": "يونيو",
+      "example": ""
+    },
+    {
+      "id": "lex-74656d6d757a",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "temmuz",
+      "en": "July",
+      "ar": "يوليو",
+      "example": ""
+    },
+    {
+      "id": "lex-61c49f7573746f73",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "ağustos",
+      "en": "August",
+      "ar": "أغسطس",
+      "example": ""
+    },
+    {
+      "id": "lex-65796cc3bc6c",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "eylül",
+      "en": "September",
+      "ar": "سبتمبر",
+      "example": ""
+    },
+    {
+      "id": "lex-656b696d",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "ekim",
+      "en": "October",
+      "ar": "أكتوبر",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6173c4b16d",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "kasım",
+      "en": "November",
+      "ar": "نوفمبر",
+      "example": ""
+    },
+    {
+      "id": "lex-6172616cc4b16b",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "aralık",
+      "en": "December",
+      "ar": "ديسمبر",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3bc6e",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "gün",
+      "en": "day",
+      "ar": "يوم",
+      "example": "Çarşamba günü saat kaçta buluşalım?"
+    },
+    {
+      "id": "lex-6861667461",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "hafta",
+      "en": "week",
+      "ar": "أسبوع",
+      "example": ""
+    },
+    {
+      "id": "lex-6179",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "ay",
+      "en": "month",
+      "ar": "شهر",
+      "example": "Bugün ayın kaçı?"
+    },
+    {
+      "id": "lex-79c4b16c",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "yıl",
+      "en": "year",
+      "ar": "سنة",
+      "example": ""
+    },
+    {
+      "id": "lex-64616b696b61",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "dakika",
+      "en": "minute",
+      "ar": "دقيقة",
+      "example": ""
+    },
+    {
+      "id": "lex-7361626168",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "sabah",
+      "en": "morning",
+      "ar": "صباح",
+      "example": "Banka sabah dokuzda açılıyor."
+    },
+    {
+      "id": "lex-c3b6c49f6c65",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "öğle",
+      "en": "noon",
+      "ar": "ظهر",
+      "example": ""
+    },
+    {
+      "id": "lex-616bc59f616d",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "akşam",
+      "en": "evening",
+      "ar": "مساء",
+      "example": ""
+    },
+    {
+      "id": "lex-67656365",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "gece",
+      "en": "night",
+      "ar": "ليل",
+      "example": ""
+    },
+    {
+      "id": "lex-627567c3bc6e",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "bugün",
+      "en": "today",
+      "ar": "اليوم",
+      "example": "Bugün ayın kaçı?"
+    },
+    {
+      "id": "lex-796172c4b16e",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "yarın",
+      "en": "tomorrow",
+      "ar": "غداً",
+      "example": ""
+    },
+    {
+      "id": "lex-64c3bc6e",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "dün",
+      "en": "yesterday",
+      "ar": "أمس",
+      "example": ""
+    },
+    {
+      "id": "lex-7461726968",
+      "unit": "A1-10",
+      "title": "Dates and opening times",
+      "pos": "noun",
+      "tr": "tarih",
+      "en": "date",
+      "ar": "تاريخ",
+      "example": ""
+    },
+    {
+      "id": "lex-61696c65",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "aile",
+      "en": "family",
+      "ar": "عائلة",
+      "example": ""
+    },
+    {
+      "id": "lex-61626c61",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "abla",
+      "en": "older sister",
+      "ar": "أخت كبرى",
+      "example": "Bu benim ablam."
+    },
+    {
+      "id": "lex-61c49f61626579",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "ağabey",
+      "en": "older brother",
+      "ar": "أخ أكبر",
+      "example": ""
+    },
+    {
+      "id": "lex-616269",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "abi",
+      "en": "older brother informal",
+      "ar": "أخ كبير",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc4b17a",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "kız",
+      "en": "daughter or girl",
+      "ar": "ابنة أو فتاة",
+      "example": ""
+    },
+    {
+      "id": "lex-6fc49f756c",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "oğul",
+      "en": "son",
+      "ar": "ابن",
+      "example": ""
+    },
+    {
+      "id": "lex-626562656b",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "bebek",
+      "en": "baby",
+      "ar": "رضيع",
+      "example": ""
+    },
+    {
+      "id": "lex-65c59f",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "eş",
+      "en": "spouse",
+      "ar": "زوج أو زوجة",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f6361",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "koca",
+      "en": "husband",
+      "ar": "زوج",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6172c4b1",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "karı",
+      "en": "wife",
+      "ar": "زوجة",
+      "example": ""
+    },
+    {
+      "id": "lex-64656465",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "dede",
+      "en": "grandfather",
+      "ar": "جد",
+      "example": ""
+    },
+    {
+      "id": "lex-616e6e65616e6e65",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "anneanne",
+      "en": "maternal grandmother",
+      "ar": "جدة لأم",
+      "example": ""
+    },
+    {
+      "id": "lex-62616261616e6e65",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "babaanne",
+      "en": "paternal grandmother",
+      "ar": "جدة لأب",
+      "example": ""
+    },
+    {
+      "id": "lex-7465797a65",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "teyze",
+      "en": "maternal aunt",
+      "ar": "خالة",
+      "example": ""
+    },
+    {
+      "id": "lex-68616c61",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "hala",
+      "en": "paternal aunt",
+      "ar": "عمة",
+      "example": ""
+    },
+    {
+      "id": "lex-646179c4b1",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "dayı",
+      "en": "maternal uncle",
+      "ar": "خال",
+      "example": ""
+    },
+    {
+      "id": "lex-616d6361",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "amca",
+      "en": "paternal uncle",
+      "ar": "عم",
+      "example": ""
+    },
+    {
+      "id": "lex-6b757a656e",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "kuzen",
+      "en": "cousin",
+      "ar": "ابن أو بنت العم أو الخال",
+      "example": ""
+    },
+    {
+      "id": "lex-746f72756e",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "torun",
+      "en": "grandchild",
+      "ar": "حفيد",
+      "example": ""
+    },
+    {
+      "id": "lex-616b72616261",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "akraba",
+      "en": "relative",
+      "ar": "قريب",
+      "example": ""
+    },
+    {
+      "id": "lex-616e6e652062616261",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "anne baba",
+      "en": "parents",
+      "ar": "والدان",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc4b17a206b61726465c59f",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "kız kardeş",
+      "en": "sister",
+      "ar": "أخت",
+      "example": ""
+    },
+    {
+      "id": "lex-65726b656b206b61726465c59f",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "erkek kardeş",
+      "en": "brother",
+      "ar": "أخ",
+      "example": ""
+    },
+    {
+      "id": "lex-616e6168746172",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "anahtar",
+      "en": "key",
+      "ar": "مفتاح",
+      "example": "Şu anahtar senin mi?"
+    },
+    {
+      "id": "lex-67c3b67a6cc3bc6b",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "gözlük",
+      "en": "glasses",
+      "ar": "نظارة",
+      "example": ""
+    },
+    {
+      "id": "lex-63c3bc7a64616e",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "cüzdan",
+      "en": "wallet",
+      "ar": "محفظة",
+      "example": ""
+    },
+    {
+      "id": "lex-79c3bc7ac3bc6b",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "noun",
+      "tr": "yüzük",
+      "en": "ring",
+      "ar": "خاتم",
+      "example": ""
+    },
+    {
+      "id": "lex-65766c69",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "adjective",
+      "tr": "evli",
+      "en": "married",
+      "ar": "متزوج",
+      "example": ""
+    },
+    {
+      "id": "lex-62656bc3a272",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "adjective",
+      "tr": "bekâr",
+      "en": "single",
+      "ar": "أعزب",
+      "example": ""
+    },
+    {
+      "id": "lex-67656ec3a7",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "adjective",
+      "tr": "genç",
+      "en": "young",
+      "ar": "شاب",
+      "example": ""
+    },
+    {
+      "id": "lex-7961c59f6cc4b1",
+      "unit": "A1-11",
+      "title": "Family and belongings",
+      "pos": "adjective",
+      "tr": "yaşlı",
+      "en": "elderly",
+      "ar": "مسن",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6461",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "oda",
+      "en": "room",
+      "ar": "غرفة",
+      "example": "Odada iki sandalye var."
+    },
+    {
+      "id": "lex-73616c6f6e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "salon",
+      "en": "living room",
+      "ar": "غرفة الجلوس",
+      "example": ""
+    },
+    {
+      "id": "lex-6d757466616b",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "mutfak",
+      "en": "kitchen",
+      "ar": "مطبخ",
+      "example": "Mutfakta buzdolabı yok."
+    },
+    {
+      "id": "lex-62616e796f",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "banyo",
+      "en": "bathroom",
+      "ar": "حمام",
+      "example": ""
+    },
+    {
+      "id": "lex-796174616b206f646173c4b1",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "yatak odası",
+      "en": "bedroom",
+      "ar": "غرفة النوم",
+      "example": ""
+    },
+    {
+      "id": "lex-62616c6b6f6e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "balkon",
+      "en": "balcony",
+      "ar": "شرفة",
+      "example": ""
+    },
+    {
+      "id": "lex-626168c3a765",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "bahçe",
+      "en": "garden",
+      "ar": "حديقة المنزل",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6170c4b1",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "kapı",
+      "en": "door",
+      "ar": "باب",
+      "example": ""
+    },
+    {
+      "id": "lex-70656e63657265",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "pencere",
+      "en": "window",
+      "ar": "نافذة",
+      "example": ""
+    },
+    {
+      "id": "lex-6475766172",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "duvar",
+      "en": "wall",
+      "ar": "جدار",
+      "example": ""
+    },
+    {
+      "id": "lex-7a656d696e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "zemin",
+      "en": "floor surface",
+      "ar": "أرضية",
+      "example": ""
+    },
+    {
+      "id": "lex-746176616e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "tavan",
+      "en": "ceiling",
+      "ar": "سقف",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6572646976656e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "merdiven",
+      "en": "stairs",
+      "ar": "درج",
+      "example": ""
+    },
+    {
+      "id": "lex-6173616e73c3b672",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "asansör",
+      "en": "lift",
+      "ar": "مصعد",
+      "example": ""
+    },
+    {
+      "id": "lex-73616e64616c7965",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "sandalye",
+      "en": "chair",
+      "ar": "كرسي",
+      "example": "Odada iki sandalye var."
+    },
+    {
+      "id": "lex-6b6f6c74756b",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "koltuk",
+      "en": "armchair",
+      "ar": "مقعد مريح",
+      "example": ""
+    },
+    {
+      "id": "lex-6b616e657065",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "kanepe",
+      "en": "sofa",
+      "ar": "أريكة",
+      "example": ""
+    },
+    {
+      "id": "lex-796174616b",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "yatak",
+      "en": "bed",
+      "ar": "سرير",
+      "example": ""
+    },
+    {
+      "id": "lex-79617374c4b16b",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "yastık",
+      "en": "pillow",
+      "ar": "وسادة",
+      "example": ""
+    },
+    {
+      "id": "lex-646f6c6170",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "dolap",
+      "en": "cupboard",
+      "ar": "خزانة",
+      "example": ""
+    },
+    {
+      "id": "lex-726166",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "raf",
+      "en": "shelf",
+      "ar": "رف",
+      "example": "Kitaplar rafın üstünde."
+    },
+    {
+      "id": "lex-61796e61",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "ayna",
+      "en": "mirror",
+      "ar": "مرآة",
+      "example": ""
+    },
+    {
+      "id": "lex-7065726465",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "perde",
+      "en": "curtain",
+      "ar": "ستارة",
+      "example": ""
+    },
+    {
+      "id": "lex-68616cc4b1",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "halı",
+      "en": "carpet",
+      "ar": "سجادة",
+      "example": ""
+    },
+    {
+      "id": "lex-6c616d6261",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "lamba",
+      "en": "lamp",
+      "ar": "مصباح",
+      "example": ""
+    },
+    {
+      "id": "lex-62757a646f6c6162c4b1",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "buzdolabı",
+      "en": "fridge",
+      "ar": "ثلاجة",
+      "example": "Mutfakta buzdolabı yok."
+    },
+    {
+      "id": "lex-66c4b172c4b16e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "fırın",
+      "en": "oven",
+      "ar": "فرن",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7616d61c59fc4b172206d616b696e657369",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "çamaşır makinesi",
+      "en": "washing machine",
+      "ar": "غسالة",
+      "example": ""
+    },
+    {
+      "id": "lex-6d75736c756b",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "musluk",
+      "en": "tap",
+      "ar": "صنبور",
+      "example": ""
+    },
+    {
+      "id": "lex-74656c6576697a796f6e",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "televizyon",
+      "en": "television",
+      "ar": "تلفاز",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6f62696c7961",
+      "unit": "A1-12",
+      "title": "Rooms and furniture",
+      "pos": "noun",
+      "tr": "mobilya",
+      "en": "furniture",
+      "ar": "أثاث",
+      "example": ""
+    },
+    {
+      "id": "lex-626579617a",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "beyaz",
+      "en": "white",
+      "ar": "أبيض",
+      "example": ""
+    },
+    {
+      "id": "lex-7369796168",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "siyah",
+      "en": "black",
+      "ar": "أسود",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc4b1726dc4b17ac4b1",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "kırmızı",
+      "en": "red",
+      "ar": "أحمر",
+      "example": "Kırmızı bir kazak arıyorum."
+    },
+    {
+      "id": "lex-6d617669",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "mavi",
+      "en": "blue",
+      "ar": "أزرق",
+      "example": ""
+    },
+    {
+      "id": "lex-736172c4b1",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "sarı",
+      "en": "yellow",
+      "ar": "أصفر",
+      "example": ""
+    },
+    {
+      "id": "lex-7965c59f696c",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "yeşil",
+      "en": "green",
+      "ar": "أخضر",
+      "example": ""
+    },
+    {
+      "id": "lex-747572756e6375",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "turuncu",
+      "en": "orange-coloured",
+      "ar": "برتقالي",
+      "example": ""
+    },
+    {
+      "id": "lex-70656d6265",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "pembe",
+      "en": "pink",
+      "ar": "وردي",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6f72",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "mor",
+      "en": "purple",
+      "ar": "بنفسجي",
+      "example": ""
+    },
+    {
+      "id": "lex-677269",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "gri",
+      "en": "grey",
+      "ar": "رمادي",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6168766572656e6769",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "kahverengi",
+      "en": "brown",
+      "ar": "بني",
+      "example": ""
+    },
+    {
+      "id": "lex-6c61636976657274",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "lacivert",
+      "en": "navy blue",
+      "ar": "كحلي",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f7975",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "koyu",
+      "en": "dark",
+      "ar": "داكن",
+      "example": ""
+    },
+    {
+      "id": "lex-646172",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "dar",
+      "en": "tight",
+      "ar": "ضيق",
+      "example": "Bu pantolon bana dar geliyor."
+    },
+    {
+      "id": "lex-67656e69c59f",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "geniş",
+      "en": "wide",
+      "ar": "واسع",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc4b17361",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "kısa",
+      "en": "short",
+      "ar": "قصير",
+      "example": ""
+    },
+    {
+      "id": "lex-757a756e",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "adjective",
+      "tr": "uzun",
+      "en": "long",
+      "ar": "طويل",
+      "example": ""
+    },
+    {
+      "id": "lex-626564656e",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "beden",
+      "en": "size",
+      "ar": "مقاس",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b66d6c656b",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "gömlek",
+      "en": "shirt",
+      "ar": "قميص",
+      "example": ""
+    },
+    {
+      "id": "lex-7469c59fc3b67274",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "tişört",
+      "en": "T-shirt",
+      "ar": "قميص قصير الأكمام",
+      "example": ""
+    },
+    {
+      "id": "lex-70616e746f6c6f6e",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "pantolon",
+      "en": "trousers",
+      "ar": "بنطال",
+      "example": "Bu pantolon bana dar geliyor."
+    },
+    {
+      "id": "lex-6574656b",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "etek",
+      "en": "skirt",
+      "ar": "تنورة",
+      "example": ""
+    },
+    {
+      "id": "lex-656c62697365",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "elbise",
+      "en": "dress",
+      "ar": "فستان",
+      "example": "Şu elbiseyi deneyebilir miyim?"
+    },
+    {
+      "id": "lex-6b617a616b",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "kazak",
+      "en": "sweater",
+      "ar": "كنزة",
+      "example": "Kırmızı bir kazak arıyorum."
+    },
+    {
+      "id": "lex-63656b6574",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "ceket",
+      "en": "jacket",
+      "ar": "سترة",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6f6e74",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "mont",
+      "en": "coat",
+      "ar": "معطف",
+      "example": ""
+    },
+    {
+      "id": "lex-6179616b6b6162c4b1",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "ayakkabı",
+      "en": "shoes",
+      "ar": "حذاء",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a76f726170",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "çorap",
+      "en": "socks",
+      "ar": "جوارب",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f61706b61",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "şapka",
+      "en": "hat",
+      "ar": "قبعة",
+      "example": ""
+    },
+    {
+      "id": "lex-61746bc4b1",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "atkı",
+      "en": "scarf",
+      "ar": "وشاح",
+      "example": ""
+    },
+    {
+      "id": "lex-6b656d6572",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "noun",
+      "tr": "kemer",
+      "en": "belt",
+      "ar": "حزام",
+      "example": ""
+    },
+    {
+      "id": "lex-64656e656d656b",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "verb",
+      "tr": "denemek",
+      "en": "to try",
+      "ar": "يجرّب",
+      "example": "Şu elbiseyi deneyebilir miyim?"
+    },
+    {
+      "id": "lex-6769796d656b",
+      "unit": "A1-13",
+      "title": "Colours and clothes",
+      "pos": "verb",
+      "tr": "giymek",
+      "en": "to put on",
+      "ar": "يرتدي",
+      "example": ""
+    },
+    {
+      "id": "lex-6f746f62c3bc73",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "otobüs",
+      "en": "bus",
+      "ar": "حافلة",
+      "example": "Bu otobüs merkeze gidiyor mu?"
+    },
+    {
+      "id": "lex-6d6574726f",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "metro",
+      "en": "metro",
+      "ar": "مترو",
+      "example": "Evden işe metroyla gidiyorum."
+    },
+    {
+      "id": "lex-7472616d766179",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "tramvay",
+      "en": "tram",
+      "ar": "ترام",
+      "example": ""
+    },
+    {
+      "id": "lex-7472656e",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "tren",
+      "en": "train",
+      "ar": "قطار",
+      "example": ""
+    },
+    {
+      "id": "lex-74616b7369",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "taksi",
+      "en": "taxi",
+      "ar": "سيارة أجرة",
+      "example": ""
+    },
+    {
+      "id": "lex-646f6c6d75c59f",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "dolmuş",
+      "en": "shared minibus",
+      "ar": "حافلة صغيرة مشتركة",
+      "example": ""
+    },
+    {
+      "id": "lex-7661707572",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "vapur",
+      "en": "ferry",
+      "ar": "عبّارة",
+      "example": ""
+    },
+    {
+      "id": "lex-75c3a7616b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "uçak",
+      "en": "plane",
+      "ar": "طائرة",
+      "example": ""
+    },
+    {
+      "id": "lex-626973696b6c6574",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "bisiklet",
+      "en": "bicycle",
+      "ar": "دراجة",
+      "example": ""
+    },
+    {
+      "id": "lex-67656d69",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "gemi",
+      "en": "ship",
+      "ar": "سفينة",
+      "example": ""
+    },
+    {
+      "id": "lex-6973746173796f6e",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "istasyon",
+      "en": "station",
+      "ar": "محطة قطار",
+      "example": ""
+    },
+    {
+      "id": "lex-69736b656c65",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "iskele",
+      "en": "pier",
+      "ar": "رصيف بحري",
+      "example": ""
+    },
+    {
+      "id": "lex-686176616c696d616ec4b1",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "havalimanı",
+      "en": "airport",
+      "ar": "مطار",
+      "example": ""
+    },
+    {
+      "id": "lex-6f746f676172",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "otogar",
+      "en": "bus terminal",
+      "ar": "محطة حافلات بين المدن",
+      "example": ""
+    },
+    {
+      "id": "lex-62696c6574",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "bilet",
+      "en": "ticket",
+      "ar": "تذكرة",
+      "example": ""
+    },
+    {
+      "id": "lex-686174",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "hat",
+      "en": "line",
+      "ar": "خط",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f6f66c3b672",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "şoför",
+      "en": "driver",
+      "ar": "سائق",
+      "example": ""
+    },
+    {
+      "id": "lex-796f6c6375",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "yolcu",
+      "en": "passenger",
+      "ar": "راكب",
+      "example": ""
+    },
+    {
+      "id": "lex-74726166696b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "trafik",
+      "en": "traffic",
+      "ar": "حركة المرور",
+      "example": ""
+    },
+    {
+      "id": "lex-76616c697a",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "valiz",
+      "en": "suitcase",
+      "ar": "حقيبة سفر",
+      "example": ""
+    },
+    {
+      "id": "lex-7065726f6e",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "peron",
+      "en": "platform",
+      "ar": "رصيف المحطة",
+      "example": ""
+    },
+    {
+      "id": "lex-616b7461726d61",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "aktarma",
+      "en": "transfer",
+      "ar": "تبديل وسيلة النقل",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f65686972206d65726b657a69",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "şehir merkezi",
+      "en": "city centre",
+      "ar": "وسط المدينة",
+      "example": ""
+    },
+    {
+      "id": "lex-796f6c63756c756b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "noun",
+      "tr": "yolculuk",
+      "en": "journey",
+      "ar": "رحلة",
+      "example": ""
+    },
+    {
+      "id": "lex-696e6d656b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "inmek",
+      "en": "to get off",
+      "ar": "ينزل",
+      "example": "Ben bir sonraki durakta ineceğim."
+    },
+    {
+      "id": "lex-62696e6d656b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "binmek",
+      "en": "to get on",
+      "ar": "يركب",
+      "example": ""
+    },
+    {
+      "id": "lex-7661726d616b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "varmak",
+      "en": "to arrive",
+      "ar": "يصل",
+      "example": ""
+    },
+    {
+      "id": "lex-79c3bc72c3bc6d656b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "yürümek",
+      "en": "to walk",
+      "ar": "يمشي",
+      "example": ""
+    },
+    {
+      "id": "lex-73c3bc726d656b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "sürmek",
+      "en": "to drive",
+      "ar": "يقود",
+      "example": ""
+    },
+    {
+      "id": "lex-6b61c3a7c4b1726d616b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "kaçırmak",
+      "en": "to miss a ride",
+      "ar": "يفوّت",
+      "example": ""
+    },
+    {
+      "id": "lex-756c61c59f6d616b",
+      "unit": "A1-14",
+      "title": "Getting around",
+      "pos": "verb",
+      "tr": "ulaşmak",
+      "en": "to reach",
+      "ar": "يصل إلى",
+      "example": ""
+    },
+    {
+      "id": "lex-6b616876616c74c4b1",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "kahvaltı",
+      "en": "breakfast",
+      "ar": "فطور",
+      "example": "Kahvaltıda peynir ve zeytin yiyorum."
+    },
+    {
+      "id": "lex-c3b6c49f6c652079656d65c49f69",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "öğle yemeği",
+      "en": "lunch",
+      "ar": "غداء",
+      "example": ""
+    },
+    {
+      "id": "lex-616bc59f616d2079656d65c49f69",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "akşam yemeği",
+      "en": "dinner",
+      "ar": "عشاء",
+      "example": ""
+    },
+    {
+      "id": "lex-656b6d656b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "ekmek",
+      "en": "bread",
+      "ar": "خبز",
+      "example": ""
+    },
+    {
+      "id": "lex-7065796e6972",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "peynir",
+      "en": "cheese",
+      "ar": "جبن",
+      "example": "Kahvaltıda peynir ve zeytin yiyorum."
+    },
+    {
+      "id": "lex-7a657974696e",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "zeytin",
+      "en": "olive",
+      "ar": "زيتون",
+      "example": "Kahvaltıda peynir ve zeytin yiyorum."
+    },
+    {
+      "id": "lex-79756d75727461",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "yumurta",
+      "en": "egg",
+      "ar": "بيضة",
+      "example": "Yumurta yemek istemiyorum."
+    },
+    {
+      "id": "lex-62616c",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "bal",
+      "en": "honey",
+      "ar": "عسل",
+      "example": ""
+    },
+    {
+      "id": "lex-7265c3a7656c",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "reçel",
+      "en": "jam",
+      "ar": "مربى",
+      "example": ""
+    },
+    {
+      "id": "lex-746572657961c49fc4b1",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "tereyağı",
+      "en": "butter",
+      "ar": "زبدة",
+      "example": ""
+    },
+    {
+      "id": "lex-73c3bc74",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "süt",
+      "en": "milk",
+      "ar": "حليب",
+      "example": ""
+    },
+    {
+      "id": "lex-796fc49f757274",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "yoğurt",
+      "en": "yogurt",
+      "ar": "لبن رائب",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f656b6572",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "şeker",
+      "en": "sugar",
+      "ar": "سكر",
+      "example": "Çayımı şekersiz içiyorum."
+    },
+    {
+      "id": "lex-74757a",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "tuz",
+      "en": "salt",
+      "ar": "ملح",
+      "example": ""
+    },
+    {
+      "id": "lex-7961c49f",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "yağ",
+      "en": "oil",
+      "ar": "زيت",
+      "example": ""
+    },
+    {
+      "id": "lex-706972696ec3a7",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "pirinç",
+      "en": "rice grain",
+      "ar": "أرز",
+      "example": ""
+    },
+    {
+      "id": "lex-756e",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "un",
+      "en": "flour",
+      "ar": "دقيق",
+      "example": ""
+    },
+    {
+      "id": "lex-6d657263696d656b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "mercimek",
+      "en": "lentils",
+      "ar": "عدس",
+      "example": ""
+    },
+    {
+      "id": "lex-666173756c7965",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "fasulye",
+      "en": "beans",
+      "ar": "فاصوليا",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6f687574",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "nohut",
+      "en": "chickpeas",
+      "ar": "حمص",
+      "example": ""
+    },
+    {
+      "id": "lex-73696d6974",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "simit",
+      "en": "sesame bread ring",
+      "ar": "كعك بالسمسم",
+      "example": ""
+    },
+    {
+      "id": "lex-62c3b672656b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "börek",
+      "en": "filled pastry",
+      "ar": "فطيرة محشوة",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7696b6f6c617461",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "çikolata",
+      "en": "chocolate",
+      "ar": "شوكولاتة",
+      "example": ""
+    },
+    {
+      "id": "lex-6b75726162697965",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "kurabiye",
+      "en": "cookie",
+      "ar": "بسكويت",
+      "example": ""
+    },
+    {
+      "id": "lex-746572636968",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "noun",
+      "tr": "tercih",
+      "en": "preference",
+      "ar": "تفضيل",
+      "example": ""
+    },
+    {
+      "id": "lex-61c3a7",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "adjective",
+      "tr": "aç",
+      "en": "hungry",
+      "ar": "جائع",
+      "example": ""
+    },
+    {
+      "id": "lex-746f6b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "adjective",
+      "tr": "tok",
+      "en": "full after eating",
+      "ar": "شبعان",
+      "example": ""
+    },
+    {
+      "id": "lex-737573757a",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "adjective",
+      "tr": "susuz",
+      "en": "thirsty or without water",
+      "ar": "عطشان أو بلا ماء",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f656b657273697a",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "adjective",
+      "tr": "şekersiz",
+      "en": "unsweetened",
+      "ar": "بلا سكر",
+      "example": "Çayımı şekersiz içiyorum."
+    },
+    {
+      "id": "lex-79656d656b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "verb",
+      "tr": "yemek",
+      "en": "to eat",
+      "ar": "يأكل",
+      "example": "Yumurta yemek istemiyorum."
+    },
+    {
+      "id": "lex-69c3a76d656b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "verb",
+      "tr": "içmek",
+      "en": "to drink",
+      "ar": "يشرب",
+      "example": "Çayımı şekersiz içiyorum."
+    },
+    {
+      "id": "lex-7365766d656b",
+      "unit": "A1-15",
+      "title": "Breakfast and preferences",
+      "pos": "verb",
+      "tr": "sevmek",
+      "en": "to like",
+      "ar": "يحب",
+      "example": ""
+    },
+    {
+      "id": "lex-6f666973",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "ofis",
+      "en": "office",
+      "ar": "مكتب",
+      "example": "Ece Hanım bugün ofiste mi?"
+    },
+    {
+      "id": "lex-c59f69726b6574",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "şirket",
+      "en": "company",
+      "ar": "شركة",
+      "example": ""
+    },
+    {
+      "id": "lex-69c59f2079657269",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "iş yeri",
+      "en": "workplace",
+      "ar": "مكان العمل",
+      "example": ""
+    },
+    {
+      "id": "lex-706174726f6e",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "patron",
+      "en": "boss",
+      "ar": "صاحب العمل",
+      "example": ""
+    },
+    {
+      "id": "lex-6dc3bc64c3bc72",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "müdür",
+      "en": "manager",
+      "ar": "مدير",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7616cc4b1c59f616e",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "çalışan",
+      "en": "employee",
+      "ar": "موظف",
+      "example": ""
+    },
+    {
+      "id": "lex-69c59fc3a769",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "işçi",
+      "en": "worker",
+      "ar": "عامل",
+      "example": ""
+    },
+    {
+      "id": "lex-6d65736c656b",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "meslek",
+      "en": "profession",
+      "ar": "مهنة",
+      "example": ""
+    },
+    {
+      "id": "lex-6dc3bc68656e646973",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "mühendis",
+      "en": "engineer",
+      "ar": "مهندس",
+      "example": ""
+    },
+    {
+      "id": "lex-68656dc59f697265",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "hemşire",
+      "en": "nurse",
+      "ar": "ممرض",
+      "example": ""
+    },
+    {
+      "id": "lex-61c59fc3a7c4b1",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "aşçı",
+      "en": "cook",
+      "ar": "طاهٍ",
+      "example": ""
+    },
+    {
+      "id": "lex-6176756b6174",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "avukat",
+      "en": "lawyer",
+      "ar": "محام",
+      "example": ""
+    },
+    {
+      "id": "lex-706f6c6973",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "polis",
+      "en": "police officer",
+      "ar": "شرطي",
+      "example": ""
+    },
+    {
+      "id": "lex-6b617369796572",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "kasiyer",
+      "en": "cashier",
+      "ar": "أمين صندوق",
+      "example": ""
+    },
+    {
+      "id": "lex-626572626572",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "berber",
+      "en": "barber",
+      "ar": "حلّاق",
+      "example": ""
+    },
+    {
+      "id": "lex-6dc3bcc59f74657269",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "müşteri",
+      "en": "customer",
+      "ar": "زبون",
+      "example": ""
+    },
+    {
+      "id": "lex-746f706c616e74c4b1",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "toplantı",
+      "en": "meeting",
+      "ar": "اجتماع",
+      "example": ""
+    },
+    {
+      "id": "lex-62696c67697361796172",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "bilgisayar",
+      "en": "computer",
+      "ar": "حاسوب",
+      "example": ""
+    },
+    {
+      "id": "lex-656b72616e",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "ekran",
+      "en": "screen",
+      "ar": "شاشة",
+      "example": ""
+    },
+    {
+      "id": "lex-646f737961",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "dosya",
+      "en": "file",
+      "ar": "ملف",
+      "example": ""
+    },
+    {
+      "id": "lex-62656c6765",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "belge",
+      "en": "document",
+      "ar": "وثيقة",
+      "example": ""
+    },
+    {
+      "id": "lex-7261706f72",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "rapor",
+      "en": "report",
+      "ar": "تقرير",
+      "example": ""
+    },
+    {
+      "id": "lex-79617264c4b16d",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "yardım",
+      "en": "help",
+      "ar": "مساعدة",
+      "example": "Bana yardım eder misiniz?"
+    },
+    {
+      "id": "lex-6d6161c59f",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "maaş",
+      "en": "salary",
+      "ar": "راتب",
+      "example": ""
+    },
+    {
+      "id": "lex-746174696c",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "tatil",
+      "en": "holiday",
+      "ar": "عطلة",
+      "example": ""
+    },
+    {
+      "id": "lex-697a696e",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "izin",
+      "en": "permission",
+      "ar": "إذن",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6f6c61",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "mola",
+      "en": "break",
+      "ar": "استراحة",
+      "example": ""
+    },
+    {
+      "id": "lex-656b6970",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "noun",
+      "tr": "ekip",
+      "en": "team",
+      "ar": "فريق",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7616cc4b1c59f6d616b",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "verb",
+      "tr": "çalışmak",
+      "en": "to work",
+      "ar": "يعمل",
+      "example": "Ben burada çalışıyorum."
+    },
+    {
+      "id": "lex-79617264c4b16d2065746d656b",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "verb",
+      "tr": "yardım etmek",
+      "en": "to help",
+      "ar": "يساعد",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f6e75c59f6d616b",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "verb",
+      "tr": "konuşmak",
+      "en": "to speak",
+      "ar": "يتحدث",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b66e6465726d656b",
+      "unit": "A1-16",
+      "title": "At work",
+      "pos": "verb",
+      "tr": "göndermek",
+      "en": "to send",
+      "ar": "يرسل",
+      "example": ""
+    },
+    {
+      "id": "lex-68617661",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "hava",
+      "en": "weather",
+      "ar": "طقس",
+      "example": "Bugün hava çok sıcak."
+    },
+    {
+      "id": "lex-67c3bc6e65c59f",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "güneş",
+      "en": "sun",
+      "ar": "شمس",
+      "example": ""
+    },
+    {
+      "id": "lex-7961c49f6d7572",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "yağmur",
+      "en": "rain",
+      "ar": "مطر",
+      "example": "Şimdi yağmur yağıyor."
+    },
+    {
+      "id": "lex-6b6172",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "kar",
+      "en": "snow",
+      "ar": "ثلج",
+      "example": ""
+    },
+    {
+      "id": "lex-72c3bc7a67c3a272",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "rüzgâr",
+      "en": "wind",
+      "ar": "رياح",
+      "example": ""
+    },
+    {
+      "id": "lex-62756c7574",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "bulut",
+      "en": "cloud",
+      "ar": "سحابة",
+      "example": ""
+    },
+    {
+      "id": "lex-736973",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "sis",
+      "en": "fog",
+      "ar": "ضباب",
+      "example": ""
+    },
+    {
+      "id": "lex-66c4b17274c4b16e61",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "fırtına",
+      "en": "storm",
+      "ar": "عاصفة",
+      "example": ""
+    },
+    {
+      "id": "lex-646572656365",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "derece",
+      "en": "degree",
+      "ar": "درجة",
+      "example": ""
+    },
+    {
+      "id": "lex-6d657673696d",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "mevsim",
+      "en": "season",
+      "ar": "فصل",
+      "example": ""
+    },
+    {
+      "id": "lex-696c6b6261686172",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "ilkbahar",
+      "en": "spring",
+      "ar": "ربيع",
+      "example": ""
+    },
+    {
+      "id": "lex-79617a",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "yaz",
+      "en": "summer",
+      "ar": "صيف",
+      "example": ""
+    },
+    {
+      "id": "lex-736f6e6261686172",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "sonbahar",
+      "en": "autumn",
+      "ar": "خريف",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc4b1c59f",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "kış",
+      "en": "winter",
+      "ar": "شتاء",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f656d73697965",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "şemsiye",
+      "en": "umbrella",
+      "ar": "مظلة",
+      "example": "Yanına bir şemsiye al."
+    },
+    {
+      "id": "lex-64656e697a",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "deniz",
+      "en": "sea",
+      "ar": "بحر",
+      "example": ""
+    },
+    {
+      "id": "lex-6461c49f",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "dağ",
+      "en": "mountain",
+      "ar": "جبل",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b66c",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "göl",
+      "en": "lake",
+      "ar": "بحيرة",
+      "example": ""
+    },
+    {
+      "id": "lex-6f726d616e",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "orman",
+      "en": "forest",
+      "ar": "غابة",
+      "example": ""
+    },
+    {
+      "id": "lex-6e65686972",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "nehir",
+      "en": "river",
+      "ar": "نهر",
+      "example": ""
+    },
+    {
+      "id": "lex-706c616a",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "noun",
+      "tr": "plaj",
+      "en": "beach",
+      "ar": "شاطئ",
+      "example": ""
+    },
+    {
+      "id": "lex-73c4b163616b",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "sıcak",
+      "en": "hot",
+      "ar": "حار",
+      "example": "Bugün hava çok sıcak."
+    },
+    {
+      "id": "lex-736fc49f756b",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "soğuk",
+      "en": "cold",
+      "ar": "بارد",
+      "example": ""
+    },
+    {
+      "id": "lex-736572696e",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "serin",
+      "en": "cool",
+      "ar": "مائل للبرودة",
+      "example": ""
+    },
+    {
+      "id": "lex-c4b16cc4b16b",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "ılık",
+      "en": "lukewarm",
+      "ar": "فاتر",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3bc6e65c59f6c69",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "güneşli",
+      "en": "sunny",
+      "ar": "مشمس",
+      "example": ""
+    },
+    {
+      "id": "lex-7961c49f6d75726c75",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "yağmurlu",
+      "en": "rainy",
+      "ar": "ممطر",
+      "example": ""
+    },
+    {
+      "id": "lex-6b61726cc4b1",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "karlı",
+      "en": "snowy",
+      "ar": "مثلج",
+      "example": ""
+    },
+    {
+      "id": "lex-72c3bc7a67c3a2726cc4b1",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "rüzgârlı",
+      "en": "windy",
+      "ar": "عاصف",
+      "example": ""
+    },
+    {
+      "id": "lex-62756c75746c75",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "adjective",
+      "tr": "bulutlu",
+      "en": "cloudy",
+      "ar": "غائم",
+      "example": ""
+    },
+    {
+      "id": "lex-7961c49f6d616b",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "verb",
+      "tr": "yağmak",
+      "en": "to fall as rain or snow",
+      "ar": "يهطل",
+      "example": "Şimdi yağmur yağıyor."
+    },
+    {
+      "id": "lex-65736d656b",
+      "unit": "A1-17",
+      "title": "Weather and plans",
+      "pos": "verb",
+      "tr": "esmek",
+      "en": "to blow as wind",
+      "ar": "يهبّ",
+      "example": ""
+    },
+    {
+      "id": "lex-73696e656d61",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "sinema",
+      "en": "cinema",
+      "ar": "سينما",
+      "example": "Birlikte sinemaya gidelim mi?"
+    },
+    {
+      "id": "lex-66696c6d",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "film",
+      "en": "film",
+      "ar": "فيلم",
+      "example": ""
+    },
+    {
+      "id": "lex-7469796174726f",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "tiyatro",
+      "en": "theatre",
+      "ar": "مسرح",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f6e736572",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "konser",
+      "en": "concert",
+      "ar": "حفل موسيقي",
+      "example": ""
+    },
+    {
+      "id": "lex-6dc3bc7a696b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "müzik",
+      "en": "music",
+      "ar": "موسيقى",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f61726bc4b1",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "şarkı",
+      "en": "song",
+      "ar": "أغنية",
+      "example": ""
+    },
+    {
+      "id": "lex-726573696d",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "resim",
+      "en": "picture",
+      "ar": "صورة مرسومة",
+      "example": ""
+    },
+    {
+      "id": "lex-64616e73",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "dans",
+      "en": "dance",
+      "ar": "رقص",
+      "example": ""
+    },
+    {
+      "id": "lex-73706f72",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "spor",
+      "en": "sport",
+      "ar": "رياضة",
+      "example": ""
+    },
+    {
+      "id": "lex-667574626f6c",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "futbol",
+      "en": "football",
+      "ar": "كرة القدم",
+      "example": ""
+    },
+    {
+      "id": "lex-6261736b6574626f6c",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "basketbol",
+      "en": "basketball",
+      "ar": "كرة السلة",
+      "example": ""
+    },
+    {
+      "id": "lex-79c3bc7a6d65",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "yüzme",
+      "en": "swimming",
+      "ar": "سباحة",
+      "example": ""
+    },
+    {
+      "id": "lex-79c3bc72c3bc79c3bcc59f",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "yürüyüş",
+      "en": "walk",
+      "ar": "نزهة سيراً",
+      "example": ""
+    },
+    {
+      "id": "lex-6f79756e",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "oyun",
+      "en": "game",
+      "ar": "لعبة جماعية",
+      "example": ""
+    },
+    {
+      "id": "lex-70696b6e696b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "piknik",
+      "en": "picnic",
+      "ar": "نزهة",
+      "example": ""
+    },
+    {
+      "id": "lex-67657a69",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "gezi",
+      "en": "trip",
+      "ar": "جولة",
+      "example": ""
+    },
+    {
+      "id": "lex-706c616e",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "plan",
+      "en": "plan",
+      "ar": "خطة",
+      "example": ""
+    },
+    {
+      "id": "lex-686166746120736f6e75",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "hafta sonu",
+      "en": "weekend",
+      "ar": "عطلة نهاية الأسبوع",
+      "example": ""
+    },
+    {
+      "id": "lex-7365726769",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "sergi",
+      "en": "exhibition",
+      "ar": "معرض",
+      "example": ""
+    },
+    {
+      "id": "lex-72616e64657675",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "randevu",
+      "en": "appointment",
+      "ar": "موعد",
+      "example": ""
+    },
+    {
+      "id": "lex-736168696c",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "sahil",
+      "en": "seafront",
+      "ar": "ساحل",
+      "example": ""
+    },
+    {
+      "id": "lex-646fc49f756d2067c3bc6ec3bc",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "noun",
+      "tr": "doğum günü",
+      "en": "birthday",
+      "ar": "عيد ميلاد",
+      "example": ""
+    },
+    {
+      "id": "lex-62756c75c59f6d616b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "verb",
+      "tr": "buluşmak",
+      "en": "to meet up",
+      "ar": "يلتقي",
+      "example": ""
+    },
+    {
+      "id": "lex-67657a6d656b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "verb",
+      "tr": "gezmek",
+      "en": "to explore",
+      "ar": "يتجول",
+      "example": ""
+    },
+    {
+      "id": "lex-79c3bc7a6d656b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "verb",
+      "tr": "yüzmek",
+      "en": "to swim",
+      "ar": "يسبح",
+      "example": ""
+    },
+    {
+      "id": "lex-65c49f6c656e6d656b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "verb",
+      "tr": "eğlenmek",
+      "en": "to have fun",
+      "ar": "يستمتع",
+      "example": ""
+    },
+    {
+      "id": "lex-64617665742065746d656b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "verb",
+      "tr": "davet etmek",
+      "en": "to invite",
+      "ar": "يدعو",
+      "example": ""
+    },
+    {
+      "id": "lex-64616e732065746d656b",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "verb",
+      "tr": "dans etmek",
+      "en": "to dance",
+      "ar": "يرقص",
+      "example": ""
+    },
+    {
+      "id": "lex-6dc3bc73616974",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "adjective",
+      "tr": "müsait",
+      "en": "available",
+      "ar": "متفرغ",
+      "example": ""
+    },
+    {
+      "id": "lex-796f7267756e",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "adjective",
+      "tr": "yorgun",
+      "en": "tired",
+      "ar": "متعب",
+      "example": ""
+    },
+    {
+      "id": "lex-6d75746c75",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "adjective",
+      "tr": "mutlu",
+      "en": "happy",
+      "ar": "سعيد",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc7a67c3bc6e",
+      "unit": "A1-18",
+      "title": "A day out",
+      "pos": "adjective",
+      "tr": "üzgün",
+      "en": "sad",
+      "ar": "حزين",
+      "example": ""
+    },
+    {
+      "id": "lex-706f7374616e65",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "postane",
+      "en": "post office",
+      "ar": "مكتب البريد",
+      "example": ""
+    },
+    {
+      "id": "lex-70616b6574",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "paket",
+      "en": "parcel",
+      "ar": "طرد",
+      "example": "Bir paket göndermek istiyorum."
+    },
+    {
+      "id": "lex-6d656b747570",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "mektup",
+      "en": "letter",
+      "ar": "رسالة",
+      "example": ""
+    },
+    {
+      "id": "lex-7a617266",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "zarf",
+      "en": "envelope",
+      "ar": "ظرف",
+      "example": ""
+    },
+    {
+      "id": "lex-70756c",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "pul",
+      "en": "postage stamp",
+      "ar": "طابع",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6172676f",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "kargo",
+      "en": "delivery",
+      "ar": "شحن",
+      "example": ""
+    },
+    {
+      "id": "lex-666f726d",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "form",
+      "en": "form",
+      "ar": "استمارة",
+      "example": ""
+    },
+    {
+      "id": "lex-696d7a61",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "imza",
+      "en": "signature",
+      "ar": "توقيع",
+      "example": ""
+    },
+    {
+      "id": "lex-6b696d6c696b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "kimlik",
+      "en": "identity card",
+      "ar": "بطاقة هوية",
+      "example": ""
+    },
+    {
+      "id": "lex-70617361706f7274",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "pasaport",
+      "en": "passport",
+      "ar": "جواز سفر",
+      "example": ""
+    },
+    {
+      "id": "lex-76697a65",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "vize",
+      "en": "visa",
+      "ar": "تأشيرة",
+      "example": ""
+    },
+    {
+      "id": "lex-6b617274",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "kart",
+      "en": "card",
+      "ar": "بطاقة",
+      "example": ""
+    },
+    {
+      "id": "lex-6865736170206e756d61726173c4b1",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "hesap numarası",
+      "en": "account number",
+      "ar": "رقم الحساب",
+      "example": ""
+    },
+    {
+      "id": "lex-c59f69667265",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "şifre",
+      "en": "password",
+      "ar": "كلمة مرور",
+      "example": ""
+    },
+    {
+      "id": "lex-666174757261",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "fatura",
+      "en": "invoice",
+      "ar": "فاتورة",
+      "example": ""
+    },
+    {
+      "id": "lex-656c656b7472696b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "elektrik",
+      "en": "electricity",
+      "ar": "كهرباء",
+      "example": ""
+    },
+    {
+      "id": "lex-696e7465726e6574",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "internet",
+      "en": "internet",
+      "ar": "إنترنت",
+      "example": ""
+    },
+    {
+      "id": "lex-6d6573616a",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "mesaj",
+      "en": "message",
+      "ar": "رسالة قصيرة",
+      "example": ""
+    },
+    {
+      "id": "lex-652d706f737461",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "e-posta",
+      "en": "email",
+      "ar": "بريد إلكتروني",
+      "example": ""
+    },
+    {
+      "id": "lex-73c4b17261",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "sıra",
+      "en": "queue or turn",
+      "ar": "دور",
+      "example": ""
+    },
+    {
+      "id": "lex-6769c59f65",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "gişe",
+      "en": "counter",
+      "ar": "شباك",
+      "example": ""
+    },
+    {
+      "id": "lex-c3bc63726574",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "ücret",
+      "en": "fee",
+      "ar": "رسوم",
+      "example": ""
+    },
+    {
+      "id": "lex-6d616b696e65",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "makine",
+      "en": "machine",
+      "ar": "آلة",
+      "example": ""
+    },
+    {
+      "id": "lex-c3a7c4b16b74c4b1",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "noun",
+      "tr": "çıktı",
+      "en": "printout",
+      "ar": "نسخة مطبوعة",
+      "example": ""
+    },
+    {
+      "id": "lex-796f6c6c616d616b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "yollamak",
+      "en": "to send off",
+      "ar": "يبعث",
+      "example": ""
+    },
+    {
+      "id": "lex-646f6c6475726d616b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "doldurmak",
+      "en": "to fill in",
+      "ar": "يملأ",
+      "example": ""
+    },
+    {
+      "id": "lex-696d7a616c616d616b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "imzalamak",
+      "en": "to sign",
+      "ar": "يوقّع",
+      "example": ""
+    },
+    {
+      "id": "lex-7465736c696d20616c6d616b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "teslim almak",
+      "en": "to receive a delivery",
+      "ar": "يتسلّم",
+      "example": ""
+    },
+    {
+      "id": "lex-67657469726d656b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "getirmek",
+      "en": "to bring",
+      "ar": "يجلب",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b674c3bc726d656b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "götürmek",
+      "en": "to take away",
+      "ar": "يأخذ معه",
+      "example": ""
+    },
+    {
+      "id": "lex-7665726d656b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "vermek",
+      "en": "to give",
+      "ar": "يعطي",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f6e74726f6c2065746d656b",
+      "unit": "A1-19",
+      "title": "Everyday services",
+      "pos": "verb",
+      "tr": "kontrol etmek",
+      "en": "to check",
+      "ar": "يتحقق",
+      "example": ""
+    },
+    {
+      "id": "lex-686fc59f2067656c64696e697a",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "hoş geldiniz",
+      "en": "welcome",
+      "ar": "أهلاً وسهلاً",
+      "example": ""
+    },
+    {
+      "id": "lex-686fc59f2062756c64756b",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "hoş bulduk",
+      "en": "reply to welcome",
+      "ar": "رد الترحيب",
+      "example": ""
+    },
+    {
+      "id": "lex-6275797572756e",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "buyurun",
+      "en": "please go ahead",
+      "ar": "تفضّل",
+      "example": "Hoş geldiniz, içeri buyurun."
+    },
+    {
+      "id": "lex-616669796574206f6c73756e",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "afiyet olsun",
+      "en": "enjoy your meal",
+      "ar": "بالهناء والشفاء",
+      "example": ""
+    },
+    {
+      "id": "lex-656c696e697a65207361c49f6cc4b16b",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "elinize sağlık",
+      "en": "compliment for work or cooking",
+      "ar": "سلمت يداك",
+      "example": ""
+    },
+    {
+      "id": "lex-6765c3a76d69c59f206f6c73756e",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "geçmiş olsun",
+      "en": "get well soon",
+      "ar": "سلامتك",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f6c61792067656c73696e",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "kolay gelsin",
+      "en": "wish someone an easy time at work",
+      "ar": "يعطيك العافية",
+      "example": ""
+    },
+    {
+      "id": "lex-69796920796f6c63756c756b6c6172",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "iyi yolculuklar",
+      "en": "have a good journey",
+      "ar": "رحلة سعيدة",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3b672c3bcc59f6d656b20c3bc7a657265",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "görüşmek üzere",
+      "en": "see you soon",
+      "ar": "إلى اللقاء قريباً",
+      "example": ""
+    },
+    {
+      "id": "lex-6b656e64696e65206979692062616b",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "kendine iyi bak",
+      "en": "take care",
+      "ar": "اعتن بنفسك",
+      "example": ""
+    },
+    {
+      "id": "lex-62697220c59f6579206465c49f696c",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "bir şey değil",
+      "en": "it is nothing",
+      "ar": "لا شكر على واجب",
+      "example": ""
+    },
+    {
+      "id": "lex-736f72756e206465c49f696c",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "sorun değil",
+      "en": "no problem",
+      "ar": "لا مشكلة",
+      "example": ""
+    },
+    {
+      "id": "lex-7461626969",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "tabii",
+      "en": "of course",
+      "ar": "بالطبع",
+      "example": ""
+    },
+    {
+      "id": "lex-62656c6b69",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "belki",
+      "en": "maybe",
+      "ar": "ربما",
+      "example": ""
+    },
+    {
+      "id": "lex-6f6c7572",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "olur",
+      "en": "sure",
+      "ar": "حسناً",
+      "example": ""
+    },
+    {
+      "id": "lex-6e65207a616d616e",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "ne zaman",
+      "en": "when",
+      "ar": "متى",
+      "example": ""
+    },
+    {
+      "id": "lex-6e65206b61646172",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "ne kadar",
+      "en": "how much",
+      "ar": "بكم",
+      "example": ""
+    },
+    {
+      "id": "lex-6e6173c4b16c2067696469796f72",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "phrase",
+      "tr": "nasıl gidiyor",
+      "en": "how is it going",
+      "ar": "كيف تسير الأمور",
+      "example": ""
+    },
+    {
+      "id": "lex-6d697361666972",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "noun",
+      "tr": "misafir",
+      "en": "guest",
+      "ar": "ضيف",
+      "example": ""
+    },
+    {
+      "id": "lex-7a697961726574",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "noun",
+      "tr": "ziyaret",
+      "en": "visit",
+      "ar": "زيارة",
+      "example": ""
+    },
+    {
+      "id": "lex-657620736168696269",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "noun",
+      "tr": "ev sahibi",
+      "en": "host",
+      "ar": "مضيف",
+      "example": ""
+    },
+    {
+      "id": "lex-6461766574",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "noun",
+      "tr": "davet",
+      "en": "invitation",
+      "ar": "دعوة",
+      "example": ""
+    },
+    {
+      "id": "lex-697969",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "iyi",
+      "en": "good",
+      "ar": "جيد",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc3b674c3bc",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "kötü",
+      "en": "bad",
+      "ar": "سيئ",
+      "example": ""
+    },
+    {
+      "id": "lex-67c3bc7a656c",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "güzel",
+      "en": "beautiful",
+      "ar": "جميل",
+      "example": ""
+    },
+    {
+      "id": "lex-62c3bc79c3bc6b",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "büyük",
+      "en": "big",
+      "ar": "كبير",
+      "example": ""
+    },
+    {
+      "id": "lex-6bc3bcc3a7c3bc6b",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "küçük",
+      "en": "small",
+      "ar": "صغير",
+      "example": ""
+    },
+    {
+      "id": "lex-74656d697a",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "temiz",
+      "en": "clean",
+      "ar": "نظيف",
+      "example": ""
+    },
+    {
+      "id": "lex-6b69726c69",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "kirli",
+      "en": "dirty",
+      "ar": "متّسخ",
+      "example": ""
+    },
+    {
+      "id": "lex-7261686174",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "rahat",
+      "en": "comfortable",
+      "ar": "مريح",
+      "example": ""
+    },
+    {
+      "id": "lex-7a6f72",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "zor",
+      "en": "difficult",
+      "ar": "صعب",
+      "example": ""
+    },
+    {
+      "id": "lex-6b6f6c6179",
+      "unit": "A1-20",
+      "title": "Welcoming visitors",
+      "pos": "adjective",
+      "tr": "kolay",
+      "en": "easy",
+      "ar": "سهل",
+      "example": ""
     }
   ]
 }

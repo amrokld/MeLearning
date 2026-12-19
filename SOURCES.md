@@ -21,3 +21,7 @@ Reference only. No copied course material or redistribution permission assumed. 
 The source markers in content/foundations.txt refer to spelling evidence only. Each row in content/applications.txt inherits its topic marker. On this pass the TDK [vowel harmony section](https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html) was checked again for loanwords such as saat, and the [question particle section](https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html) for spacing and attached person endings. See LOC above for the place contrast. HARM and SPELL do not independently verify every tense, translation or pedagogical level.
 
 All new examples, tasks, alternate answers and conversation branches are drafts. Editorial review must check intended meaning, regional register, Arabic gender and number, diacritics, suffix segmentation, accepted answers, grammar sequencing, pronunciation and source fit per item. Record reviewer and date before changing status. No new recordings or external textbook passages were imported.
+
+## Additional course material
+
+The 22 units in content/extension.txt, A1 vocabulary in content/words.txt and translations in interface.json and lessonLanguage.json are original drafts. The earlier spelling references cover selected conventions only. Each new unit requires a language reviewer to check meaning, level, answer variants and audio. The additional recordings use the same synthetic voice described in README.md.

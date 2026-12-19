@@ -1,5 +1,8 @@
+import { useUi } from "./Locale";
 import { useCallback, useState, useEffect, useRef } from "react";
 export default function Recorder() {
+  const ui = useUi();
+
   const rec = useRef<MediaRecorder | null>(null),
     live = useRef(true),
     clip = useRef(""),
@@ -91,12 +94,13 @@ export default function Recorder() {
   return (
     <div>
       <p>
-        Record only your own voice. Your clip stays in this tab and disappears
-        when you leave the exercise.
+        {ui(
+          "Record only your own voice. Your clip stays in this tab and disappears when you leave the exercise.",
+        )}
       </p>
       {active ? (
         <button type="button" onClick={stop}>
-          Stop recording
+          {ui("Stop recording")}
         </button>
       ) : (
         <button
@@ -104,16 +108,16 @@ export default function Recorder() {
           disabled={status.startsWith("Waiting")}
           onClick={start}
         >
-          Record my voice
+          {ui("Record my voice")}
         </button>
       )}
-      <p role="status">{status}</p>
+      <p role="status">{ui(status)}</p>
       {url && (
         <>
           {/* biome-ignore lint/a11y/useMediaCaption: transient learner recording has no supplied transcript */}
-          <audio controls src={url} aria-label="My recording" />
+          <audio controls src={url} aria-label={ui("My recording")} />
           <button type="button" onClick={clear}>
-            Delete recording
+            {ui("Delete recording")}
           </button>
         </>
       )}

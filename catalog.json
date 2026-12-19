@@ -120,6 +120,286 @@
     ]
   },
   {
+    "id": "A1-7",
+    "name": "Letters and sounds",
+    "ar": "الحروف والأصوات",
+    "goal": "Spell a name at a registration desk.",
+    "hash": "e61dcaf0af2533d74a84ca1a3a5a85e0b08b550b4ababfdf4d0976b304d5bce8",
+    "url": "/course/A1-7-e61dcaf0af25.json",
+    "clips": [
+      "/course/917501e1aeaa4508c63dfdd16471137eb6049c11df5babc86980b5faaead83ff.mp3",
+      "/course/494757519526daf20cedab2fc9e993fd1bab1f1df63b32258c1690f96a680be3.mp3",
+      "/course/553978effae64680269bd191704d11a4d2bafe8cc1578ba9b2925425bcc553eb.mp3",
+      "/course/36d1054868fca065b0c09a83987113473ff8ffdef98111c7b177b40c8bc2ea56.mp3"
+    ],
+    "bytes": 104368,
+    "topics": [
+      "Adım",
+      "başlıyor",
+      "misiniz"
+    ]
+  },
+  {
+    "id": "A1-8",
+    "name": "People and languages",
+    "ar": "الأشخاص واللغات",
+    "goal": "Share origins and ask about languages.",
+    "hash": "0811bd5131992dd8f8551b5e2cafb9837e03d4ecf2b967e095fbeed74c598214",
+    "url": "/course/A1-8-0811bd513199.json",
+    "clips": [
+      "/course/ba4748484e5656346d11249cec898aac355ff3f8a06afa72b659ef35a6f5c732.mp3",
+      "/course/a5925d97b0226e61e982b920d2e12d3abef50245ab1bd6f8c96fc30b167d00dd.mp3",
+      "/course/441376ad79ec1360d37a715aa1e72854e5058a8ebb10b691f8501dc1fda91f4f.mp3",
+      "/course/c6ebe3e75b10590f28564e3f64ad400f9f4aac82be0e649930ac3914aa0783c4.mp3"
+    ],
+    "bytes": 97022,
+    "topics": [
+      "nerelisin",
+      "konuşuyor",
+      "değiliz"
+    ]
+  },
+  {
+    "id": "A1-9",
+    "name": "Numbers and contact details",
+    "ar": "الأعداد وبيانات الاتصال",
+    "goal": "Check a phone number and street address.",
+    "hash": "1d71ec2145e8c40785cbaeb255461fafcbe633f51c14f2f8feed0aa0a1191590",
+    "url": "/course/A1-9-1d71ec2145e8.json",
+    "clips": [
+      "/course/a6cf90a87b11d1c3404b917fc7cac2efee60c69a7864805e2cc579c13b6aabd4.mp3",
+      "/course/96053e14c295ec0c443dea77501a35c1acbc163f1b01361b2b9f1f16cd0c64c8.mp3",
+      "/course/91959d50a2efe9402815d545aa14f563537b7aa2e570e5abc5b8ea60beaf7430.mp3",
+      "/course/8977403d9732c1c992ae2210f0975ad967fd1e8f1449cf4fce99881bc4f47326.mp3"
+    ],
+    "bytes": 104625,
+    "topics": [
+      "sıfır",
+      "on dört",
+      "on beş"
+    ]
+  },
+  {
+    "id": "A1-10",
+    "name": "Dates and opening times",
+    "ar": "التواريخ ومواعيد العمل",
+    "goal": "Agree on a day and time.",
+    "hash": "eb929e19acf2d9c10032af381dd0fd18f0f676046e7dfa9d6b46b57e2e989d56",
+    "url": "/course/A1-10-eb929e19acf2.json",
+    "clips": [
+      "/course/7ab87eb35ca3e5d03f27a7490a8981b335b06c77ec70049dad67caed2cdff730.mp3",
+      "/course/a9b582dcb7bf7af1c43c7632ad79846da8be8a3f23b4a8f8081196bf916bb419.mp3",
+      "/course/1362b66901caebcb8e23fd33a0b5e0a12bed699d77d0cc5150717ef3256d7844.mp3",
+      "/course/49d900f517442842c676bcd86c0833f6f8cbd1c2df12018265ec366a987a6c5e.mp3"
+    ],
+    "bytes": 96717,
+    "topics": [
+      "kaçı",
+      "dokuzda",
+      "buluşalım"
+    ]
+  },
+  {
+    "id": "A1-11",
+    "name": "Family and belongings",
+    "ar": "العائلة والأغراض",
+    "goal": "Identify the owner of a lost object.",
+    "hash": "bdeef5cc0f35a9bc1750f7272468e41fa844a869eaa68ad1fa7591149173478c",
+    "url": "/course/A1-11-bdeef5cc0f35.json",
+    "clips": [
+      "/course/9517a93d37d2626a5aa34550f6851dadc205e6d2da9f9614d1349779b48d6171.mp3",
+      "/course/0cef24fb0b0796a80120bf4211313279905cd3fe2c20a287e89cf7aebf277406.mp3",
+      "/course/308555b4c437da3c9b6737ffcc71572a7490a3d4496cffe4916659a5798776b0.mp3",
+      "/course/8e34f4ba45472bc26331d0a627db15ad30c5cf958cd611922f33ef83694495f1.mp3"
+    ],
+    "bytes": 65888,
+    "topics": [
+      "ablam",
+      "senin",
+      "gözlüğü"
+    ]
+  },
+  {
+    "id": "A1-12",
+    "name": "Rooms and furniture",
+    "ar": "الغرف والأثاث",
+    "goal": "Describe a furnished room and missing items.",
+    "hash": "03c3bd843173582141a0359918df3fdcc9ef9e40b104f3fe1ce56924adf8e211",
+    "url": "/course/A1-12-03c3bd843173.json",
+    "clips": [
+      "/course/2ed73e685d2611d3e7c4ac2834cb86f6c17c40dcf8372464188c2df3450cb6ad.mp3",
+      "/course/9b0546e643a1bf4a227b1cfc946d5f940cda1c5c1f2690c0f0fde491297f411c.mp3",
+      "/course/af79ea0d1f0a77f00ca2c0b51d25c0cb295d74b3070245b8336b5e4584744009.mp3",
+      "/course/1d11b73dd2199afb8295a1a15534f82fd303d68661d4bd7ec0ef72e6ec202ff1.mp3"
+    ],
+    "bytes": 86252,
+    "topics": [
+      "sandalye",
+      "yok",
+      "üstünde"
+    ]
+  },
+  {
+    "id": "A1-13",
+    "name": "Colours and clothes",
+    "ar": "الألوان والملابس",
+    "goal": "Choose a size and try on clothes.",
+    "hash": "5b5a9e4b29c7a5cafc8d49881ba41635b8306b60963686322dae2b0e891989b3",
+    "url": "/course/A1-13-5b5a9e4b29c7.json",
+    "clips": [
+      "/course/bc7b761654f09859e8b67396209596a1da9362fbd187e242f76e65ffad9db648.mp3",
+      "/course/5454104ef2d726d9ccc4532c96c1b8fd4a184d0ae2186b020046a8b7e05ccd64.mp3",
+      "/course/f6a59a20a31f906e7a77cc8a948026dfdc83c3ede95496b1290874fcef2924cc.mp3",
+      "/course/49f865b118422aae89ba46113906b86fa6b64692ab908fd9da541ed892147819.mp3"
+    ],
+    "bytes": 95639,
+    "topics": [
+      "Kırmızı",
+      "bana",
+      "elbiseyi"
+    ]
+  },
+  {
+    "id": "A1-14",
+    "name": "Getting around",
+    "ar": "التنقل",
+    "goal": "Choose transport and confirm your stop.",
+    "hash": "e2164eaf50a4c4dabe489c3177da74044bfd70be7b773dbe453e0ecefd19619b",
+    "url": "/course/A1-14-e2164eaf50a4.json",
+    "clips": [
+      "/course/a81071ba0cda41e9f4b24e4ee3a58e0986239a08155108dc6c54a8a305b89d11.mp3",
+      "/course/f10076913aae3339fcb4a6fb04f6530c92b1df0a09204343a5b8aab8383d352a.mp3",
+      "/course/4c50d735a243943d3d98e2ce2a16630812151834b24429e1aca4bf387cf5456d.mp3",
+      "/course/36b2fba2f1be7286705a9f3b4960e2df3fe5d7fbc069756fde7fa5fbb41fa29b.mp3"
+    ],
+    "bytes": 102085,
+    "topics": [
+      "merkeze",
+      "durakta",
+      "metroyla"
+    ]
+  },
+  {
+    "id": "A1-15",
+    "name": "Breakfast and preferences",
+    "ar": "الفطور والتفضيلات",
+    "goal": "Describe a meal and make a dietary request.",
+    "hash": "f33d5fb0df0ec9eceb0f591f7e596c6502536875dbbe24d25a88715932c6ae00",
+    "url": "/course/A1-15-f33d5fb0df0e.json",
+    "clips": [
+      "/course/be4fff7336dea9158d33463f3785a83a13c49763e651c934e79bca81ff1d4840.mp3",
+      "/course/97d9e445badccb77467cc778d24ba689e8820a2cc645bb750da0e49c1f386b2d.mp3",
+      "/course/2a4781a0adbde78378a175ed6930e6d47add989d5d397d788860dde93e577f48.mp3",
+      "/course/5be2d4225cdd239a1355e25eda9e65f20b48b146734e3cf70b8b4aa9bdd97b6a.mp3"
+    ],
+    "bytes": 102582,
+    "topics": [
+      "yiyorum",
+      "şekersiz",
+      "istemiyorum"
+    ]
+  },
+  {
+    "id": "A1-16",
+    "name": "At work",
+    "ar": "في العمل",
+    "goal": "Find a colleague and ask for help.",
+    "hash": "0b0b7ed89755301f21f063aa253af0f3f20952db7c839fb93d2b66f822ecb9ed",
+    "url": "/course/A1-16-0b0b7ed89755.json",
+    "clips": [
+      "/course/a03544523a6d353c52ece17c1468b5d3377277ff1277d33f1644dec2a3a66a71.mp3",
+      "/course/59574a0a0ad92279e6212ba66057687e17db1d423a872b0be610bcf96bdebb18.mp3",
+      "/course/5052ef678ca60a34196287ba431d6bac30f9e9bfdc5f77da610008b2e2f83235.mp3",
+      "/course/4cb1b5c16989a82c8bea5e97aecd6a5f7a538b13099305df0e318e326807744b.mp3"
+    ],
+    "bytes": 83467,
+    "topics": [
+      "çalışıyorum",
+      "mi",
+      "misiniz"
+    ]
+  },
+  {
+    "id": "A1-17",
+    "name": "Weather and plans",
+    "ar": "الطقس والخطط",
+    "goal": "Describe the weather and choose what to bring.",
+    "hash": "eab30d68b126be18c95755d731942cc9a2d1d7912dc5f5adab445eff35b9811a",
+    "url": "/course/A1-17-eab30d68b126.json",
+    "clips": [
+      "/course/dbb2c7829017594c238a4c874de5a49ca9e462716155bae07ef3f68954de5e75.mp3",
+      "/course/70fd35eb7e069ea053b7268610225a4393c78c6b5f7750a9f499146de8d0b480.mp3",
+      "/course/0602b807b321821f56b9de1fd23d6bb675eccd131904d0151b4f6bd803fea71e.mp3",
+      "/course/8439104df562b6554fdcfac9c5ea3819643390bfd09b1241406baba3a1fc6064.mp3"
+    ],
+    "bytes": 88935,
+    "topics": [
+      "sıcak",
+      "yağıyor",
+      "al"
+    ]
+  },
+  {
+    "id": "A1-18",
+    "name": "A day out",
+    "ar": "نزهة في المدينة",
+    "goal": "Invite a friend and settle a meeting place.",
+    "hash": "94f759e0c1c0a8c9a97562be884bfda1b0dd00280c9bc0f65ee7a2c2d7618e1a",
+    "url": "/course/A1-18-94f759e0c1c0.json",
+    "clips": [
+      "/course/d20047402c34d0b8ee6554544c7ae38243b7127ff064729d8987b52804efa3f7.mp3",
+      "/course/d53899f75e190e4f6dc824d02c597af30a5f1a84348bc3528ac9b27771b9c671.mp3",
+      "/course/524669a24794ff829a73310b0144eb1911a73a959396de3edabfda733b527676.mp3",
+      "/course/f52d47ac82209dd6f861e9283a2a5619aa81b1757c72d07302268e0b64e71594.mp3"
+    ],
+    "bytes": 86019,
+    "topics": [
+      "musun",
+      "gidelim",
+      "Seni"
+    ]
+  },
+  {
+    "id": "A1-19",
+    "name": "Everyday services",
+    "ar": "الخدمات اليومية",
+    "goal": "Post a parcel and check the cost.",
+    "hash": "4e5c6deb3ac07ee4035924ce6ff1a7178742f521f4ee019a555e804a9a38570a",
+    "url": "/course/A1-19-4e5c6deb3ac0.json",
+    "clips": [
+      "/course/6540cd10e781bf4cb963b1f091a2cca53202d14aedb222eac92fdd963ae69123.mp3",
+      "/course/117e14fe263ad850b40565994b4acd0e5a6a448de4d552c34903ca0040a1c005.mp3",
+      "/course/608b1b545e49a5194ef5c19b1c6c8942f55d8ffb3c8b833c5a2148fdd40b8c81.mp3",
+      "/course/ba994eb2e7faf51fb51dd15d6b067fda7f2654d199436a5ecd61588cdb6b46dc.mp3"
+    ],
+    "bytes": 90069,
+    "topics": [
+      "göndermek",
+      "buraya",
+      "ne kadar"
+    ]
+  },
+  {
+    "id": "A1-20",
+    "name": "Welcoming visitors",
+    "ar": "استقبال الضيوف",
+    "goal": "Welcome someone, offer a drink and say goodbye.",
+    "hash": "d1771b9d7a98356d91e5bae586ceed8cf26f78c6564469ea5dc32a544d197774",
+    "url": "/course/A1-20-d1771b9d7a98.json",
+    "clips": [
+      "/course/d853eb94517e3d9ea706b1e2016fbe9d64f166f6d9b1e37295b20fe2fd0f5a08.mp3",
+      "/course/522ea38ec55be52ff62a010eb1b8bc0aac1865e58ce32d5a4a5bccc6e0945d59.mp3",
+      "/course/fe60d4256c5ea68a509a2cd669e3980af792990a4eafb4b409179b6b3e99f930.mp3",
+      "/course/43adb12b09bf7a474bb8af87fc325fb97daf5fa3d345b34d848869397b93afb2.mp3"
+    ],
+    "bytes": 86590,
+    "topics": [
+      "geldiniz",
+      "içer",
+      "için"
+    ]
+  },
+  {
     "id": "A2-1",
     "name": "Family",
     "ar": "العائلة",
@@ -237,6 +517,166 @@
       "Mutfaktaki",
       "almaktan",
       "Ustaya"
+    ]
+  },
+  {
+    "id": "A2-7",
+    "name": "Retelling a journey",
+    "ar": "سرد رحلة",
+    "goal": "Explain a missed connection in sequence.",
+    "hash": "d6de2b23e518d8da977edb55d60bf0bf31d382283af674e2c5bb19d1d07062fd",
+    "url": "/course/A2-7-d6de2b23e518.json",
+    "clips": [
+      "/course/e99d0a7c38d4e822473adb1891836df68173777742d0da9c8d7d31e4e3dd954c.mp3",
+      "/course/1e2d0dbc12304782e05768829de721d4fef641512e2b91c1c9c5f6c65cb22140.mp3",
+      "/course/3cdc364d107f77cf93362800afe49281e5f70e1b805e7d216a0d453f1c612675.mp3",
+      "/course/3873b0f722c2a906413edb52e8b149ea51e7e858b3cc39f31e2338b715c58f23.mp3"
+    ],
+    "bytes": 116592,
+    "topics": [
+      "gittim",
+      "çünkü",
+      "ulaştık"
+    ]
+  },
+  {
+    "id": "A2-8",
+    "name": "News and discoveries",
+    "ar": "الأخبار والاكتشافات",
+    "goal": "Separate what you saw from what you heard.",
+    "hash": "64b110ff7d800d4a5284252900aac3283873b8917709d6b0bc01f8c181736ab6",
+    "url": "/course/A2-8-64b110ff7d80.json",
+    "clips": [
+      "/course/ee08c6d996a864b19f9ba5ce8ddd41d33d8898732311a16c788315cca6e424d2.mp3",
+      "/course/226ed77a2309cbe6dbb345c5dac2f35c1139a98b5ca38b0274803290a17215ea.mp3",
+      "/course/ad7a18778efcafc2942fb129059335da42c550aed8d267f701b20f6ef064ada2.mp3",
+      "/course/028a3523c6e954f6a9d6c5194d7d2a8924c471f73a115ddf527e0770c0cd44a4.mp3"
+    ],
+    "bytes": 91132,
+    "topics": [
+      "kapattım",
+      "taşınmış",
+      "unutmuşum"
+    ]
+  },
+  {
+    "id": "A2-9",
+    "name": "Changing plans",
+    "ar": "تغيير الخطط",
+    "goal": "Negotiate a new time and make a promise.",
+    "hash": "57950b313cd5c79884ad19edfc435808ce51fc0a75535d03670b7a84fb906590",
+    "url": "/course/A2-9-57950b313cd5.json",
+    "clips": [
+      "/course/da7882ef7c836fa9fb08580c627d58b82a66426c95a293753101e4131d4acc6a.mp3",
+      "/course/5042cb01fd274decdd20e2a635342a22ea9b248e56069b80286d041ff2043d6c.mp3",
+      "/course/31d7333994514072d138991d00cef4c98c4ea613c4b2a82b453c11cbe3c79192.mp3",
+      "/course/d6ce931083ef7e5693f303731127d3960ebe8f47b18f19d330dae81288e9882c.mp3"
+    ],
+    "bytes": 118988,
+    "topics": [
+      "geleceğim",
+      "katılmayacağım",
+      "misiniz"
+    ]
+  },
+  {
+    "id": "A2-10",
+    "name": "Habits and choices",
+    "ar": "العادات والاختيارات",
+    "goal": "Contrast usual habits with an exception.",
+    "hash": "6492588ec27b02d13062ad2ad2c93bc15d4bb0d0297b04120f69611fbdda1371",
+    "url": "/course/A2-10-6492588ec27b.json",
+    "clips": [
+      "/course/087a478362b1299ec19c4381131e3dafb13cb0c3a6956f8b9a055c572e7c4f57.mp3",
+      "/course/a82ee84920c245cd69c455e26f731de99edfb7dfbee0b7613d1424d7fc19ff64.mp3",
+      "/course/82a26c822910da336aaad2ad1ce3b7555f4ba371c9a9116efd15b6fc25b40fea.mp3",
+      "/course/b86f2a6f82bc57353f00b51b6f17f4e10a836f994816745d36831c7b7b0a3955.mp3"
+    ],
+    "bytes": 105132,
+    "topics": [
+      "giderim",
+      "içmem",
+      "çalışıyorum"
+    ]
+  },
+  {
+    "id": "A2-11",
+    "name": "Permission and ability",
+    "ar": "الإذن والقدرة",
+    "goal": "Request permission and explain a limitation.",
+    "hash": "5544150dba0e94a5622f87a80bd58b0ece4f4594010c5985cef81c838c48d656",
+    "url": "/course/A2-11-5544150dba0e.json",
+    "clips": [
+      "/course/00e9f274b4f2c196bc2ed1d0bdb41de01c13ff3d004484d59b14f4d4f8f94863.mp3",
+      "/course/a82073735d3314df1f96dcf68746017f7cde629c0d74566c1db2f7873c73b5c4.mp3",
+      "/course/5fa1495906c5c73a1fb4013db59afecca21d14a68f4342dcd30681147ff0e326.mp3",
+      "/course/3a86ee2c1dbd23865e04c3eca174ddfae65052e5e99bb30473f9a801cb50dab0.mp3"
+    ],
+    "bytes": 103871,
+    "topics": [
+      "çekebilir",
+      "çıkamam",
+      "miyiz"
+    ]
+  },
+  {
+    "id": "A2-12",
+    "name": "Workplace obligations",
+    "ar": "الالتزامات في العمل",
+    "goal": "Explain deadlines and who must act.",
+    "hash": "b815b97803d066066c47a4477cbf56cf42932e3962dadd2c87009a799189aaa4",
+    "url": "/course/A2-12-b815b97803d0.json",
+    "clips": [
+      "/course/10f4d333be38e5ef4b397ec107d9a628b080ae676e5a2c92aecac36f5aaa7aef.mp3",
+      "/course/aa8b2611bac338189407dce698d6d46608703ee6d839d0fd586d749c4d302279.mp3",
+      "/course/815b7813ef0a872620571204e198e3fe83e01036d666229c60bb1fc11f3961e4.mp3",
+      "/course/019d67864a267e2b9b5f6deff6dbec36dbe83105d4331aa6887321dde6dfa926.mp3"
+    ],
+    "bytes": 92310,
+    "topics": [
+      "bitirmeliyim",
+      "kalmamalıyız",
+      "gelmene"
+    ]
+  },
+  {
+    "id": "A2-13",
+    "name": "Comparing alternatives",
+    "ar": "المقارنة بين البدائل",
+    "goal": "Compare housing options and justify a choice.",
+    "hash": "4620c8880f1c9a30948b06dfcdb980ae5bf022e0532166fd73c005eea26ac8e2",
+    "url": "/course/A2-13-4620c8880f1c.json",
+    "clips": [
+      "/course/af6908f92041fb14cd8fee2d47cc963ac6b37cdcb2b1fcebc83211d7f6339e84.mp3",
+      "/course/39850264941759cee31994e5839e822c38b787167ee3a2feb2e7695a75641723.mp3",
+      "/course/e9feb6c45610d9553d05eed263990ef11317d154548aba76a8214c4b2231593d.mp3",
+      "/course/1e1fd2c188ba7693361b64cde33d028aa1a91e94acace4b954106bf78b825577.mp3"
+    ],
+    "bytes": 120152,
+    "topics": [
+      "diğerinden",
+      "kadar",
+      "daireyi"
+    ]
+  },
+  {
+    "id": "A2-14",
+    "name": "Phone messages",
+    "ar": "الرسائل الهاتفية",
+    "goal": "Take a message and relay a change of plan.",
+    "hash": "1ffb46da77c5ae055e324e0d3dbf26713a275d888ba41a57a16a046d00166106",
+    "url": "/course/A2-14-1ffb46da77c5.json",
+    "clips": [
+      "/course/2f48fa960f91ed93eb1e5e550766552c28adce30a359f68307c1b462d640726d.mp3",
+      "/course/129dd592a427e3dda36b851b08e5dacb853abb000cea1690c64e4fb8f00e275c.mp3",
+      "/course/c9740aba29962ef9fa699f1acd58e1a4926a3f20979da8ebf0f64938fd50e823.mp3",
+      "/course/7ec6278bfb4a06c742004ce096b5f9cc59e621fab0ea3ec9ea8d0e7b01ce48e3.mp3"
+    ],
+    "bytes": 143119,
+    "topics": [
+      "Sizi",
+      "kendisine",
+      "bu yüzden"
     ]
   },
   {

@@ -16,26 +16,26 @@ test("adaptive placement, Arabic navigation, two minute practice", async ({
   await p.getByText("Check placement").click();
   await p.getByText("Use A2-1").click();
   await expect(p.getByLabel("Starting unit")).toHaveValue("A2-1");
-  await p.getByLabel("Language").selectOption("ar");
+  await p.getByLabel(/^Language/).selectOption("ar");
   await p.locator("nav").getByText("اليوم").click();
   await expect(
     p.getByRole("heading", { name: "اليوم", exact: true }),
   ).toBeVisible();
   await expect(p.locator("main")).toHaveAttribute("dir", "rtl");
-  await p.getByRole("button", { name: "2 min", exact: true }).click();
-  await p.getByText("Three quick attempts").click();
+  await p.getByRole("button", { name: "2 دقيقة", exact: true }).click();
+  await p.getByText("ثلاث محاولات سريعة").click();
   for (const x of ["Şarj aleti var mı?", "Parkta", "Ne zaman gelir?"]) {
     await p.fill("textarea", x);
-    await p.getByText("Check", { exact: true }).click();
-    await p.getByText("Next", { exact: true }).click();
+    await p.getByText("تحقق", { exact: true }).click();
+    await p.getByText("التالي", { exact: true }).click();
   }
-  await p.getByText("Finish", { exact: true }).click();
+  await p.getByText("إنهاء", { exact: true }).click();
   await expect(
     p.locator(".stats").filter({ hasText: /1 يوم من التعلّم المتواصل/ }),
   ).toBeVisible();
   await p.reload();
   await expect(
-    p.getByRole("button", { name: "2 min", exact: true }),
+    p.getByRole("button", { name: "2 دقيقة", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 });
 test("in-app reminder respects quiet hours, persistence and opt out", async ({

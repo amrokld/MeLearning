@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Swipe } from "./Swipe";
@@ -34,6 +35,8 @@ export function Deck({
     answer?: string,
   ) => Promise<boolean>;
 }) {
+  const ui = useUi();
+
   const t = (x: string) => label(s.language, x);
   const [mode, M] = useState<"due" | "folder" | "new">("due"),
     [session, S] = useState<string[] | null>(null),
@@ -215,10 +218,12 @@ export function Deck({
       </div>
       {mode === "due" && recent.length > 0 && (
         <details>
-          <summary>Review summary · {recent.length} ratings</summary>
+          <summary>
+            {ui("Review summary ·")} {recent.length} {ui("ratings")}
+          </summary>
           <p>
             {new Set(recent.filter((x) => x.r.g <= 2).map((x) => x.c.id)).size}{" "}
-            difficult cards ·{" "}
+            {ui("difficult cards ·")}{" "}
             {
               new Set(
                 recent
@@ -226,11 +231,11 @@ export function Deck({
                   .map((x) => x.c.id),
               ).size
             }{" "}
-            newly reviewed
+            {ui("newly reviewed")}
           </p>
           <p>
-            {pending.length} due prompts · {Math.max(0, upcoming)} more over the
-            next 24 hours.
+            {pending.length} {ui("due prompts ·")} {Math.max(0, upcoming)}{" "}
+            {ui("more over the next 24 hours.")}
           </p>
         </details>
       )}
@@ -379,7 +384,7 @@ export function Deck({
             onVote={(v) => grade(v === "know" ? 3 : 1, v)}
           >
             <small>
-              {card.deck || "Everyday Turkish"} ·{" "}
+              {card.deck || ui("Everyday Turkish")} ·{" "}
               {revision
                 ? rest.length + " " + t("left")
                 : pending.length + " " + t("due")}
@@ -402,7 +407,9 @@ export function Deck({
             ) : (
               <>
                 <p>{t("Say it in Turkish")}</p>
-                <h2 dir="auto">{card.en}</h2>
+                <h2 dir="auto">
+                  {s.explanation === "ar" && card.ar ? card.ar : card.en}
+                </h2>
               </>
             )}
             {open ? (
@@ -421,7 +428,7 @@ export function Deck({
                 {card.example && <p>{card.example}</p>}
                 {card.id.startsWith("lesson:") && (
                   <Link to={"/unit/" + card.id.slice(7).split(".")[0]}>
-                    Return to lesson ↗
+                    {ui("Return to lesson ↗")}
                   </Link>
                 )}
                 {card.context && <p>{card.context}</p>}
@@ -441,7 +448,7 @@ export function Deck({
                           disabled={busy}
                           onClick={() => grade(g)}
                         >
-                          {["Again", "Hard", "Good", "Easy"][g - 1]} ·{" "}
+                          {ui(["Again", "Hard", "Good", "Easy"][g - 1])} ·{" "}
                           {interval(
                             schedule(
                               { reviews: [...card.reviews, entry(g)] },
@@ -484,8 +491,8 @@ export function Deck({
         </div>
       ) : (
         <section>
-          <p>All caught up.</p>
-          <Link to="/learn">Explore unit decks ↗</Link>
+          <p>{ui("All caught up.")}</p>
+          <Link to="/learn">{ui("Explore unit decks ↗")}</Link>
         </section>
       )}
       {mode === "due" && undo >= 0 && (

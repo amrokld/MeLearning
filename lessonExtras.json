@@ -1,0 +1,1244 @@
+{
+  "A1-1.1": {
+    "scene": [
+      "Kapı açık, buyurun!",
+      "Hoş geldiniz Ece Hanım! Ben de üst katta oturuyorum.",
+      "Merhaba, adım Ece. Yeni komşunuzum."
+    ],
+    "cue": "Greet the class as Ada, their new teacher.",
+    "model": "Merhaba, ben Ada. Yeni öğretmeninizim."
+  },
+  "A1-1.2": {
+    "scene": [
+      "Birbirimizi tanımıyoruz galiba.",
+      "Ben Ece. Memnun oldum Mert Bey.",
+      "İsminiz ne? Benim adım Mert."
+    ],
+    "cue": "Ask a visitor their name politely and give yours as Can.",
+    "model": "Adınız ne? Benim adım Can."
+  },
+  "A1-1.3": {
+    "scene": [
+      "Ece ve Mert sabah asansörde karşılaşır.",
+      "Asansör durunca birbirlerine iyi günler dilerler.",
+      "Nasılsınız? Teşekkür ederim, iyiyim."
+    ],
+    "cue": "Say you’re tired and ask how your friend is.",
+    "model": "Yorgunum. Sen nasılsın?"
+  },
+  "A1-2.1": {
+    "scene": [
+      "Buyurun, bugün domatesler çok güzel!",
+      "Kilosu otuz lira. Ne kadar vereyim?",
+      "Bir kilo domates kaç lira?"
+    ],
+    "cue": "Ask how much a kilo of potatoes costs.",
+    "model": "Patatesin kilosu kaç lira?"
+  },
+  "A1-2.2": {
+    "scene": [
+      "Elmalar da torbada. Başka bir şey?",
+      "Elmalarla birlikte doksan lira.",
+      "İki kilo alayım. Toplam kaç lira?"
+    ],
+    "cue": "Take five kilos and ask how much it comes to.",
+    "model": "Beş kilo alayım. Toplam ne kadar?"
+  },
+  "A1-2.3": {
+    "scene": [
+      "Şu çileklere de bakın.",
+      "Şu küçük kutular daha uygun.",
+      "Bunlar çok pahalı. Daha ucuz bir şey var mı?"
+    ],
+    "cue": "Say those shoes cost too much and ask for something cheaper.",
+    "model": "Bu ayakkabılar çok pahalı. Daha ucuzu var mı?"
+  },
+  "A1-3.1": {
+    "scene": [
+      "Telefonunuz için ne arıyorsunuz?",
+      "Evet. Hangi modeli kullanıyorsunuz?",
+      "Şarj aletiniz var mı?"
+    ],
+    "cue": "Ask a café if they have lemonade.",
+    "model": "Limonata var mı?"
+  },
+  "A1-3.2": {
+    "scene": [
+      "Bu kablonun siyahını istiyorum.",
+      "O zaman beyazını alayım.",
+      "Siyahı yok fakat beyazı var."
+    ],
+    "cue": "Explain that you have blue but no white.",
+    "model": "Beyaz yok ama mavi var."
+  },
+  "A1-3.3": {
+    "scene": [
+      "Son siyah kabloyu az önce sattık.",
+      "Bir dakika, Moda şubesini arayayım.",
+      "Diğer şubenizde var mı?"
+    ],
+    "cue": "Ask if their Beşiktaş branch has it.",
+    "model": "Beşiktaş şubenizde var mı?"
+  },
+  "A1-4.1": {
+    "scene": [
+      "Ece, seni göremiyorum.",
+      "Ben hâlâ duraktayım. Beş dakikaya oradayım.",
+      "Şimdi parktayım. Sen neredesin?"
+    ],
+    "cue": "Tell a friend you’re at school and ask where they are.",
+    "model": "Okuldayım. Sen neredesin?"
+  },
+  "A1-4.2": {
+    "scene": [
+      "Parka buradan nasıl giderim?",
+      "Sağa, tamam. Sonra?",
+      "Duraktan çıkınca sağa dönünüz."
+    ],
+    "cue": "Tell a visitor to turn right after leaving the station.",
+    "model": "İstasyondan çıkınca sağa dönün."
+  },
+  "A1-4.3": {
+    "scene": [
+      "Köşede mi döneceğim?",
+      "Anladım, meydanda buluşalım.",
+      "Meydana kadar dümdüz gidin."
+    ],
+    "cue": "Tell someone to go straight to the traffic lights.",
+    "model": "Işıklara kadar düz gidin."
+  },
+  "A1-5.1": {
+    "scene": [
+      "Ne içersiniz?",
+      "Tabii. Limon ister misiniz?",
+      "Açık bir çay alabilir miyim?"
+    ],
+    "cue": "Ask politely for a tea without sugar.",
+    "model": "Şekersiz bir çay alabilir miyim?"
+  },
+  "A1-5.2": {
+    "scene": [
+      "Sandviçler bu dolapta.",
+      "Elbette, iki dakika sürer.",
+      "Şu sandviçi ısıtabilir misiniz?"
+    ],
+    "cue": "Ask someone politely to open that window.",
+    "model": "Şu pencereyi açar mısınız?"
+  },
+  "A1-5.3": {
+    "scene": [
+      "Hesabınız burada.",
+      "Tabii, önce kim ödemek ister?",
+      "Hesabı ayrı ayrı ödeyebilir miyiz?"
+    ],
+    "cue": "Ask if your group can pay in cash.",
+    "model": "Nakit ödeyebilir miyiz?"
+  },
+  "A1-6.1": {
+    "scene": [
+      "İşe gitmek için kaçta çıkıyorsun?",
+      "O kadar erken mi? Ben sekizde çıkıyorum.",
+      "Sabah saat yedide evden çıkıyorum."
+    ],
+    "cue": "Say you reach work at nine every morning.",
+    "model": "Her sabah dokuzda işe varıyorum."
+  },
+  "A1-6.2": {
+    "scene": [
+      "Ofiste birlikte kahve içelim mi?",
+      "Tamam, yarın görüşürüz.",
+      "Bugün ofise gitmeyeceğim."
+    ],
+    "cue": "Say you’re not going out tonight.",
+    "model": "Bu akşam dışarı çıkmıyorum."
+  },
+  "A1-6.3": {
+    "scene": [
+      "Mert, akşam için plan yaparken Ada’ya döner.",
+      "Mert: Ece’ye selam söyle!",
+      "Akşam ne yapacaksın? Ece’yle buluşacağım."
+    ],
+    "cue": "Ask what a friend is doing tonight and say you’re meeting Ece.",
+    "model": "Bu akşam ne yapıyorsun? Ece’yle buluşuyorum."
+  },
+  "A1-7.1": {
+    "scene": [
+      "Adınız ve soyadınız nedir?",
+      "Memnun oldum, Işıl Hanım.",
+      "Ben Işıl Çelik."
+    ],
+    "cue": "Introduce yourself as Çağla Kaya.",
+    "model": "Ben Çağla Kaya."
+  },
+  "A1-7.2": {
+    "scene": [
+      "İpek nasıl yazılıyor?",
+      "Tamam, ilk harfi yazdım.",
+      "İlk harf büyük İ."
+    ],
+    "cue": "Say your surname starts with Ç.",
+    "model": "Soyadım Ç ile başlıyor."
+  },
+  "A1-7.3": {
+    "scene": [
+      "Adresimi yazabildiniz mi?",
+      "Tabii, tek tek söyleyeyim.",
+      "Harf harf söyleyebilir misiniz?"
+    ],
+    "cue": "Ask someone to write their name.",
+    "model": "Adınızı yazar mısınız?"
+  },
+  "A1-8.1": {
+    "scene": [
+      "Benim adım Ali. Ya sen?",
+      "Ben İzmirliyim.",
+      "Mısırlıyım. Sen nerelisin?"
+    ],
+    "cue": "Ask a new neighbour politely where they are from.",
+    "model": "Nerelisiniz?"
+  },
+  "A1-8.2": {
+    "scene": [
+      "Arkadaşın hangi dilleri biliyor?",
+      "O zaman bize yardım edebilir.",
+      "Türkçe ve Arapça konuşuyor."
+    ],
+    "cue": "Say your friend speaks French.",
+    "model": "Arkadaşım Fransızca konuşuyor."
+  },
+  "A1-8.3": {
+    "scene": [
+      "Siz sınıf arkadaşı mısınız?",
+      "Peki, nerede tanıştınız?",
+      "Aynı sınıfta değiliz."
+    ],
+    "cue": "Say you and your friend are students.",
+    "model": "Biz öğrenciyiz."
+  },
+  "A1-9.1": {
+    "scene": [
+      "Son iki rakam nedir?",
+      "Sıfır beş olarak kaydettim.",
+      "Son iki rakam sıfır ve beş."
+    ],
+    "cue": "Say your number ends in zero eight.",
+    "model": "Numaramın sonu sıfır sekiz."
+  },
+  "A1-9.2": {
+    "scene": [
+      "Bina ve daire numaranız kaç?",
+      "Kurye şimdi yola çıkıyor.",
+      "Bina numarası on dört, daire numarası üç."
+    ],
+    "cue": "Give building 36 and apartment 4.",
+    "model": "Bina otuz altı, daire dört."
+  },
+  "A1-9.3": {
+    "scene": [
+      "Kapı numarası elli mi?",
+      "Düzelttim, on beş.",
+      "Elli değil, on beş."
+    ],
+    "cue": "Correct eighty to eighteen.",
+    "model": "Seksen değil, on sekiz."
+  },
+  "A1-10.1": {
+    "scene": [
+      "Tarihi buraya yazın.",
+      "Bugün on iki mayıs.",
+      "Ayın kaçı bugün?"
+    ],
+    "cue": "Say today is Monday.",
+    "model": "Bugün pazartesi."
+  },
+  "A1-10.2": {
+    "scene": [
+      "Banka kaçta açılıyor?",
+      "O zaman dokuzda giderim.",
+      "Banka saat dokuzda açılıyor."
+    ],
+    "cue": "Say work starts at eight.",
+    "model": "İş sekizde başlıyor."
+  },
+  "A1-10.3": {
+    "scene": [
+      "Çarşamba bana uygun.",
+      "Öğleden sonra iki nasıl?",
+      "Çarşamba kaçta buluşalım?"
+    ],
+    "cue": "Ask what time to leave on Sunday.",
+    "model": "Pazar günü kaçta çıkalım?"
+  },
+  "A1-11.1": {
+    "scene": [
+      "Fotoğraftaki kişi kim?",
+      "Birbirinize çok benziyorsunuz.",
+      "Bu ablam."
+    ],
+    "cue": "Introduce your aunt on your mother’s side.",
+    "model": "Bu benim teyzem."
+  },
+  "A1-11.2": {
+    "scene": [
+      "Yerde bir şey buldum.",
+      "Evet, teşekkür ederim!",
+      "Şu anahtar sana mı ait?"
+    ],
+    "cue": "Ask politely whether the coat is theirs.",
+    "model": "Bu mont sizin mi?"
+  },
+  "A1-11.3": {
+    "scene": [
+      "Baban ne arıyor?",
+      "Hemen götüreyim.",
+      "Masada babamın gözlüğü var."
+    ],
+    "cue": "Say your sibling’s book is at home.",
+    "model": "Kardeşimin kitabı evde."
+  },
+  "A1-12.1": {
+    "scene": [
+      "Kaç kişi oturabilir?",
+      "İki kişi için yeterli.",
+      "İki sandalye var odada."
+    ],
+    "cue": "Say there are four rooms in the house.",
+    "model": "Evde dört oda var."
+  },
+  "A1-12.2": {
+    "scene": [
+      "Eşyalar tam mı?",
+      "Yarın bir tane getireceğiz.",
+      "Mutfakta hiç buzdolabı yok."
+    ],
+    "cue": "Say there is no mirror in the bathroom.",
+    "model": "Banyoda ayna yok."
+  },
+  "A1-12.3": {
+    "scene": [
+      "Kitapları nereye koydun?",
+      "Gördüm, sağ ol.",
+      "Kitaplar rafta."
+    ],
+    "cue": "Say the cat is beside the door.",
+    "model": "Kedi kapının yanında."
+  },
+  "A1-13.1": {
+    "scene": [
+      "Nasıl bir kazak istiyorsunuz?",
+      "Bu ton hoşunuza gider mi?",
+      "Kırmızı kazak arıyorum."
+    ],
+    "cue": "Say you are looking for a green scarf.",
+    "model": "Yeşil bir atkı arıyorum."
+  },
+  "A1-13.2": {
+    "scene": [
+      "Bedeni nasıl oldu?",
+      "Bir büyüğünü getireyim.",
+      "Bu pantolon bana dar."
+    ],
+    "cue": "Say the shoes are small for you.",
+    "model": "Ayakkabılar bana küçük geliyor."
+  },
+  "A1-13.3": {
+    "scene": [
+      "Yardım ister misiniz?",
+      "Elbette, kabin boş.",
+      "Şu elbiseyi denemem mümkün mü?"
+    ],
+    "cue": "Ask to see the white hat.",
+    "model": "Beyaz şapkayı görebilir miyim?"
+  },
+  "A1-14.1": {
+    "scene": [
+      "Hangi hattı arıyorsunuz?",
+      "Evet, meydandan geçiyor.",
+      "Merkeze bu otobüsle gidebilir miyim?"
+    ],
+    "cue": "Ask if the tram goes to the museum.",
+    "model": "Bu tramvay müzeye gidiyor mu?"
+  },
+  "A1-14.2": {
+    "scene": [
+      "Burada mı iniyorsunuz?",
+      "Geçmeniz için yer açayım.",
+      "Sonraki durakta ineceğim."
+    ],
+    "cue": "Say you will get off at the last stop.",
+    "model": "Son durakta ineceğim."
+  },
+  "A1-14.3": {
+    "scene": [
+      "İşe nasıl gidiyorsun?",
+      "Ben de o hattı kullanıyorum.",
+      "İşe evden metroyla gidiyorum."
+    ],
+    "cue": "Say you go from work to home on foot.",
+    "model": "İşten eve yürüyerek gidiyorum."
+  },
+  "A1-15.1": {
+    "scene": [
+      "Sabahları ne yiyorsun?",
+      "Ben de zeytin seviyorum.",
+      "Sabah peynir ve zeytin yiyorum."
+    ],
+    "cue": "Say you eat soup at lunch.",
+    "model": "Öğle yemeğinde çorba içiyorum."
+  },
+  "A1-15.2": {
+    "scene": [
+      "Kaç şeker alırsın?",
+      "Sana şeker getirmiyorum o zaman.",
+      "Çayımı şeker koymadan içiyorum."
+    ],
+    "cue": "Say you like tea with lemon.",
+    "model": "Limonlu çay seviyorum."
+  },
+  "A1-15.3": {
+    "scene": [
+      "Bir yumurta daha ister misin?",
+      "Peki, meyve alır mısın?",
+      "Yumurta istemiyorum."
+    ],
+    "cue": "Say you do not want to drink tea.",
+    "model": "Çay içmek istemiyorum."
+  },
+  "A1-16.1": {
+    "scene": [
+      "Siz de ziyaretçi misiniz?",
+      "O zaman kartınızı gösterebilir misiniz?",
+      "Burada çalışıyorum."
+    ],
+    "cue": "Say you work in a pharmacy.",
+    "model": "Eczanede çalışıyorum."
+  },
+  "A1-16.2": {
+    "scene": [
+      "Birine mi bakıyorsunuz?",
+      "Öğleden sonra gelecek.",
+      "Bugün Ece Hanım ofiste mi?"
+    ],
+    "cue": "Ask whether the manager is in a meeting.",
+    "model": "Müdür toplantıda mı?"
+  },
+  "A1-16.3": {
+    "scene": [
+      "Dosyayı açabildiniz mi?",
+      "Tabii, birlikte bakalım.",
+      "Bana yardımcı olur musunuz?"
+    ],
+    "cue": "Ask staff to open the door politely.",
+    "model": "Kapıyı açar mısınız?"
+  },
+  "A1-17.1": {
+    "scene": [
+      "Dışarıda hava nasıl?",
+      "Biraz su alalım.",
+      "Hava bugün çok sıcak."
+    ],
+    "cue": "Say it is very cold outside.",
+    "model": "Dışarıda hava çok soğuk."
+  },
+  "A1-17.2": {
+    "scene": [
+      "Yürüyüşe çıkalım mı?",
+      "Yağmur bitince çıkarız.",
+      "Şu an yağmur yağıyor."
+    ],
+    "cue": "Say it is not raining now.",
+    "model": "Şimdi yağmur yağmıyor."
+  },
+  "A1-17.3": {
+    "scene": [
+      "Çıkarken ne alayım?",
+      "Tamam, çantama koyarım.",
+      "Şemsiyeni yanına al."
+    ],
+    "cue": "Tell a group to take their coats.",
+    "model": "Montlarınızı alın."
+  },
+  "A1-18.1": {
+    "scene": [
+      "Bir planın mı var?",
+      "Evet, yarın boşum.",
+      "Yarın müsait misin?"
+    ],
+    "cue": "Ask a group whether they are free today.",
+    "model": "Bugün boş musunuz?"
+  },
+  "A1-18.2": {
+    "scene": [
+      "Yarın ne yapalım?",
+      "Yeni bir film var, olur!",
+      "Beraber sinemaya gidelim mi?"
+    ],
+    "cue": "Suggest drinking coffee together.",
+    "model": "Birlikte kahve içelim mi?"
+  },
+  "A1-18.3": {
+    "scene": [
+      "Ben geldim, sen neredesin?",
+      "İki dakikaya oradayım.",
+      "Girişte seni bekliyorum."
+    ],
+    "cue": "Tell a friend you are waiting for them at the café.",
+    "model": "Seni kafede bekliyorum."
+  },
+  "A1-19.1": {
+    "scene": [
+      "Sıradaki işlem nedir?",
+      "Hangi şehre gidecek?",
+      "Bir paket yollamak istiyorum."
+    ],
+    "cue": "Say you want to buy a ticket.",
+    "model": "Bilet almak istiyorum."
+  },
+  "A1-19.2": {
+    "scene": [
+      "Formu doldurur musunuz?",
+      "Evet, bu boşluğa yazın.",
+      "Buraya mı yazayım adresi?"
+    ],
+    "cue": "Ask whether to write your name here.",
+    "model": "Adımı buraya mı yazayım?"
+  },
+  "A1-19.3": {
+    "scene": [
+      "İki paket de hazır.",
+      "İkisi de yüz lira tutuyor.",
+      "Toplam kaç lira?"
+    ],
+    "cue": "Ask when the package will arrive.",
+    "model": "Paket ne zaman gelir?"
+  },
+  "A1-20.1": {
+    "scene": [
+      "Merhaba, biz geldik.",
+      "Hoş bulduk, teşekkürler.",
+      "Buyurun, hoş geldiniz."
+    ],
+    "cue": "Welcome one close friend.",
+    "model": "Hoş geldin."
+  },
+  "A1-20.2": {
+    "scene": [
+      "Çok naziksiniz.",
+      "Bir bardak su yeter.",
+      "İçecek bir şey ister misiniz?"
+    ],
+    "cue": "Offer a friend coffee informally.",
+    "model": "Kahve içer misin?"
+  },
+  "A1-20.3": {
+    "scene": [
+      "Yine bekleriz.",
+      "Rica ederim, güle güle!",
+      "Her şey için teşekkürler."
+    ],
+    "cue": "Thank someone politely for their help.",
+    "model": "Yardımınız için teşekkür ederim."
+  },
+  "A2-1.1": {
+    "scene": [
+      "Fotoğrafta yanındaki kim?",
+      "Elif sana çok benziyor!",
+      "Bu kız kardeşim. Adı Elif."
+    ],
+    "cue": "Introduce your older sister, Selin.",
+    "model": "Bu benim ablam. Adı Selin."
+  },
+  "A2-1.2": {
+    "scene": [
+      "Ne arıyorsun? Çantan burada.",
+      "Evet, şarja taktım. Mutfakta.",
+      "Annemin telefonunu sen gördün mü?"
+    ],
+    "cue": "Ask a friend whether they saw your mother’s bag.",
+    "model": "Annemin çantasını gördün mü?"
+  },
+  "A2-1.3": {
+    "scene": [
+      "Dayın aradı. Neden geri dönüyoruz?",
+      "İyi ki yola çıkmadan aramış.",
+      "Dayımın evinde anahtarlar kalmış."
+    ],
+    "cue": "Say your phone apparently got left in your uncle’s car.",
+    "model": "Telefonum dayımın arabasında kalmış."
+  },
+  "A2-2.1": {
+    "scene": [
+      "Sabah erkenden karşıya geçmem gerek.",
+      "Altıda. İskele beş buçukta açılır.",
+      "İlk vapur saat kaçta kalkar?"
+    ],
+    "cue": "Ask when the first train departs.",
+    "model": "İlk tren kaçta kalkar?"
+  },
+  "A2-2.2": {
+    "scene": [
+      "Her gün buraya nasıl gelirsin?",
+      "Yağmur yağınca ben otobüse biniyorum.",
+      "Genellikle metroya binerim, sonra yürürüm."
+    ],
+    "cue": "Describe normally taking a bus and then the metro.",
+    "model": "Genelde otobüse binerim, sonra metroya geçerim."
+  },
+  "A2-2.3": {
+    "scene": [
+      "Ekranda niye hiç otobüs yok?",
+      "O zaman metroya yürüyelim.",
+      "Pazarları bu hat çalışmaz."
+    ],
+    "cue": "Say the library does not open on Saturdays.",
+    "model": "Kütüphane pazar günleri açılmaz."
+  },
+  "A2-3.1": {
+    "scene": [
+      "Dün sabah neden aramadın?",
+      "Ben de geç kaldın diye merak ettim.",
+      "Dün alarmın sesini duymadım."
+    ],
+    "cue": "Say you didn’t hear the doorbell this morning.",
+    "model": "Bu sabah zili duymadım."
+  },
+  "A2-3.2": {
+    "scene": [
+      "İşe neden koşarak geldin?",
+      "Bir dahaki sefere beni ara, seni alırım.",
+      "Evden geç çıktım, otobüsü kaçırdım."
+    ],
+    "cue": "Say you left home late and missed the train.",
+    "model": "Evden geç çıktım ve treni kaçırdım."
+  },
+  "A2-3.3": {
+    "scene": [
+      "Toplantıya yetişebildiniz mi?",
+      "Neyse ki Ece not almış. Size gönderir.",
+      "Taksiyle geldik fakat toplantı bitmişti."
+    ],
+    "cue": "Say you came by taxi but the meeting had begun.",
+    "model": "Taksiyle geldik ama toplantı başlamıştı."
+  },
+  "A2-4.1": {
+    "scene": [
+      "Yarın sabah spor salonuna gidiyor musun?",
+      "Sahilde rüzgâr var. Montunu al.",
+      "Yarın sahilde Mert’le koşacağım."
+    ],
+    "cue": "Say you’ll work from home tomorrow.",
+    "model": "Yarın evden çalışacağım."
+  },
+  "A2-4.2": {
+    "scene": [
+      "Ece sabahki koşudan bahsetti.",
+      "Evet, nerede buluşuyoruz?",
+      "Bize sen de katılacak mısın?"
+    ],
+    "cue": "Ask a friend if they too will come to breakfast.",
+    "model": "Sen de kahvaltıya gelecek misin?"
+  },
+  "A2-4.3": {
+    "scene": [
+      "Hava kötü olursa ne yapacaksınız?",
+      "O zaman filmi birlikte izleriz.",
+      "Yağmur yağarsa evde kalırız."
+    ],
+    "cue": "Say you’ll take a taxi together if the train is cancelled.",
+    "model": "Tren iptal olursa taksiye bineceğiz."
+  },
+  "A2-5.1": {
+    "scene": [
+      "Bu hafta iki boş saatimiz var.",
+      "Cuma sabahı saat dokuz uygun mu?",
+      "Cuma günü için randevu alabilir miyim?"
+    ],
+    "cue": "Ask to book for four on Friday.",
+    "model": "Cuma için dört kişilik rezervasyon yapabilir miyim?"
+  },
+  "A2-5.2": {
+    "scene": [
+      "Sizi saat onda bekleyelim mi?",
+      "İkide bir randevu iptal oldu. İster misiniz?",
+      "Sabah gelemem. Öğleden sonra müsait misiniz?"
+    ],
+    "cue": "Decline the morning and ask if they’re free at noon.",
+    "model": "Sabah gelemem. Öğlen boş musunuz?"
+  },
+  "A2-5.3": {
+    "scene": [
+      "Merhaba, randevunuz birazdan başlıyor.",
+      "Olur, ama daha geç gelirseniz süre kısalır.",
+      "On dakika geciksem olur mu?"
+    ],
+    "cue": "Ask if it’s OK to come ten minutes late.",
+    "model": "On dakika geç gelsem olur mu?"
+  },
+  "A2-6.1": {
+    "scene": [
+      "Bu kez banyoda mı sorun var?",
+      "Altına bir kap koy. Vanayı kapatacağım.",
+      "Mutfak musluğu yine su damlatıyor."
+    ],
+    "cue": "Say the kitchen light isn’t working again.",
+    "model": "Mutfaktaki lamba yine çalışmıyor."
+  },
+  "A2-6.2": {
+    "scene": [
+      "Yeni bir musluk mu alsak?",
+      "Peki, önce ustadan fiyat isteyelim.",
+      "Tamir etmek yenisini almaktan daha hesaplı."
+    ],
+    "cue": "Explain that repairing the phone costs less than replacing it.",
+    "model": "Telefonu tamir ettirmek yenisini almaktan daha ucuz."
+  },
+  "A2-6.3": {
+    "scene": [
+      "Usta yarın mahallede olacakmış.",
+      "Sorayım. Bugün başka bir işi olabilir.",
+      "Ustaya bugün bakmasını söyleyebilir misiniz?"
+    ],
+    "cue": "Ask someone to tell the electrician to come today.",
+    "model": "Elektrikçiye bugün gelmesini söyler misiniz?"
+  },
+  "A2-7.1": {
+    "scene": [
+      "İstasyona gelince ne yaptın?",
+      "Doğru peronu buldun mu?",
+      "Bilet aldıktan sonra perona gittim."
+    ],
+    "cue": "Write two actions in order, buying bread and returning home.",
+    "model": "Önce ekmek aldım. Sonra eve döndüm."
+  },
+  "A2-7.2": {
+    "scene": [
+      "Neden bir sonraki trene bindin?",
+      "Geçmiş olsun, uzun süre bekledin mi?",
+      "Otobüs geç geldiği için treni kaçırdım."
+    ],
+    "cue": "Write that you stayed home because it rained.",
+    "model": "Evde kaldım çünkü yağmur yağdı."
+  },
+  "A2-7.3": {
+    "scene": [
+      "Otele nasıl vardınız?",
+      "İyi ki taksi bulmuşsunuz.",
+      "Sonunda taksiyle otele vardık."
+    ],
+    "cue": "Describe arriving in İzmir then walking to the hotel as a group.",
+    "model": "İzmir’e vardık. Sonra otele yürüdük."
+  },
+  "A2-8.1": {
+    "scene": [
+      "Kapıyı kimin kapattığını biliyor musun?",
+      "Tamam, kilidi de kontrol edelim.",
+      "Kapıyı dün ben kapattım."
+    ],
+    "cue": "Report two things you did, closing the window and locking the door.",
+    "model": "Pencereyi kapattım ve kapıyı kilitledim."
+  },
+  "A2-8.2": {
+    "scene": [
+      "Üst katta neden kimse yok?",
+      "Bunu kimden duydun?",
+      "Duyduğuma göre komşumuz başka bir şehre taşınmış."
+    ],
+    "cue": "Report that a friend apparently found a new job.",
+    "model": "Arkadaşım yeni bir iş bulmuş."
+  },
+  "A2-8.3": {
+    "scene": [
+      "Çantanı neden tekrar arıyorsun?",
+      "Yedek anahtar bende.",
+      "Meğer anahtarımı evde unutmuşum."
+    ],
+    "cue": "Write that you just noticed you took the wrong bag.",
+    "model": "Yanlış çantayı almışım."
+  },
+  "A2-9.1": {
+    "scene": [
+      "Hazırlık için zamanın olacak mı?",
+      "O zaman masaları birlikte hazırlayalım.",
+      "Yarın biraz daha erken geleceğim."
+    ],
+    "cue": "Write that you will come early and open the office.",
+    "model": "Erken geleceğim ve ofisi açacağım."
+  },
+  "A2-9.2": {
+    "scene": [
+      "Akşam seni toplantıda görecek miyiz?",
+      "Notları sana gönderirim.",
+      "Bu akşam toplantıya gelmeyeceğim."
+    ],
+    "cue": "Tell your friend you will not travel tomorrow and will stay home.",
+    "model": "Yarın seyahat etmeyeceğim. Evde kalacağım."
+  },
+  "A2-9.3": {
+    "scene": [
+      "Hafta sonu için bir fikriniz var mı?",
+      "Evet, cumartesi geliriz.",
+      "Hafta sonu bize gelecek misiniz?"
+    ],
+    "cue": "Ask a colleague politely if they will call you on Monday.",
+    "model": "Pazartesi beni arayacak mısınız?"
+  },
+  "A2-10.1": {
+    "scene": [
+      "Her sabah otobüse mi binersin?",
+      "Yürümek ne kadar sürüyor?",
+      "Genelde işe yürüyerek giderim."
+    ],
+    "cue": "Write that you walk to school but take the bus in winter.",
+    "model": "Okula yürüyerek giderim ama kışın otobüse binerim."
+  },
+  "A2-10.2": {
+    "scene": [
+      "Yemekten sonra kahve yapayım mı?",
+      "O zaman sana çay koyayım.",
+      "Akşamları kahve içmeyi sevmem."
+    ],
+    "cue": "Contrast never drinking coffee with sometimes drinking tea.",
+    "model": "Hiç kahve içmem ama bazen çay içerim."
+  },
+  "A2-10.3": {
+    "scene": [
+      "Her gün ofise gidiyorsun, değil mi?",
+      "Anladım, seni çevrim içi ararım.",
+      "Ama bugün evden çalışıyorum."
+    ],
+    "cue": "Describe usually eating at home but eating out today.",
+    "model": "Genelde evde yerim. Bugün ise dışarıda yiyorum."
+  },
+  "A2-11.1": {
+    "scene": [
+      "Sergiyle ilgili bir sorunuz mu var?",
+      "Flaş kullanmadan çekebilirsiniz.",
+      "Burada fotoğraf çekmem mümkün mü?"
+    ],
+    "cue": "Ask politely to open the window because it is hot.",
+    "model": "Hava sıcak. Pencereyi açabilir miyim?"
+  },
+  "A2-11.2": {
+    "scene": [
+      "Seni saat dörtte alayım mı?",
+      "Peki, işten sonra haber ver.",
+      "Bugün erken çıkmam mümkün değil."
+    ],
+    "cue": "Explain you cannot help now because you are working.",
+    "model": "Şimdi yardım edemem çünkü çalışıyorum."
+  },
+  "A2-11.3": {
+    "scene": [
+      "Hangi konuda desteğe ihtiyacınız var?",
+      "Önce isim bölümünden başlayalım.",
+      "Formu beraber doldurabilir miyiz?"
+    ],
+    "cue": "Ask if you can meet as a group on Tuesday.",
+    "model": "Salı günü buluşabilir miyiz?"
+  },
+  "A2-12.1": {
+    "scene": [
+      "Yeni bir görev alabilir misin?",
+      "Tamam, önce onu bitir.",
+      "Bu raporu bugün bitirmem gerekiyor."
+    ],
+    "cue": "Write that you must leave early and catch the train.",
+    "model": "Erken çıkmalıyım ve trene yetişmeliyim."
+  },
+  "A2-12.2": {
+    "scene": [
+      "Bir kahve daha içelim mi?",
+      "Haklısın, hemen gidelim.",
+      "Toplantıya geç kalmamamız gerekiyor."
+    ],
+    "cue": "Tell your team that you must not lose this document.",
+    "model": "Bu belgeyi kaybetmemeliyiz."
+  },
+  "A2-12.3": {
+    "scene": [
+      "Sabah kaçta geleyim?",
+      "O zaman pazartesi görüşürüz.",
+      "Yarın gelmen gerekmiyor."
+    ],
+    "cue": "Explain that you do not need to work on Saturday.",
+    "model": "Cumartesi çalışmama gerek yok."
+  },
+  "A2-13.1": {
+    "scene": [
+      "Bu iki ev aynı büyüklükte mi?",
+      "Ama bahçesi daha küçük.",
+      "Bu ev öbüründen daha büyük."
+    ],
+    "cue": "Compare two cities by saying Ankara is colder than İzmir.",
+    "model": "Ankara İzmir’den daha soğuk."
+  },
+  "A2-13.2": {
+    "scene": [
+      "İkinci dairenin ışığı nasıl?",
+      "Sabah bir daha bakalım.",
+      "İkinci daire ilki kadar aydınlık değil."
+    ],
+    "cue": "Say the bus is not as fast as the train.",
+    "model": "Otobüs tren kadar hızlı değil."
+  },
+  "A2-13.3": {
+    "scene": [
+      "Neden bu daireyi seçtiniz?",
+      "Yolda daha az zaman geçirirsiniz.",
+      "Bu daireyi tercih ediyorum çünkü işe yakın."
+    ],
+    "cue": "Write a preference for the train and give a reason about comfort.",
+    "model": "Treni tercih ediyorum çünkü daha rahat."
+  },
+  "A2-14.1": {
+    "scene": [
+      "Şu an konuşmak için uygun musunuz?",
+      "Elbette, saat beşten sonra arayın.",
+      "Daha sonra sizi arayabilir miyim?"
+    ],
+    "cue": "Write that you cannot talk now and will call back tomorrow.",
+    "model": "Şimdi konuşamam. Yarın sizi arayacağım."
+  },
+  "A2-14.2": {
+    "scene": [
+      "Müdür Bey’e haber verir misiniz?",
+      "Çok teşekkür ederim, iyi çalışmalar.",
+      "Kendisine mesajınızı ileteceğim."
+    ],
+    "cue": "Tell a colleague you will pass the news to the manager.",
+    "model": "Haberi müdüre ileteceğim."
+  },
+  "A2-14.3": {
+    "scene": [
+      "Yarınki toplantı hakkında yeni bir bilgi var mı?",
+      "Anladım, yeni tarihi bekliyorum.",
+      "Toplantı ertelendi. Yarın gelmenize gerek yok."
+    ],
+    "cue": "Write a short message cancelling a visit because you are working.",
+    "model": "Yarın çalışıyorum. Bu yüzden gelemeyeceğim."
+  },
+  "B1-1.1": {
+    "scene": [
+      "İyi günler, insan kaynakları. Size nasıl yardımcı olabilirim?",
+      "Evet, başvuruları cuma gününe kadar kabul ediyoruz.",
+      "İlanınızı gördüm. Pozisyon hâlâ boş mu?"
+    ],
+    "cue": "Mention a newspaper advert and ask if interviews continue.",
+    "model": "Gazetedeki ilanınızı gördüm. Görüşmeler devam ediyor mu?"
+  },
+  "B1-1.2": {
+    "scene": [
+      "Özgeçmişinizde bir çağrı merkezi gördüm. Oradaki göreviniz nedir?",
+      "Peki, zor bir müşteriyle nasıl başa çıktığınıza örnek verir misiniz?",
+      "Üç senedir müşteri hizmetlerinde çalışıyorum."
+    ],
+    "cue": "Say you’ve been working at a bank for three years.",
+    "model": "Üç yıldır bir bankada çalışıyorum."
+  },
+  "B1-1.3": {
+    "scene": [
+      "Burada hafta sonu dönüşümlü çalışıyoruz. Size uyar mı?",
+      "Cumartesi vardiyasını alırsanız pazar için başka birini bulabiliriz.",
+      "Vardiyalı çalışmaya alışığım ama pazar günleri müsait değilim."
+    ],
+    "cue": "Say you’re used to shifts but unavailable on Sundays.",
+    "model": "Vardiyalı çalışmaya alışığım ancak cumartesi günleri müsait değilim."
+  },
+  "B1-2.1": {
+    "scene": [
+      "Müdürü bu hafta hiç görmedim. İzne mi ayrıldı?",
+      "O zaman haberi doğrulamadan müşterilere bir şey söylemeyelim.",
+      "Ece’nin dediğine göre müdür başka bir şubeye geçmiş."
+    ],
+    "cue": "Report that according to Ada the concert was cancelled.",
+    "model": "Ada’nın söylediğine göre konser iptal edilmiş."
+  },
+  "B1-2.2": {
+    "scene": [
+      "Toplantı odasının önünde neden bekliyorsun? Burası bugün boş.",
+      "Davet eski adrese gitmiş olabilir. Notları ileteyim.",
+      "Meğer toplantı dün yapılmış. Bugün sanıyordum."
+    ],
+    "cue": "Say the meeting turned out to be tomorrow and you thought it was today.",
+    "model": "Meğer toplantı yarınmış. Ben bugün sanıyordum."
+  },
+  "B1-2.3": {
+    "scene": [
+      "Ofisin girişinde bir kâğıt bulduğunu söyledin. İmza var mıydı?",
+      "Belki gece görevlisi görmüştür. Vardiya değişince soralım.",
+      "Kapıda bir not gördüm fakat kimin bıraktığını bilmiyorum."
+    ],
+    "cue": "Say you found a note but don’t know who wrote it.",
+    "model": "Bir not buldum ama kimin yazdığını bilmiyorum."
+  },
+  "B1-3.1": {
+    "scene": [
+      "Sorun hangi aşamada çıktı? Baştan anlatır mısınız?",
+      "Kart bilgilerinizi girmiş miydiniz, yoksa sayfa daha önce mi kapandı?",
+      "Önce siparişi verdim, sonra ödeme ekranı kapandı."
+    ],
+    "cue": "Say you changed the password and then the account was locked.",
+    "model": "Önce şifreyi değiştirdim, ardından hesabım kilitlendi."
+  },
+  "B1-3.2": {
+    "scene": [
+      "Sistemde aynı adrese iki sipariş görünüyor. İkisini de siz mi verdiniz?",
+      "Anladım. Şimdi banka hareketleriyle sipariş saatlerini karşılaştıralım.",
+      "Onay mesajı gelmediğinden işlemi tekrarladım."
+    ],
+    "cue": "Explain you sent it again because the file wouldn’t open.",
+    "model": "Dosya açılmadığı için tekrar gönderdim."
+  },
+  "B1-3.3": {
+    "scene": [
+      "Hesap özetinize baktığınızda ne gördünüz?",
+      "İkinci işlem için iade talebi açıyorum. Size bir numara vereceğim.",
+      "Sonunda iki defa ödeme yaptığımı fark ettim."
+    ],
+    "cue": "Say you realised you entered the wrong address.",
+    "model": "Yanlış adresi girdiğimi fark ettim."
+  },
+  "B1-4.1": {
+    "scene": [
+      "Dosyam hazır. Hemen başvuru sırasına girebilir miyim?",
+      "Adres kısmına güncel adresimi mi yazayım?",
+      "Başvurmadan önce bu formu doldurmanız lazım."
+    ],
+    "cue": "Tell guests to return the key before leaving.",
+    "model": "Çıkmadan önce anahtarı teslim etmeniz gerekiyor."
+  },
+  "B1-4.2": {
+    "scene": [
+      "Asıllarını teslim edince elimde hiçbir şey kalmayacak. Ne önerirsin?",
+      "Haklısın, hemen karşıdaki kırtasiyeye uğrayayım.",
+      "Ben olsam belgelerin bir kopyasını tutardım."
+    ],
+    "cue": "Advise a friend to check prices before buying.",
+    "model": "Ben olsam almadan önce fiyatlara bakardım."
+  },
+  "B1-4.3": {
+    "scene": [
+      "Başvuru yarın kapanıyor. Listeyi bir kez daha kontrol edelim mi?",
+      "Tamam, sen imzaları kontrol et. Ben ekleri sayayım.",
+      "Eksik bir şey varsa bugün tamamlamamız gerekiyor."
+    ],
+    "cue": "Say the team must notify the passenger if there’s a delay.",
+    "model": "Bir gecikme varsa yolcuya haber vermeliyiz."
+  },
+  "B1-5.1": {
+    "scene": [
+      "Yeni gelen kutuları doğrudan mağazaya götüreyim mi?",
+      "Peki, hasarlı çıkanları hangi rafa koyuyoruz?",
+      "Teslimatlar ilk olarak depoda kontrol edilir."
+    ],
+    "cue": "Explain that incoming parcels are kept in this room.",
+    "model": "Gelen paketler bu odada saklanır."
+  },
+  "B1-5.2": {
+    "scene": [
+      "Bu kutunun üstünde kırmızı bir işaret var. Ne yapmalıyım?",
+      "Soğukta saklayın yazıyor. Hemen dolaba kaldırıyorum.",
+      "Paketi açmadan önce etiketi okuyun."
+    ],
+    "cue": "Ask a colleague to check the amount before payment is made.",
+    "model": "Ödeme yapılmadan önce tutarı kontrol edin."
+  },
+  "B1-5.3": {
+    "scene": [
+      "Yarın teslimden önce hem rapor hem de müdürün imzası gerekiyor.",
+      "Olur, müdür öğleden sonra ofiste. Raporu öğlene yetiştirir misiniz?",
+      "Raporu ben hazırlayacağım, siz onayı alır mısınız?"
+    ],
+    "cue": "Offer to prepare the report and ask them to present it.",
+    "model": "Raporu ben hazırlayacağım, siz sunar mısınız?"
+  },
+  "B1-6.1": {
+    "scene": [
+      "Ece, kapıda biri seni soruyormuş. Tanıdık biri mi?",
+      "Demek seni bulmuş! Peki, yanında ne getirmiş?",
+      "Dün bana yardım eden kadın bugün tekrar geldi."
+    ],
+    "cue": "Identify the woman who helped you yesterday as your neighbour.",
+    "model": "Dün bana yardım eden kadın komşumuz."
+  },
+  "B1-6.2": {
+    "scene": [
+      "Çantanı bulan kadın seni tanımıyormuş. Sana nasıl ulaştı?",
+      "Şoför de içindeki karttan adını bulup iş yerini aramış olmalı.",
+      "Otobüste unuttuğum çantayı sürücüye teslim etmiş."
+    ],
+    "cue": "Say a driver apparently found the bag you left on the bus.",
+    "model": "Otobüste unuttuğum çantayı bir şoför bulmuş."
+  },
+  "B1-6.3": {
+    "scene": [
+      "Çantan gişede seni bekliyormuş. İçinde önemli bir şey var mıydı?",
+      "Tahmin edebiliyorum. Pasaportunu yeniden çıkarmana gerek kalmadı.",
+      "Onu görünce ne kadar mutlu olduğumu anlatamam."
+    ],
+    "cue": "Describe how happy you were when the news came.",
+    "model": "Haberi alınca ne kadar sevindiğimi anlatamam."
+  },
+  "B2-1.1": {
+    "scene": [
+      "Mert hastalandı. Bu akşam kapanışa kadar kalabilir misiniz? Başka kimseyi bulamadık.",
+      "Anlıyorum. Peki, ilk iki saati paylaşabileceğiniz birini bulursam durum değişir mi?",
+      "Yoğun olduğumuzu biliyorum ama bu değişikliği son anda yapmak beni zor durumda bırakır."
+    ],
+    "cue": "Acknowledge the budget is tight but warn that cutting staff risks quality.",
+    "model": "Bütçenin kısıtlı olduğunu biliyorum ancak personeli azaltmak kaliteyi riske atar."
+  },
+  "B2-1.2": {
+    "scene": [
+      "Cumartesi açılışını yapacak birine ihtiyacımız var. Karşılığında hangi vardiyayı devretmek istersiniz?",
+      "Cuma günü altıdan sonra uygunum. Değişikliği çizelgeye işlemeden önce müdüre soralım.",
+      "Cuma akşamını siz alırsanız cumartesi sabahı ben gelebilirim."
+    ],
+    "cue": "Offer to handle delivery if they do the packing.",
+    "model": "Paketlemeyi siz yaparsanız teslimatı ben üstlenebilirim."
+  },
+  "B2-1.3": {
+    "scene": [
+      "Deneme süresini kaldırıp yeni vardiya düzenine pazartesi geçelim diyorum. Bugün duyuralım mı?",
+      "Öyleyse yarın kısa bir toplantı yapıp itirazları yazılı olarak toplayalım.",
+      "Önerinize katılsam da önce ekibin görüşünü almayı tercih ederim."
+    ],
+    "cue": "Agree but ask to see the contract before signing.",
+    "model": "Size katılmakla birlikte imzalamadan önce sözleşmeyi görmek isterim."
+  },
+  "B2-2.1": {
+    "scene": [
+      "İskeledeki duyuruyu okuyamadım. Son vapur mu iptal edilmiş, yoksa sorun daha mı büyük?",
+      "O hâlde dönüş biletlerini değiştirmeden önce alternatif hatları öğrenmemiz gerekecek.",
+      "Bakım çalışmaları nedeniyle seferler ikinci bir duyuruya dek durdurulmuştur."
+    ],
+    "cue": "Announce that the pool will be closed for maintenance until Monday.",
+    "model": "Bakım nedeniyle havuzumuz pazartesiye kadar kapalı olacaktır."
+  },
+  "B2-2.2": {
+    "scene": [
+      "Sayın başvuru sahibi, dosyanızın ön incelemesi tamamlanmıştır.",
+      "Belgeleri on iş günü içinde çevrim içi sistem üzerinden yükleyebilirsiniz.",
+      "Başvurunuzun değerlendirilebilmesi için eksik belgelerin gönderilmesi gerekmektedir."
+    ],
+    "cue": "State that ID verification is required to activate an account.",
+    "model": "Hesabınızın etkinleştirilmesi için kimliğinizin doğrulanması gerekmektedir."
+  },
+  "B2-2.3": {
+    "scene": [
+      "Sayın katılımcımız, eğitim tarihi değişmiştir. Kesin programı telefonla paylaşabiliriz.",
+      "Talebiniz kayda alınmıştır. Güncel program onaylandığında e-posta adresinize gönderilecektir.",
+      "Yeni tarihin bana yazılı olarak bildirilmesini rica ederim."
+    ],
+    "cue": "Request written notification of the delivery date.",
+    "model": "Teslim tarihinin tarafıma yazılı olarak bildirilmesini rica ederim."
+  },
+  "B2-3.1": {
+    "scene": [
+      "Kampanya boyunca iki kat ürün sattık. Gelecek ay da aynı indirimi yapmamız gerektiği açık, değil mi?",
+      "Haklısınız, rakip mağaza da o hafta kapalıydı. Önce aynı dönemin geçen yılki rakamlarına bakalım.",
+      "Satışlar artmış olsa bile bunun tek nedeni indirim olmayabilir."
+    ],
+    "cue": "Question whether price alone caused falling sales.",
+    "model": "Satışlar düşmüş olsa da bunun tek nedeni fiyat olmayabilir."
+  },
+  "B2-3.2": {
+    "scene": [
+      "Şikâyet sayısı düşmüş. Hizmet kalitesinin arttığını rapora kesin bir ifadeyle ekleyebilir miyiz?",
+      "Bu durumda yüz müşteri başına düşen şikâyet sayısını hesaplamak daha doğru olur.",
+      "Geçen aya göre daha az şikâyet aldık fakat müşteri sayımız da düştü."
+    ],
+    "cue": "Compare more orders but lower profit to last month.",
+    "model": "Geçen aya kıyasla daha çok sipariş aldık fakat kârımız azaldı."
+  },
+  "B2-3.3": {
+    "scene": [
+      "Anketi yalnızca ilk gün gelen on kişi yanıtladı. Yine de yeni uygulamaya devam edelim mi?",
+      "Bir hafta daha yanıt toplayıp farklı saatlerde gelen müşterileri de örnekleme katalım.",
+      "Bu verilere dayanarak kesin bir sonuca varmak için henüz erken."
+    ],
+    "cue": "Explain why a single survey cannot justify a firm conclusion.",
+    "model": "Tek bir anketten yola çıkarak kesin bir sonuca varmak doğru olmaz."
+  },
+  "B2-4.1": {
+    "scene": [
+      "Depodan gelen mesajı kaçırdım. Müşteriye para iadesi yapmamız mı gerekiyor?",
+      "O zaman önce müşteriye yeni tarihi soralım. Beklemek istemezse iade seçeneğini sunarız.",
+      "Mert teslimatın ertelendiğini fakat siparişin iptal edilmediğini söyledi."
+    ],
+    "cue": "Relay that Can said the venue changed but the time did not.",
+    "model": "Can yerin değiştiğini ama saatin değişmediğini söyledi."
+  },
+  "B2-4.2": {
+    "scene": [
+      "Telefonu kapatırken bir tarih not ettiğini gördüm. Müşteri tam olarak ne öğrenmek istedi?",
+      "Stok sayımı bitmeden kesin tarih vermeyelim. Öğleden sonra kendisini yeniden ararız.",
+      "Müşteri ürünün ne zaman yollanacağını sordu."
+    ],
+    "cue": "Report a customer asking when the parcel will arrive.",
+    "model": "Müşteri paketin ne zaman ulaşacağını sordu."
+  },
+  "B2-4.3": {
+    "scene": [
+      "Ece iki kez aramış. Toplantı saatini mi değiştirmek istiyor, yoksa başka bir konu mu var?",
+      "Öyleyse gündemi dağıtmadan önce onunla konuş. Belki bir madde eklemek istiyordur.",
+      "Toplantıdan önce Ece kendisini aramamı istedi."
+    ],
+    "cue": "Say the manager asked you to share the report with the team.",
+    "model": "Müdür raporu ekiple paylaşmamı istedi."
+  },
+  "B2-5.1": {
+    "scene": [
+      "Az önceki sözlerin ekibi biraz kırdı. Gecikmenin sorumlusu olarak bizi mi görüyorsun?",
+      "Açıklamana sevindim. Bundan sonra hangi aşamada desteğe ihtiyacımız olduğunu birlikte belirleyelim.",
+      "İşin ucunu kaçırdık derken kimseyi suçlamak niyetinde değildim."
+    ],
+    "cue": "Clarify that by taking a break you didn’t mean ending the meeting.",
+    "model": "Ara verelim derken toplantıyı bitirelim demek istemedim."
+  },
+  "B2-5.2": {
+    "scene": [
+      "Bu öneriyi rafa kaldıralım. Bugünkü toplantıda bütçeyi bitirmemiz gerekiyor.",
+      "Evet, tümüyle vazgeçmiyoruz. Gelecek hafta maliyetleri öğrendiğimizde yeniden ele alacağız.",
+      "Yanlış anladıysam düzeltin, şimdilik bu konuya ara mı veriyoruz?"
+    ],
+    "cue": "Politely check if the meeting was moved forward.",
+    "model": "Yanlış anladıysam düzeltin, toplantı öne alındı mı?"
+  },
+  "B2-5.3": {
+    "scene": [
+      "Küçük bir yazım hatası için özür dileyen birine nasıl karşılık verirsin? Muhatabın kim olduğu fark eder mi?",
+      "İkinci ifade daha güven veriyor. Müşteriye hatanın düzeltildiğini de belirtelim.",
+      "Arkadaşıma boş ver derim ama müşteriye endişelenmenize gerek yok derim."
+    ],
+    "cue": "Ask a customer formally to complete a form.",
+    "model": "Formu doldurmanızı rica ederim."
+  },
+  "B2-6.1": {
+    "scene": [
+      "Ece, müşteri hattı neden sabahtan beri bu kadar yoğun? Vardiya başında ne oldu?",
+      "Önce iki gönderinin de takip numarasını çıkaralım. Ardından alıcıların adreslerini tek tek doğrulayalım.",
+      "Sabah depoya ulaştığımda iki paketin yanlış adrese gönderildiğini öğrendim."
+    ],
+    "cue": "Say you noticed the payment hadn’t arrived when you checked the account.",
+    "model": "Hesabı kontrol ettiğimde ödemenin gelmediğini fark ettim."
+  },
+  "B2-6.2": {
+    "scene": [
+      "Adresleri düzelttik ama normal dağıtım aracı yarın çıkacak. Bugün özel teslimat bütçeyi aşabilir.",
+      "Tek seferde iki paketi de götürebilecek bir kurye bulursak ek masrafı sınırlayabiliriz.",
+      "Maliyet biraz artsa da müşteriyi bekletmemek için kurye tutalım."
+    ],
+    "cue": "Suggest making a copy to avoid data loss even if it takes time.",
+    "model": "Zaman alsa bile veri kaybını önlemek için bir kopya oluşturalım."
+  },
+  "B2-6.3": {
+    "scene": [
+      "Sayın müşterimiz, adres düzeltme işleminiz tamamlanmıştır. Paketiniz bugün saat 16.00 ile 17.00 arasında teslim edilecektir.",
+      "Gönderinizi aşağıdaki bağlantı üzerinden takip edebilirsiniz. Saygılarımızla, Ece.",
+      "Görüşmemiz doğrultusunda yeni teslimat saatini doğruluyor, gecikme için özür diliyoruz."
+    ],
+    "cue": "Close an email attaching an updated contract and apologising for the delay.",
+    "model": "Görüşmemiz doğrultusunda güncellenmiş sözleşmeyi ekte sunuyor, gecikme için özür diliyoruz."
+  }
+}

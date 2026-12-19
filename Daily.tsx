@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { db, type EventRow } from "./storage";
@@ -33,6 +34,8 @@ export function useEvidence() {
   return rows;
 }
 export function Daily({ s, save }: Pick<Props, "s" | "save">) {
+  const ui = useUi();
+
   const events = useEvidence(),
     t = (text: string) => label(s.language, text),
     nav = useNavigate();
@@ -136,16 +139,16 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
     const forms = recent.map(interpret).filter((a) => a !== null);
     return (
       <section className="daily">
-        {offline && <small>Offline</small>}
+        {offline && <small>{ui("Offline")}</small>}
         {session.end > 0 && (
           <>
-            <h2>Session summary</h2>
+            <h2>{ui("Session summary")}</h2>
             <p>
               {forms.filter((a) => a.independent && a.correct).length}{" "}
-              independent study matches ·{" "}
-              {forms.filter((a) => !a.correct).length} to revisit ·{" "}
+              {ui("independent study matches ·")}{" "}
+              {forms.filter((a) => !a.correct).length} {ui("to revisit ·")}{" "}
               {recent.filter((e) => e.action.startsWith("review ")).length}{" "}
-              review attempts · {session.skips} skipped
+              {ui("review attempts ·")} {session.skips} {ui("skipped")}
             </p>
             <p>
               {[...new Set(forms.map((a) => a.id.split("-")[0]))].join(" · ")}
@@ -153,10 +156,14 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
           </>
         )}
         <h2>
-          {recovery ? "Ease back in" : t("Study plan")} ·{" "}
+          {recovery ? ui("Ease back in") : t("Study plan")} ·{" "}
           <bdi>
             {steps.reduce((a, b) => a + b.minutes, 0)}{" "}
-            {s.language === "ar" ? "دقيقة" : s.language === "tr" ? "dk" : "min"}
+            {s.language === "ar"
+              ? "دقيقة"
+              : s.language === "tr"
+                ? "dk"
+                : ui("min")}
           </bdi>
         </h2>
         <p>
@@ -190,7 +197,8 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
   return (
     <section className="daily">
       <small>
-        {session.index + 1} / {session.steps.length} · {current.minutes} min
+        {session.index + 1} / {session.steps.length} · {current.minutes}{" "}
+        {ui("min")}
       </small>
       <h2>{t(current.title)}</h2>
       {unavailable ? (
@@ -209,7 +217,7 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
             })
           }
         >
-          Replace unavailable activity
+          {ui("Replace unavailable activity")}
         </button>
       ) : (
         <Link className="go" to={current.url}>
@@ -232,33 +240,35 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
   );
 }
 export function EvidencePanel({ s }: Pick<Props, "s">) {
+  const ui = useUi();
+
   const events = useEvidence(),
     forms = events.map(interpret).filter((a) => a !== null);
   const cards = s.cards.filter((c) => !c.deleted);
   const independent = forms.filter((x) => x.independent);
   return (
     <section>
-      <h2>Learning evidence</h2>
+      <h2>{ui("Learning evidence")}</h2>
       <p>
-        {s.completed.length} lessons practised ·{" "}
-        {cards.filter((c) => retained(c.reviews, s.zone)).length} cards recalled
-        on multiple dates
+        {s.completed.length} {ui("lessons practised ·")}{" "}
+        {cards.filter((c) => retained(c.reviews, s.zone)).length}{" "}
+        {ui("cards recalled on multiple dates")}
       </p>
       <p>
         {independent.filter((x) => x.correct).length} / {independent.length}{" "}
-        independent matches in grammar, vocabulary and listening.
+        {ui("independent matches in grammar, vocabulary and listening.")}
       </p>
       <p>
-        {queue(cards, s.mute).length} prompts due ·{" "}
+        {queue(cards, s.mute).length} {ui("prompts due ·")}{" "}
         {queue(cards, s.mute, Date.now() + 86400000).length -
           queue(cards, s.mute).length}{" "}
-        more within 24 hours
+        {ui("more within 24 hours")}
       </p>
       <details>
-        <summary>How this is counted</summary>Retention requires Good or Easy
-        production ratings on two different study dates and a successful latest
-        rating. Guided attempts and voluntary folder reviews do not count. These
-        are study records, not CEFR certification.
+        <summary>{ui("How this is counted")}</summary>
+        {ui(
+          "Retention requires Good or Easy production ratings on two different study dates and a successful latest rating. Guided attempts and voluntary folder reviews do not count. These are study records, not CEFR certification.",
+        )}
       </details>
     </section>
   );

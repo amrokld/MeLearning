@@ -1,0 +1,1298 @@
+{
+  "Introduce yourself to a new coworker as Mert.": [
+    "عرّف نفسك لزميل جديد باسم Mert.",
+    "Yeni iş arkadaşına kendini Mert olarak tanıt."
+  ],
+  "Greet the class as Ada, their new teacher.": [
+    "حيّ الصف بصفتك Ada، معلّمتهم الجديدة.",
+    "Sınıfı yeni öğretmenleri Ada olarak selamla."
+  ],
+  "Ask a receptionist their name and give yours as Ece.": [
+    "اسأل موظف الاستقبال عن اسمه وقل إن اسمك Ece.",
+    "Resepsiyonistin adını sor ve adının Ece olduğunu söyle."
+  ],
+  "Ask a visitor their name politely and give yours as Can.": [
+    "اسأل زائراً عن اسمه بأدب وعرّف نفسك باسم Can.",
+    "Bir ziyaretçinin adını kibarca sor ve kendini Can olarak tanıt."
+  ],
+  "A friend asks how you are. Answer and ask back informally.": [
+    "يسألك صديق عن حالك. أجبه واسأله عن حاله بودّ.",
+    "Arkadaşın nasıl olduğunu soruyor. Samimi bir dille cevap ver ve ona da sor."
+  ],
+  "Say you’re tired and ask how your friend is.": [
+    "قل إنك متعب واسأل صديقك عن حاله.",
+    "Yorgun olduğunu söyle ve arkadaşına nasıl olduğunu sor."
+  ],
+  "Ask for the price of a kilo of apples.": [
+    "اسأل عن سعر كيلو التفاح.",
+    "Bir kilo elmanın fiyatını sor."
+  ],
+  "Ask how much a kilo of potatoes costs.": [
+    "اسأل عن سعر كيلو البطاطا.",
+    "Bir kilo patatesin fiyatını sor."
+  ],
+  "Order three kilos and ask for the total.": [
+    "اطلب ثلاثة كيلوغرامات واسأل عن المجموع.",
+    "Üç kilo iste ve toplam fiyatı sor."
+  ],
+  "Take five kilos and ask how much it comes to.": [
+    "خذ خمسة كيلوغرامات واسأل عن المجموع.",
+    "Beş kilo al ve ne kadar tuttuğunu sor."
+  ],
+  "Those coats cost too much. Ask for a cheaper one.": [
+    "تلك المعاطف غالية جداً. اطلب معطفاً أرخص.",
+    "O paltolar çok pahalı. Daha ucuz bir tane iste."
+  ],
+  "Say those shoes cost too much and ask for something cheaper.": [
+    "قل إن تلك الأحذية غالية جداً واطلب شيئاً أرخص.",
+    "O ayakkabıların çok pahalı olduğunu söyle ve daha ucuz bir şey iste."
+  ],
+  "Ask a hardware store for batteries.": [
+    "اسأل عن البطاريات في متجر أدوات.",
+    "Hırdavatçıda pil olup olmadığını sor."
+  ],
+  "Ask a café if they have lemonade.": [
+    "اسأل في المقهى إن كان لديهم عصير ليمون.",
+    "Kafede limonata olup olmadığını sor."
+  ],
+  "Explain that there’s no small size but you have medium.": [
+    "وضّح أن المقاس الصغير غير متوفر لكن المتوسط متوفر.",
+    "Küçük bedenin kalmadığını ama orta beden olduğunu açıkla."
+  ],
+  "Explain that you have blue but no white.": [
+    "وضّح أن الأزرق متوفر والأبيض غير متوفر.",
+    "Mavi olduğunu ama beyaz olmadığını açıkla."
+  ],
+  "Ask whether the product is available at their Kadıköy branch.": [
+    "اسأل عن توفر المنتج في فرعهم في Kadıköy.",
+    "Ürünün Kadıköy şubelerinde bulunup bulunmadığını sor."
+  ],
+  "Ask if their Beşiktaş branch has it.": [
+    "اسأل عن توفره في فرع Beşiktaş.",
+    "Beşiktaş şubelerinde olup olmadığını sor."
+  ],
+  "Tell a friend you’re at work and ask their location.": [
+    "أخبر صديقاً أنك في العمل واسأله عن مكانه.",
+    "Arkadaşına işte olduğunu söyle ve nerede olduğunu sor."
+  ],
+  "Tell a friend you’re at school and ask where they are.": [
+    "أخبر صديقاً أنك في المدرسة واسأله أين هو.",
+    "Arkadaşına okulda olduğunu söyle ve nerede olduğunu sor."
+  ],
+  "Tell a visitor to turn left on leaving the metro.": [
+    "اطلب من زائر الانعطاف يساراً عند الخروج من المترو.",
+    "Ziyaretçiye metrodan çıkınca sola dönmesini söyle."
+  ],
+  "Tell a visitor to turn right after leaving the station.": [
+    "اطلب من زائر الانعطاف يميناً بعد الخروج من المحطة.",
+    "Ziyaretçiye istasyondan çıkınca sağa dönmesini söyle."
+  ],
+  "Give directions straight ahead as far as the bridge.": [
+    "أرشد شخصاً إلى السير مباشرة حتى الجسر.",
+    "Köprüye kadar düz gitmesini söyle."
+  ],
+  "Tell someone to go straight to the traffic lights.": [
+    "اطلب منه السير مباشرة حتى إشارة المرور.",
+    "Trafik ışıklarına kadar düz gitmesini söyle."
+  ],
+  "Ask politely for a black coffee without sugar.": [
+    "اطلب بأدب قهوة سوداء بلا سكر.",
+    "Kibarca sütsüz ve şekersiz kahve iste."
+  ],
+  "Ask politely for a tea without sugar.": [
+    "اطلب بأدب شاياً بلا سكر.",
+    "Kibarca şekersiz çay iste."
+  ],
+  "Ask someone to slice that loaf.": [
+    "اطلب تقطيع ذلك الرغيف إلى شرائح.",
+    "O ekmeği dilimlemelerini iste."
+  ],
+  "Ask someone politely to open that window.": [
+    "اطلب بأدب فتح تلك النافذة.",
+    "Kibarca o pencereyi açmalarını iste."
+  ],
+  "Ask whether your group can pay by card.": [
+    "اسأل إن كان بإمكانكم الدفع بالبطاقة.",
+    "Grubunun kartla ödeme yapıp yapamayacağını sor."
+  ],
+  "Ask if your group can pay in cash.": [
+    "اسأل إن كان بإمكانكم الدفع نقداً.",
+    "Grubunun nakit ödeme yapıp yapamayacağını sor."
+  ],
+  "Say when you arrive at school each morning.": [
+    "قل متى تصل إلى المدرسة كل صباح.",
+    "Her sabah okula kaçta vardığını söyle."
+  ],
+  "Say you reach work at nine every morning.": [
+    "قل إنك تصل إلى العمل في التاسعة كل صباح.",
+    "Her sabah işe dokuzda vardığını söyle."
+  ],
+  "Tell a friend you are not working this evening.": [
+    "أخبر صديقاً أنك لا تعمل هذا المساء.",
+    "Arkadaşına bu akşam çalışmadığını söyle."
+  ],
+  "Say you’re not going out tonight.": [
+    "قل إنك لن تخرج الليلة.",
+    "Bu gece dışarı çıkmayacağını söyle."
+  ],
+  "Ask about plans for tomorrow and mention meeting Mert.": [
+    "اسأل عن خطط الغد واذكر لقاءك مع Mert.",
+    "Yarınki planları sor ve Mert’le buluşacağından bahset."
+  ],
+  "Ask what a friend is doing tonight and say you’re meeting Ece.": [
+    "اسأل صديقاً ماذا سيفعل الليلة وقل إنك ستلتقي مع Ece.",
+    "Arkadaşına bu akşam ne yapacağını sor ve Ece’yle buluşacağını söyle."
+  ],
+  "Give the name Ömer Şen.": [
+    "اذكر اسم Ömer Şen.",
+    "Ömer Şen adını ver."
+  ],
+  "Introduce yourself as Çağla Kaya.": [
+    "عرّف نفسك باسم Çağla Kaya.",
+    "Kendini Çağla Kaya olarak tanıt."
+  ],
+  "Say the first letter is Ş.": [
+    "قل إن الحرف الأول هو Ş.",
+    "İlk harfin Ş olduğunu söyle."
+  ],
+  "Say your surname starts with Ç.": [
+    "قل إن اسم عائلتك يبدأ بحرف Ç.",
+    "Soyadının Ç ile başladığını söyle."
+  ],
+  "Ask for a slower repetition.": [
+    "اطلب إعادة الكلام ببطء أكثر.",
+    "Daha yavaş tekrar edilmesini iste."
+  ],
+  "Ask someone to write their name.": [
+    "اطلب من شخص كتابة اسمه.",
+    "Birinden adını yazmasını iste."
+  ],
+  "Say you are from Ankara.": [
+    "قل إنك من أنقرة.",
+    "Ankaralı olduğunu söyle."
+  ],
+  "Ask a new neighbour politely where they are from.": [
+    "اسأل جاراً جديداً بأدب من أين هو.",
+    "Yeni komşuna kibarca nereli olduğunu sor."
+  ],
+  "Say you speak English and Turkish.": [
+    "قل إنك تتحدث الإنجليزية والتركية.",
+    "İngilizce ve Türkçe konuştuğunu söyle."
+  ],
+  "Say your friend speaks French.": [
+    "قل إن صديقك يتحدث الفرنسية.",
+    "Arkadaşının Fransızca konuştuğunu söyle."
+  ],
+  "Say you are not a teacher.": [
+    "قل إنك لست معلّماً.",
+    "Öğretmen olmadığını söyle."
+  ],
+  "Say you and your friend are students.": [
+    "قل إنك وصديقك طالبان.",
+    "Arkadaşınla ikinizin öğrenci olduğunu söyle."
+  ],
+  "Give the final digits nine and two.": [
+    "اذكر الرقمين الأخيرين، تسعة واثنين.",
+    "Son iki rakamı dokuz ve iki olarak ver."
+  ],
+  "Say your number ends in zero eight.": [
+    "قل إن رقمك ينتهي بصفر ثم ثمانية.",
+    "Numaranın sıfır sekizle bittiğini söyle."
+  ],
+  "Give building 20 and apartment 7.": [
+    "اذكر المبنى 20 والشقة 7.",
+    "Bina numarasını 20, daireyi 7 olarak belirt."
+  ],
+  "Give building 36 and apartment 4.": [
+    "اذكر المبنى 36 والشقة 4.",
+    "Bina numarasını 36, daireyi 4 olarak belirt."
+  ],
+  "Correct sixty to sixteen.": [
+    "صحّح ستين إلى ستة عشر.",
+    "Altmışı on altı olarak düzelt."
+  ],
+  "Correct eighty to eighteen.": [
+    "صحّح ثمانين إلى ثمانية عشر.",
+    "Sekseni on sekiz olarak düzelt."
+  ],
+  "Ask what day tomorrow is.": [
+    "اسأل أي يوم سيكون غداً.",
+    "Yarının hangi gün olduğunu sor."
+  ],
+  "Say today is Monday.": [
+    "قل إن اليوم الاثنين.",
+    "Bugünün pazartesi olduğunu söyle."
+  ],
+  "Say the shop closes at six.": [
+    "قل إن المتجر يغلق في السادسة.",
+    "Dükkânın altıda kapandığını söyle."
+  ],
+  "Say work starts at eight.": [
+    "قل إن العمل يبدأ في الثامنة.",
+    "İşin sekizde başladığını söyle."
+  ],
+  "Suggest meeting Friday at five.": [
+    "اقترح اللقاء يوم الجمعة في الخامسة.",
+    "Cuma günü beşte buluşmayı öner."
+  ],
+  "Ask what time to leave on Sunday.": [
+    "اسأل في أي ساعة ستغادرون يوم الأحد.",
+    "Pazar günü kaçta çıkacağınızı sor."
+  ],
+  "Introduce your older brother.": [
+    "قدّم أخاك الأكبر.",
+    "Ağabeyini tanıt."
+  ],
+  "Introduce your aunt on your mother’s side.": [
+    "قدّم خالتك.",
+    "Teyzeni tanıt."
+  ],
+  "Ask whether the wallet belongs to your friend.": [
+    "اسأل صديقك إن كانت المحفظة له.",
+    "Cüzdanın arkadaşına ait olup olmadığını sor."
+  ],
+  "Ask politely whether the coat is theirs.": [
+    "اسأل بأدب إن كان المعطف لهم.",
+    "Paltonun onlara ait olup olmadığını kibarca sor."
+  ],
+  "Say your mother’s bag is here.": [
+    "قل إن حقيبة أمك هنا.",
+    "Annenin çantasının burada olduğunu söyle."
+  ],
+  "Say your sibling’s book is at home.": [
+    "قل إن كتاب أخيك أو أختك في البيت.",
+    "Kardeşinin kitabının evde olduğunu söyle."
+  ],
+  "Say there are three windows.": [
+    "قل إن هناك ثلاث نوافذ.",
+    "Üç pencere olduğunu söyle."
+  ],
+  "Say there are four rooms in the house.": [
+    "قل إن في البيت أربع غرف.",
+    "Evde dört oda olduğunu söyle."
+  ],
+  "Say the bedroom has no desk.": [
+    "قل إنه لا يوجد مكتب في غرفة النوم.",
+    "Yatak odasında çalışma masası olmadığını söyle."
+  ],
+  "Say there is no mirror in the bathroom.": [
+    "قل إنه لا توجد مرآة في الحمّام.",
+    "Banyoda ayna olmadığını söyle."
+  ],
+  "Say the shoes are under the bed.": [
+    "قل إن الحذاء تحت السرير.",
+    "Ayakkabıların yatağın altında olduğunu söyle."
+  ],
+  "Say the cat is beside the door.": [
+    "قل إن القطة بجانب الباب.",
+    "Kedinin kapının yanında olduğunu söyle."
+  ],
+  "Ask for a blue shirt.": [
+    "اطلب قميصاً أزرق.",
+    "Mavi bir gömlek iste."
+  ],
+  "Say you are looking for a green scarf.": [
+    "قل إنك تبحث عن وشاح أخضر.",
+    "Yeşil bir atkı aradığını söyle."
+  ],
+  "Say the coat is too big for you.": [
+    "قل إن المعطف كبير عليك جداً.",
+    "Paltonun sana çok büyük geldiğini söyle."
+  ],
+  "Say the shoes are small for you.": [
+    "قل إن الحذاء صغير عليك.",
+    "Ayakkabıların sana küçük geldiğini söyle."
+  ],
+  "Ask to try on the jacket.": [
+    "اطلب تجربة السترة.",
+    "Ceketi denemek için izin iste."
+  ],
+  "Ask to see the white hat.": [
+    "اطلب رؤية القبعة البيضاء.",
+    "Beyaz şapkayı görmek istediğini belirt."
+  ],
+  "Ask if the train goes to Ankara.": [
+    "اسأل إن كان القطار يذهب إلى أنقرة.",
+    "Trenin Ankara’ya gidip gitmediğini sor."
+  ],
+  "Ask if the tram goes to the museum.": [
+    "اسأل إن كان الترام يذهب إلى المتحف.",
+    "Tramvayın müzeye gidip gitmediğini sor."
+  ],
+  "Say you will get off at the square.": [
+    "قل إنك ستنزل في الساحة.",
+    "Meydanda ineceğini söyle."
+  ],
+  "Say you will get off at the last stop.": [
+    "قل إنك ستنزل في المحطة الأخيرة.",
+    "Son durakta ineceğini söyle."
+  ],
+  "Say you go to school by bus.": [
+    "قل إنك تذهب إلى المدرسة بالحافلة.",
+    "Okula otobüsle gittiğini söyle."
+  ],
+  "Say you go from work to home on foot.": [
+    "قل إنك تعود من العمل إلى البيت مشياً.",
+    "İşten eve yürüyerek gittiğini söyle."
+  ],
+  "Say you drink milk at breakfast.": [
+    "قل إنك تشرب الحليب في الفطور.",
+    "Kahvaltıda süt içtiğini söyle."
+  ],
+  "Say you eat soup at lunch.": [
+    "قل إنك تتناول الحساء في الغداء.",
+    "Öğle yemeğinde çorba içtiğini söyle."
+  ],
+  "Request coffee without milk.": [
+    "اطلب قهوة بلا حليب.",
+    "Sütsüz kahve iste."
+  ],
+  "Say you like tea with lemon.": [
+    "قل إنك تحب الشاي بالليمون.",
+    "Limonlu çay sevdiğini söyle."
+  ],
+  "Decline coffee.": [
+    "ارفض عرض القهوة.",
+    "Kahve teklifini reddet."
+  ],
+  "Say you do not want to drink tea.": [
+    "قل إنك لا تريد شرب الشاي.",
+    "Çay içmek istemediğini söyle."
+  ],
+  "Say you work at a hotel.": [
+    "قل إنك تعمل في فندق.",
+    "Bir otelde çalıştığını söyle."
+  ],
+  "Say you work in a pharmacy.": [
+    "قل إنك تعمل في صيدلية.",
+    "Bir eczanede çalıştığını söyle."
+  ],
+  "Ask if Mr Ali is here.": [
+    "اسأل إن كان السيد علي هنا.",
+    "Ali Bey’in burada olup olmadığını sor."
+  ],
+  "Ask whether the manager is in a meeting.": [
+    "اسأل إن كان المدير في اجتماع.",
+    "Müdürün toplantıda olup olmadığını sor."
+  ],
+  "Ask a friend for help informally.": [
+    "اطلب مساعدة صديق بأسلوب غير رسمي.",
+    "Arkadaşından samimi bir dille yardım iste."
+  ],
+  "Ask staff to open the door politely.": [
+    "اطلب من الموظفين بأدب فتح الباب.",
+    "Görevlilerden kibarca kapıyı açmalarını iste."
+  ],
+  "Say it is cool this evening.": [
+    "قل إن الجو لطيف مائل للبرودة هذا المساء.",
+    "Bu akşam havanın serin olduğunu söyle."
+  ],
+  "Say it is very cold outside.": [
+    "قل إن الجو بارد جداً في الخارج.",
+    "Dışarının çok soğuk olduğunu söyle."
+  ],
+  "Say it is snowing.": [
+    "قل إن الثلج يتساقط.",
+    "Kar yağdığını söyle."
+  ],
+  "Say it is not raining now.": [
+    "قل إن المطر لا يهطل الآن.",
+    "Şu anda yağmur yağmadığını söyle."
+  ],
+  "Tell a friend to bring water.": [
+    "اطلب من صديق أن يحضر ماءً.",
+    "Arkadaşına su getirmesini söyle."
+  ],
+  "Tell a group to take their coats.": [
+    "اطلب من مجموعة أن يأخذوا معاطفهم.",
+    "Gruba paltolarını almalarını söyle."
+  ],
+  "Ask a friend if they are tired.": [
+    "اسأل صديقاً إن كان متعباً.",
+    "Arkadaşına yorgun olup olmadığını sor."
+  ],
+  "Ask a group whether they are free today.": [
+    "اسأل مجموعة إن كانوا متفرغين اليوم.",
+    "Gruba bugün müsait olup olmadıklarını sor."
+  ],
+  "Suggest going to the park.": [
+    "اقترح الذهاب إلى الحديقة.",
+    "Parka gitmeyi öner."
+  ],
+  "Suggest drinking coffee together.": [
+    "اقترح شرب القهوة معاً.",
+    "Birlikte kahve içmeyi öner."
+  ],
+  "Say you are waiting at the bus stop.": [
+    "قل إنك تنتظر في موقف الحافلة.",
+    "Otobüs durağında beklediğini söyle."
+  ],
+  "Tell a friend you are waiting for them at the café.": [
+    "أخبر صديقاً أنك تنتظره في المقهى.",
+    "Arkadaşına onu kafede beklediğini söyle."
+  ],
+  "Say you want to collect a letter.": [
+    "قل إنك تريد استلام رسالة.",
+    "Bir mektup teslim almak istediğini söyle."
+  ],
+  "Say you want to buy a ticket.": [
+    "قل إنك تريد شراء تذكرة.",
+    "Bilet almak istediğini söyle."
+  ],
+  "Ask whether to sign here.": [
+    "اسأل هل توقّع هنا.",
+    "Buraya imza atman gerekip gerekmediğini sor."
+  ],
+  "Ask whether to write your name here.": [
+    "اسأل هل تكتب اسمك هنا.",
+    "Adını buraya yazman gerekip gerekmediğini sor."
+  ],
+  "Ask the price of a ticket.": [
+    "اسأل عن سعر التذكرة.",
+    "Bilet fiyatını sor."
+  ],
+  "Ask when the package will arrive.": [
+    "اسأل متى سيصل الطرد.",
+    "Paketin ne zaman geleceğini sor."
+  ],
+  "Reply to a welcome as a visitor.": [
+    "ردّ على الترحيب بك كضيف.",
+    "Misafir olarak karşılamaya cevap ver."
+  ],
+  "Welcome one close friend.": [
+    "رحّب بصديق مقرّب واحد.",
+    "Yakın bir arkadaşını karşıla."
+  ],
+  "Offer tea politely.": [
+    "اعرض الشاي بأدب.",
+    "Kibarca çay ikram et."
+  ],
+  "Offer a friend coffee informally.": [
+    "اعرض القهوة على صديق بأسلوب ودّي.",
+    "Arkadaşına samimi bir dille kahve ikram et."
+  ],
+  "Thank a friend for the meal.": [
+    "اشكر صديقاً على الوجبة.",
+    "Arkadaşına yemek için teşekkür et."
+  ],
+  "Thank someone politely for their help.": [
+    "اشكر شخصاً بأدب على مساعدته.",
+    "Birine yardımı için kibarca teşekkür et."
+  ],
+  "Introduce your brother by name.": [
+    "قدّم أخاك باسمه.",
+    "Erkek kardeşini adıyla tanıt."
+  ],
+  "Introduce your older sister, Selin.": [
+    "قدّم أختك الكبرى Selin.",
+    "Ablan Selin’i tanıt."
+  ],
+  "Ask whether a friend saw your father’s glasses.": [
+    "اسأل صديقاً إن كان رأى نظّارة أبيك.",
+    "Arkadaşına babanın gözlüğünü görüp görmediğini sor."
+  ],
+  "Ask a friend whether they saw your mother’s bag.": [
+    "اسأل صديقاً إن كان رأى حقيبة أمك.",
+    "Arkadaşına annenin çantasını görüp görmediğini sor."
+  ],
+  "Explain where you discovered your wallet had been left.": [
+    "اشرح أين اكتشفت أنك تركت محفظتك.",
+    "Cüzdanını nerede bıraktığını fark ettiğini anlat."
+  ],
+  "Say your phone apparently got left in your uncle’s car.": [
+    "قل إن هاتفك بقي على ما يبدو في سيارة عمك.",
+    "Telefonunun anlaşılan amcanın arabasında kaldığını söyle."
+  ],
+  "Ask when the last bus departs.": [
+    "اسأل عن موعد انطلاق آخر حافلة.",
+    "Son otobüsün kalkış saatini sor."
+  ],
+  "Ask when the first train departs.": [
+    "اسأل متى ينطلق أول قطار.",
+    "İlk trenin ne zaman kalktığını sor."
+  ],
+  "Explain your usual commute by ferry and bus.": [
+    "صف رحلتك المعتادة إلى العمل بالعبّارة والحافلة.",
+    "İşe genelde vapur ve otobüsle nasıl gittiğini anlat."
+  ],
+  "Describe normally taking a bus and then the metro.": [
+    "صف كيف تستقل عادة الحافلة ثم المترو.",
+    "Genelde önce otobüse sonra metroya bindiğini anlat."
+  ],
+  "Tell a tourist the museum doesn’t open on Mondays.": [
+    "أخبر سائحاً أن المتحف لا يفتح أيام الاثنين.",
+    "Turiste müzenin pazartesileri açılmadığını söyle."
+  ],
+  "Say the library does not open on Saturdays.": [
+    "قل إن المكتبة لا تفتح أيام السبت.",
+    "Kütüphanenin cumartesileri açılmadığını söyle."
+  ],
+  "Explain you didn’t see yesterday’s message.": [
+    "اشرح أنك لم ترَ رسالة الأمس.",
+    "Dünkü mesajı görmediğini açıkla."
+  ],
+  "Say you didn’t hear the doorbell this morning.": [
+    "قل إنك لم تسمع جرس الباب هذا الصباح.",
+    "Bu sabah kapı zilini duymadığını söyle."
+  ],
+  "Report leaving work late and missing the ferry.": [
+    "اذكر أنك غادرت العمل متأخراً وفاتتك العبّارة.",
+    "İşten geç çıkıp vapuru kaçırdığını anlat."
+  ],
+  "Say you left home late and missed the train.": [
+    "قل إنك غادرت البيت متأخراً وفاتك القطار.",
+    "Evden geç çıkıp treni kaçırdığını söyle."
+  ],
+  "Say you arrived on foot after the film had started.": [
+    "قل إنك وصلت مشياً بعد بدء الفيلم.",
+    "Film başladıktan sonra yürüyerek geldiğini söyle."
+  ],
+  "Say you came by taxi but the meeting had begun.": [
+    "قل إنك جئت بسيارة أجرة لكن الاجتماع كان قد بدأ.",
+    "Taksiyle geldiğini ama toplantının başlamış olduğunu söyle."
+  ],
+  "Tell someone where you will study tomorrow.": [
+    "قل أين ستدرس غداً.",
+    "Yarın nerede ders çalışacağını söyle."
+  ],
+  "Say you’ll work from home tomorrow.": [
+    "قل إنك ستعمل من البيت غداً.",
+    "Yarın evden çalışacağını söyle."
+  ],
+  "Invite a friend to join you at dinner.": [
+    "ادعُ صديقاً لتناول العشاء معك.",
+    "Arkadaşını seninle akşam yemeğine davet et."
+  ],
+  "Ask a friend if they too will come to breakfast.": [
+    "اسأل صديقاً إن كان سيأتي هو أيضاً للفطور.",
+    "Arkadaşına onun da kahvaltıya gelip gelmeyeceğini sor."
+  ],
+  "Explain your plan if the ferry is cancelled.": [
+    "اشرح خطتك إذا أُلغيت رحلة العبّارة.",
+    "Vapur seferi iptal olursa ne yapacağını açıkla."
+  ],
+  "Say you’ll take a taxi together if the train is cancelled.": [
+    "قل إنكم ستستقلون سيارة أجرة معاً إذا أُلغيت رحلة القطار.",
+    "Tren seferi iptal olursa birlikte taksiye bineceğinizi söyle."
+  ],
+  "Request a reservation for two on Tuesday.": [
+    "اطلب حجزاً لشخصين يوم الثلاثاء.",
+    "Salı günü için iki kişilik rezervasyon iste."
+  ],
+  "Ask to book for four on Friday.": [
+    "اطلب حجزاً لأربعة يوم الجمعة.",
+    "Cuma için dört kişilik rezervasyon iste."
+  ],
+  "Decline an evening slot and ask about the morning.": [
+    "ارفض الموعد المسائي واسأل عن الصباح.",
+    "Akşam saatini reddet ve sabahı sor."
+  ],
+  "Decline the morning and ask if they’re free at noon.": [
+    "ارفض الموعد الصباحي واسأل إن كانوا متفرغين ظهراً.",
+    "Sabahı reddet ve öğlen müsait olup olmadıklarını sor."
+  ],
+  "Ask to leave a meeting five minutes early.": [
+    "اطلب مغادرة الاجتماع قبل نهايته بخمس دقائق.",
+    "Toplantıdan beş dakika erken çıkmak için izin iste."
+  ],
+  "Ask if it’s OK to come ten minutes late.": [
+    "اسأل إن كان بإمكانك التأخر عشر دقائق.",
+    "On dakika geç gelmenin uygun olup olmadığını sor."
+  ],
+  "Describe the broken heater in the living room.": [
+    "صف عطل المدفأة في غرفة الجلوس.",
+    "Salondaki bozuk ısıtıcıyı tarif et."
+  ],
+  "Say the kitchen light isn’t working again.": [
+    "قل إن مصباح المطبخ لا يعمل مجدداً.",
+    "Mutfak lambasının yine çalışmadığını söyle."
+  ],
+  "Compare replacing a part with buying a new appliance.": [
+    "قارن بين تبديل قطعة وشراء جهاز جديد.",
+    "Parça değiştirmeyi yeni cihaz almakla karşılaştır."
+  ],
+  "Explain that repairing the phone costs less than replacing it.": [
+    "اشرح أن إصلاح الهاتف أرخص من استبداله.",
+    "Telefonu tamir ettirmenin değiştirmekten ucuz olduğunu açıkla."
+  ],
+  "Ask a landlord to tell the plumber to call tomorrow.": [
+    "اطلب من المالك إبلاغ السبّاك بأن يتصل غداً.",
+    "Ev sahibinden tesisatçıya yarın aramasını söylemesini iste."
+  ],
+  "Ask someone to tell the electrician to come today.": [
+    "اطلب من شخص إبلاغ الكهربائي بأن يأتي اليوم.",
+    "Birinden elektrikçiye bugün gelmesini söylemesini iste."
+  ],
+  "Say you first called and then left home.": [
+    "قل إنك اتصلت أولاً ثم خرجت من البيت.",
+    "Önce telefon ettiğini sonra evden çıktığını söyle."
+  ],
+  "Write two actions in order, buying bread and returning home.": [
+    "اكتب فعلين بالترتيب، شراء الخبز ثم العودة إلى البيت.",
+    "Ekmek almayı ve eve dönmeyi sırayla yaz."
+  ],
+  "Explain you were late because you overslept.": [
+    "اشرح أنك تأخرت لأنك نمت أكثر من اللازم.",
+    "Fazla uyuduğun için geç kaldığını açıkla."
+  ],
+  "Write that you stayed home because it rained.": [
+    "اكتب أنك بقيت في البيت بسبب المطر.",
+    "Yağmur yağdığı için evde kaldığını yaz."
+  ],
+  "Say you all returned home late.": [
+    "قل إنكم عدتم جميعاً إلى البيت متأخرين.",
+    "Hepinizin eve geç döndüğünü söyle."
+  ],
+  "Describe arriving in İzmir then walking to the hotel as a group.": [
+    "صف وصولكم معاً إلى إزمير ثم سيركم إلى الفندق.",
+    "Grupça İzmir’e varıp otele yürüyüşünüzü anlat."
+  ],
+  "Say you checked the window yourself.": [
+    "قل إنك تحققت من النافذة بنفسك.",
+    "Pencereyi kendin kontrol ettiğini söyle."
+  ],
+  "Report two things you did, closing the window and locking the door.": [
+    "اذكر فعلين قمت بهما، إغلاق النافذة وقفل الباب.",
+    "Pencereyi kapattığını ve kapıyı kilitlediğini anlat."
+  ],
+  "Pass on news that the meeting ended.": [
+    "انقل خبر انتهاء الاجتماع.",
+    "Toplantının bittiği haberini ilet."
+  ],
+  "Report that a friend apparently found a new job.": [
+    "انقل ما سمعته عن عثور صديق على عمل جديد.",
+    "Bir arkadaşının yeni iş bulduğunu duyduğunu aktar."
+  ],
+  "Realise you forgot your wallet at work.": [
+    "عبّر عن اكتشافك أنك نسيت محفظتك في العمل.",
+    "Cüzdanını işte unuttuğunu fark ettiğini belirt."
+  ],
+  "Write that you just noticed you took the wrong bag.": [
+    "اكتب أنك لاحظت للتو أنك أخذت الحقيبة الخطأ.",
+    "Yanlış çantayı aldığını yeni fark ettiğini yaz."
+  ],
+  "Promise to leave early tomorrow.": [
+    "عِد بأن تغادر مبكراً غداً.",
+    "Yarın erken çıkacağına söz ver."
+  ],
+  "Write that you will come early and open the office.": [
+    "اكتب أنك ستأتي مبكراً وتفتح المكتب.",
+    "Erken gelip ofisi açacağını yaz."
+  ],
+  "Say you will not work on Sunday.": [
+    "قل إنك لن تعمل الأحد.",
+    "Pazar günü çalışmayacağını söyle."
+  ],
+  "Tell your friend you will not travel tomorrow and will stay home.": [
+    "أخبر صديقك أنك لن تسافر غداً وستبقى في البيت.",
+    "Arkadaşına yarın seyahat etmeyip evde kalacağını söyle."
+  ],
+  "Ask a friend whether they will come tomorrow.": [
+    "اسأل صديقاً إن كان سيأتي غداً.",
+    "Arkadaşına yarın gelip gelmeyeceğini sor."
+  ],
+  "Ask a colleague politely if they will call you on Monday.": [
+    "اسأل زميلاً بأدب إن كان سيتصل بك الاثنين.",
+    "İş arkadaşına pazartesi seni arayıp aramayacağını kibarca sor."
+  ],
+  "Say you usually take the train.": [
+    "قل إنك تستقل القطار عادة.",
+    "Genelde trene bindiğini söyle."
+  ],
+  "Write that you walk to school but take the bus in winter.": [
+    "اكتب أنك تمشي إلى المدرسة لكنك تستقل الحافلة شتاءً.",
+    "Okula yürüdüğünü ama kışın otobüse bindiğini yaz."
+  ],
+  "Say you do not eat meat.": [
+    "قل إنك لا تأكل اللحم.",
+    "Et yemediğini söyle."
+  ],
+  "Contrast never drinking coffee with sometimes drinking tea.": [
+    "قارن بين عدم شرب القهوة أبداً وشرب الشاي أحياناً.",
+    "Hiç kahve içmediğini ama bazen çay içtiğini söyle."
+  ],
+  "Contrast today by saying you are taking a taxi.": [
+    "بيّن الفرق اليوم بقولك إنك تستقل سيارة أجرة.",
+    "Bugün farklı olarak taksiye bindiğini söyle."
+  ],
+  "Describe usually eating at home but eating out today.": [
+    "صف كيف تأكل عادة في البيت لكنك تأكل اليوم في الخارج.",
+    "Genelde evde ama bugün dışarıda yemek yediğini anlat."
+  ],
+  "Ask permission to sit here.": [
+    "استأذن في الجلوس هنا.",
+    "Buraya oturmak için izin iste."
+  ],
+  "Ask politely to open the window because it is hot.": [
+    "اطلب بأدب فتح النافذة لأن الجو حار.",
+    "Hava sıcak olduğu için kibarca pencereyi açmayı rica et."
+  ],
+  "Say you cannot come tomorrow.": [
+    "قل إنك لا تستطيع المجيء غداً.",
+    "Yarın gelemeyeceğini söyle."
+  ],
+  "Explain you cannot help now because you are working.": [
+    "اشرح أنك لا تستطيع المساعدة الآن لأنك تعمل.",
+    "Çalıştığın için şimdi yardım edemediğini açıkla."
+  ],
+  "Ask if you can leave together.": [
+    "اسأل إن كان بإمكانكم المغادرة معاً.",
+    "Birlikte çıkıp çıkamayacağınızı sor."
+  ],
+  "Ask if you can meet as a group on Tuesday.": [
+    "اسأل إن كان بإمكانكم الاجتماع كمجموعة الثلاثاء.",
+    "Salı günü grupça buluşup buluşamayacağınızı sor."
+  ],
+  "Say you must call the client.": [
+    "قل إن عليك الاتصال بالعميل.",
+    "Müşteriyi araman gerektiğini söyle."
+  ],
+  "Write that you must leave early and catch the train.": [
+    "اكتب أن عليك الخروج مبكراً واللحاق بالقطار.",
+    "Erken çıkıp trene yetişmen gerektiğini yaz."
+  ],
+  "Say you must not forget the key.": [
+    "قل إن عليك ألّا تنسى المفتاح.",
+    "Anahtarı unutmaman gerektiğini söyle."
+  ],
+  "Tell your team that you must not lose this document.": [
+    "أخبر فريقك أن عليكم ألّا تضيعوا هذه الوثيقة.",
+    "Ekibine bu belgeyi kaybetmemeniz gerektiğini söyle."
+  ],
+  "Tell a friend there is no need to wait.": [
+    "أخبر صديقاً أنه لا داعي للانتظار.",
+    "Arkadaşına beklemeye gerek olmadığını söyle."
+  ],
+  "Explain that you do not need to work on Saturday.": [
+    "اشرح أنه لا يلزمك العمل يوم السبت.",
+    "Cumartesi çalışmana gerek olmadığını açıkla."
+  ],
+  "Say the train is faster than the bus.": [
+    "قل إن القطار أسرع من الحافلة.",
+    "Trenin otobüsten hızlı olduğunu söyle."
+  ],
+  "Compare two cities by saying Ankara is colder than İzmir.": [
+    "قارن المدينتين بقولك إن أنقرة أبرد من إزمير.",
+    "Ankara’nın İzmir’den soğuk olduğunu söyleyerek iki şehri karşılaştır."
+  ],
+  "Say today is not as cold as yesterday.": [
+    "قل إن اليوم ليس ببرودة الأمس.",
+    "Bugünün dün kadar soğuk olmadığını söyle."
+  ],
+  "Say the bus is not as fast as the train.": [
+    "قل إن الحافلة ليست بسرعة القطار.",
+    "Otobüsün tren kadar hızlı olmadığını söyle."
+  ],
+  "Say you prefer tea because it is cheaper.": [
+    "قل إنك تفضّل الشاي لأنه أرخص.",
+    "Daha ucuz olduğu için çayı tercih ettiğini söyle."
+  ],
+  "Write a preference for the train and give a reason about comfort.": [
+    "اكتب أنك تفضّل القطار وعلّل ذلك بالراحة.",
+    "Treni tercih ettiğini yaz ve konforla ilgili bir neden ver."
+  ],
+  "Ask to call a friend tonight.": [
+    "اطلب الاتصال بصديق الليلة.",
+    "Bu akşam arkadaşını aramak için izin iste."
+  ],
+  "Write that you cannot talk now and will call back tomorrow.": [
+    "اكتب أنك لا تستطيع الحديث الآن وستعاود الاتصال غداً.",
+    "Şimdi konuşamadığını ve yarın geri arayacağını yaz."
+  ],
+  "Promise to send the address to a client.": [
+    "عِد بإرسال العنوان إلى عميل.",
+    "Müşteriye adresi göndereceğine söz ver."
+  ],
+  "Tell a colleague you will pass the news to the manager.": [
+    "أخبر زميلاً أنك ستنقل الخبر إلى المدير.",
+    "İş arkadaşına haberi müdüre ileteceğini söyle."
+  ],
+  "Say the bus broke down so you were late.": [
+    "قل إنك تأخرت لتعطل الحافلة.",
+    "Otobüs bozulduğu için geç kaldığını söyle."
+  ],
+  "Write a short message cancelling a visit because you are working.": [
+    "اكتب رسالة قصيرة تلغي فيها زيارة لأنك تعمل.",
+    "Çalıştığın için ziyareti iptal eden kısa bir mesaj yaz."
+  ],
+  "Refer to an online advert and check if applications are open.": [
+    "اذكر إعلاناً إلكترونياً وتحقّق من استمرار التقديم.",
+    "İnternetteki ilanı an ve başvuruların sürüp sürmediğini sor."
+  ],
+  "Mention a newspaper advert and ask if interviews continue.": [
+    "اذكر إعلان صحيفة واسأل هل المقابلات مستمرة.",
+    "Gazete ilanından bahset ve görüşmelerin sürüp sürmediğini sor."
+  ],
+  "Describe an ongoing two-year job in a hotel.": [
+    "صف عملك المستمر في فندق منذ سنتين.",
+    "İki yıldır otelde sürdürdüğün işi anlat."
+  ],
+  "Say you’ve been working at a bank for three years.": [
+    "قل إنك تعمل في بنك منذ ثلاث سنوات.",
+    "Üç yıldır bankada çalıştığını söyle."
+  ],
+  "Explain your experience with teamwork and a schedule limit.": [
+    "اشرح خبرتك في العمل الجماعي وقيداً على ساعات عملك.",
+    "Ekip çalışması deneyimini ve saat kısıtını anlat."
+  ],
+  "Say you’re used to shifts but unavailable on Sundays.": [
+    "قل إنك معتاد على المناوبات لكنك غير متفرغ أيام الأحد.",
+    "Vardiyaya alışık olduğunu ama pazarları müsait olmadığını söyle."
+  ],
+  "Tell a friend what Mert heard about the opening date.": [
+    "أخبر صديقاً بما سمعه Mert عن موعد الافتتاح.",
+    "Mert’in açılış tarihi hakkında duyduklarını arkadaşına anlat."
+  ],
+  "Report that according to Ada the concert was cancelled.": [
+    "انقل أن الحفل أُلغي بحسب Ada.",
+    "Ada’ya göre konserin iptal edildiğini aktar."
+  ],
+  "Explain the class was online when you expected it in person.": [
+    "اشرح أن الدرس كان عبر الإنترنت رغم توقّعك حضوره شخصياً.",
+    "Yüz yüze beklediğin dersin çevrim içi olduğunu açıkla."
+  ],
+  "Say the meeting turned out to be tomorrow and you thought it was today.": [
+    "قل إن الاجتماع تبيّن أنه غداً وكنت تظنه اليوم.",
+    "Bugün sandığın toplantının yarın olduğunu öğrendiğini söyle."
+  ],
+  "Mention an email you saw but whose sender you don’t know.": [
+    "اذكر بريداً إلكترونياً رأيته ولا تعرف مرسله.",
+    "Gördüğün ama gönderenini bilmediğin e-postadan bahset."
+  ],
+  "Say you found a note but don’t know who wrote it.": [
+    "قل إنك وجدت ملاحظة ولا تعرف كاتبها.",
+    "Bir not bulduğunu ama kimin yazdığını bilmediğini söyle."
+  ],
+  "Describe two steps leading to a lost reservation.": [
+    "صف خطوتين أدّتا إلى ضياع حجز.",
+    "Rezervasyonun kaybolmasına yol açan iki adımı anlat."
+  ],
+  "Say you changed the password and then the account was locked.": [
+    "قل إنك غيّرت كلمة المرور ثم أُقفل الحساب.",
+    "Şifreyi değiştirdiğini ve ardından hesabın kilitlendiğini söyle."
+  ],
+  "Explain why you called again after a dropped call.": [
+    "اشرح سبب معاودة الاتصال بعد انقطاع المكالمة.",
+    "Hat kesilince neden tekrar aradığını açıkla."
+  ],
+  "Explain you sent it again because the file wouldn’t open.": [
+    "اشرح أنك أعدت الإرسال لأن الملف لم يفتح.",
+    "Dosya açılmadığı için tekrar gönderdiğini açıkla."
+  ],
+  "Say you realised you had selected the wrong size.": [
+    "قل إنك أدركت أنك اخترت المقاس الخطأ.",
+    "Yanlış bedeni seçtiğini fark ettiğini söyle."
+  ],
+  "Say you realised you entered the wrong address.": [
+    "قل إنك أدركت أنك أدخلت العنوان الخطأ.",
+    "Yanlış adres girdiğini fark ettiğini söyle."
+  ],
+  "Explain what visitors must do before entering.": [
+    "اشرح ما على الزوار فعله قبل الدخول.",
+    "Ziyaretçilerin girmeden önce ne yapması gerektiğini açıkla."
+  ],
+  "Tell guests to return the key before leaving.": [
+    "اطلب من الضيوف إعادة المفتاح قبل المغادرة.",
+    "Konuklara çıkmadan önce anahtarı iade etmelerini söyle."
+  ],
+  "Advise a friend to check a timetable before leaving.": [
+    "انصح صديقاً بمراجعة الجدول قبل المغادرة.",
+    "Arkadaşına çıkmadan önce tarifeye bakmasını öner."
+  ],
+  "Advise a friend to check prices before buying.": [
+    "انصح صديقاً بمراجعة الأسعار قبل الشراء.",
+    "Arkadaşına satın almadan önce fiyatları kontrol etmesini öner."
+  ],
+  "Explain what the team should do if a customer complains.": [
+    "اشرح ما على الفريق فعله إن اشتكى عميل.",
+    "Müşteri şikâyet ederse ekibin ne yapması gerektiğini açıkla."
+  ],
+  "Say the team must notify the passenger if there’s a delay.": [
+    "قل إن على الفريق إبلاغ الراكب عند التأخير.",
+    "Gecikme olursa ekibin yolcuya haber vermesi gerektiğini söyle."
+  ],
+  "Describe where incoming forms are stored.": [
+    "صف مكان حفظ النماذج الواردة.",
+    "Gelen formların nerede saklandığını anlat."
+  ],
+  "Explain that incoming parcels are kept in this room.": [
+    "اشرح أن الطرود الواردة تُحفظ في هذه الغرفة.",
+    "Gelen paketlerin bu odada saklandığını açıkla."
+  ],
+  "Tell a colleague to confirm the address before shipping.": [
+    "اطلب من زميل تأكيد العنوان قبل الشحن.",
+    "İş arkadaşına gönderimden önce adresi doğrulamasını söyle."
+  ],
+  "Ask a colleague to check the amount before payment is made.": [
+    "اطلب من زميل مراجعة المبلغ قبل الدفع.",
+    "İş arkadaşından ödeme yapılmadan önce tutarı kontrol etmesini iste."
+  ],
+  "Divide the work of writing and sending an email.": [
+    "وزّع مهمتَي كتابة البريد الإلكتروني وإرساله.",
+    "E-postayı yazma ve gönderme işlerini paylaştır."
+  ],
+  "Offer to prepare the report and ask them to present it.": [
+    "اعرض إعداد التقرير واطلب منهم تقديمه.",
+    "Raporu hazırlamayı teklif et ve onlardan sunmalarını iste."
+  ],
+  "Identify the person who called you this morning.": [
+    "حدّد الشخص الذي اتصل بك هذا الصباح.",
+    "Bu sabah seni arayan kişiyi belirt."
+  ],
+  "Identify the woman who helped you yesterday as your neighbour.": [
+    "اذكر أن المرأة التي ساعدتك أمس جارتك.",
+    "Dün sana yardım eden kadının komşun olduğunu belirt."
+  ],
+  "Describe what happened to the book you forgot at the café.": [
+    "صف ما حدث للكتاب الذي نسيته في المقهى.",
+    "Kafede unuttuğun kitaba ne olduğunu anlat."
+  ],
+  "Say a driver apparently found the bag you left on the bus.": [
+    "قل إن سائقاً عثر على ما يبدو على الحقيبة التي تركتها في الحافلة.",
+    "Otobüste bıraktığın çantayı bir şoförün bulduğunu duyduğunu söyle."
+  ],
+  "Describe your relief when the keys turned up.": [
+    "صف ارتياحك عند العثور على المفاتيح.",
+    "Anahtarlar bulununca nasıl rahatladığını anlat."
+  ],
+  "Describe how happy you were when the news came.": [
+    "صف سعادتك عند وصول الخبر.",
+    "Haber gelince ne kadar sevindiğini anlat."
+  ],
+  "Acknowledge a deadline but explain a last-minute change is risky.": [
+    "أقرّ بالمهلة واشرح خطورة التغيير في اللحظة الأخيرة.",
+    "Son tarihi kabul et ve son dakika değişikliğinin riskini açıkla."
+  ],
+  "Acknowledge the budget is tight but warn that cutting staff risks quality.": [
+    "أقرّ بضيق الميزانية وحذّر من أثر تقليص الموظفين على الجودة.",
+    "Bütçenin kısıtlı olduğunu kabul et ve personel azaltmanın kalite riskini belirt."
+  ],
+  "Offer to cover the evening if a colleague opens.": [
+    "اعرض تغطية المساء إن تولّى زميل الافتتاح.",
+    "İş arkadaşın açılışı yaparsa akşam vardiyasını üstlenmeyi öner."
+  ],
+  "Offer to handle delivery if they do the packing.": [
+    "اعرض تولّي التوصيل إن تولّوا التغليف.",
+    "Paketlemeyi onlar yaparsa teslimatı üstlenmeyi öner."
+  ],
+  "Agree in principle but ask to see the budget before deciding.": [
+    "وافق مبدئياً واطلب الاطلاع على الميزانية قبل القرار.",
+    "İlke olarak kabul et ama karardan önce bütçeyi görmek iste."
+  ],
+  "Agree but ask to see the contract before signing.": [
+    "وافق واطلب رؤية العقد قبل التوقيع.",
+    "Kabul et ama imzalamadan önce sözleşmeyi görmek iste."
+  ],
+  "Write a notice about temporary closure due to renovation.": [
+    "اكتب إشعار إغلاق مؤقت للتجديد.",
+    "Tadilat nedeniyle geçici kapanış duyurusu yaz."
+  ],
+  "Announce that the pool will be closed for maintenance until Monday.": [
+    "أعلن إغلاق المسبح للصيانة حتى الاثنين.",
+    "Havuzun bakım nedeniyle pazartesiye kadar kapalı olacağını duyur."
+  ],
+  "State what is required for confirmation of a booking.": [
+    "اذكر المطلوب لتأكيد الحجز.",
+    "Rezervasyon onayı için gerekenleri belirt."
+  ],
+  "State that ID verification is required to activate an account.": [
+    "اذكر أن تفعيل الحساب يتطلب التحقق من الهوية.",
+    "Hesabı etkinleştirmek için kimlik doğrulaması gerektiğini belirt."
+  ],
+  "Request written confirmation of the refund amount.": [
+    "اطلب تأكيداً خطياً للمبلغ المسترد.",
+    "İade tutarının yazılı teyidini iste."
+  ],
+  "Request written notification of the delivery date.": [
+    "اطلب إخطاراً خطياً بتاريخ التسليم.",
+    "Teslim tarihinin yazılı olarak bildirilmesini iste."
+  ],
+  "Question whether a new advert alone caused higher demand.": [
+    "تساءل إن كان الإعلان الجديد وحده سبب زيادة الطلب.",
+    "Talep artışına yalnızca yeni reklamın yol açıp açmadığını sorgula."
+  ],
+  "Question whether price alone caused falling sales.": [
+    "تساءل إن كان السعر وحده سبب تراجع المبيعات.",
+    "Satış düşüşünün tek nedeninin fiyat olup olmadığını sorgula."
+  ],
+  "Compare visitor numbers and purchases with last year.": [
+    "قارن عدد الزوار والمشتريات بالعام الماضي.",
+    "Ziyaretçi sayısını ve alışverişleri geçen yılla karşılaştır."
+  ],
+  "Compare more orders but lower profit to last month.": [
+    "قارن زيادة الطلبات وانخفاض الربح بالشهر الماضي.",
+    "Geçen aya göre sipariş artışını ve kâr düşüşünü karşılaştır."
+  ],
+  "Explain why one customer comment is insufficient evidence.": [
+    "اشرح لماذا لا يكفي تعليق عميل واحد دليلاً.",
+    "Tek bir müşteri yorumunun neden yeterli kanıt olmadığını açıkla."
+  ],
+  "Explain why a single survey cannot justify a firm conclusion.": [
+    "اشرح لماذا لا يبرر استطلاع واحد استنتاجاً قاطعاً.",
+    "Tek bir anketten neden kesin sonuç çıkarılamayacağını açıkla."
+  ],
+  "Relay a colleague’s statement about a date change without cancellation.": [
+    "انقل قول زميل إن التاريخ تغيّر من دون إلغاء.",
+    "İş arkadaşının iptal olmadan tarihin değiştiği sözünü aktar."
+  ],
+  "Relay that Can said the venue changed but the time did not.": [
+    "انقل قول Can إن المكان تغيّر والوقت لم يتغيّر.",
+    "Can’ın mekânın değiştiğini ama saatin değişmediğini söylediğini aktar."
+  ],
+  "Report a guest’s question about when the room will be ready.": [
+    "انقل سؤال ضيف عن موعد جاهزية الغرفة.",
+    "Konuğun odanın ne zaman hazır olacağına dair sorusunu aktar."
+  ],
+  "Report a customer asking when the parcel will arrive.": [
+    "انقل سؤال عميل عن موعد وصول الطرد.",
+    "Müşterinin paketin ne zaman geleceğine dair sorusunu aktar."
+  ],
+  "Tell your team what the manager asked you to send.": [
+    "أخبر فريقك بما طلب منك المدير إرساله.",
+    "Müdürün senden ne göndermeni istediğini ekibine anlat."
+  ],
+  "Say the manager asked you to share the report with the team.": [
+    "قل إن المدير طلب منك مشاركة التقرير مع الفريق.",
+    "Müdürün senden raporu ekiple paylaşmanı istediğini söyle."
+  ],
+  "Clarify that shelving an idea does not mean cancelling it.": [
+    "وضّح أن تأجيل الفكرة لا يعني إلغاءها.",
+    "Fikri rafa kaldırmanın iptal etmek anlamına gelmediğini açıkla."
+  ],
+  "Clarify that by taking a break you didn’t mean ending the meeting.": [
+    "وضّح أنك لم تقصد بقولك أخذ استراحة إنهاء الاجتماع.",
+    "Ara vermekle toplantıyı bitirmeyi kastetmediğini açıkla."
+  ],
+  "Politely check whether a deadline was extended.": [
+    "تحقّق بأدب مما إذا مُدّدت المهلة.",
+    "Sürenin uzatılıp uzatılmadığını kibarca sor."
+  ],
+  "Politely check if the meeting was moved forward.": [
+    "تحقّق بأدب إن جرى تقديم موعد الاجتماع.",
+    "Toplantının öne alınıp alınmadığını kibarca sor."
+  ],
+  "Replace a casual request to wait with a formal customer-facing one.": [
+    "حوّل طلب الانتظار غير الرسمي إلى طلب رسمي لعميل.",
+    "Samimi bekleme isteğini müşteriye uygun resmî bir ricaya dönüştür."
+  ],
+  "Ask a customer formally to complete a form.": [
+    "اطلب من عميل رسمياً تعبئة نموذج.",
+    "Müşteriden resmî bir dille form doldurmasını iste."
+  ],
+  "Describe discovering an error when you opened the shop.": [
+    "صف اكتشاف خطأ عند فتح المتجر.",
+    "Dükkânı açınca bir hata fark edişini anlat."
+  ],
+  "Say you noticed the payment hadn’t arrived when you checked the account.": [
+    "قل إنك لاحظت عند مراجعة الحساب أن الدفعة لم تصل.",
+    "Hesabı kontrol edince ödemenin gelmediğini fark ettiğini söyle."
+  ],
+  "Defend a backup plan even if it takes longer.": [
+    "دافع عن خطة بديلة حتى إن استغرقت وقتاً أطول.",
+    "Daha uzun sürse de yedek planı savun."
+  ],
+  "Suggest making a copy to avoid data loss even if it takes time.": [
+    "اقترح إنشاء نسخة لتجنب فقدان البيانات ولو استغرق ذلك وقتاً.",
+    "Zaman alsa da veri kaybını önlemek için kopya oluşturmayı öner."
+  ],
+  "Write a closing email confirming a corrected invoice and apologising.": [
+    "اكتب رسالة ختامية تؤكّد تصحيح الفاتورة وتعتذر.",
+    "Faturanın düzeltildiğini doğrulayan ve özür dileyen bir kapanış e-postası yaz."
+  ],
+  "Close an email attaching an updated contract and apologising for the delay.": [
+    "اختم بريداً إلكترونياً بإرفاق العقد المحدّث والاعتذار عن التأخير.",
+    "Güncel sözleşmeyi ekleyip gecikme için özür dileyerek e-postayı bitir."
+  ],
+  "Say hello to someone in your building.": [
+    "حيّ شخصاً في مبناك.",
+    "Binandan birini selamla."
+  ],
+  "A new colleague introduces herself as Derya. Introduce yourself, then ask how she is.": [
+    "عرّفت زميلة جديدة نفسها باسم Derya. عرّف بنفسك ثم اسأل عن حالها.",
+    "Yeni iş arkadaşın kendini Derya olarak tanıttı. Kendini tanıt ve nasıl olduğunu sor."
+  ],
+  "Read a price aloud and confirm the total.": [
+    "اقرأ السعر بصوت عالٍ وأكّد المجموع.",
+    "Fiyatı sesli oku ve toplamı doğrula."
+  ],
+  "At a flower stall, ask for the price of three roses and ask if cards are accepted.": [
+    "اسأل بائع الزهور عن ثمن ثلاث وردات وإمكانية الدفع بالبطاقة.",
+    "Çiçekçide üç gülün fiyatını ve kart geçip geçmediğini sor."
+  ],
+  "Ask a shopkeeper for an item by colour.": [
+    "اطلب من البائع سلعة بلون محدد.",
+    "Satıcıdan rengini belirterek bir ürün iste."
+  ],
+  "At a pharmacy, ask for a thermometer and check another branch.": [
+    "اطلب ميزان حرارة في صيدلية واستفسر عن فرع آخر.",
+    "Eczanede termometre iste ve başka bir şubeyi sor."
+  ],
+  "Describe the route from home to a stop.": [
+    "صف الطريق من البيت إلى المحطة.",
+    "Evden durağa giden yolu tarif et."
+  ],
+  "Send a message giving your current location and directions to the library.": [
+    "أرسل رسالة تحدد موقعك الحالي وتصف الطريق إلى المكتبة.",
+    "Konumunu ve kütüphaneye yol tarifini mesajla gönder."
+  ],
+  "Order a drink and ask for the bill.": [
+    "اطلب مشروباً ثم الحساب.",
+    "İçecek sipariş et ve hesabı iste."
+  ],
+  "At a bakery point out one pastry and ask for it to go.": [
+    "أشر إلى قطعة معجنات في المخبز واطلب تغليفها للسفري.",
+    "Fırında bir hamur işini göster ve paket yapılmasını iste."
+  ],
+  "Tell a friend when you start work.": [
+    "أخبر صديقاً بموعد بدء عملك.",
+    "Arkadaşına işe kaçta başladığını söyle."
+  ],
+  "Tell a new neighbour what time you usually leave and why you are staying home today.": [
+    "أخبر جاراً جديداً متى تخرج عادة ولماذا تبقى في البيت اليوم.",
+    "Yeni komşuna genelde kaçta çıktığını ve bugün neden evde kaldığını anlat."
+  ],
+  "Introduce two relatives to a friend.": [
+    "قدّم اثنين من أقاربك لصديق.",
+    "İki akrabanı arkadaşına tanıt."
+  ],
+  "Explain whose bicycle is outside and who borrowed it.": [
+    "اشرح لمن تعود الدراجة في الخارج ومن استعارها.",
+    "Dışarıdaki bisikletin kimin olduğunu ve kimin ödünç aldığını açıkla."
+  ],
+  "Ask about a weekday bus service.": [
+    "استفسر عن حافلة أيام الأسبوع.",
+    "Hafta içi otobüs seferini sor."
+  ],
+  "Explain how to reach the hospital on a Sunday without the tram.": [
+    "اشرح كيف تصل إلى المستشفى يوم الأحد دون الترام.",
+    "Pazar günü tramvaysız hastaneye nasıl gidileceğini açıkla."
+  ],
+  "Describe yesterday’s trip in two sentences.": [
+    "صف رحلة الأمس في جملتين.",
+    "Dünkü yolculuğu iki cümleyle anlat."
+  ],
+  "Tell a colleague why the delivery arrived late.": [
+    "اشرح لزميل سبب تأخر التوصيل.",
+    "Teslimatın neden geciktiğini iş arkadaşına anlat."
+  ],
+  "Invite a friend to meet at a specific time.": [
+    "ادعُ صديقاً للقاء في وقت محدد.",
+    "Arkadaşını belirli bir saatte buluşmaya davet et."
+  ],
+  "Change a picnic plan after a rain warning and agree on an indoor alternative.": [
+    "عدّل خطة نزهة بعد تحذير من المطر واتفق على بديل في مكان مغلق.",
+    "Yağmur uyarısından sonra piknik planını değiştir ve kapalı bir yer için anlaş."
+  ],
+  "Ask a reception desk about availability.": [
+    "اسأل موظف الاستقبال عن المواعيد المتاحة.",
+    "Resepsiyona uygun saatleri sor."
+  ],
+  "Arrange a haircut and ask to bring a child with you.": [
+    "احجز موعداً لقص الشعر واستأذن في إحضار طفل.",
+    "Saç kesimi için randevu al ve yanında çocuk getirmek için izin iste."
+  ],
+  "Describe a repair to a neighbour.": [
+    "صف عملية إصلاح لجار.",
+    "Komşuna bir onarımı anlat."
+  ],
+  "Ask a landlord to have a window repaired and compare two quotes.": [
+    "اطلب من المالك إصلاح نافذة وقارن عرضَي سعر.",
+    "Ev sahibinden pencereyi tamir ettirmesini iste ve iki fiyat teklifini karşılaştır."
+  ],
+  "Record a private rehearsal of your introduction.": [
+    "سجّل تدريباً خاصاً على تقديم نفسك.",
+    "Kendini tanıtma provanı özel olarak kaydet."
+  ],
+  "Apply for a hotel position and explain how your previous job prepared you.": [
+    "تقدّم لوظيفة في فندق واشرح كيف أعدّك عملك السابق لها.",
+    "Otelde bir işe başvur ve önceki işinin seni nasıl hazırladığını açıkla."
+  ],
+  "Retell an announcement and name the source.": [
+    "انقل إعلاناً واذكر المصدر.",
+    "Duyuruyu aktar ve kaynağı belirt."
+  ],
+  "Tell a neighbour about a possible lift outage and say what you personally saw.": [
+    "أخبر جاراً باحتمال تعطّل المصعد واذكر ما رأيته بنفسك.",
+    "Komşuna olası asansör arızasını ve bizzat gördüklerini anlat."
+  ],
+  "Walk through a failed order without showing private details.": [
+    "اشرح مراحل طلب لم ينجح دون كشف بيانات خاصة.",
+    "Başarısız siparişi özel bilgileri göstermeden adım adım anlat."
+  ],
+  "Report a duplicate charge and explain what you tried before calling.": [
+    "أبلغ عن خصم المبلغ مرتين واشرح ما جرّبته قبل الاتصال.",
+    "Çift ücret çekimini bildir ve aramadan önce neleri denediğini anlat."
+  ],
+  "Ask which documents are required for a local service.": [
+    "اسأل عن الوثائق المطلوبة لخدمة محلية.",
+    "Yerel bir hizmet için gereken belgeleri sor."
+  ],
+  "Explain what a new club member must do and recommend an optional step.": [
+    "اشرح المطلوب من عضو جديد في نادٍ واقترح خطوة اختيارية.",
+    "Yeni kulüp üyesinin yapması gerekenleri açıkla ve isteğe bağlı bir adım öner."
+  ],
+  "Explain a routine as a sequence of instructions.": [
+    "اشرح إجراء معتاداً بتعليمات متسلسلة.",
+    "Günlük bir işlemi sıralı talimatlarla açıkla."
+  ],
+  "Hand a shift over to a colleague without naming a customer.": [
+    "سلّم المناوبة لزميل دون ذكر اسم العميل.",
+    "Müşterinin adını vermeden vardiyayı iş arkadaşına devret."
+  ],
+  "Tell a two-minute story about a lost item.": [
+    "احكِ قصة مدتها دقيقتان عن غرض مفقود.",
+    "Kayıp bir eşya hakkında iki dakikalık hikâye anlat."
+  ],
+  "Describe the person who returned your wallet and where you met.": [
+    "صف من أعاد محفظتك وأين التقيتما.",
+    "Cüzdanını geri veren kişiyi ve nerede buluştuğunuzu anlat."
+  ],
+  "Rehearse a shift swap with a clear condition.": [
+    "تدرّب على تبديل المناوبة بشرط واضح.",
+    "Açık bir koşulla vardiya değişimi provası yap."
+  ],
+  "Negotiate holiday coverage while protecting an earlier commitment.": [
+    "تفاوض على تغطية الإجازة مع الحفاظ على التزام سابق.",
+    "Önceki taahhüdünü koruyarak izin dönemindeki görev paylaşımını müzakere et."
+  ],
+  "Summarise a public notice in everyday language.": [
+    "لخّص إعلاناً عاماً بلغة يومية.",
+    "Halka açık bir duyuruyu günlük dille özetle."
+  ],
+  "Write to a course office about a change of venue and request confirmation.": [
+    "راسل إدارة الدورة بشأن تغيير المكان واطلب تأكيداً.",
+    "Yer değişikliği için kurs yönetimine yaz ve teyit iste."
+  ],
+  "Compare two advertisements and explain what remains uncertain.": [
+    "قارن إعلانين واشرح ما لا يزال غير مؤكّد.",
+    "İki ilanı karşılaştır ve belirsiz kalan noktaları açıkla."
+  ],
+  "A shop claims fewer returns. Ask which period was measured and offer another explanation.": [
+    "يدّعي متجر انخفاض المرتجعات. اسأل عن فترة القياس وقدّم تفسيراً آخر.",
+    "Mağaza iadelerin azaldığını söylüyor. Ölçüm dönemini sor ve başka bir açıklama öner."
+  ],
+  "Summarise an imaginary call for a colleague.": [
+    "لخّص مكالمة افتراضية لزميل.",
+    "Hayalî bir aramayı iş arkadaşına özetle."
+  ],
+  "Pass on a supplier’s question and distinguish it from a promise.": [
+    "انقل سؤال مورّد وميّزه عن الوعد.",
+    "Tedarikçinin sorusunu aktar ve onu bir sözden ayır."
+  ],
+  "Rephrase an informal message for a manager.": [
+    "أعد صياغة رسالة غير رسمية لمدير.",
+    "Samimi bir mesajı müdüre uygun şekilde yeniden yaz."
+  ],
+  "A colleague thinks you criticised their work. Explain your intent and agree on wording.": [
+    "يظن زميل أنك انتقدت عمله. وضّح قصدك واتفقا على صياغة.",
+    "İş arkadaşın işini eleştirdiğini düşünüyor. Niyetini açıkla ve ifadede anlaşın."
+  ],
+  "Rehearse a briefing, negotiation and closing email.": [
+    "تدرّب على إحاطة وتفاوض ورسالة ختامية.",
+    "Bilgilendirme, müzakere ve kapanış e-postası alıştırması yap."
+  ],
+  "A supplier cancels. Brief the team, negotiate a replacement and write a follow-up with a deadline.": [
+    "ألغى المورّد الاتفاق. أطلع الفريق وتفاوض على بديل واكتب متابعة بمهلة محددة.",
+    "Tedarikçi iptal etti. Ekibi bilgilendir, alternatif için görüş ve son tarih içeren takip mesajı yaz."
+  ]
+}

@@ -38,13 +38,87 @@ function clip(hash) {
 mkdirSync("public/voice", { recursive: true });
 for (const h of Object.values(voices.starter))
   writeFileSync("public/voice/" + h + ".mp3", clip(h));
-let prior = null;
+const extension = new Map();
+const lessonExtras = {};
+const extensionText = readFileSync("content/extension.txt", "utf8")
+  .trim()
+  .split(/^# /m)
+  .slice(1);
+for (const group of extensionText) {
+  const [header, ...rows] = group.trim().split(/\r?\n/);
+  const [id, name, ar, turkish, goal, ...dialogue] = header.split("|");
+  assert.ok(
+    /^A[12]-\d+$/.test(id) &&
+      !extension.has(id) &&
+      rows.length === 3 &&
+      dialogue.length === 7 &&
+      turkish,
+  );
+  const lines = rows.map((line, i) => {
+    const fields = line.split("|");
+    assert.ok(
+      fields.length === 14 && fields.every((x) => x.trim() === x && x),
+      line,
+    );
+    const [
+      chunks,
+      en,
+      arabic,
+      key,
+      other,
+      why,
+      note,
+      before,
+      after,
+      alt,
+      task,
+      example,
+      cue,
+      model,
+    ] = fields;
+    const words = chunks.split(" / ");
+    assert.equal(words.length, 3, line);
+    lessonExtras[id + "." + (i + 1)] = {
+      scene: [before, after, alt],
+      task,
+      example,
+      cue,
+      model,
+    };
+    return [words.join(" "), en, arabic, ...words, why, note, key, other].join(
+      "|",
+    );
+  });
+  extension.set(id, {
+    body: [
+      [
+        name,
+        ar,
+        goal,
+        lessonExtras[id + ".1"].task,
+        lessonExtras[id + ".3"].cue,
+      ].join("|"),
+      ...lines,
+    ].join("\n"),
+    dialogue,
+    turkish,
+  });
+}
+assert.equal(extension.size, 22);
+let prior = null,
+  legacyUnit = 0;
+const reference = JSON.parse(readFileSync("content/v1.json", "utf8"));
 for (const band of ["A1", "A2", "B1", "B2"]) {
   const groups = readFileSync("content/" + band.toLowerCase() + ".txt", "utf8")
     .trim()
     .split(/^# /m)
     .slice(1);
   assert.equal(groups.length, 6);
+  const size = band === "A1" ? 20 : band === "A2" ? 14 : 6;
+  for (let n = 7; n <= size; n++)
+    groups.push(extension.get(band + "-" + n).body);
+  // Legacy units hash their original prerequisite. Keep that input immutable.
+  if (legacyUnit) prior = ["A1", "A2", "B1"][legacyUnit / 6 - 1] + "-6.3";
   for (const [i, group] of groups.entries()) {
     const [header, ...lines] = group.trim().split(/\r?\n/);
     const [name, ar, goal, mission, checkpoint] = header.split("|");
@@ -64,14 +138,19 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
       unique.add(tr);
       const lid = id + "." + (n + 1);
       assert.ok(!ids.has(lid) && (!prior || ids.has(prior)));
-      const [task, example] = transfer[ids.size].split("|");
-      const [cue, model] = replays[ids.size];
+      if (!lessonExtras[lid]) {
+        const pos = legacyUnit * 3 + n;
+        const [task, example] = transfer[pos].split("|");
+        const [cue, model] = replays[pos];
+        lessonExtras[lid] = { task, example, cue, model, scene: scenes[pos] };
+      }
+      const { task, example, cue, model, scene } = lessonExtras[lid];
       assert.ok(
         cue && model && cue !== task && model !== tr && model !== example,
         lid,
       );
       assert.ok(task && example && example !== tr);
-      const scene = scenes[ids.size];
+      assert.ok(scene, lid);
       assert.ok(
         scene.length === 3 &&
           scene.every(
@@ -98,7 +177,8 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
       prior = lid;
       return l;
     });
-    const dialogue = dialogs[index.length].split("|");
+    const dialogue =
+      extension.get(id)?.dialogue ?? dialogs[legacyUnit++].split("|");
     assert.equal(dialogue.length, 7);
     assert.equal(new Set(dialogue).size, 7);
     assert.ok(dialogue.every((t) => t.trim()));
@@ -127,6 +207,8 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
     });
     const hash = createHash("sha256").update(data).digest("hex");
     const url = "/course/" + id + "-" + hash.slice(0, 12) + ".json";
+    if (i < 6)
+      assert.equal(hash, reference[id], "Breaking published unit " + id);
     writeFileSync("public" + url, data);
     index.push({
       id,
@@ -142,10 +224,36 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
   }
   console.log(
     band,
-    "6 draft units, 18 unique targets, 0 reviewed, 24 synthetic clips, 0 human recordings",
+    size,
+    "draft units,",
+    size * 3,
+    "targets,",
+    size * 4,
+    "synthetic clips",
   );
 }
-assert.equal(unique.size, 72);
+assert.equal(unique.size, 138);
+assert.equal(legacyUnit, 24);
+assert.equal(Object.keys(lessonExtras).length, 138);
+for (const k of ["cue", "task", "model"])
+  assert.equal(
+    new Set(Object.values(lessonExtras).map((l) => l[k])).size,
+    138,
+    k,
+  );
+writeFileSync(
+  "lessonExtras.json",
+  JSON.stringify(
+    Object.fromEntries(
+      [...ids].map((id) => {
+        const { scene, cue, model } = lessonExtras[id];
+        return [id, { scene, cue, model }];
+      }),
+    ),
+    null,
+    2,
+  ) + "\n",
+);
 writeFileSync("catalog.json", JSON.stringify(index, null, 2) + "\n");
 
 const topics = new Set(),
@@ -250,9 +358,69 @@ for (const u of index) {
       title: u.name,
     });
 }
+const vocabulary = [];
+const heads = new Set();
+for (const group of readFileSync("content/words.txt", "utf8")
+  .trim()
+  .split(/^#/m)
+  .slice(1)) {
+  const [num, ...rows] = group.trim().split(/\r?\n/);
+  const unit = "A1-" + num;
+  const chapter = index.find((u) => u.id === unit);
+  assert.ok(chapter);
+  for (const row of rows) {
+    const [pos, words] = row.split("|");
+    assert.ok(
+      [
+        "verb",
+        "adverb",
+        "noun",
+        "number",
+        "pronoun",
+        "phrase",
+        "adjective",
+      ].includes(pos),
+    );
+    for (const triple of words.split(";")) {
+      const [tr, en, ar] = triple.split("/");
+      assert.ok(
+        tr &&
+          en &&
+          ar &&
+          /[ء-ي]/u.test(ar) &&
+          !heads.has(tr) &&
+          tr.normalize("NFC") === tr,
+        tr,
+      );
+      heads.add(tr);
+      const stem = pos === "verb" ? tr.slice(0, -3) : tr;
+      const example =
+        phrases.find(
+          (p) =>
+            p.unit === unit &&
+            p.tr
+              .toLocaleLowerCase("tr")
+              .split(/[^\p{L}]+/u)
+              .some((w) => w.startsWith(stem.toLocaleLowerCase("tr"))),
+        )?.tr ?? "";
+      vocabulary.push({
+        id: "lex-" + Buffer.from(tr).toString("hex"),
+        unit,
+        title: chapter.name,
+        pos,
+        tr,
+        en,
+        ar,
+        example,
+      });
+    }
+  }
+}
+assert.ok(heads.size >= 600);
+console.log(heads.size, "distinct A1 vocabulary headwords and expressions");
 writeFileSync(
   "study.json",
-  JSON.stringify({ glossary, phrases }, null, 2) + "\n",
+  JSON.stringify({ glossary, phrases, vocabulary }, null, 2) + "\n",
 );
 console.log(
   topics.size,
@@ -271,3 +439,43 @@ const related = glossary.map(({ id, unit, title, application }) => ({
   tr: application.turkish,
 }));
 writeFileSync("related.json", JSON.stringify(related, null, 2) + "\n");
+
+const labels = JSON.parse(readFileSync("interface.json", "utf8"));
+const activities = JSON.parse(readFileSync("lessonLanguage.json", "utf8"));
+for (const [key, pair] of [
+  ...Object.entries(labels),
+  ...Object.entries(activities),
+]) {
+  assert.equal(pair.length, 2, key);
+  assert.ok(
+    pair.every((value) => typeof value === "string" && value.trim()),
+    key,
+  );
+}
+for (const g of glossary)
+  assert.deepEqual(labels[g.title], [
+    g.application.arabic,
+    g.application.turkish,
+  ]);
+for (const u of index) {
+  for (const key of [u.name, u.goal]) assert.ok(labels[key], key);
+  const unit = JSON.parse(readFileSync("public" + u.url, "utf8"));
+  for (const key of [
+    unit.mission,
+    unit.checkpoint,
+    ...unit.lessons.flatMap((l) => [l.task, lessonExtras[l.id].cue]),
+  ]) {
+    assert.ok(activities[key], u.id + " " + key);
+  }
+}
+for (const [band, count] of [
+  ["A1", 20],
+  ["A2", 14],
+])
+  assert.equal(index.filter((u) => u.id.startsWith(band + "-")).length, count);
+console.log(
+  Object.keys(labels).length,
+  "interface and course labels,",
+  Object.keys(activities).length,
+  "activity translations per language",
+);

@@ -1,4 +1,4 @@
-import { grade, location, date } from "./logic.ts";
+import { recallFeedback, grade, location, date } from "./logic.ts";
 import assert from "node:assert/strict";
 for (const [i, x] of ["ev", "okul", "park", "iş"].entries())
   assert.equal(
@@ -288,3 +288,9 @@ assert.equal(
   ),
   true,
 );
+
+assert.match(recallFeedback("bugün ben geldim",["Ben bugün geldim."]),/order/);
+assert.match(recallFeedback("Ben geldim",["Ben bugün geldim."]),/more word/);
+assert.match(recallFeedback("Ankarada",["Ankara’da"]),/apostrophe/);
+assert.equal(recallFeedback("evdeyim",["Evdeyim."]),"match");
+assert.equal(recallFeedback("Dönüyorum",["Evdeyim."]),"Compare your wording with the model.");

@@ -18,8 +18,8 @@ try {
     if (name === "rtl") {
       await p.goto("/profile");
       await p.getByText(/Study preferences/).click();
-      await p.getByLabel("Language").selectOption("ar");
-      await p.getByLabel("Explanation preference").selectOption("ar");
+      await p.getByLabel(/^Language/).selectOption("ar");
+      await p.getByLabel("لغة الشرح").selectOption("ar");
       await p.locator("main[dir=rtl]").waitFor();
     }
     async function snap(file) {

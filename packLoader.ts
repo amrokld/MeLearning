@@ -1,8 +1,4 @@
-import source from "./content/scenes.txt?raw";
-const scenes = source
-  .trim()
-  .split(/\r?\n/)
-  .map((row) => row.split("|"));
+import extras from "./lessonExtras.json";
 import { courseCache, previousStorageKey } from "./identity";
 import catalog from "./catalog.json";
 export const localClips = new Map<string, string>();
@@ -87,9 +83,12 @@ export async function pack(
   const body = JSON.parse(new TextDecoder().decode(bytes));
   if (body.id !== u.id || body.version !== 1) throw Error();
   // Keep installed v1 packs usable when the offline shell adds dialogue.
-  const offset = catalog.findIndex((item) => item.id === u.id) * 3;
-  body.lessons.forEach((lesson: Pack["lessons"][number], i: number) => {
-    lesson.scene = scenes[offset + i] as [string, string, string];
+  body.lessons.forEach((lesson: Pack["lessons"][number]) => {
+    lesson.scene = extras[lesson.id as keyof typeof extras].scene as [
+      string,
+      string,
+      string,
+    ];
   });
   if (keep) {
     let count = 0;

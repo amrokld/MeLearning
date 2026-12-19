@@ -1,3 +1,4 @@
+import { useUi, Locale, translate } from "./Locale";
 import { Reminders, ReminderNotice } from "./ReminderPanel";
 import { Street, Win } from "./Street";
 import { Repair } from "./Repair";
@@ -100,6 +101,7 @@ const initial = {
       id: "shop-charger",
       tr: simple,
       en: "Do you have a charger?",
+      ar: "هل لديكم شاحن؟",
       reviews: [] as Review[],
     },
   ] as (Note & { id: string; reviews: Review[] })[],
@@ -109,6 +111,8 @@ const initial = {
 };
 export type State = typeof initial;
 function AudioLine({ line }: { line: string }) {
+  const ui = useUi();
+
   const [msg, set] = useState("");
   async function play(rate: number) {
     set("");
@@ -153,14 +157,14 @@ function AudioLine({ line }: { line: string }) {
   return (
     <>
       <button type="button" onClick={() => play(1)}>
-        ▶ Listen
+        {ui("▶ Listen")}
       </button>{" "}
       <button type="button" onClick={() => play(0.7)}>
-        Slow
+        {ui("Slow")}
       </button>
       {msg && (
         <p role="status">
-          Audio unavailable · <bdi lang="tr">{msg}</bdi>
+          {ui("Audio unavailable ·")} <bdi lang="tr">{msg}</bdi>
         </p>
       )}
     </>
@@ -175,6 +179,7 @@ function App({ start }: { start: State }) {
     [feedback, F] = useState(""),
     root = s.labRoot;
   const t = (x: string) => label(s.language, x);
+  const ui = (text: string) => translate(s.language, text);
   const nav = useNavigate(),
     path = useLocation().pathname,
     shop = path === "/shop" || (path === "/" && !s.done);
@@ -209,6 +214,13 @@ function App({ start }: { start: State }) {
     return () => window.removeEventListener("scroll", listener);
   }, [path]);
   document.documentElement.className = s.dark ? "dark" : "";
+  useEffect(() => {
+    document.documentElement.lang = s.language;
+    navigator.serviceWorker?.controller?.postMessage({
+      type: "study-language",
+      language: s.language,
+    });
+  }, [s.language]);
 
   useEffect(
     () =>
@@ -225,7 +237,11 @@ function App({ start }: { start: State }) {
       next.attempts = { ...before.attempts, [p.exercise.id]: p.exercise };
 
     ref.current = next;
-    if (!action) set(next);
+    // Keep typing responsive, but only show a committed session step or language.
+    const waitForCommit = Boolean(
+      action || p.session || p.language || p.explanation,
+    );
+    if (!waitForCommit) set(next);
     try {
       await db.transaction("rw", db.tables, async () => {
         await db.table("state").put({ ...next, id: 1 });
@@ -259,7 +275,7 @@ function App({ start }: { start: State }) {
         await enqueue(deltaFor(before, p), event);
       });
       queueSync();
-      if (action) set(ref.current);
+      if (waitForCommit) set(ref.current);
       error("");
       return true;
     } catch {
@@ -292,7 +308,7 @@ function App({ start }: { start: State }) {
   const art = (
     <img
       className="art"
-      alt="A charger is missing from the shelf"
+      alt={ui("A charger is missing from the shelf")}
       src="/shop.svg"
     />
   );
@@ -312,7 +328,7 @@ function App({ start }: { start: State }) {
   );
   const button = (label: string, fn: () => unknown) => (
     <button type="button" className="go" onClick={fn}>
-      {label}
+      {ui(label)}
     </button>
   );
   async function turn(step: number, p: Partial<State> = {}, answer = d) {
@@ -331,9 +347,9 @@ function App({ start }: { start: State }) {
   const field = (
     <>
       <textarea
-        aria-label="Turkish answer"
+        aria-label={ui("Turkish answer")}
         lang="tr"
-        placeholder="Write in Turkish…"
+        placeholder={ui("Write in Turkish…")}
         value={d}
         onChange={(e) => write(e.target.value)}
       />
@@ -398,14 +414,14 @@ function App({ start }: { start: State }) {
   const meaning = ["home", "school", "park", "work"][roots.indexOf(root)];
   const route = (to: string, label: string) => (
     <Link className="row" to={to}>
-      {label} ↗
+      {ui(label)} ↗
     </Link>
   );
   let page = (
     <>
       <div className="title">
         <h1>{t("Today")}</h1>
-        <Link to="/quick">2 min ↗</Link>
+        <Link to="/quick">{ui("2 min ↗")}</Link>
       </div>
       <Progress state={s} save={save} />
       <ReminderNotice s={s} save={save} />
@@ -413,7 +429,7 @@ function App({ start }: { start: State }) {
       <div className="desk">
         <div className="hero">
           {art}
-          <small>01　/　Kadıköy · Electronics</small>
+          <small>{ui("01 / Kadıköy · Electronics")}</small>
           <h2 lang="tr">Hangi modeli arıyorsunuz?</h2>
           <p>{t("Handle a follow-up in a shop.")}</p>
           {button(
@@ -432,7 +448,9 @@ function App({ start }: { start: State }) {
         <div className="agenda">
           <div className="title">
             <h2>{t("Study plan")}</h2>
-            <Link to="/cards">{pending.length} due ↗</Link>
+            <Link to="/cards">
+              {pending.length} {ui("due ↗")}
+            </Link>
           </div>
           <Plan s={s} save={save} />
         </div>
@@ -454,18 +472,18 @@ function App({ start }: { start: State }) {
             {s.dark ? "☀" : "☾"}
           </button>
           <progress
-            aria-label="Scene progress"
+            aria-label={ui("Scene progress")}
             max="5"
             value={Math.max(0, k) + 1}
           />
         </header>
-        <small>01　/　Kadıköy · Electronics</small>
+        <small>{ui("01 / Kadıköy · Electronics")}</small>
         {k < 1 && art}
         {k === 1 || k === 2 ? (
           <>
             <h1 key={k} className="unfold" lang="tr">
               {k === 1
-                ? "Hangi modeli arıyorsunuz?"
+                ? ui("Hangi modeli arıyorsunuz?")
                 : (s.model ? "Tabii, bakayım." : "Bu modeli biliyorum.") +
                   " Şu an elimizde yok."}
             </h1>
@@ -474,8 +492,8 @@ function App({ start }: { start: State }) {
             )}
             <p>
               {k === 1
-                ? "Which model are you looking for?"
-                : "Out of stock. What would you like to do?"}
+                ? ui("Which model are you looking for?")
+                : ui("Out of stock. What would you like to do?")}
             </p>
             {(k === 1 ? models : ends).map((x, i) => (
               <button
@@ -489,26 +507,26 @@ function App({ start }: { start: State }) {
                 {x}
                 <br />
                 <small>
-                  {
+                  {ui(
                     (k === 1
                       ? ["Point it out", "Offer a photo"]
                       : [
                           "Try another branch",
                           "Ask when it arrives",
                           "Leave politely",
-                        ])[i]
-                  }
+                        ])[i],
+                  )}
                 </small>
               </button>
             ))}
           </>
         ) : k === 5 ? (
           <>
-            <h1>Phrase saved.</h1>
+            <h1>{ui("Phrase saved.")}</h1>
             <p>
               {s.tomorrow
-                ? "Tomorrow you’ll ask for a different item."
-                : "You handled another item."}
+                ? ui("Tomorrow you’ll ask for a different item.")
+                : ui("You handled another item.")}
             </p>
             <Setup s={s} save={save} audio={audio} />
             {route("/today", t("Today"))}
@@ -518,16 +536,16 @@ function App({ start }: { start: State }) {
           <>
             <h1>
               {k === 0
-                ? "You can’t find the charger. Ask someone to check."
+                ? ui("You can’t find the charger. Ask someone to check.")
                 : k < 0
-                  ? "Ask if they have a charger."
+                  ? ui("Ask if they have a charger.")
                   : k === 3
-                    ? "Now ask for headphones."
-                    : "Ask for a battery."}
+                    ? ui("Now ask for headphones.")
+                    : ui("Ask for a battery.")}
             </h1>
             {k === 3 && (
               <p>
-                Staff ·{" "}
+                {ui("Staff ·")}{" "}
                 {["Evet, Moda’da var.", "Yarın gelir.", "İyi günler."][s.end]}
               </p>
             )}
@@ -545,18 +563,23 @@ function App({ start }: { start: State }) {
                 <h2 lang="tr">{target}</h2>
                 {k === 0 && (
                   <details>
-                    <summary>Meaning & chunks</summary>I’m not sure if you have
-                    it here. Could you check for me?
+                    <summary>{ui("Meaning & chunks")}</summary>
+                    {ui(
+                      "I’m not sure if you have it here. Could you check for me?",
+                    )}
                     <p lang="ar" dir="rtl">
                       لا أعرف إن كان متوفراً هنا. هل يمكنكم التحقق من أجلي؟
                     </p>
-                    Burada · here / bilmiyorum · I don’t know / benim için · for
-                    me
+                    {ui(
+                      "Burada · here / bilmiyorum · I don’t know / benim için · for me",
+                    )}
                     <details>
-                      <summary>var mı</summary>Is it available?
+                      <summary>var mı</summary>
+                      {ui("Is it available?")}
                     </details>
                     <details>
-                      <summary>misiniz</summary>Polite question ending
+                      <summary>misiniz</summary>
+                      {ui("Polite question ending")}
                     </details>
                   </details>
                 )}
@@ -601,18 +624,18 @@ function App({ start }: { start: State }) {
                       write(d.trim().split(" ").slice(0, -1).join(" "))
                     }
                   >
-                    ↶ Undo word
+                    {ui("↶ Undo word")}
                   </button>
                 </div>
               )}
               {mode !== "Aloud" ? (
                 field
               ) : (
-                <Suspense fallback={<p>Loading recorder…</p>}>
+                <Suspense fallback={<p>{ui("Loading recorder…")}</p>}>
                   <Recorder key={target} />
                 </Suspense>
               )}
-              <p role="status">{feedback}</p>
+              <p role="status">{ui(feedback)}</p>
               {button(
                 mode === "Aloud" ? "I repeated it" : t("Check answer"),
                 () => (mode === "Aloud" ? next() : check(target, next)),
@@ -629,7 +652,9 @@ function App({ start }: { start: State }) {
         <Deck s={s} pending={pending} audio={audio} save={save}>
           <h2 id="heard">{t("I heard this today")}</h2>
           <small>
-            Personal guesses are unverified. Leave the meaning blank if unsure.
+            {ui(
+              "Personal guesses are unverified. Leave the meaning blank if unsure.",
+            )}
           </small>
           <form
             onSubmit={async (e) => {
@@ -665,26 +690,26 @@ function App({ start }: { start: State }) {
               name="tr"
               lang="tr"
               maxLength={500}
-              placeholder="Turkish phrase"
-              aria-label="Turkish phrase"
+              placeholder={ui("Turkish phrase")}
+              aria-label={ui("Turkish phrase")}
             />
             <input
               name="en"
-              aria-label="My guess"
-              placeholder="Situation or guess (optional)"
+              aria-label={ui("My guess")}
+              placeholder={ui("Situation or guess (optional)")}
               maxLength={500}
             />
             <input
               name="context"
-              aria-label="Where I heard it"
-              placeholder="Where I heard it (optional)"
+              aria-label={ui("Where I heard it")}
+              placeholder={ui("Where I heard it (optional)")}
               maxLength={300}
             />
             <input
               name="example"
               lang="tr"
-              aria-label="My model reply"
-              placeholder="My model reply (optional)"
+              aria-label={ui("My model reply")}
+              placeholder={ui("My model reply (optional)")}
               maxLength={500}
             />
             <button type="submit">{t("Save card")}</button>
@@ -696,7 +721,7 @@ function App({ start }: { start: State }) {
               c.tags?.split(",").includes("heard"),
           ) && (
             <Link className="row" to="/practice#street">
-              Practise my replies ↗
+              {ui("Practise my replies ↗")}
             </Link>
           )}
           <Notes cards={s.cards} save={save} />
@@ -722,7 +747,7 @@ function App({ start }: { start: State }) {
         {route("/vocabulary", t("Vocabulary Library"))}
         <Library state={s} />
         {route("/shop", "Finding items")}
-        <h2>Field notes</h2>
+        <h2>{ui("Field notes")}</h2>
         {[
           "Ben de evdeyim. · I’m home too.",
           "Evde misin? · Are you home?",
@@ -733,7 +758,7 @@ function App({ start }: { start: State }) {
           "araba → arabaya",
           "ben → bana",
         ].map((x) => (
-          <p key={x}>{x}</p>
+          <p key={x}>{ui(x)}</p>
         ))}
       </>
     );
@@ -752,11 +777,11 @@ function App({ start }: { start: State }) {
       <>
         <h1>{t("Suffix Lab")}</h1>
         <section className="question">
-          <small>LOCATION　/　FIRST PERSON</small>
+          <small>{ui("LOCATION / FIRST PERSON")}</small>
           <h2 lang="tr">Neredesin?</h2>
           <span>
-            Tell a friend you’re{" "}
-            {root === "park" ? "in the park" : "at " + meaning}.
+            {ui("Tell a friend you’re")}{" "}
+            {ui(root === "park" ? "in the park" : "at " + meaning)}.
           </span>
         </section>
         <div className="segment">
@@ -773,7 +798,8 @@ function App({ start }: { start: State }) {
           ))}
         </div>
         <p>
-          Last vowel <mark>{lab.v}</mark> · final letter <mark>{lab.last}</mark>
+          {ui("Last vowel")} <mark>{lab.v}</mark> {ui("· final letter")}{" "}
+          <mark>{lab.last}</mark>
         </p>
         {field}
         {button("Predict", () =>
@@ -782,9 +808,9 @@ function App({ start }: { start: State }) {
               F("Correct · " + labLine);
           }),
         )}
-        <p role="status">{feedback}</p>
+        <p role="status">{ui(feedback)}</p>
         <button type="button" onClick={() => toggleHint(!hint)}>
-          Unfold
+          {ui("Unfold")}
         </button>
         {(feedback || hint) && (
           <section>
@@ -794,27 +820,31 @@ function App({ start }: { start: State }) {
               {lab.parts.map((x, i) => (
                 <span key={x} style={{ animationDelay: i * 45 + "ms" }}>
                   <b lang="tr">{x}</b>
-                  <small>{[meaning, "location", "link", "I"][i]}</small>
+                  <small>{ui([meaning, "location", "link", "I"][i])}</small>
                 </span>
               ))}
             </div>
             <p>
-              {["k", "ş"].includes(lab.last)
-                ? "After " + lab.last + " use t here. Compare okulda."
-                : "Keep d after " + lab.last + " here. Compare parkta."}{" "}
+              {ui(
+                ["k", "ş"].includes(lab.last)
+                  ? "After " + lab.last + " use t here. Compare okulda."
+                  : "Keep d after " + lab.last + " here. Compare parkta.",
+              )}{" "}
               {lab.parts[1].endsWith("a")
-                ? "The last vowel selects a, then ı in the personal ending."
-                : "The last vowel selects e, then i in the personal ending."}
+                ? ui("The last vowel selects a, then ı in the personal ending.")
+                : ui(
+                    "The last vowel selects e, then i in the personal ending.",
+                  )}
             </p>
             <a href="https://www.turkishtextbook.com/at-in-and-on-da-de/">
-              Source · location
+              {ui("Source · location")}
             </a>
             <button
               type="button"
               className="go"
               onClick={() => changeRoot(roots[(roots.indexOf(root) + 1) % 4])}
             >
-              Try {roots[(roots.indexOf(root) + 1) % 4]}
+              {ui("Try")} {roots[(roots.indexOf(root) + 1) % 4]}
             </button>
           </section>
         )}
@@ -860,11 +890,13 @@ function App({ start }: { start: State }) {
         {route("/shop", "Shop conversation")}
         {route("/lab", "Predict a suffix")}
         <AfterHours s={s} save={save} audio={audio} />
-        <h2 id="repairs">Mistake notebook</h2>
+        <h2 id="repairs">{ui("Mistake notebook")}</h2>
         {s.errors.length
           ? [...new Set(s.errors)].map((x) => (
               <details key={x}>
-                <summary>Recall · {x.slice(0, 3)}…</summary>
+                <summary>
+                  {ui("Recall ·")} {x.slice(0, 3)}…
+                </summary>
                 <Repair line={x} audio={audio} save={save} />
                 {button("Save to cards", () =>
                   save(
@@ -880,28 +912,24 @@ function App({ start }: { start: State }) {
   else if (path === "/privacy")
     page = (
       <>
-        <h1>Privacy & storage</h1>
-        <h2>On this device</h2>
+        <h1>{ui("Privacy & storage")}</h1>
+        <h2>{ui("On this device")}</h2>
         <p>
-          Guest progress, cards and drafts live in this browser. Clearing site
-          storage can remove them. Downloaded course files are shared on this
-          device. Export a private JSON copy before clearing data.
+          {ui(
+            "Guest progress, cards and drafts live in this browser. Clearing site storage can remove them. Downloaded course files are shared on this device. Export a private JSON copy before clearing data.",
+          )}
         </p>
-        <h2>Connected accounts</h2>
+        <h2>{ui("Connected accounts")}</h2>
         <p>
-          When signed in, your cards, study answers, notes and preferences can
-          synchronise with the configured Supabase project. Merge guest history
-          only if you want to upload it. Sign out before sharing this device.
-          Account deletion removes hosted account records. Keep exported copies
-          secure and erase unwanted copies separately.
+          {ui(
+            "When signed in, your cards, study answers, notes and preferences can synchronise with the configured Supabase project. Merge guest history only if you want to upload it. Sign out before sharing this device. Account deletion removes hosted account records. Keep exported copies secure and erase unwanted copies separately.",
+          )}
         </p>
-        <h2>Optional services</h2>
+        <h2>{ui("Optional services")}</h2>
         <p>
-          Microphone clips stay in the tab. With a configured tutor, sending a
-          message shares that message, level, explanation preference and study
-          goal with the provider. Push reminders use a browser subscription,
-          selected time and time zone. You can disable notifications in your
-          browser settings.
+          {ui(
+            "Microphone clips stay in the tab. With a configured tutor, sending a message shares that message, level, explanation preference and study goal with the provider. Push reminders use a browser subscription, selected time and time zone. You can disable notifications in your browser settings.",
+          )}
         </p>
         {route("/profile", "Back to Profile")}
       </>
@@ -927,104 +955,107 @@ function App({ start }: { start: State }) {
           !matchMedia("(display-mode: standalone)").matches && (
             <section>
               <p>
-                In Safari use Share → Add to Home Screen. Keep a separate
-                backup.
+                {ui(
+                  "In Safari use Share → Add to Home Screen. Keep a separate backup.",
+                )}
               </p>
               <button
                 type="button"
                 onClick={() => save({ installHidden: true })}
               >
-                Dismiss installation tip
+                {ui("Dismiss installation tip")}
               </button>
             </section>
           )}
       </>
     );
   return (
-    <main
-      data-route={shop ? "shop" : path.split("/")[1] || "today"}
-      lang={s.language}
-      dir={s.language === "ar" ? "rtl" : "ltr"}
-    >
-      {!shop && !path.startsWith("/unit/") && (
-        <button
-          type="button"
-          className="skip"
-          onClick={() => {
-            document
-              .querySelector<HTMLAnchorElement>("nav a")
-              ?.focus({ preventScroll: true });
-          }}
-        >
-          {t("Skip to tabs")}
-        </button>
-      )}
-      {warn && <p role="alert">{warn}</p>}
-      {!shop && !path.startsWith("/unit/") && (
-        <header>
-          <strong>
-            <img width="32" src="/mark.svg" alt="" /> {productName}
-          </strong>
+    <Locale.Provider value={s.language}>
+      <main
+        data-route={shop ? "shop" : path.split("/")[1] || "today"}
+        lang={s.language}
+        dir={s.language === "ar" ? "rtl" : "ltr"}
+      >
+        {!shop && !path.startsWith("/unit/") && (
           <button
             type="button"
-            aria-label={t("Switch theme")}
-            aria-pressed={s.dark}
-            onClick={() => save({ dark: !s.dark })}
+            className="skip"
+            onClick={() => {
+              document
+                .querySelector<HTMLAnchorElement>("nav a")
+                ?.focus({ preventScroll: true });
+            }}
           >
-            {s.dark ? "☀" : "☾"}
+            {t("Skip to tabs")}
           </button>
-          <Link aria-label={t("Profile")} to="/profile">
-            <Icon name="Profile" />
-          </Link>
-        </header>
-      )}
-      <div className="view" key={path}>
-        {s.session.started > 0 &&
-          !s.session.end &&
-          !["/", "/today"].includes(path) && (
-            <Link className="sessionReturn" to="/today">
-              {t("Resume session")} · {s.session.index + 1}/
-              {s.session.steps.length}
-            </Link>
-          )}
-        {page}
-      </div>
-      {!shop && !path.startsWith("/unit/") && (
-        <nav id="tabs" tabIndex={-1} aria-label={t("Navigation")}>
-          {["Today", "Learn", "Practice", "Cards", "Profile"].map((x) => (
-            <Link
-              key={x}
-              aria-current={
-                path === "/" + x.toLowerCase() ||
-                (path === "/" && x === "Today") ||
-                (["lab", "grammar", "vocabulary"].includes(
-                  path.split("/")[1],
-                ) &&
-                  x === "Learn") ||
-                (path === "/listen" && x === "Practice") ||
-                (path === "/privacy" && x === "Profile")
-                  ? "page"
-                  : undefined
-              }
-              onClick={() => {
-                F("");
-              }}
-              to={
-                x === "Learn" &&
-                path !== "/lab" &&
-                path !== "/learn" &&
-                sessionStorage.getItem("learnTab") === "/lab"
-                  ? "/lab"
-                  : "/" + x.toLowerCase()
-              }
+        )}
+        {warn && <p role="alert">{ui(warn)}</p>}
+        {!shop && !path.startsWith("/unit/") && (
+          <header>
+            <strong>
+              <img width="32" src="/mark.svg" alt="" /> {productName}
+            </strong>
+            <button
+              type="button"
+              aria-label={t("Switch theme")}
+              aria-pressed={s.dark}
+              onClick={() => save({ dark: !s.dark })}
             >
-              <Icon name={x} />
-              {t(x)}
+              {s.dark ? "☀" : "☾"}
+            </button>
+            <Link aria-label={t("Profile")} to="/profile">
+              <Icon name="Profile" />
             </Link>
-          ))}
-        </nav>
-      )}
-    </main>
+          </header>
+        )}
+        <div className="view" key={path}>
+          {s.session.started > 0 &&
+            !s.session.end &&
+            !["/", "/today"].includes(path) && (
+              <Link className="sessionReturn" to="/today">
+                {t("Resume session")} · {s.session.index + 1}/
+                {s.session.steps.length}
+              </Link>
+            )}
+          {page}
+        </div>
+        {!shop && !path.startsWith("/unit/") && (
+          <nav id="tabs" tabIndex={-1} aria-label={t("Navigation")}>
+            {["Today", "Learn", "Practice", "Cards", "Profile"].map((x) => (
+              <Link
+                key={x}
+                aria-current={
+                  path === "/" + x.toLowerCase() ||
+                  (path === "/" && x === "Today") ||
+                  (["lab", "grammar", "vocabulary"].includes(
+                    path.split("/")[1],
+                  ) &&
+                    x === "Learn") ||
+                  (path === "/listen" && x === "Practice") ||
+                  (path === "/privacy" && x === "Profile")
+                    ? "page"
+                    : undefined
+                }
+                onClick={() => {
+                  F("");
+                }}
+                to={
+                  x === "Learn" &&
+                  path !== "/lab" &&
+                  path !== "/learn" &&
+                  sessionStorage.getItem("learnTab") === "/lab"
+                    ? "/lab"
+                    : "/" + x.toLowerCase()
+                }
+              >
+                <Icon name={x} />
+                {t(x)}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </main>
+    </Locale.Provider>
   );
 }
 Promise.all([boot(), upgradeDownloads().catch(() => undefined)])
@@ -1048,6 +1079,8 @@ Promise.all([boot(), upgradeDownloads().catch(() => undefined)])
   )
   .catch(
     () =>
-      (document.body.innerText =
-        "Storage unavailable. Enable site storage and reload."),
+      (document.body.innerText = translate(
+        navigator.language.split("-")[0],
+        "Storage unavailable. Enable site storage and reload.",
+      )),
   );

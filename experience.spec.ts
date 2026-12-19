@@ -9,7 +9,7 @@ test("level search, recovery and accessible motion", async ({ page: p }) => {
   await p.reload();
   await expect(p.getByRole("searchbox")).toHaveValue("not-a-course");
   await p.getByText("Clear filters").click();
-  await expect(p.locator(".chapter")).toHaveCount(24);
+  await expect(p.locator(".chapter")).toHaveCount(46);
   await expect(p.locator(".view")).toHaveCSS("animation-name", "none");
   await p.locator(".labLink").click();
   await p.getByText("park", { exact: true }).click();

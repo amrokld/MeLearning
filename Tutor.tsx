@@ -1,7 +1,10 @@
+import { useUi } from "./Locale";
 import { useState } from "react";
 import { owner, cloud } from "./storage";
 import type { State } from "./main";
 export function Tutor({ s }: { s: State }) {
+  const ui = useUi();
+
   const [text, T] = useState(""),
     [msg, M] = useState(""),
     [reply, R] = useState<{
@@ -15,15 +18,18 @@ export function Tutor({ s }: { s: State }) {
   const level = s.placement.slice(0, 2);
   return (
     <details>
-      <summary>Optional tutor</summary>
+      <summary>{ui("Optional tutor")}</summary>
       <p>
-        Only the sentence below, your starting band ({level}) explanation
-        language and goal ({s.goal}) are shared with the configured tutor
-        provider. No audio or notebooks. Avoid personal details. AI suggestions
-        can be wrong and do not change your progress.
+        {ui("Only the sentence below, your starting band (")}
+        {level}
+        {ui(") explanation language and goal (")}
+        {ui(s.goal)}
+        {ui(
+          ") are shared with the configured tutor provider. No audio or notebooks. Avoid personal details. AI suggestions can be wrong and do not change your progress.",
+        )}
       </p>
       <label>
-        Message in Turkish
+        {ui("Message in Turkish")}
         <textarea
           lang="tr"
           value={text}
@@ -64,9 +70,9 @@ export function Tutor({ s }: { s: State }) {
           }
         }}
       >
-        Send this sentence
+        {ui("Send this sentence")}
       </button>
-      <p role="status">{msg}</p>
+      <p role="status">{ui(msg)}</p>
       {reply && (
         <>
           <h2 lang="tr">{reply.reply}</h2>

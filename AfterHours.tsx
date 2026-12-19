@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState, type ReactNode } from "react";
 import type { State } from "./main";
 const episodes = [
@@ -47,13 +48,15 @@ export function AfterHours({
   audio: (x: string) => ReactNode;
   save: (p: Partial<State>, action: string, answer: string) => Promise<boolean>;
 }) {
+  const ui = useUi();
+
   const [i, I] = useState(Math.floor(Date.now() / 604800000) % 4),
     x = episodes[i],
     a = s.story[i];
   return (
     <section>
-      <small>Weekly story</small>
-      <h2>Istanbul after hours</h2>
+      <small>{ui("Weekly story")}</small>
+      <h2>{ui("Istanbul after hours")}</h2>
       {episodes.map((ep, n) => (
         <button
           type="button"
@@ -68,7 +71,7 @@ export function AfterHours({
         viewBox="0 0 320 86"
         width="100%"
         role="img"
-        aria-label="A ferry under the moon on the Bosphorus"
+        aria-label={ui("A ferry under the moon on the Bosphorus")}
       >
         <rect width="320" height="86" fill="#112D2B" rx="12" />
         <circle cx={50 + i * 62} cy="23" r="13" fill="#ffe3a1" />
@@ -80,7 +83,7 @@ export function AfterHours({
         </g>
         <path stroke="#d9f2e9" strokeDasharray="13 9" d="M0 80H320" />
       </svg>
-      <h2>{x[0]}</h2>
+      <h2>{ui(x[0])}</h2>
       <small>{x[1]}</small>
       {audio(x[2])}
       <p lang="tr">{x[2]}</p>
@@ -117,7 +120,7 @@ export function AfterHours({
               )
             }
           >
-            Try another ending
+            {ui("Try another ending")}
           </button>
         </>
       )}

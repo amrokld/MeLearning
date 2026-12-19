@@ -1,3 +1,4 @@
+import { useUi, translate } from "./Locale";
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { catalog } from "./packLoader";
@@ -246,7 +247,7 @@ const labels: Record<string, string[]> = {
   "Suffix Lab": ["Suffix Lab", "مختبر اللواحق", "Ek atölyesi"],
 };
 export const label = (code: string, text: string) =>
-  labels[text]?.[["en", "ar", "tr"].indexOf(code)] ?? text;
+  labels[text]?.[["en", "ar", "tr"].indexOf(code)] ?? translate(code, text);
 const questions = [
   [
     "Listening",
@@ -278,6 +279,8 @@ const questions = [
   ],
 ];
 export function Setup({ s, save, audio }: Props) {
+  const ui = useUi();
+
   const [scores, answer] = useState<string[]>([]),
     [text, T] = useState(""),
     i = scores.length;
@@ -299,9 +302,9 @@ export function Setup({ s, save, audio }: Props) {
   }
   return (
     <details>
-      <summary>Study preferences · الإعدادات · Ayarlar</summary>
+      <summary>{ui("Study preferences · الإعدادات · Ayarlar")}</summary>
       <label>
-        Explanation preference
+        {ui("Explanation preference")}
         <select
           value={s.explanation}
           onChange={(e) => save({ explanation: e.target.value })}
@@ -311,7 +314,7 @@ export function Setup({ s, save, audio }: Props) {
         </select>
       </label>
       <label>
-        Language
+        {ui("Language")}
         <select
           value={s.language}
           onChange={(e) => save({ language: e.target.value })}
@@ -322,38 +325,40 @@ export function Setup({ s, save, audio }: Props) {
         </select>
       </label>
       <label>
-        Goal
+        {ui("Goal")}
         <select value={s.goal} onChange={(e) => save({ goal: e.target.value })}>
           {["Shopping", "Commuting", "Work", "Everyday life"].map((x) => (
-            <option key={x}>{x}</option>
+            <option key={x} value={x}>
+              {ui(x)}
+            </option>
           ))}
         </select>
       </label>
       <label>
-        Starting unit
+        {ui("Starting unit")}
         <select
           value={s.placement}
           onChange={(e) => save({ placement: e.target.value })}
         >
           {catalog.map((u) => (
             <option value={u.id} key={u.id}>
-              {u.id} · {u.name}
+              {u.id} · {ui(u.name)}
             </option>
           ))}
         </select>
       </label>
       <Time s={s} save={save} />
       <button type="button" onClick={() => save({ mute: !s.mute })}>
-        {s.mute ? "Sound off · enable" : "Sound on · disable"}
+        {ui(s.mute ? "Sound off · enable" : "Sound on · disable")}
       </button>
       <details>
-        <summary>Optional placement check</summary>
+        <summary>{ui("Optional placement check")}</summary>
         {item ? (
           <>
             <small>
-              {i + 1} / 4 · {item[0]}
+              {i + 1} / 4 · {ui(item[0])}
             </small>
-            <p>{item[1]}</p>
+            <p>{ui(item[1])}</p>
             {i === 0 && (
               <>
                 {audio(item[4])}
@@ -361,7 +366,7 @@ export function Setup({ s, save, audio }: Props) {
                   type="button"
                   onClick={() => record("Listening skipped")}
                 >
-                  Skip audio
+                  {ui("Skip audio")}
                 </button>
               </>
             )}
@@ -374,13 +379,13 @@ export function Setup({ s, save, audio }: Props) {
                   className="row"
                   onClick={() => record(n === 2 ? "Matched" : "Review")}
                 >
-                  {item[n]}
+                  {ui(item[n])}
                 </button>
               ))
             ) : (
               <>
                 <textarea
-                  aria-label="Placement answer"
+                  aria-label={ui("Placement answer")}
                   value={text}
                   onChange={(e) => T(e.target.value)}
                 />
@@ -395,21 +400,25 @@ export function Setup({ s, save, audio }: Props) {
                     )
                   }
                 >
-                  Check placement
+                  {ui("Check placement")}
                 </button>
               </>
             )}
             <button type="button" onClick={() => record("Unknown")}>
-              I don’t know
+              {ui("I don’t know")}
             </button>
           </>
         ) : (
           <>
-            <h2>Try {unit}</h2>
-            <p>Starting suggestion only. You can select any unit above.</p>
+            <h2>
+              {ui("Try")} {unit}
+            </h2>
+            <p>
+              {ui("Starting suggestion only. You can select any unit above.")}
+            </p>
             {scores.map((x, n) => (
               <p key={questions[n][0]}>
-                {questions[n][0]} · {x}
+                {ui(questions[n][0])} · {x}
               </p>
             ))}
             <button
@@ -418,10 +427,10 @@ export function Setup({ s, save, audio }: Props) {
                 save({ placement: unit }, "placement", scores.join(", "))
               }
             >
-              Use {unit}
+              {ui("Use")} {unit}
             </button>
             <button type="button" onClick={() => answer([])}>
-              Retake
+              {ui("Retake")}
             </button>
           </>
         )}
@@ -430,6 +439,8 @@ export function Setup({ s, save, audio }: Props) {
   );
 }
 export function Time({ s, save }: Pick<Props, "s" | "save">) {
+  const ui = useUi();
+
   return (
     <div className="segment budgets">
       {[2, 5, 10, 15, 20, 30, 45].map((n) => (
@@ -439,13 +450,15 @@ export function Time({ s, save }: Pick<Props, "s" | "save">) {
           aria-pressed={s.minutes === n}
           onClick={() => save({ minutes: n })}
         >
-          {n} min
+          {n} {ui("min")}
         </button>
       ))}
     </div>
   );
 }
 export function Plan({ s, save }: Pick<Props, "s" | "save">) {
+  const ui = useUi();
+
   const cards = s.cards.filter((c) => !c.deleted && !c.suspended);
   const due = queue(cards, s.mute);
   const times = cards
@@ -480,39 +493,44 @@ export function Plan({ s, save }: Pick<Props, "s" | "save">) {
     <>
       <Time s={s} save={save} />
       <small>
-        {s.goal} · {due.length} due · {seconds} seconds per review{" "}
-        {times.length ? "recent average" : "starting estimate"}
+        {ui(s.goal)} · {due.length} {ui("due ·")} {seconds}{" "}
+        {ui("seconds per review")}{" "}
+        {ui(times.length ? "recent average" : "starting estimate")}
       </small>
       {count > 0 && (
         <Link className="row" to="/cards">
-          Recall {count} of {due.length}
+          {ui("Recall")} {count} {ui("of")} {due.length}
         </Link>
       )}
       {s.errors.length > 0 && (
         <Link className="row" to="/practice#repairs">
-          Repair · {new Set(s.errors).size} saved
+          {ui("Repair ·")} {new Set(s.errors).size} {ui("saved")}
         </Link>
       )}
       {s.minutes === 2 ? (
         <Link className="row" to="/quick">
-          Three quick attempts
+          {ui("Three quick attempts")}
         </Link>
       ) : due.length > 20 ? (
-        <p>Work through a small review batch before adding new material.</p>
+        <p>
+          {ui("Work through a small review batch before adding new material.")}
+        </p>
       ) : (
         next && (
           <Link className="row" to={"/unit/" + next}>
-            Next lesson · {next}
+            {ui("Next lesson ·")} {next}
           </Link>
         )
       )}
       <Link className="row" to="/practice">
-        Try a fresh conversation
+        {ui("Try a fresh conversation")}
       </Link>
     </>
   );
 }
 export function Quick({ s, save }: Pick<Props, "s" | "save">) {
+  const ui = useUi();
+
   const nav = useNavigate(),
     n = [0, 1, 2, 3].includes(s.quickStep) ? s.quickStep : 0,
     t = s.quickText,
@@ -526,14 +544,16 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
   return (
     <>
       <div className="title">
-        <h1>Two minutes</h1>
-        <Link to="/today">Save &amp; exit</Link>
+        <h1>{ui("Two minutes")}</h1>
+        <Link to="/today">{ui("Save & exit")}</Link>
       </div>
-      <progress aria-label="Quick practice" max={3} value={n} />
+      <progress aria-label={ui("Quick practice")} max={3} value={n} />
       {n === 3 ? (
         <>
           <h2>Başka şubenizde var mı?</h2>
-          <p>Use this when the shelf is empty. Ask about another branch.</p>
+          <p>
+            {ui("Use this when the shelf is empty. Ask about another branch.")}
+          </p>
           <button
             type="button"
             className="go"
@@ -544,25 +564,25 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
                 nav("/today", { replace: true });
             }}
           >
-            Finish
+            {ui("Finish")}
           </button>
         </>
       ) : (
         <>
           <small>{n + 1} / 3</small>
           <h2 className="unfold" key={n} aria-live="polite">
-            {items[n][0]}
+            {ui(items[n][0])}
           </h2>
           <textarea
             lang="tr"
-            aria-label="Quick answer"
+            aria-label={ui("Quick answer")}
             value={t}
             readOnly={!!result || busy}
             onChange={(e) => save({ quickText: e.target.value })}
           />
           {result ? (
             <>
-              <p role="status">{result}</p>
+              <p role="status">{ui(result)}</p>
               <p lang="tr">{items[n][1]}</p>
               <button
                 type="button"
@@ -571,7 +591,7 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
                   save({ quickText: "", quickFeedback: "", quickStep: n + 1 })
                 }
               >
-                Next
+                {ui("Next")}
               </button>
             </>
           ) : (
@@ -596,7 +616,7 @@ export function Quick({ s, save }: Pick<Props, "s" | "save">) {
                 B(false);
               }}
             >
-              Check
+              {ui("Check")}
             </button>
           )}
         </>

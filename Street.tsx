@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { State } from "./main";
@@ -7,6 +8,8 @@ type Props = {
   save: (p: Partial<State>, event: string, answer: string) => Promise<boolean>;
 };
 export function Win({ s, save, first }: Props & { first: string }) {
+  const ui = useUi();
+
   const [picked, P] = useState(""),
     [show, S] = useState(false),
     [busy, B] = useState(false);
@@ -20,13 +23,13 @@ export function Win({ s, save, first }: Props & { first: string }) {
       : first;
   return (
     <aside className="life">
-      <small>Out in Istanbul</small>
+      <small>{ui("Out in Istanbul")}</small>
       <p lang="tr">{text}</p>
       <details>
-        <summary>Choose another phrase</summary>
+        <summary>{ui("Choose another phrase")}</summary>
         <select
           lang="tr"
-          aria-label="Phrase used"
+          aria-label={ui("Phrase used")}
           value={text}
           onChange={(e) => {
             P(e.target.value);
@@ -48,11 +51,12 @@ export function Win({ s, save, first }: Props & { first: string }) {
           B(false);
         }}
       >
-        I said that today
+        {ui("I said that today")}
       </button>
       {show && (
         <div className="success" role="status">
-          ✓ Logged. <Link to="/cards#heard">Save what you heard back ↗</Link>
+          {ui("✓ Logged.")}{" "}
+          <Link to="/cards#heard">{ui("Save what you heard back ↗")}</Link>
         </div>
       )}
     </aside>
@@ -63,6 +67,8 @@ export function Street({
   save,
   audio,
 }: Props & { audio: (s: string) => ReactNode }) {
+  const ui = useUi();
+
   const saved = s.cards.filter(
     (c) => !c.deleted && !c.suspended && c.tags?.split(",").includes("heard"),
   );
@@ -74,11 +80,11 @@ export function Street({
   if (!c) return null;
   return (
     <section className="street" id="street">
-      <small>Personal role-play · Unverified</small>
-      <h2>What would you say back?</h2>
+      <small>{ui("Personal role-play · Unverified")}</small>
+      <h2>{ui("What would you say back?")}</h2>
       {saved.length > 1 && (
         <select
-          aria-label="Personal scene"
+          aria-label={ui("Personal scene")}
           value={c.id}
           onChange={(e) => {
             I(e.target.value);
@@ -99,7 +105,7 @@ export function Street({
       </div>
       {audio(c.tr)}
       <details>
-        <summary>My guess</summary>
+        <summary>{ui("My guess")}</summary>
         {c.en}
       </details>
       {seen ? (
@@ -111,14 +117,15 @@ export function Street({
           {c.example ? (
             <p role="status">
               {grade(reply, [c.example]) === "match"
-                ? "Matches your saved response."
-                : "Compare your response with your saved version."}{" "}
+                ? ui("Matches your saved response.")
+                : ui("Compare your response with your saved version.")}{" "}
               <bdi lang="tr">{c.example}</bdi>
             </p>
           ) : (
             <p role="status">
-              Saved for self-review. Check whether your answer fits the
-              situation.
+              {ui(
+                "Saved for self-review. Check whether your answer fits the situation.",
+              )}
             </p>
           )}
           <button
@@ -128,7 +135,7 @@ export function Street({
               V(false);
             }}
           >
-            Try another reply
+            {ui("Try another reply")}
           </button>
         </>
       ) : (
@@ -142,7 +149,7 @@ export function Street({
           }}
         >
           <label>
-            Reply in Turkish
+            {ui("Reply in Turkish")}
             <textarea
               lang="tr"
               maxLength={500}
@@ -151,7 +158,7 @@ export function Street({
             />
           </label>
           <button type="submit" className="go" disabled={busy || !reply.trim()}>
-            Review reply
+            {ui("Review reply")}
           </button>
         </form>
       )}

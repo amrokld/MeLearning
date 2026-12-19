@@ -101,3 +101,24 @@ Checkpoint 19 · 22 draft topics, 67 exercises, vocabulary, 72 dictation options
 Checkpoint 20 · 22 applied sentence tasks with alternatives and one-week reassessment. Separate persistent drafts, linked lesson references and updated Arabic screens. The 62-case guest run and two mock account tests passed before this step. An expanded cross-item draft test revealed identical sibling React keys leaving stale forms, fixed by namespacing the comparison panel. The onboarding test now requires a one-day streak in Arabic after selecting Arabic. The English string it expected was intentionally localised. Final suite pending.
 
 Checkpoint 21 · local release checks passed. npm run check, npm run integration, npm run e2e -- --workers=2 (68 guest passes, two intentional skips), npm run test:account (two passes and normal rebuild), node preview.mjs (35 captures) and node performance.mjs. The new quota and legacy import fixtures passed in both engines. See MVP_REPORT.md for measurements, limitations and the remaining editorial, engineering, device and provider checks. No live deployment.
+
+## Checkpoint 22 · A1/A2 and localisation
+Started from e3e7f1a with a clean tree. The original 24 unit packs must retain their URLs, audio mappings, lesson IDs and previous prerequisites. The new A1/A2 units will use ID-based sidecar content. The local Python 3.12 speech dependencies are available in the workspace. Recheck every pack and rerun the hosted-independent release gates before publication.
+
+Checkpoint 23 · authored 14 additional A1 and eight additional A2 units. Pack audit passed for 138 lessons including 60 A1 and 42 A2. Added 88 Turkish synthetic clips using the existing engine and verified all 24 original unit hashes against the previous release. Language and browser verification pending.
+
+Checkpoint 24 · 636 unique A1 headwords and expressions grouped by unit. Added a locale context, 309 static UI entries and further translations for feedback, status and course goals. Field values, user text and event IDs retain their original form. Rendered checks underway.
+
+Checkpoint 25 · All units loaded in Chromium and WebKit. Fixed ambiguous placement and download selectors and verified all four affected cases. Added Arabic and Turkish prompts for transfer, delayed recall, missions and checkpoints. Added build checks for translation coverage and localised course search.
+
+Checkpoint 26 · Learn now offers an explicit persistent storage request in supported browsers, estimated remaining space and backup advice if declined. Content checks, lint, types, unit tests, production build and disposable PostgreSQL checks passed. Account and browser verification in progress.
+
+Checkpoint 27 · Added Turkish recall comparisons, synchronised heading focus with step changes, isolated the answer direction and localised reminders, confirmation dialogs and Academy filters. Updated the original-profile test to match exact IDs. The first expanded run recorded 67 passes, five failures and two account skips. Rechecking offline recall, storage retry, translated search and original-profile recovery. The five Node test groups passed, including reminder locale and unavailable-storage checks.
+
+Checkpoint 28 · Repeated storage checks passed 10/10 after isolating the browser mock. Both engines passed repeated translated search, upgrade and recall checks. Added locale.spec.ts for the A2-14 offline writing flow. Local check, integration and both simulated account tests passed. The expanded browser suite is running.
+
+Checkpoint 29 · Both WebKit locale tests initially selected the Sizi button twice on the same step. The tests now wait for the translated ordering prompt and assert the whole sentence before submitting. Four offline A2 tests passed in Chromium and WebKit. A clean full run is pending.
+
+Checkpoint 30 · 75 guest cases passed and the daily interruption test exposed a race on WebKit. Session position and language were visible before IndexedDB committed. Now those transitions wait for the transaction. The translated search test reopens Learn with a full navigation to check persisted language. Repeating the release checks.
+
+Checkpoint 31 · Release candidate verified locally. npm run check passed with five Node test groups. Disposable PostgreSQL and both mock account tests passed. The immediate reload cases passed 12/12, then 76 guest browser tests passed in 4.9 minutes with two account-only skips. Generated 35 previews and sampled four routes three times. See MVP_REPORT.md for bundle costs, measurements and remaining review. No live deployment. Professional language review, physical devices, hosted sync, push delivery, live tutor and field metrics remain open.

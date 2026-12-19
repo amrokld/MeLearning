@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState, useEffect, type ReactNode } from "react";
 import { grade, location, clean } from "./logic";
 import { db, type EventRow } from "./storage";
@@ -38,6 +39,8 @@ function Difference({
   );
 }
 export function Repair({ line, audio, save }: Props) {
+  const ui = useUi();
+
   const [events, set] = useState<EventRow[]>([]),
     [step, S] = useState(-1),
     [answer, A] = useState(""),
@@ -82,8 +85,9 @@ export function Repair({ line, audio, save }: Props) {
           [prompts[line] || "Recall the phrase.", line],
           [prompts[transfer], transfer],
           [
-            "Back in the conversation. " +
-              (prompts[line] || "Recall your phrase."),
+            ui("Back in the conversation.") +
+              " " +
+              ui(prompts[line] || "Recall your phrase."),
             line,
           ],
         ]
@@ -112,43 +116,52 @@ export function Repair({ line, audio, save }: Props) {
       {!practice && (
         <>
           <small>
-            {attempts.length} missed · {wins.length} independent matches
+            {attempts.length} {ui("missed ·")} {wins.length}{" "}
+            {ui("independent matches")}
           </small>
           {last && (
             <>
-              <p>Your last attempt · {last.day}</p>
+              <p>
+                {ui("Your last attempt ·")} {last.day}
+              </p>
               <Difference actual={last.answer} expected={line} />
             </>
           )}
           {i === 0 ? (
             <p>
-              Location · par<mark>k</mark> ends in a voiceless consonant. Use{" "}
-              <b>ta</b> here, as in parkta. Compare okulda. Add yım for “I am”.
+              {ui("Location · par")}
+              <mark>k</mark> {ui("ends in a voiceless consonant. Use")}{" "}
+              <b>ta</b>{" "}
+              {ui("here, as in parkta. Compare okulda. Add yım for “I am”.")}
             </p>
           ) : i >= 0 ? (
             <p>
-              Location · {location(roots[i]).parts.join(" + ")}. Match the
-              suffix to the last vowel and use t after ş.
+              {ui("Location ·")} {location(roots[i]).parts.join(" + ")}
+              {ui(". Match the suffix to the last vowel and use t after ş.")}
             </p>
           ) : (
             <p>
               {last && grade(last.answer, [line]).startsWith("Check")
-                ? "Turkish spelling · Check dotted and undotted letters."
+                ? ui("Turkish spelling · Check dotted and undotted letters.")
                 : line === "Neredesin?"
-                  ? "Location · Start with nerede and add sin for the person you are asking."
+                  ? ui(
+                      "Location · Start with nerede and add sin for the person you are asking.",
+                    )
                   : line === "Ne zaman gelir?"
-                    ? "Time · Ne zaman asks when. Put gelir after it."
+                    ? ui("Time · Ne zaman asks when. Put gelir after it.")
                     : "Question form · Write the question particle separately. Compare var mı and kontrol eder misiniz."}
             </p>
           )}
           {audio(line)}
           {step === 3 && (
             <p className="success" role="status">
-              Three prompts complete. Try again tomorrow without the model.
+              {ui(
+                "Three prompts complete. Try again tomorrow without the model.",
+              )}
             </p>
           )}
           <button type="button" className="go" onClick={() => advance(0)}>
-            Three-minute drill
+            {ui("Three-minute drill")}
           </button>
         </>
       )}
@@ -181,9 +194,11 @@ export function Repair({ line, audio, save }: Props) {
             B(false);
           }}
         >
-          <small>Recall · {step + 1} / 3</small>
+          <small>
+            {ui("Recall ·")} {step + 1} / 3
+          </small>
           <label>
-            {cue}
+            {ui(cue)}
             <textarea
               dir="ltr"
               lang="tr"
@@ -193,7 +208,7 @@ export function Repair({ line, audio, save }: Props) {
               spellCheck={false}
             />
           </label>
-          <p role="status">{msg}</p>
+          <p role="status">{ui(msg)}</p>
           {help && (
             <section>
               <p lang="tr">{key}</p>
@@ -207,13 +222,13 @@ export function Repair({ line, audio, save }: Props) {
                   F("");
                 }}
               >
-                Hide and retry
+                {ui("Hide and retry")}
               </button>
             </section>
           )}
           {!help && (
             <button type="button" onClick={() => H(true)}>
-              Show model
+              {ui("Show model")}
             </button>
           )}
           <button
@@ -221,10 +236,10 @@ export function Repair({ line, audio, save }: Props) {
             type="submit"
             disabled={!answer.trim() || busy}
           >
-            Check recall
+            {ui("Check recall")}
           </button>
           <button type="button" onClick={() => advance(-1)}>
-            End drill
+            {ui("End drill")}
           </button>
         </form>
       )}

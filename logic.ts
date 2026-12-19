@@ -37,3 +37,35 @@ export function location(root: string) {
 export function date(d = new Date(), timeZone = "Europe/Istanbul") {
   return d.toLocaleDateString("sv-SE", { timeZone });
 }
+
+/** Describe surface differences without judging unlisted meanings. */
+export function recallFeedback(answer: string, models: string[]) {
+  const result = grade(answer, models);
+  if (result !== "Compare your wording with the model.") return result;
+  const words = clean(answer).split(" ");
+  for (const model of models) {
+    const target = clean(model).split(" ");
+    if (
+      words.length === target.length &&
+      [...words].sort().join(" ") === [...target].sort().join(" ")
+    )
+      return "Same words. Compare their order with the example.";
+    if (
+      target.length === words.length + 1 &&
+      target.some(
+        (_, i) =>
+          target.filter((_, j) => i !== j).join(" ") === words.join(" "),
+      )
+    )
+      return "The example has one more word. Find where it fits.";
+    if (
+      target.length === words.length &&
+      target.every(
+        (w, i) =>
+          w === words[i] || w.replace(/'/g, "") === words[i].replace(/'/g, ""),
+      )
+    )
+      return "Compare the apostrophe before the ending.";
+  }
+  return result;
+}

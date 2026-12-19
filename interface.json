@@ -1,0 +1,2986 @@
+{
+  "Conjugation explorer": [
+    "مستكشف التصريف",
+    "Fiil çekimleri"
+  ],
+  "Present continuous · I": [
+    "المضارع المستمر · أنا",
+    "Şimdiki zaman · Ben"
+  ],
+  "Personal note": [
+    "ملاحظة شخصية",
+    "Kişisel not"
+  ],
+  "Already in": [
+    "محفوظة في",
+    "Kayıtlı olduğu deste"
+  ],
+  "reviews. Changes use this card unless you choose a separate copy.": [
+    "مراجعة. يُحدّث هذا التعديل البطاقة الحالية ما لم تختر نسخة منفصلة.",
+    "tekrar. Ayrı bir kopya seçmezsen bu kart güncellenir."
+  ],
+  "Enable sound": [
+    "تشغيل الصوت",
+    "Sesi aç"
+  ],
+  "entries": [
+    "مدخل",
+    "madde"
+  ],
+  "Grammar": [
+    "القواعد",
+    "Dil bilgisi"
+  ],
+  "Try a full sentence. Compare other natural responses yourself.": [
+    "جرّب جملة كاملة وقارن بنفسك أي صياغة طبيعية أخرى.",
+    "Tam bir cümle kur. Diğer doğal yanıtları kendin karşılaştır."
+  ],
+  "First attempt ·": [
+    "المحاولة الأولى ·",
+    "İlk deneme ·"
+  ],
+  "· Follow-up date ·": [
+    "· موعد المتابعة ·",
+    "· Takip tarihi ·"
+  ],
+  "Download the corresponding unit for offline audio. Synthetic Turkish voice.": [
+    "نزّل الوحدة المقابلة للاستماع دون اتصال. الصوت التركي اصطناعي.",
+    "Çevrimdışı dinlemek için ilgili üniteyi indir. Türkçe ses yapaydır."
+  ],
+  "past attempts": [
+    "محاولات سابقة",
+    "önceki deneme"
+  ],
+  "Attempt history": [
+    "سجل المحاولات",
+    "Deneme geçmişi"
+  ],
+  "Compare forms · guided": [
+    "مقارنة الصيغ بمساعدة",
+    "Rehberli biçim karşılaştırması"
+  ],
+  "Related lesson ·": [
+    "درس مرتبط ·",
+    "İlgili ders ·"
+  ],
+  "TDK · spelling reference": [
+    "مرجع الإملاء التركي · TDK",
+    "TDK · yazım kaynağı"
+  ],
+  "Draft practice · choose a form, try it from memory and compare examples.": [
+    "تدريب تجريبي · اختر صيغة وجرّبها من الذاكرة ثم قارن الأمثلة.",
+    "Taslak çalışma · Bir biçim seç, hatırlamaya çalış ve örnekleri karşılaştır."
+  ],
+  "practised": [
+    "تم التدريب عليها",
+    "çalışıldı"
+  ],
+  "Guest · local only. Clearing storage can erase your progress. Cloud backup isn’t configured.": [
+    "ضيف · البيانات محلية فقط. قد يؤدي مسح التخزين إلى فقدان تقدمك. لم يُضبط النسخ السحابي.",
+    "Misafir · Yalnızca bu cihazda. Depolama alanını temizlemek ilerlemeni silebilir. Bulut yedeği ayarlanmadı."
+  ],
+  "Back up your progress": [
+    "انسخ تقدمك احتياطياً",
+    "İlerlemeni yedekle"
+  ],
+  "Guest data stays here until you choose to merge it. Clearing storage can erase it.": [
+    "تبقى بيانات الضيف هنا حتى تختار دمجها. مسح التخزين قد يحذفها.",
+    "Birleştirmeyi seçene kadar misafir verileri burada kalır. Depolamayı temizlersen silinebilir."
+  ],
+  "Email": [
+    "البريد الإلكتروني",
+    "E-posta"
+  ],
+  "Email code": [
+    "رمز البريد الإلكتروني",
+    "E-posta kodu"
+  ],
+  "Use another email or resend": [
+    "غيّر البريد أو أعد الإرسال",
+    "E-postayı değiştir veya tekrar gönder"
+  ],
+  "Account": [
+    "الحساب",
+    "Hesap"
+  ],
+  "Last sync ·": [
+    "آخر مزامنة ·",
+    "Son eşitleme ·"
+  ],
+  "Retry sync": [
+    "إعادة محاولة المزامنة",
+    "Eşitlemeyi yeniden dene"
+  ],
+  "Review guest progress": [
+    "مراجعة تقدم الضيف",
+    "Misafir ilerlemesini incele"
+  ],
+  "Guest ·": [
+    "ضيف ·",
+    "Misafir ·"
+  ],
+  "cards and": [
+    "بطاقة و",
+    "kart ve"
+  ],
+  "days. Account ·": [
+    "يوم. الحساب ·",
+    "gün. Hesap ·"
+  ],
+  "days.": [
+    "يوم.",
+    "gün."
+  ],
+  "Merge uploads guest cards, notes, attempts and study days. The guest copy stays on this device. Only merge your own data.": [
+    "يرفع الدمج بطاقات الضيف وملاحظاته ومحاولاته وأيام الدراسة. تبقى نسخة الضيف على هذا الجهاز. ادمج بياناتك فقط.",
+    "Birleştirme misafir kartlarını, notları, denemeleri ve çalışma günlerini yükler. Misafir kopyası cihazda kalır. Yalnızca kendi verilerini birleştir."
+  ],
+  "Merge this guest history": [
+    "دمج سجل الضيف هذا",
+    "Bu misafir geçmişini birleştir"
+  ],
+  "Sign out on this device": [
+    "تسجيل الخروج على هذا الجهاز",
+    "Bu cihazdan çıkış yap"
+  ],
+  "Manage sessions and delete account": [
+    "إدارة الجلسات وحذف الحساب",
+    "Oturumları yönet ve hesabı sil"
+  ],
+  "Sign out other sessions": [
+    "إنهاء الجلسات الأخرى",
+    "Diğer oturumlardan çık"
+  ],
+  "Sign in again within five minutes of deletion. Export first. Removing the account permanently erases cloud data and this account’s local copy. Guest data and files you exported are separate.": [
+    "صدّر بياناتك أولاً ثم سجّل الدخول مجدداً واحذف الحساب خلال خمس دقائق. يحذف ذلك بيانات السحابة ونسخة الحساب المحلية نهائياً. لا يشمل بيانات الضيف والملفات المصدّرة.",
+    "Önce dışa aktar. Yeniden giriş yaptıktan sonra beş dakika içinde sil. Bu işlem bulut verilerini ve hesabın yerel kopyasını kalıcı olarak siler. Misafir verileri ve dışa aktarılan dosyalar ayrıdır."
+  ],
+  "Delete my account": [
+    "حذف حسابي",
+    "Hesabımı sil"
+  ],
+  "Weekly story": [
+    "قصة الأسبوع",
+    "Haftanın hikâyesi"
+  ],
+  "Istanbul after hours": [
+    "إسطنبول بعد الدوام",
+    "Mesai sonrası İstanbul"
+  ],
+  "A ferry under the moon on the Bosphorus": [
+    "عبّارة تحت ضوء القمر في البوسفور",
+    "Boğaz’da ay ışığında bir vapur"
+  ],
+  "Try another ending": [
+    "جرّب نهاية أخرى",
+    "Başka bir son dene"
+  ],
+  "Progress": [
+    "التقدم",
+    "İlerleme"
+  ],
+  "Longest streak ·": [
+    "أطول سلسلة ·",
+    "En uzun seri ·"
+  ],
+  "days. Next milestone ·": [
+    "يوم. الهدف القادم ·",
+    "gün. Sonraki hedef ·"
+  ],
+  "Finish a lesson, complete a scene or attempt three different recall prompts in one day. Mistakes count. Reveals alone don’t.": [
+    "أكمل درساً أو مشهداً أو حاول استرجاع ثلاثة عناصر مختلفة في يوم واحد. تُحتسب الأخطاء ولا يكفي كشف الإجابة.",
+    "Bir günde bir ders veya sahne bitir ya da üç farklı hatırlama sorusunu dene. Hatalar sayılır, sadece yanıtı açmak sayılmaz."
+  ],
+  "Study time zone": [
+    "منطقة الدراسة الزمنية",
+    "Çalışma saat dilimi"
+  ],
+  "Apply to future activity": [
+    "تطبيق على النشاط القادم",
+    "Sonraki etkinliklere uygula"
+  ],
+  "Enter a valid IANA time zone.": [
+    "أدخل منطقة زمنية صالحة من IANA.",
+    "Geçerli bir IANA saat dilimi gir."
+  ],
+  "Weekly replay": [
+    "المراجعة الأسبوعية",
+    "Haftalık tekrar"
+  ],
+  "Review": [
+    "مراجعة",
+    "Tekrar"
+  ],
+  "Next challenge · Ask for an unfamiliar item and listen for the reply before checking a translation.": [
+    "التحدي التالي · اسأل عن غرض غير مألوف واستمع للرد قبل التحقق من الترجمة.",
+    "Sıradaki görev · Bilmediğin bir ürünü sor, çeviriye bakmadan önce yanıtı dinle."
+  ],
+  "Study calendar ·": [
+    "تقويم الدراسة ·",
+    "Çalışma takvimi ·"
+  ],
+  "days": [
+    "أيام",
+    "gün"
+  ],
+  "Check connection and free space. Download incomplete.": [
+    "تحقق من الاتصال والمساحة المتاحة. التنزيل غير مكتمل.",
+    "Bağlantıyı ve boş alanı kontrol et. İndirme tamamlanmadı."
+  ],
+  "KB · v1 · text & audio": [
+    "ك.ب · الإصدار ١ · نص وصوت",
+    "KB · v1 · metin ve ses"
+  ],
+  "FIELD GUIDE /": [
+    "دليل الدراسة /",
+    "ÇALIŞMA REHBERİ /"
+  ],
+  "of": [
+    "من",
+    "/"
+  ],
+  "Draft course · offline access": [
+    "دورة تجريبية · التعلم دون اتصال",
+    "Taslak kurs · çevrimdışı erişim"
+  ],
+  "Language review pending. Save units to study offline.": [
+    "بانتظار المراجعة اللغوية. احفظ الوحدات للدراسة دون اتصال.",
+    "Dil incelemesi bekleniyor. Çevrimdışı çalışmak için üniteleri kaydet."
+  ],
+  "· Neredesin? ↗": [
+    "· Neredesin? ↗",
+    "· Neredesin? ↗"
+  ],
+  "Course level": [
+    "مستوى الدورة",
+    "Kurs düzeyi"
+  ],
+  "park, work, randevu…": [
+    "حديقة، عمل، موعد…",
+    "park, iş, randevu…"
+  ],
+  "Unit unavailable · Back to Learn": [
+    "الوحدة غير متاحة · العودة إلى التعلّم",
+    "Ünite kullanılamıyor · Öğren’e dön"
+  ],
+  "Can’t load this unit. Reconnect or check free space.": [
+    "تعذر تحميل الوحدة. أعد الاتصال أو تحقق من المساحة المتاحة.",
+    "Ünite yüklenemedi. Yeniden bağlan veya boş alanı kontrol et."
+  ],
+  "Retry": [
+    "إعادة المحاولة",
+    "Yeniden dene"
+  ],
+  "Learn": [
+    "تعلّم",
+    "Öğren"
+  ],
+  "Checking lesson files…": [
+    "جارٍ فحص ملفات الدرس…",
+    "Ders dosyaları denetleniyor…"
+  ],
+  "Your answer": [
+    "إجابتك",
+    "Yanıtın"
+  ],
+  "× Save & exit": [
+    "× حفظ وخروج",
+    "× Kaydet ve çık"
+  ],
+  "Lesson progress": [
+    "تقدم الدرس",
+    "Ders ilerlemesi"
+  ],
+  "· Draft": [
+    "· مسودة",
+    "· Taslak"
+  ],
+  "Lesson": [
+    "الدرس",
+    "Ders"
+  ],
+  "In context · في السياق": [
+    "في السياق",
+    "Bağlam içinde"
+  ],
+  "Another way to say it · صياغة أخرى": [
+    "صياغة أخرى",
+    "Başka bir söyleyiş"
+  ],
+  "Why?": [
+    "لماذا؟",
+    "Neden?"
+  ],
+  "Start practice": [
+    "بدء التدريب",
+    "Alıştırmaya başla"
+  ],
+  "Add unit deck ·": [
+    "إضافة بطاقات الوحدة ·",
+    "Ünite destesini ekle ·"
+  ],
+  "phrases": [
+    "عبارة",
+    "ifade"
+  ],
+  "View saved cards ↗": [
+    "عرض البطاقات المحفوظة ↗",
+    "Kayıtlı kartları gör ↗"
+  ],
+  "Clear": [
+    "مسح",
+    "Temizle"
+  ],
+  "Quiet alternative": [
+    "بديل صامت",
+    "Sessiz seçenek"
+  ],
+  "Check": [
+    "تحقق",
+    "Kontrol et"
+  ],
+  "Hint": [
+    "تلميح",
+    "İpucu"
+  ],
+  "Self-check": [
+    "تقييم ذاتي",
+    "Öz değerlendirme"
+  ],
+  "Did you meet the goal, choose a suitable level of politeness and give enough detail for a reply?": [
+    "هل حققت الهدف واخترت درجة مناسبة من اللباقة وقدمت ما يكفي للرد؟",
+    "Amacına ulaştın mı, uygun bir hitap seçtin mi ve yanıt için yeterli ayrıntı verdin mi?"
+  ],
+  "Save response": [
+    "حفظ الرد",
+    "Yanıtı kaydet"
+  ],
+  "Mission ·": [
+    "المهمة ·",
+    "Görev ·"
+  ],
+  "Listen & respond": [
+    "استمع وأجب",
+    "Dinle ve yanıtla"
+  ],
+  "Transcript": [
+    "النص",
+    "Metin"
+  ],
+  "Unit checkpoint": [
+    "تقييم الوحدة",
+    "Ünite değerlendirmesi"
+  ],
+  "Checkpoint response": [
+    "إجابة التقييم",
+    "Değerlendirme yanıtı"
+  ],
+  "Save checkpoint": [
+    "حفظ التقييم",
+    "Değerlendirmeyi kaydet"
+  ],
+  "Practice completed · see Profile for delayed recall": [
+    "اكتمل التدريب · راجع الملف الشخصي للاسترجاع المؤجل",
+    "Çalışma tamamlandı · Gecikmeli hatırlama için profiline bak"
+  ],
+  "Offline": [
+    "دون اتصال",
+    "Çevrimdışı"
+  ],
+  "Session summary": [
+    "ملخص الجلسة",
+    "Oturum özeti"
+  ],
+  "independent study matches ·": [
+    "إجابات مستقلة مطابقة ·",
+    "bağımsız eşleşme ·"
+  ],
+  "to revisit ·": [
+    "للمراجعة ·",
+    "yeniden çalışılacak ·"
+  ],
+  "review attempts ·": [
+    "محاولات مراجعة ·",
+    "tekrar denemesi ·"
+  ],
+  "skipped": [
+    "تم تخطيها",
+    "atlandı"
+  ],
+  "min": [
+    "دقيقة",
+    "dk"
+  ],
+  "Replace unavailable activity": [
+    "استبدال النشاط غير المتاح",
+    "Kullanılamayan etkinliği değiştir"
+  ],
+  "Learning evidence": [
+    "مؤشرات التعلّم",
+    "Öğrenme göstergeleri"
+  ],
+  "lessons practised ·": [
+    "دروس تدرّبت عليها ·",
+    "ders çalışıldı ·"
+  ],
+  "cards recalled on multiple dates": [
+    "بطاقات استرجعتها في أيام مختلفة",
+    "kart farklı günlerde hatırlandı"
+  ],
+  "independent matches in grammar, vocabulary and listening.": [
+    "إجابات مستقلة مطابقة في القواعد والمفردات والاستماع.",
+    "dil bilgisi, sözcük ve dinleme çalışmalarında bağımsız eşleşme."
+  ],
+  "prompts due ·": [
+    "أسئلة مستحقة ·",
+    "soru bekliyor ·"
+  ],
+  "more within 24 hours": [
+    "إضافية خلال ٢٤ ساعة",
+    "soru daha 24 saat içinde"
+  ],
+  "How this is counted": [
+    "طريقة الحساب",
+    "Nasıl hesaplanır?"
+  ],
+  "Retention requires Good or Easy production ratings on two different study dates and a successful latest rating. Guided attempts and voluntary folder reviews do not count. These are study records, not CEFR certification.": [
+    "يتطلب الاحتفاظ تقييماً جيداً أو سهلاً عند إنتاج الإجابة في يومين مختلفين مع نجاح آخر محاولة. لا تُحتسب المساعدة أو مراجعة المجلد الاختيارية. هذا سجل تعلّم ولا يمنح شهادة مستوى.",
+    "Kalıcılık için iki farklı günde üretim sorusuna İyi veya Kolay puanı vermen ve son denemenin başarılı olması gerekir. Rehberli denemeler ve isteğe bağlı klasör tekrarları sayılmaz. Bu kayıtlar CEFR belgesi değildir."
+  ],
+  "Review summary ·": [
+    "ملخص المراجعة ·",
+    "Tekrar özeti ·"
+  ],
+  "ratings": [
+    "تقييمات",
+    "puanlama"
+  ],
+  "difficult cards ·": [
+    "بطاقات صعبة ·",
+    "zor kart ·"
+  ],
+  "newly reviewed": [
+    "تمت مراجعتها لأول مرة",
+    "ilk kez çalışıldı"
+  ],
+  "due prompts ·": [
+    "أسئلة مستحقة ·",
+    "soru bekliyor ·"
+  ],
+  "more over the next 24 hours.": [
+    "إضافية خلال الساعات الأربع والعشرين القادمة.",
+    "soru daha önümüzdeki 24 saatte."
+  ],
+  "Return to lesson ↗": [
+    "العودة للدرس ↗",
+    "Derse dön ↗"
+  ],
+  "All caught up.": [
+    "أنهيت كل المراجعات.",
+    "Tüm tekrarlar tamam."
+  ],
+  "Explore unit decks ↗": [
+    "استكشف بطاقات الوحدات ↗",
+    "Ünite destelerini keşfet ↗"
+  ],
+  "▶ Listen": [
+    "▶ استمع",
+    "▶ Dinle"
+  ],
+  "Slow": [
+    "ببطء",
+    "Yavaş"
+  ],
+  "Audio unavailable ·": [
+    "الصوت غير متاح ·",
+    "Ses kullanılamıyor ·"
+  ],
+  "A charger is missing from the shelf": [
+    "شاحن مفقود من الرف",
+    "Rafta bir şarj aleti eksik"
+  ],
+  "Turkish answer": [
+    "إجابة بالتركية",
+    "Türkçe yanıt"
+  ],
+  "Write in Turkish…": [
+    "اكتب بالتركية…",
+    "Türkçe yaz…"
+  ],
+  "2 min ↗": [
+    "دقيقتان ↗",
+    "2 dk ↗"
+  ],
+  "01 / Kadıköy · Electronics": [
+    "٠١ / كاديكوي · إلكترونيات",
+    "01 / Kadıköy · Elektronik"
+  ],
+  "Hangi modeli arıyorsunuz?": [
+    "Hangi modeli arıyorsunuz?",
+    "Hangi modeli arıyorsunuz?"
+  ],
+  "due ↗": [
+    "مستحقة ↗",
+    "bekliyor ↗"
+  ],
+  "Scene progress": [
+    "تقدم المشهد",
+    "Sahne ilerlemesi"
+  ],
+  "Phrase saved.": [
+    "حُفظت العبارة.",
+    "İfade kaydedildi."
+  ],
+  "Staff ·": [
+    "الموظف ·",
+    "Görevli ·"
+  ],
+  "Meaning & chunks": [
+    "المعنى وأجزاء الجملة",
+    "Anlam ve cümle parçaları"
+  ],
+  "I’m not sure if you have it here. Could you check for me?": [
+    "لست متأكداً من توفره هنا. هل يمكنك التحقق من أجلي؟",
+    "Burada var mı emin değilim. Benim için bakar mısınız?"
+  ],
+  "Burada · here / bilmiyorum · I don’t know / benim için · for me": [
+    "Burada · هنا / bilmiyorum · لا أعرف / benim için · من أجلي",
+    "Burada · bu yerde / bilmiyorum · emin değilim / benim için · benim adıma"
+  ],
+  "var mı": [
+    "var mı",
+    "var mı"
+  ],
+  "Is it available?": [
+    "هل هو متوفر؟",
+    "Mevcut mu?"
+  ],
+  "misiniz": [
+    "misiniz",
+    "misiniz"
+  ],
+  "Polite question ending": [
+    "نهاية سؤال مهذب",
+    "Kibar soru eki"
+  ],
+  "↶ Undo word": [
+    "↶ تراجع عن كلمة",
+    "↶ Sözcüğü geri al"
+  ],
+  "Loading recorder…": [
+    "جارٍ تحميل المسجّل…",
+    "Ses kaydedici yükleniyor…"
+  ],
+  "Personal guesses are unverified. Leave the meaning blank if unsure.": [
+    "تخميناتك الشخصية غير مؤكدة. اترك المعنى فارغاً إن لم تكن متأكداً.",
+    "Kişisel tahminlerin doğrulanmadı. Emin değilsen anlamı boş bırak."
+  ],
+  "Turkish phrase": [
+    "عبارة تركية",
+    "Türkçe ifade"
+  ],
+  "My guess": [
+    "تخميني",
+    "Tahminim"
+  ],
+  "Situation or guess (optional)": [
+    "الموقف أو التخمين (اختياري)",
+    "Durum veya tahmin (isteğe bağlı)"
+  ],
+  "Where I heard it": [
+    "أين سمعتها",
+    "Nerede duydum"
+  ],
+  "Where I heard it (optional)": [
+    "أين سمعتها (اختياري)",
+    "Nerede duydum (isteğe bağlı)"
+  ],
+  "My model reply": [
+    "ردّي النموذجي",
+    "Örnek yanıtım"
+  ],
+  "My model reply (optional)": [
+    "ردّي النموذجي (اختياري)",
+    "Örnek yanıtım (isteğe bağlı)"
+  ],
+  "Practise my replies ↗": [
+    "تدرّب على ردودي ↗",
+    "Yanıtlarımı çalış ↗"
+  ],
+  "Field notes": [
+    "ملاحظات عملية",
+    "Uygulama notları"
+  ],
+  "LOCATION / FIRST PERSON": [
+    "المكان / المتكلم المفرد",
+    "KONUM / BİRİNCİ TEKİL KİŞİ"
+  ],
+  "Neredesin?": [
+    "Neredesin?",
+    "Neredesin?"
+  ],
+  "Tell a friend you’re": [
+    "أخبر صديقاً أنك",
+    "Arkadaşına nerede olduğunu söyle"
+  ],
+  "Last vowel": [
+    "آخر حركة",
+    "Son ünlü"
+  ],
+  "· final letter": [
+    "· الحرف الأخير",
+    "· son harf"
+  ],
+  "Unfold": [
+    "فكّك الكلمة",
+    "Parçalara ayır"
+  ],
+  "Source · location": [
+    "المصدر · المكان",
+    "Kaynak · konum"
+  ],
+  "Try": [
+    "جرّب",
+    "Dene"
+  ],
+  "Mistake notebook": [
+    "دفتر الأخطاء",
+    "Hata defteri"
+  ],
+  "Recall ·": [
+    "استرجاع ·",
+    "Hatırla ·"
+  ],
+  "Privacy & storage": [
+    "الخصوصية والتخزين",
+    "Gizlilik ve depolama"
+  ],
+  "On this device": [
+    "على هذا الجهاز",
+    "Bu cihazda"
+  ],
+  "Guest progress, cards and drafts live in this browser. Clearing site storage can remove them. Downloaded course files are shared on this device. Export a private JSON copy before clearing data.": [
+    "يحفظ المتصفح تقدم الضيف والبطاقات والمسودات. قد يحذفها مسح بيانات الموقع. ملفات الدورة المنزلة مشتركة على هذا الجهاز. صدّر نسخة JSON خاصة قبل المسح.",
+    "Misafir ilerlemesi, kartlar ve taslaklar bu tarayıcıda tutulur. Site verilerini silmek bunları kaldırabilir. İndirilen dersler bu cihazda paylaşılır. Silmeden önce özel bir JSON yedeği al."
+  ],
+  "Connected accounts": [
+    "الحسابات المتصلة",
+    "Bağlı hesaplar"
+  ],
+  "When signed in, your cards, study answers, notes and preferences can synchronise with the configured Supabase project. Merge guest history only if you want to upload it. Sign out before sharing this device. Account deletion removes hosted account records. Keep exported copies secure and erase unwanted copies separately.": [
+    "عند تسجيل الدخول قد تتزامن بطاقاتك وإجاباتك وملاحظاتك وتفضيلاتك مع مشروع Supabase المُعدّ. لا تدمج سجل الضيف إلا إذا أردت رفعه. سجّل الخروج قبل مشاركة الجهاز. حذف الحساب يزيل سجلاته المستضافة. احفظ النسخ المصدّرة بأمان واحذف غير المرغوب منها بنفسك.",
+    "Giriş yaptığında kartların, yanıtların, notların ve tercihlerin yapılandırılan Supabase projesiyle eşitlenebilir. Misafir geçmişini yalnızca yüklemek istiyorsan birleştir. Cihazı paylaşmadan önce çıkış yap. Hesabı silmek sunucudaki kayıtları kaldırır. Dışa aktardığın kopyaları koru ve istemediklerini ayrıca sil."
+  ],
+  "Optional services": [
+    "خدمات اختيارية",
+    "İsteğe bağlı hizmetler"
+  ],
+  "Microphone clips stay in the tab. With a configured tutor, sending a message shares that message, level, explanation preference and study goal with the provider. Push reminders use a browser subscription, selected time and time zone. You can disable notifications in your browser settings.": [
+    "تبقى تسجيلات الميكروفون في علامة التبويب. عند استخدام المدرّس المهيأ، تُرسل رسالتك ومستواك ولغة الشرح وهدفك إلى مقدم الخدمة. تستخدم التنبيهات اشتراك المتصفح والوقت والمنطقة الزمنية. يمكنك تعطيلها في إعدادات المتصفح.",
+    "Mikrofon kayıtları sekmede kalır. Eğitmene mesaj gönderdiğinde mesajın, düzeyin, açıklama dilin ve hedefin sağlayıcıyla paylaşılır. Bildirimler tarayıcı aboneliğini, seçilen saati ve saat dilimini kullanır. Tarayıcı ayarlarından bildirimleri kapatabilirsin."
+  ],
+  "In Safari use Share → Add to Home Screen. Keep a separate backup.": [
+    "في سفاري اختر مشاركة ثم إضافة إلى الشاشة الرئيسية. احتفظ بنسخة احتياطية منفصلة.",
+    "Safari’de Paylaş ve ardından Ana Ekrana Ekle’yi seç. Ayrı bir yedek sakla."
+  ],
+  "Dismiss installation tip": [
+    "إخفاء تلميح التثبيت",
+    "Kurulum ipucunu kapat"
+  ],
+  "Manage cards ·": [
+    "إدارة البطاقات ·",
+    "Kartları yönet ·"
+  ],
+  "Search cards and decks": [
+    "البحث في البطاقات والمجموعات",
+    "Kartlarda ve destelerde ara"
+  ],
+  "Select results": [
+    "تحديد النتائج",
+    "Sonuçları seç"
+  ],
+  "Clear selection": [
+    "إلغاء التحديد",
+    "Seçimi kaldır"
+  ],
+  "selected": [
+    "محددة",
+    "seçili"
+  ],
+  "Destination deck": [
+    "المجموعة الوجهة",
+    "Hedef deste"
+  ],
+  "Move": [
+    "نقل",
+    "Taşı"
+  ],
+  "Suspend": [
+    "تعليق",
+    "Askıya al"
+  ],
+  "Restore": [
+    "استعادة",
+    "Geri yükle"
+  ],
+  "Move to trash": [
+    "نقل إلى المهملات",
+    "Çöpe taşı"
+  ],
+  "Undo deletion": [
+    "التراجع عن الحذف",
+    "Silmeyi geri al"
+  ],
+  "Review formats": [
+    "أنماط المراجعة",
+    "Tekrar biçimleri"
+  ],
+  "Recall Turkish": [
+    "استرجاع التركية",
+    "Türkçesini hatırla"
+  ],
+  "Recall, recognise, listen and fill gaps": [
+    "استرجاع وتعرّف واستماع وملء الفراغات",
+    "Hatırla, tanı, dinle ve boşluk doldur"
+  ],
+  "Each format has its own schedule. Enter hidden text above for a gap. Listening pauses when sound is off.": [
+    "لكل نمط جدول مستقل. أدخل النص المخفي أعلاه لإنشاء فراغ. يتوقف الاستماع عند كتم الصوت.",
+    "Her biçimin ayrı takvimi vardır. Boşluk için yukarıya gizlenecek metni gir. Ses kapalıyken dinleme durur."
+  ],
+  "Save changes": [
+    "حفظ التغييرات",
+    "Değişiklikleri kaydet"
+  ],
+  "Duplicate": [
+    "إنشاء نسخة",
+    "Kopyala"
+  ],
+  "Delete": [
+    "حذف",
+    "Sil"
+  ],
+  "Import & export CSV": [
+    "استيراد وتصدير CSV",
+    "CSV içe ve dışa aktarma"
+  ],
+  "Exports include personal notes. Store the file privately. Use JSON for review history.": [
+    "يتضمن التصدير ملاحظات شخصية. احتفظ بالملف بسرية واستخدم JSON لسجل المراجعة.",
+    "Dışa aktarılan dosyada kişisel notlar vardır. Dosyayı güvenli sakla. Tekrar geçmişi için JSON kullan."
+  ],
+  "Export CSV": [
+    "تصدير CSV",
+    "CSV olarak dışa aktar"
+  ],
+  "UTF-8 CSV": [
+    "CSV بترميز UTF-8",
+    "UTF-8 CSV"
+  ],
+  "Skip": [
+    "تخطّ",
+    "Atla"
+  ],
+  "Import cards": [
+    "استيراد البطاقات",
+    "Kartları içe aktar"
+  ],
+  "Record only your own voice. Your clip stays in this tab and disappears when you leave the exercise.": [
+    "سجّل صوتك فقط. يبقى التسجيل في علامة التبويب ويختفي عند مغادرة التمرين.",
+    "Yalnızca kendi sesini kaydet. Kayıt bu sekmede kalır ve alıştırmadan çıkınca silinir."
+  ],
+  "Stop recording": [
+    "إيقاف التسجيل",
+    "Kaydı durdur"
+  ],
+  "Record my voice": [
+    "تسجيل صوتي",
+    "Sesimi kaydet"
+  ],
+  "My recording": [
+    "تسجيلي",
+    "Kaydım"
+  ],
+  "Delete recording": [
+    "حذف التسجيل",
+    "Kaydı sil"
+  ],
+  "Backup & recovery": [
+    "النسخ الاحتياطي والاستعادة",
+    "Yedekleme ve kurtarma"
+  ],
+  "Export backup": [
+    "تصدير نسخة احتياطية",
+    "Yedeği dışa aktar"
+  ],
+  "Preview a JSON backup": [
+    "معاينة نسخة JSON",
+    "JSON yedeğini önizle"
+  ],
+  "Backup preview": [
+    "معاينة النسخة الاحتياطية",
+    "Yedek önizlemesi"
+  ],
+  "cards ·": [
+    "بطاقات ·",
+    "kart ·"
+  ],
+  "events ·": [
+    "أحداث ·",
+    "olay ·"
+  ],
+  "matching IDs ·": [
+    "معرّفات متطابقة ·",
+    "eşleşen kimlik ·"
+  ],
+  "conflicting cards · 0 unsupported records": [
+    "بطاقات متعارضة · لا سجلات غير مدعومة",
+    "çakışan kart · desteklenmeyen kayıt yok"
+  ],
+  "Cancel": [
+    "إلغاء",
+    "İptal"
+  ],
+  "Practice reminders": [
+    "تذكيرات التدريب",
+    "Çalışma hatırlatıcıları"
+  ],
+  "Local time": [
+    "التوقيت المحلي",
+    "Yerel saat"
+  ],
+  "Quiet from": [
+    "بدء الهدوء",
+    "Sessiz başlangıç"
+  ],
+  "Quiet until": [
+    "نهاية الهدوء",
+    "Sessiz bitiş"
+  ],
+  "Save in-app reminder": [
+    "حفظ تذكير داخل التطبيق",
+    "Uygulama içi hatırlatıcıyı kaydet"
+  ],
+  "In-app reminders appear when you visit Today. Push needs a configured account and a supported Home Screen installation.": [
+    "تظهر التذكيرات عند زيارة اليوم. يتطلب الإشعار حساباً مهيأً وتثبيتاً مدعوماً على الشاشة الرئيسية.",
+    "Hatırlatıcılar Bugün ekranında görünür. Anlık bildirim için ayarlanmış bir hesap ve desteklenen bir ana ekran kurulumu gerekir."
+  ],
+  "Enable device notifications": [
+    "تفعيل إشعارات الجهاز",
+    "Cihaz bildirimlerini aç"
+  ],
+  "Snooze one hour": [
+    "تأجيل ساعة",
+    "Bir saat ertele"
+  ],
+  "Unsubscribe": [
+    "إلغاء الاشتراك",
+    "Aboneliği iptal et"
+  ],
+  "Ready for a short practice?": [
+    "هل أنت مستعد لتدريب قصير؟",
+    "Kısa bir çalışmaya hazır mısın?"
+  ],
+  "missed ·": [
+    "أخطاء ·",
+    "hata ·"
+  ],
+  "independent matches": [
+    "إجابات مستقلة مطابقة",
+    "bağımsız eşleşme"
+  ],
+  "Your last attempt ·": [
+    "آخر محاولة لك ·",
+    "Son denemen ·"
+  ],
+  "Location · par": [
+    "المكان · par",
+    "Konum · par"
+  ],
+  "ends in a voiceless consonant. Use": [
+    "ينتهي بحرف مهموس. استخدم",
+    "ötümsüz bir ünsüzle biter. Burada"
+  ],
+  "ta": [
+    "ta",
+    "ta"
+  ],
+  "here, as in parkta. Compare okulda. Add yım for “I am”.": [
+    "هنا كما في parkta وقارنها بـ okulda. أضف yım للمتكلم.",
+    "kullan, parkta gibi. Okulda ile karşılaştır. Birinci kişi için yım ekle."
+  ],
+  "Location ·": [
+    "المكان ·",
+    "Konum ·"
+  ],
+  ". Match the suffix to the last vowel and use t after ş.": [
+    ". طابق اللاحقة مع آخر حركة واستعمل t بعد ş.",
+    ". Eki son ünlüye uydur ve ş harfinden sonra t kullan."
+  ],
+  "Three prompts complete. Try again tomorrow without the model.": [
+    "أكملت ثلاثة أسئلة. حاول غداً دون النموذج.",
+    "Üç soru tamamlandı. Yarın örneğe bakmadan tekrar dene."
+  ],
+  "Three-minute drill": [
+    "تدريب ثلاث دقائق",
+    "Üç dakikalık alıştırma"
+  ],
+  "Hide and retry": [
+    "إخفاء وإعادة المحاولة",
+    "Gizle ve tekrar dene"
+  ],
+  "Show model": [
+    "عرض النموذج",
+    "Örneği göster"
+  ],
+  "Check recall": [
+    "تحقق من الاسترجاع",
+    "Hatırlamayı kontrol et"
+  ],
+  "End drill": [
+    "إنهاء التدريب",
+    "Alıştırmayı bitir"
+  ],
+  "replay ·": [
+    "مراجعة ·",
+    "tekrarı ·"
+  ],
+  "ready ↗": [
+    "جاهز ↗",
+    "hazır ↗"
+  ],
+  "Replay day": [
+    "يوم المراجعة",
+    "Tekrar günü"
+  ],
+  "A new situation opens seven days after your first independent recall. Other phrasings can be valid.": [
+    "يفتح موقف جديد بعد سبعة أيام من أول استرجاع مستقل. قد تصح صياغات أخرى.",
+    "İlk bağımsız hatırlamandan yedi gün sonra yeni bir durum açılır. Başka ifadeler de doğru olabilir."
+  ],
+  "Compare my answers": [
+    "مقارنة إجاباتي",
+    "Yanıtlarımı karşılaştır"
+  ],
+  "· First recall ·": [
+    "· الاسترجاع الأول ·",
+    "· İlk hatırlama ·"
+  ],
+  "One possible answer": [
+    "إجابة ممكنة",
+    "Olası bir yanıt"
+  ],
+  "Practise this unit": [
+    "تدرّب على هذه الوحدة",
+    "Bu üniteyi çalış"
+  ],
+  "Fresh attempt ·": [
+    "محاولة جديدة ·",
+    "Yeni deneme ·"
+  ],
+  "Compare answers": [
+    "مقارنة الإجابات",
+    "Yanıtları karşılaştır"
+  ],
+  "Study preferences · الإعدادات · Ayarlar": [
+    "تفضيلات الدراسة",
+    "Çalışma tercihleri"
+  ],
+  "Explanation preference": [
+    "لغة الشرح",
+    "Açıklama dili"
+  ],
+  "English": [
+    "الإنجليزية",
+    "İngilizce"
+  ],
+  "Language": [
+    "اللغة",
+    "Dil"
+  ],
+  "Türkçe": [
+    "Türkçe",
+    "Türkçe"
+  ],
+  "Goal": [
+    "الهدف",
+    "Hedef"
+  ],
+  "Starting unit": [
+    "وحدة البداية",
+    "Başlangıç ünitesi"
+  ],
+  "Optional placement check": [
+    "اختبار تحديد مستوى اختياري",
+    "İsteğe bağlı seviye yoklaması"
+  ],
+  "Skip audio": [
+    "تخطي الصوت",
+    "Sesi atla"
+  ],
+  "Placement answer": [
+    "إجابة تحديد المستوى",
+    "Seviye yanıtı"
+  ],
+  "Check placement": [
+    "تحقق من المستوى",
+    "Düzeyi kontrol et"
+  ],
+  "I don’t know": [
+    "لا أعرف",
+    "Bilmiyorum"
+  ],
+  "Starting suggestion only. You can select any unit above.": [
+    "مجرد اقتراح للبداية. يمكنك اختيار أي وحدة أعلاه.",
+    "Bu sadece başlangıç önerisi. Yukarıdan istediğin üniteyi seçebilirsin."
+  ],
+  "Use": [
+    "استخدم",
+    "Seç"
+  ],
+  "Retake": [
+    "إعادة الاختبار",
+    "Tekrar dene"
+  ],
+  "due ·": [
+    "مستحقة ·",
+    "bekliyor ·"
+  ],
+  "seconds per review": [
+    "ثانية لكل مراجعة",
+    "saniye her tekrar için"
+  ],
+  "Recall": [
+    "استرجاع",
+    "Hatırla"
+  ],
+  "Repair ·": [
+    "تصحيح ·",
+    "Düzelt ·"
+  ],
+  "saved": [
+    "محفوظة",
+    "kayıtlı"
+  ],
+  "Three quick attempts": [
+    "ثلاث محاولات سريعة",
+    "Üç hızlı deneme"
+  ],
+  "Work through a small review batch before adding new material.": [
+    "راجع مجموعة صغيرة قبل إضافة مواد جديدة.",
+    "Yeni içerik eklemeden önce küçük bir tekrar grubu çalış."
+  ],
+  "Next lesson ·": [
+    "الدرس التالي ·",
+    "Sonraki ders ·"
+  ],
+  "Try a fresh conversation": [
+    "جرّب محادثة جديدة",
+    "Yeni bir konuşma dene"
+  ],
+  "Two minutes": [
+    "دقيقتان",
+    "İki dakika"
+  ],
+  "Save & exit": [
+    "حفظ وخروج",
+    "Kaydet ve çık"
+  ],
+  "Quick practice": [
+    "تدريب سريع",
+    "Hızlı alıştırma"
+  ],
+  "Başka şubenizde var mı?": [
+    "Başka şubenizde var mı?",
+    "Başka şubenizde var mı?"
+  ],
+  "Use this when the shelf is empty. Ask about another branch.": [
+    "استخدمها عندما يكون الرف فارغاً واسأل عن فرع آخر.",
+    "Raf boşsa bu ifadeyle başka bir şubeyi sor."
+  ],
+  "Finish": [
+    "إنهاء",
+    "Bitir"
+  ],
+  "Quick answer": [
+    "إجابة سريعة",
+    "Hızlı yanıt"
+  ],
+  "Next": [
+    "التالي",
+    "Sonraki"
+  ],
+  "Out in Istanbul": [
+    "في شوارع إسطنبول",
+    "İstanbul sokaklarında"
+  ],
+  "Choose another phrase": [
+    "اختر عبارة أخرى",
+    "Başka bir ifade seç"
+  ],
+  "Phrase used": [
+    "العبارة المستخدمة",
+    "Kullanılan ifade"
+  ],
+  "I said that today": [
+    "قلتها اليوم",
+    "Bugün bunu söyledim"
+  ],
+  "✓ Logged.": [
+    "✓ تم التسجيل.",
+    "✓ Kaydedildi."
+  ],
+  "Save what you heard back ↗": [
+    "احفظ الرد الذي سمعته ↗",
+    "Duyduğun yanıtı kaydet ↗"
+  ],
+  "Personal role-play · Unverified": [
+    "تمثيل أدوار شخصي · غير موثّق",
+    "Kişisel canlandırma · Doğrulanmadı"
+  ],
+  "What would you say back?": [
+    "بماذا سترد؟",
+    "Ne cevap verirdin?"
+  ],
+  "Personal scene": [
+    "موقف شخصي",
+    "Kişisel durum"
+  ],
+  "Saved for self-review. Check whether your answer fits the situation.": [
+    "حُفظ للمراجعة الذاتية. تحقق من ملاءمة ردك للموقف.",
+    "Öz değerlendirme için kaydedildi. Yanıtının duruma uygunluğunu kontrol et."
+  ],
+  "Try another reply": [
+    "جرّب رداً آخر",
+    "Başka bir yanıt dene"
+  ],
+  "Reply in Turkish": [
+    "الرد بالتركية",
+    "Türkçe yanıtla"
+  ],
+  "Review reply": [
+    "مراجعة الرد",
+    "Yanıtı incele"
+  ],
+  "Conversation studio": [
+    "استوديو المحادثة",
+    "Konuşma stüdyosu"
+  ],
+  "Practice style": [
+    "أسلوب التدريب",
+    "Çalışma biçimi"
+  ],
+  "Guided choices": [
+    "خيارات موجّهة",
+    "Rehberli seçenekler"
+  ],
+  "Try my own words first": [
+    "أجرّب كلماتي أولاً",
+    "Önce kendi sözlerimle deneyeyim"
+  ],
+  "← All scenes": [
+    "→ كل المشاهد",
+    "← Tüm sahneler"
+  ],
+  "Conversation progress": [
+    "تقدم المحادثة",
+    "Konuşma ilerlemesi"
+  ],
+  "What would you say?": [
+    "ماذا ستقول؟",
+    "Ne söylerdin?"
+  ],
+  "Compare replies": [
+    "مقارنة الردود",
+    "Yanıtları karşılaştır"
+  ],
+  "Self-assessment · choose the closest intention to continue. Your wording may differ.": [
+    "تقييم ذاتي · اختر المعنى الأقرب للمتابعة. قد تختلف صياغتك.",
+    "Öz değerlendirme · İlerlemek için en yakın amacı seç. İfaden farklı olabilir."
+  ],
+  "Ask for help": [
+    "اطلب المساعدة",
+    "Yardım iste"
+  ],
+  "Say your line, then check": [
+    "قل عبارتك ثم تحقق",
+    "Cümleni söyle, sonra kontrol et"
+  ],
+  "Save phrase": [
+    "حفظ العبارة",
+    "İfadeyi kaydet"
+  ],
+  "Flashcard": [
+    "بطاقة تعليمية",
+    "Çalışma kartı"
+  ],
+  "Optional tutor": [
+    "المدرّس الاختياري",
+    "İsteğe bağlı eğitmen"
+  ],
+  "Only the sentence below, your starting band (": [
+    "لا يُرسل إلى مقدم الخدمة سوى الجملة أدناه ومستواك الأولي (",
+    "Yapılandırılmış sağlayıcıya yalnızca aşağıdaki cümle, başlangıç düzeyin ("
+  ],
+  ") explanation language and goal (": [
+    ") ولغة الشرح وهدفك (",
+    "), açıklama dilin ve hedefin ("
+  ],
+  ") are shared with the configured tutor provider. No audio or notebooks. Avoid personal details. AI suggestions can be wrong and do not change your progress.": [
+    "). لا نرسل تسجيلاً أو دفتراً. تجنب المعلومات الشخصية. قد تخطئ اقتراحات الذكاء الاصطناعي ولا تؤثر في تقدمك.",
+    ") iletilir. Ses veya notlar gönderilmez. Kişisel bilgi verme. Yapay zekâ önerileri hatalı olabilir ve ilerlemeni değiştirmez."
+  ],
+  "Message in Turkish": [
+    "رسالة بالتركية",
+    "Türkçe mesaj"
+  ],
+  "Send this sentence": [
+    "إرسال هذه الجملة",
+    "Bu cümleyi gönder"
+  ],
+  "Positive": [
+    "مثبت",
+    "Olumlu"
+  ],
+  "Negative": [
+    "منفي",
+    "Olumsuz"
+  ],
+  "Question": [
+    "سؤال",
+    "Soru"
+  ],
+  "Separate card": [
+    "بطاقة منفصلة",
+    "Ayrı kart"
+  ],
+  "Vocabulary": [
+    "المفردات",
+    "Kelimeler"
+  ],
+  "Add to I Learn": [
+    "إضافة إلى أتعلّم",
+    "Öğreniyorum’a ekle"
+  ],
+  "Favourite": [
+    "مفضلة",
+    "Favori"
+  ],
+  "Saved": [
+    "تم الحفظ",
+    "Kaydedildi"
+  ],
+  "Edit saved card": [
+    "تعديل البطاقة المحفوظة",
+    "Kayıtlı kartı düzenle"
+  ],
+  "Save to cards": [
+    "حفظ في البطاقات",
+    "Kartlara kaydet"
+  ],
+  "Cards": [
+    "البطاقات",
+    "Kartlar"
+  ],
+  "Save note": [
+    "حفظ الملاحظة",
+    "Notu kaydet"
+  ],
+  "Save to deck": [
+    "حفظ في المجموعة",
+    "Desteye kaydet"
+  ],
+  "Show transcript": [
+    "عرض النص",
+    "Metni göster"
+  ],
+  "✓ Match": [
+    "✓ إجابة مطابقة",
+    "✓ Eşleşti"
+  ],
+  "Check Turkish letters. Meaning can change.": [
+    "تحقق من الحروف التركية، فقد يتغير المعنى.",
+    "Türkçe harfleri kontrol et. Anlam değişebilir."
+  ],
+  "You gave the starting point. Drop final n to describe a location.": [
+    "حددت نقطة الانطلاق. احذف n الأخيرة لوصف المكان.",
+    "Çıkış noktasını verdin. Konum için sondaki n harfini kaldır."
+  ],
+  "You gave a location. Add n for a starting point.": [
+    "حددت المكان. أضف n لتحديد نقطة الانطلاق.",
+    "Konumu verdin. Çıkış noktası için n ekle."
+  ],
+  "Different wording. Compare the meaning yourself.": [
+    "صياغة مختلفة. قارن المعنى بنفسك.",
+    "Farklı bir ifade. Anlamı kendin karşılaştır."
+  ],
+  "Model answer": [
+    "إجابة نموذجية",
+    "Örnek yanıt"
+  ],
+  "All": [
+    "الكل",
+    "Tümü"
+  ],
+  "Favourites": [
+    "المفضلة",
+    "Favoriler"
+  ],
+  "I Learn": [
+    "أتعلّم",
+    "Öğreniyorum"
+  ],
+  "Due": [
+    "مستحقة",
+    "Bekleyen"
+  ],
+  "Difficult": [
+    "صعبة",
+    "Zor"
+  ],
+  "Encountered": [
+    "سبق تعلّمها",
+    "Karşılaşılan"
+  ],
+  "One-week challenge": [
+    "تحدي بعد أسبوع",
+    "Bir hafta sonra"
+  ],
+  "Use it in a situation": [
+    "استخدمها في موقف",
+    "Bir durumda kullan"
+  ],
+  "Listen and write": [
+    "استمع واكتب",
+    "Dinle ve yaz"
+  ],
+  "Grammar Academy": [
+    "أكاديمية القواعد",
+    "Dil bilgisi"
+  ],
+  "Vocabulary Library": [
+    "مكتبة المفردات",
+    "Sözlük"
+  ],
+  "Practice": [
+    "تدرّب",
+    "Alıştırma"
+  ],
+  "Independent": [
+    "مستقل",
+    "Bağımsız"
+  ],
+  "Guided": [
+    "بمساعدة",
+    "Rehberli"
+  ],
+  "Match": [
+    "مطابق",
+    "Eşleşti"
+  ],
+  "Compare": [
+    "قارن",
+    "Karşılaştır"
+  ],
+  "Not started": [
+    "لم تبدأ بعد",
+    "Başlanmadı"
+  ],
+  "Practising": [
+    "قيد التدريب",
+    "Çalışılıyor"
+  ],
+  "Retained over time": [
+    "استرجاع على مدى أيام",
+    "Zaman içinde hatırlandı"
+  ],
+  "Demonstrated independently": [
+    "استرجاع مستقل",
+    "Bağımsız hatırlandı"
+  ],
+  "Needs review": [
+    "بحاجة إلى مراجعة",
+    "Tekrar gerekiyor"
+  ],
+  "verb": [
+    "فعل",
+    "fiil"
+  ],
+  "noun": [
+    "اسم",
+    "isim"
+  ],
+  "adjective": [
+    "صفة",
+    "sıfat"
+  ],
+  "pronoun": [
+    "ضمير",
+    "zamir"
+  ],
+  "adverb": [
+    "ظرف",
+    "zarf"
+  ],
+  "number": [
+    "عدد",
+    "sayı"
+  ],
+  "phrase": [
+    "عبارة",
+    "ifade"
+  ],
+  "custom": [
+    "شخصية",
+    "özel"
+  ],
+  "Couldn’t finish. Check your connection or code and retry. Local progress is still here.": [
+    "تعذر الإكمال. تحقق من الاتصال أو الرمز وأعد المحاولة. تقدمك المحلي محفوظ.",
+    "İşlem tamamlanamadı. Bağlantını veya kodu kontrol edip tekrar dene. Yerel ilerlemen korunuyor."
+  ],
+  "Verify code": [
+    "تحقق من الرمز",
+    "Kodu doğrula"
+  ],
+  "Send sign-in code": [
+    "إرسال رمز الدخول",
+    "Giriş kodu gönder"
+  ],
+  "Checking…": [
+    "جارٍ التحقق…",
+    "Kontrol ediliyor…"
+  ],
+  "Already merged on this device.": [
+    "تم الدمج على هذا الجهاز مسبقاً.",
+    "Bu cihazda zaten birleştirildi."
+  ],
+  "Guest copy retained. Check sync status before leaving.": [
+    "حُفظت نسخة الضيف. تحقق من المزامنة قبل الخروج.",
+    "Misafir kopyası saklandı. Çıkmadan önce eşitlemeyi kontrol et."
+  ],
+  "Pending changes will stay on this device until you sign in again. Export before leaving. Sign out anyway?": [
+    "ستبقى التغييرات على هذا الجهاز حتى تسجيل الدخول مجدداً. صدّر نسخة قبل الخروج. هل تريد الخروج؟",
+    "Bekleyen değişiklikler sonraki girişine kadar bu cihazda kalacak. Önce dışa aktar. Yine de çıkılsın mı?"
+  ],
+  "Other sessions signed out. Existing tokens may work until expiry.": [
+    "أُغلقت الجلسات الأخرى. قد تظل الرموز صالحة حتى انتهاء مدتها.",
+    "Diğer oturumlar kapatıldı. Mevcut belirteçler süreleri dolana kadar çalışabilir."
+  ],
+  "Type DELETE to permanently remove this account and its history.": [
+    "اكتب DELETE لحذف الحساب وسجله نهائياً.",
+    "Hesabı ve geçmişini kalıcı olarak silmek için DELETE yaz."
+  ],
+  "Could not delete. Check the service configuration and sign in again.": [
+    "تعذر الحذف. تحقق من إعداد الخدمة وسجّل الدخول مجدداً.",
+    "Silinemedi. Hizmet ayarlarını kontrol edip tekrar giriş yap."
+  ],
+  "Pending": [
+    "قيد الانتظار",
+    "Bekliyor"
+  ],
+  "Offline · saved here": [
+    "دون اتصال · محفوظ هنا",
+    "Çevrimdışı · burada kayıtlı"
+  ],
+  "Syncing…": [
+    "جارٍ المزامنة…",
+    "Eşitleniyor…"
+  ],
+  "Synced": [
+    "تمت المزامنة",
+    "Eşitlendi"
+  ],
+  "Sync failed · saved locally. Retry or sign in again.": [
+    "تعذرت المزامنة · حُفظت البيانات محلياً. أعد المحاولة أو سجّل الدخول مجدداً.",
+    "Eşitleme başarısız · yerel kayıt korundu. Tekrar dene veya giriş yap."
+  ],
+  "The last ferry": [
+    "العبّارة الأخيرة",
+    "Son vapur"
+  ],
+  "Across the water": [
+    "على الضفة الأخرى",
+    "Karşı kıyıda"
+  ],
+  "A missing notebook": [
+    "دفتر مفقود",
+    "Kayıp defter"
+  ],
+  "Before opening": [
+    "قبل الافتتاح",
+    "Açılıştan önce"
+  ],
+  "independent first attempts matched this week.": [
+    "محاولات أولى مستقلة مطابقة هذا الأسبوع.",
+    "bağımsız ilk deneme bu hafta eşleşti."
+  ],
+  "Not enough evidence yet. Try a recall task without hints.": [
+    "لا توجد بيانات كافية بعد. جرّب الاسترجاع دون تلميح.",
+    "Henüz yeterli veri yok. İpucu olmadan hatırlamayı dene."
+  ],
+  "Studied": [
+    "درست",
+    "Çalışıldı"
+  ],
+  "Rest": [
+    "راحة",
+    "Dinlenme"
+  ],
+  "Remove": [
+    "إزالة",
+    "Kaldır"
+  ],
+  "Download": [
+    "تنزيل",
+    "İndir"
+  ],
+  "Saving…": [
+    "جارٍ الحفظ…",
+    "Kaydediliyor…"
+  ],
+  "MB estimated browser quota": [
+    "ميغابايت سعة المتصفح التقديرية",
+    "MB tahmini tarayıcı kotası"
+  ],
+  "Resume": [
+    "متابعة",
+    "Devam et"
+  ],
+  "Review your course": [
+    "راجع دورتك",
+    "Kursunu tekrar et"
+  ],
+  "Preview": [
+    "معاينة",
+    "Önizleme"
+  ],
+  "Discover the phrase": [
+    "اكتشف العبارة",
+    "İfadeyi keşfet"
+  ],
+  "Choose the meaning": [
+    "اختر المعنى",
+    "Anlamı seç"
+  ],
+  "Choose the matching form": [
+    "اختر الصيغة المطابقة",
+    "Uygun biçimi seç"
+  ],
+  "Put the chunks in order": [
+    "رتّب أجزاء الجملة",
+    "Parçaları sırala"
+  ],
+  "Fill the gap": [
+    "املأ الفراغ",
+    "Boşluğu doldur"
+  ],
+  "Recall without the model": [
+    "استرجع دون نموذج",
+    "Örneğe bakmadan hatırla"
+  ],
+  "Try a new situation": [
+    "جرّب موقفاً جديداً",
+    "Yeni bir durum dene"
+  ],
+  "Think about the speaker’s intention.": [
+    "فكّر في قصد المتحدث.",
+    "Konuşanın amacını düşün."
+  ],
+  "Builds on": [
+    "يعتمد على",
+    "Önceki ders"
+  ],
+  "Guided recall": [
+    "استرجاع بمساعدة",
+    "Rehberli hatırlama"
+  ],
+  "✓ Independent recall": [
+    "✓ استرجاع مستقل",
+    "✓ Bağımsız hatırlama"
+  ],
+  "Response saved for self-review.": [
+    "حُفظ الرد للمراجعة الذاتية.",
+    "Yanıt öz değerlendirme için kaydedildi."
+  ],
+  "Saved for self-review.": [
+    "حُفظ للمراجعة الذاتية.",
+    "Öz değerlendirme için kaydedildi."
+  ],
+  "Ease back in": [
+    "عُد بالتدريج",
+    "Yavaşça geri dön"
+  ],
+  "Everyday Turkish": [
+    "التركية اليومية",
+    "Günlük Türkçe"
+  ],
+  "New · first review": [
+    "جديدة · أول مراجعة",
+    "Yeni · ilk tekrar"
+  ],
+  "Again": [
+    "مجدداً",
+    "Tekrar"
+  ],
+  "Hard": [
+    "صعب",
+    "Zor"
+  ],
+  "Good": [
+    "جيد",
+    "İyi"
+  ],
+  "Easy": [
+    "سهل",
+    "Kolay"
+  ],
+  "Save failed. Check free space and retry.": [
+    "تعذر الحفظ. تحقق من المساحة المتاحة وأعد المحاولة.",
+    "Kaydedilemedi. Boş alanı kontrol edip tekrar dene."
+  ],
+  "Try an answer or open the hint for a model.": [
+    "جرّب إجابة أو افتح التلميح لرؤية نموذج.",
+    "Yanıt vermeyi dene veya örnek için ipucunu aç."
+  ],
+  "parkta · k makes d become t here. Compare okulda.": [
+    "parkta · يتحول d إلى t بعد k. قارن okulda.",
+    "parkta · k harfi d’yi t yapar. Okulda ile karşılaştır."
+  ],
+  "Compare your wording with the model.": [
+    "قارن صياغتك بالنموذج.",
+    "İfadeni örnekle karşılaştır."
+  ],
+  "Ask for headphones": [
+    "اطلب سماعات",
+    "Kulaklık iste"
+  ],
+  "Ask for a battery": [
+    "اطلب بطارية",
+    "Pil iste"
+  ],
+  "Ask for batteries": [
+    "اطلب بطاريات",
+    "Pil iste"
+  ],
+  "Which model are you looking for?": [
+    "عن أي طراز تبحث؟",
+    "Hangi modeli arıyorsunuz?"
+  ],
+  "Out of stock. What would you like to do?": [
+    "نفد المخزون. ماذا تريد أن تفعل؟",
+    "Stokta yok. Ne yapmak istersin?"
+  ],
+  "Point it out": [
+    "أشر إليه",
+    "İşaret et"
+  ],
+  "Offer a photo": [
+    "اعرض صورة",
+    "Fotoğraf göster"
+  ],
+  "Try another branch": [
+    "جرّب فرعاً آخر",
+    "Başka şubeyi dene"
+  ],
+  "Ask when it arrives": [
+    "اسأل متى سيصل",
+    "Ne zaman geleceğini sor"
+  ],
+  "Leave politely": [
+    "غادر بأدب",
+    "Kibarca ayrıl"
+  ],
+  "Tomorrow you’ll ask for a different item.": [
+    "غداً ستطلب غرضاً مختلفاً.",
+    "Yarın farklı bir ürün soracaksın."
+  ],
+  "You handled another item.": [
+    "نجحت في طلب غرض آخر.",
+    "Başka bir ürünle de çalıştın."
+  ],
+  "Preferences & backup": [
+    "التفضيلات والنسخ الاحتياطي",
+    "Tercihler ve yedekleme"
+  ],
+  "You can’t find the charger. Ask someone to check.": [
+    "لم تجد الشاحن. اطلب من شخص التحقق.",
+    "Şarj aletini bulamadın. Kontrol etmelerini iste."
+  ],
+  "Ask if they have a charger.": [
+    "اسأل عن توفر شاحن.",
+    "Şarj aleti olup olmadığını sor."
+  ],
+  "Now ask for headphones.": [
+    "اطلب الآن سماعات.",
+    "Şimdi kulaklık iste."
+  ],
+  "Ask for a battery.": [
+    "اطلب بطارية.",
+    "Pil iste."
+  ],
+  "Type": [
+    "كتابة",
+    "Yaz"
+  ],
+  "Aloud": [
+    "بصوت عالٍ",
+    "Sesli"
+  ],
+  "Build": [
+    "تركيب",
+    "Oluştur"
+  ],
+  "I repeated it": [
+    "ردّدتها",
+    "Tekrarladım"
+  ],
+  "Finding items": [
+    "البحث عن أغراض",
+    "Ürün arama"
+  ],
+  "Ben de evdeyim. · I’m home too.": [
+    "Ben de evdeyim. · أنا أيضاً في البيت.",
+    "Ben de evdeyim. · Ben de evde bulunuyorum."
+  ],
+  "Evde misin? · Are you home?": [
+    "Evde misin? · هل أنت في البيت؟",
+    "Evde misin?"
+  ],
+  "in the park": [
+    "في الحديقة",
+    "parkta"
+  ],
+  "Predict": [
+    "توقّع",
+    "Tahmin et"
+  ],
+  "Correct": [
+    "صحيح",
+    "Doğru"
+  ],
+  "location": [
+    "المكان",
+    "konum"
+  ],
+  "link": [
+    "حرف وصل",
+    "kaynaştırma"
+  ],
+  "I": [
+    "أنا",
+    "ben"
+  ],
+  "home": [
+    "البيت",
+    "ev"
+  ],
+  "work": [
+    "العمل",
+    "iş"
+  ],
+  "school": [
+    "المدرسة",
+    "okul"
+  ],
+  "park": [
+    "حديقة",
+    "park"
+  ],
+  "The last vowel selects e, then i in the personal ending.": [
+    "تحدد الحركة الأخيرة e ثم i في لاحقة الشخص.",
+    "Son ünlü e’yi, ardından kişi ekindeki i’yi belirler."
+  ],
+  "Already in Cards": [
+    "موجودة في البطاقات",
+    "Kartlarda zaten var"
+  ],
+  "Could not save": [
+    "تعذر الحفظ",
+    "Kaydedilemedi"
+  ],
+  "Shop conversation": [
+    "محادثة في المتجر",
+    "Mağazada konuşma"
+  ],
+  "Predict a suffix": [
+    "توقّع اللاحقة",
+    "Eki tahmin et"
+  ],
+  "No corrections saved yet.": [
+    "لا توجد تصحيحات محفوظة بعد.",
+    "Henüz kayıtlı düzeltme yok."
+  ],
+  "Back to Profile": [
+    "العودة إلى الملف الشخصي",
+    "Profile dön"
+  ],
+  "Light theme": [
+    "المظهر الفاتح",
+    "Açık tema"
+  ],
+  "Dark theme": [
+    "المظهر الداكن",
+    "Koyu tema"
+  ],
+  "Mute": [
+    "كتم الصوت",
+    "Sesi kapat"
+  ],
+  "Turkish": [
+    "التركية",
+    "Türkçe"
+  ],
+  "Arabic": [
+    "العربية",
+    "Arapça"
+  ],
+  "Deck": [
+    "مجموعة",
+    "Deste"
+  ],
+  "Tags": [
+    "الوسوم",
+    "Etiketler"
+  ],
+  "Personal example": [
+    "مثال شخصي",
+    "Kişisel örnek"
+  ],
+  "Hidden text": [
+    "النص المخفي",
+    "Gizli metin"
+  ],
+  "Situation": [
+    "الموقف",
+    "Durum"
+  ],
+  "Pronunciation": [
+    "النطق",
+    "Telaffuz"
+  ],
+  "Private note": [
+    "ملاحظة خاصة",
+    "Özel not"
+  ],
+  "Changes saved.": [
+    "تم حفظ التغييرات.",
+    "Değişiklikler kaydedildi."
+  ],
+  "Selected": [
+    "محدد",
+    "Seçili"
+  ],
+  "Select": [
+    "تحديد",
+    "Seç"
+  ],
+  "Inbox": [
+    "الوارد",
+    "Gelenler"
+  ],
+  "· Trash": [
+    "· المهملات",
+    "· Çöp"
+  ],
+  "· Suspended": [
+    "· معلّق",
+    "· Askıda"
+  ],
+  "Hidden text must occur in the Turkish phrase.": [
+    "يجب أن يكون النص المخفي جزءاً من العبارة التركية.",
+    "Gizli metin Türkçe ifadede bulunmalı."
+  ],
+  "Changed meaning? Start a new schedule and archive the old card?": [
+    "هل تغيّر المعنى؟ هل تريد بدء جدول جديد وأرشفة البطاقة القديمة؟",
+    "Anlam değişti mi? Yeni takvim oluşturup eski kartı arşivlemek ister misin?"
+  ],
+  "Unfavourite": [
+    "إزالة من المفضلة",
+    "Favorilerden kaldır"
+  ],
+  "Maximum 2 MB": [
+    "الحد الأقصى ٢ ميغابايت",
+    "En fazla 2 MB"
+  ],
+  "Keep duplicates": [
+    "الاحتفاظ بالمكرر",
+    "Yinelenenleri koru"
+  ],
+  "Skip duplicates": [
+    "تخطي المكرر",
+    "Yinelenenleri atla"
+  ],
+  "Recording unavailable. Try saying the line or typing it.": [
+    "التسجيل غير متاح. جرّب نطق العبارة أو كتابتها.",
+    "Kayıt kullanılamıyor. Cümleyi söylemeyi veya yazmayı dene."
+  ],
+  "Waiting for microphone…": [
+    "بانتظار الميكروفون…",
+    "Mikrofon bekleniyor…"
+  ],
+  "Recording interrupted. Return and try again.": [
+    "انقطع التسجيل. عُد وحاول مجدداً.",
+    "Kayıt kesildi. Geri dön ve tekrar dene."
+  ],
+  "No sound captured. Try again.": [
+    "لم يُلتقط صوت. أعد المحاولة.",
+    "Ses alınamadı. Tekrar dene."
+  ],
+  "Listen back, then compare with the model. Self-assessment only.": [
+    "استمع إلى تسجيلك وقارنه بالنموذج. للتقييم الذاتي فقط.",
+    "Kaydını dinle ve örnekle karşılaştır. Yalnızca öz değerlendirme."
+  ],
+  "Recording · up to 30 seconds": [
+    "جارٍ التسجيل · حتى ٣٠ ثانية",
+    "Kayıt sürüyor · en fazla 30 saniye"
+  ],
+  "Microphone unavailable. Continue by typing or speaking without recording.": [
+    "الميكروفون غير متاح. تابع بالكتابة أو التحدث دون تسجيل.",
+    "Mikrofon kullanılamıyor. Yazarak veya kaydetmeden konuşarak devam et."
+  ],
+  "Backup failed. Check storage and try again.": [
+    "تعذر النسخ الاحتياطي. تحقق من المساحة وأعد المحاولة.",
+    "Yedekleme başarısız. Depolamayı kontrol edip tekrar dene."
+  ],
+  "Unsupported or damaged backup. No data changed. Choose a version 1 JSON export.": [
+    "نسخة تالفة أو غير مدعومة. لم تتغير البيانات. اختر ملف JSON من الإصدار الأول.",
+    "Yedek desteklenmiyor veya bozuk. Veriler değişmedi. Sürüm 1 JSON dosyası seç."
+  ],
+  "Could not restore. Check available space and whether the profile has changed. No records imported.": [
+    "تعذرت الاستعادة. تحقق من المساحة ومن أي تغيير في الملف الشخصي. لم تُستورد أي سجلات.",
+    "Geri yüklenemedi. Boş alanı ve profil değişikliklerini kontrol et. Kayıt aktarılmadı."
+  ],
+  "This profile has data. Only missing cards and their schedules are imported. Existing records, events and preferences stay unchanged. Use a fresh browser for full recovery.": [
+    "يحتوي الملف الشخصي على بيانات. ستُستورد البطاقات الناقصة وجداولها فقط دون تغيير السجلات أو الأحداث أو التفضيلات. استخدم متصفحاً جديداً للاستعادة الكاملة.",
+    "Bu profilde veri var. Yalnızca eksik kartlar ve takvimleri aktarılır. Kayıtlar, olaylar ve tercihler değişmez. Tam kurtarma için yeni bir tarayıcı profili kullan."
+  ],
+  "Restore all cards, history and preferences in this empty profile.": [
+    "استعادة جميع البطاقات والسجل والتفضيلات في الملف الفارغ.",
+    "Bu boş profile tüm kartları, geçmişi ve tercihleri geri yükle."
+  ],
+  "Import missing cards": [
+    "استيراد البطاقات الناقصة",
+    "Eksik kartları içe aktar"
+  ],
+  "Restore backup": [
+    "استعادة النسخة الاحتياطية",
+    "Yedeği geri yükle"
+  ],
+  "Re-enable notifications on this device.": [
+    "أعد تفعيل إشعارات هذا الجهاز.",
+    "Bu cihazda bildirimleri yeniden aç."
+  ],
+  "Could not refresh push. Reconnect to retry.": [
+    "تعذر تحديث التنبيهات. أعد الاتصال للمحاولة.",
+    "Bildirimler güncellenemedi. Tekrar bağlan."
+  ],
+  "Saved here. Reconnect and enable notifications again to update this device.": [
+    "حُفظ محلياً. أعد الاتصال وتفعيل الإشعارات لتحديث هذا الجهاز.",
+    "Buraya kaydedildi. Bu cihazı güncellemek için yeniden bağlanıp bildirimleri aç."
+  ],
+  "Reminder updated.": [
+    "تم تحديث التذكير.",
+    "Hatırlatıcı güncellendi."
+  ],
+  "Choose a reminder outside quiet hours.": [
+    "اختر وقتاً خارج ساعات الهدوء.",
+    "Sessiz saatler dışında bir zaman seç."
+  ],
+  "Notifications enabled.": [
+    "فُعّلت الإشعارات.",
+    "Bildirimler açıldı."
+  ],
+  "Notifications unavailable. Your in-app reminder is still active.": [
+    "الإشعارات غير متاحة. لا يزال التذكير داخل التطبيق نشطاً.",
+    "Bildirimler kullanılamıyor. Uygulama içi hatırlatıcı etkin."
+  ],
+  "Reminders off.": [
+    "أُوقفت التذكيرات.",
+    "Hatırlatıcılar kapalı."
+  ],
+  "Local reminder off. Reconnect to finish removing push.": [
+    "توقف التذكير المحلي. أعد الاتصال لإكمال إلغاء التنبيهات.",
+    "Yerel hatırlatıcı kapalı. Bildirimleri kaldırmak için yeniden bağlan."
+  ],
+  "at school": [
+    "في المدرسة",
+    "okulda"
+  ],
+  "at work": [
+    "في العمل",
+    "işte"
+  ],
+  "at home": [
+    "في البيت",
+    "evde"
+  ],
+  "Ask where someone is.": [
+    "اسأل شخصاً أين هو.",
+    "Birine nerede olduğunu sor."
+  ],
+  "Ask when it will arrive.": [
+    "اسأل عن موعد وصوله.",
+    "Ne zaman geleceğini sor."
+  ],
+  "Ask for a charger.": [
+    "اطلب شاحناً.",
+    "Şarj aleti iste."
+  ],
+  "Ask for headphones.": [
+    "اطلب سماعات.",
+    "Kulaklık iste."
+  ],
+  "Say you’re unsure they have it. Ask them to check.": [
+    "قل إنك لا تعرف إن كان متوفراً واطلب التحقق.",
+    "Bulunup bulunmadığından emin olmadığını söyle. Kontrol etmelerini iste."
+  ],
+  "Recall the phrase.": [
+    "استرجع العبارة.",
+    "İfadeyi hatırla."
+  ],
+  "Recall your phrase.": [
+    "استرجع عبارتك.",
+    "İfadeni hatırla."
+  ],
+  "Turkish spelling · Check dotted and undotted letters.": [
+    "الإملاء التركي · تحقق من الحروف المنقوطة وغيرها.",
+    "Türkçe yazım · Noktalı ve noktasız harfleri kontrol et."
+  ],
+  "Location · Start with nerede and add sin for the person you are asking.": [
+    "المكان · ابدأ بـ nerede وأضف sin للمخاطب.",
+    "Konum · Nerede ile başla ve sorduğun kişi için sin ekle."
+  ],
+  "Time · Ne zaman asks when. Put gelir after it.": [
+    "الوقت · استخدم Ne zaman للسؤال عن الوقت ثم أضف gelir.",
+    "Zaman · Ne zaman ile zamanı sor. Ardına gelir ekle."
+  ],
+  "Sunday": [
+    "الأحد",
+    "Pazar"
+  ],
+  "Monday": [
+    "الاثنين",
+    "Pazartesi"
+  ],
+  "Tuesday": [
+    "الثلاثاء",
+    "Salı"
+  ],
+  "Wednesday": [
+    "الأربعاء",
+    "Çarşamba"
+  ],
+  "Thursday": [
+    "الخميس",
+    "Perşembe"
+  ],
+  "Friday": [
+    "الجمعة",
+    "Cuma"
+  ],
+  "Saturday": [
+    "السبت",
+    "Cumartesi"
+  ],
+  "delayed attempts matched the model.": [
+    "محاولات مؤجلة مطابقة للنموذج.",
+    "gecikmeli deneme örnekle eşleşti."
+  ],
+  "Not enough evidence for delayed recall.": [
+    "لا توجد بيانات كافية للاسترجاع المؤجل.",
+    "Gecikmeli hatırlama için yeterli veri yok."
+  ],
+  "Model match": [
+    "مطابق للنموذج",
+    "Örnekle eşleşti"
+  ],
+  "Compare wording": [
+    "قارن الصياغة",
+    "İfadeyi karşılaştır"
+  ],
+  "matched": [
+    "مطابق",
+    "eşleşti"
+  ],
+  "needed practice": [
+    "احتاج تدريباً",
+    "çalışma gerekti"
+  ],
+  "Listening": [
+    "الاستماع",
+    "Dinleme"
+  ],
+  "Which detail does the staff member ask for?": [
+    "عن أي تفصيل يسأل الموظف؟",
+    "Görevli hangi ayrıntıyı soruyor?"
+  ],
+  "The model": [
+    "الطراز",
+    "Model"
+  ],
+  "The price": [
+    "السعر",
+    "Fiyat"
+  ],
+  "Meaning": [
+    "المعنى",
+    "Anlam"
+  ],
+  "Not in stock right now": [
+    "غير متوفر الآن",
+    "Şu an stokta yok"
+  ],
+  "Available at every branch": [
+    "متوفر في كل الفروع",
+    "Her şubede var"
+  ],
+  "Form": [
+    "الصيغة",
+    "Biçim"
+  ],
+  "Where am I? Choose the correct location.": [
+    "أين أنا؟ اختر المكان الصحيح.",
+    "Neredeyim? Doğru konumu seç."
+  ],
+  "Production": [
+    "الإنتاج اللغوي",
+    "Üretim"
+  ],
+  "Ask whether they have it in another branch.": [
+    "اسأل إن كان متاحاً في فرع آخر.",
+    "Başka bir şubede olup olmadığını sor."
+  ],
+  "Matched": [
+    "مطابق",
+    "Eşleşti"
+  ],
+  "Choose the reported shipment question.": [
+    "اختر صيغة نقل سؤال الشحن.",
+    "Gönderiyle ilgili aktarılan soruyu seç."
+  ],
+  "Shopping": [
+    "التسوّق",
+    "Alışveriş"
+  ],
+  "Commuting": [
+    "المواصلات",
+    "İşe gidiş geliş"
+  ],
+  "Work": [
+    "العمل",
+    "İş"
+  ],
+  "Everyday life": [
+    "الحياة اليومية",
+    "Günlük yaşam"
+  ],
+  "Sound off · enable": [
+    "الصوت مكتوم · تشغيل",
+    "Ses kapalı · aç"
+  ],
+  "Sound on · disable": [
+    "الصوت يعمل · كتم",
+    "Ses açık · kapat"
+  ],
+  "Listening skipped": [
+    "تم تخطي الاستماع",
+    "Dinleme atlandı"
+  ],
+  "Unknown": [
+    "غير معروف",
+    "Bilinmiyor"
+  ],
+  "recent average": [
+    "المتوسط الأخير",
+    "son ortalama"
+  ],
+  "starting estimate": [
+    "تقدير أولي",
+    "ilk tahmin"
+  ],
+  "Matches your saved response.": [
+    "يطابق ردك المحفوظ.",
+    "Kayıtlı yanıtınla eşleşiyor."
+  ],
+  "Compare your response with your saved version.": [
+    "قارن ردك بالنسخة المحفوظة.",
+    "Yanıtını kaydettiğin sürümle karşılaştır."
+  ],
+  "Hide transcript": [
+    "إخفاء النص",
+    "Metni gizle"
+  ],
+  "Show dialogue": [
+    "عرض الحوار",
+    "Diyaloğu göster"
+  ],
+  "Switch roles": [
+    "تبديل الأدوار",
+    "Rolleri değiştir"
+  ],
+  "You": [
+    "أنت",
+    "Sen"
+  ],
+  "Partner": [
+    "الطرف الآخر",
+    "Karşı taraf"
+  ],
+  "Waiting…": [
+    "جارٍ الانتظار…",
+    "Bekleniyor…"
+  ],
+  "Tutor unavailable. Practise a conversation below instead.": [
+    "المدرّس غير متاح. تدرّب على محادثة أدناه.",
+    "Eğitmen kullanılamıyor. Aşağıda konuşma pratiği yap."
+  ],
+  "match": [
+    "مطابق",
+    "eşleşti"
+  ],
+  "compare": [
+    "قارن",
+    "karşılaştır"
+  ],
+  "Introductions": [
+    "التعارف",
+    "Tanışma"
+  ],
+  "Greet a neighbour and exchange names.": [
+    "حيّ جاراً وتبادلا الاسمين.",
+    "Komşunla selamlaş ve tanış."
+  ],
+  "Market prices": [
+    "أسعار السوق",
+    "Pazar fiyatları"
+  ],
+  "Check a price and buy a quantity.": [
+    "تحقق من السعر واشترِ كمية محددة.",
+    "Fiyat sor ve istediğin miktarı satın al."
+  ],
+  "Finding an item": [
+    "البحث عن غرض",
+    "Ürün arama"
+  ],
+  "Ask for stock and respond to a shortage.": [
+    "اسأل عن التوفر وتصرّف عند نفاد السلعة.",
+    "Stok sor ve ürün yoksa çözüm bul."
+  ],
+  "Directions": [
+    "الاتجاهات",
+    "Yol tarifi"
+  ],
+  "Report where you are and find a route.": [
+    "اذكر مكانك واعرف الطريق.",
+    "Konumunu bildir ve yolunu bul."
+  ],
+  "Café orders": [
+    "الطلب في المقهى",
+    "Kafede sipariş"
+  ],
+  "Order politely and specify an item.": [
+    "اطلب بأدب وحدد ما تريد.",
+    "Kibarca sipariş ver ve istediğin ürünü belirt."
+  ],
+  "Daily routines": [
+    "الروتين اليومي",
+    "Günlük işler"
+  ],
+  "Describe a routine and a change.": [
+    "صف عادتك وتغييراً فيها.",
+    "Günlük düzenini ve bir değişikliği anlat."
+  ],
+  "Letters and sounds": [
+    "الحروف والأصوات",
+    "Harfler ve sesler"
+  ],
+  "Spell a name at a registration desk.": [
+    "تهجّ اسماً عند التسجيل.",
+    "Kayıt sırasında bir adı harf harf söyle."
+  ],
+  "People and languages": [
+    "الأشخاص واللغات",
+    "İnsanlar ve diller"
+  ],
+  "Share origins and ask about languages.": [
+    "تحدث عن الأصل واسأل عن اللغات.",
+    "Nereli olduğunu söyle ve dilleri sor."
+  ],
+  "Numbers and contact details": [
+    "الأعداد وبيانات الاتصال",
+    "Sayılar ve iletişim"
+  ],
+  "Check a phone number and street address.": [
+    "تحقق من رقم هاتف وعنوان.",
+    "Telefon numarasını ve adresi doğrula."
+  ],
+  "Dates and opening times": [
+    "التواريخ ومواعيد العمل",
+    "Tarihler ve çalışma saatleri"
+  ],
+  "Agree on a day and time.": [
+    "اتفق على يوم ووقت.",
+    "Bir gün ve saat belirle."
+  ],
+  "Family and belongings": [
+    "العائلة والأغراض",
+    "Aile ve eşyalar"
+  ],
+  "Identify the owner of a lost object.": [
+    "حدّد صاحب غرض مفقود.",
+    "Kayıp bir eşyanın sahibini belirle."
+  ],
+  "Rooms and furniture": [
+    "الغرف والأثاث",
+    "Odalar ve mobilyalar"
+  ],
+  "Describe a furnished room and missing items.": [
+    "صف غرفة مفروشة وما ينقصها.",
+    "Eşyalı bir odayı ve eksikleri anlat."
+  ],
+  "Colours and clothes": [
+    "الألوان والملابس",
+    "Renkler ve giysiler"
+  ],
+  "Choose a size and try on clothes.": [
+    "اختر مقاساً وجرّب الملابس.",
+    "Beden seç ve giysi dene."
+  ],
+  "Getting around": [
+    "التنقل",
+    "Ulaşım"
+  ],
+  "Choose transport and confirm your stop.": [
+    "اختر وسيلة نقل وتحقق من المحطة.",
+    "Ulaşım aracını seç ve ineceğin durağı doğrula."
+  ],
+  "Breakfast and preferences": [
+    "الفطور والتفضيلات",
+    "Kahvaltı ve tercihler"
+  ],
+  "Describe a meal and make a dietary request.": [
+    "صف وجبة واطلب تعديلاً يناسبك.",
+    "Bir öğünü anlat ve beslenme tercihine göre istekte bulun."
+  ],
+  "At work": [
+    "في العمل",
+    "İş yerinde"
+  ],
+  "Find a colleague and ask for help.": [
+    "ابحث عن زميل واطلب المساعدة.",
+    "Bir iş arkadaşını bul ve yardım iste."
+  ],
+  "Weather and plans": [
+    "الطقس والخطط",
+    "Hava ve planlar"
+  ],
+  "Describe the weather and choose what to bring.": [
+    "صف الطقس واختر ما تأخذه معك.",
+    "Havayı anlat ve yanına ne alacağını seç."
+  ],
+  "A day out": [
+    "نزهة في المدينة",
+    "Şehirde bir gün"
+  ],
+  "Invite a friend and settle a meeting place.": [
+    "ادعُ صديقاً واتفقا على مكان اللقاء.",
+    "Arkadaşını davet et ve buluşma yeri belirle."
+  ],
+  "Everyday services": [
+    "الخدمات اليومية",
+    "Günlük hizmetler"
+  ],
+  "Post a parcel and check the cost.": [
+    "أرسل طرداً وتحقق من التكلفة.",
+    "Paket gönder ve ücreti kontrol et."
+  ],
+  "Welcoming visitors": [
+    "استقبال الضيوف",
+    "Misafir ağırlama"
+  ],
+  "Welcome someone, offer a drink and say goodbye.": [
+    "رحّب بضيف واعرض شراباً ثم ودّعه.",
+    "Misafirini karşıla, içecek ikram et ve uğurla."
+  ],
+  "Family": [
+    "العائلة",
+    "Aile"
+  ],
+  "Explain relationships and ownership.": [
+    "اشرح صلات القرابة والملكية.",
+    "Akrabalık ve sahiplik ilişkilerini anlat."
+  ],
+  "Understand departures and transfers.": [
+    "افهم أوقات الانطلاق وتبديل وسائل النقل.",
+    "Kalkışları ve aktarmaları anla."
+  ],
+  "What happened": [
+    "ماذا حدث",
+    "Ne oldu?"
+  ],
+  "Explain a delay in order.": [
+    "اشرح أسباب التأخر بالترتيب.",
+    "Gecikmeyi sırayla anlat."
+  ],
+  "Making plans": [
+    "وضع الخطط",
+    "Plan yapma"
+  ],
+  "Propose and revise a weekend plan.": [
+    "اقترح خطة لعطلة الأسبوع وعدّلها.",
+    "Hafta sonu planı öner ve değiştir."
+  ],
+  "Appointments": [
+    "المواعيد",
+    "Randevular"
+  ],
+  "Request a time and ask permission.": [
+    "اطلب موعداً واستأذن.",
+    "Saat belirle ve izin iste."
+  ],
+  "Home repairs": [
+    "صيانة المنزل",
+    "Ev onarımları"
+  ],
+  "Describe a fault and compare estimates.": [
+    "صف عطلاً وقارن تقديرات التكلفة.",
+    "Bir arızayı anlat ve fiyat tekliflerini karşılaştır."
+  ],
+  "Retelling a journey": [
+    "سرد رحلة",
+    "Yolculuk anlatma"
+  ],
+  "Explain a missed connection in sequence.": [
+    "اشرح بالترتيب كيف فاتتك وسيلة النقل التالية.",
+    "Aktarmayı nasıl kaçırdığını sırayla anlat."
+  ],
+  "News and discoveries": [
+    "الأخبار والاكتشافات",
+    "Haberler ve keşifler"
+  ],
+  "Separate what you saw from what you heard.": [
+    "ميّز ما رأيته عما سمعته.",
+    "Gördüklerini duyduklarından ayır."
+  ],
+  "Changing plans": [
+    "تغيير الخطط",
+    "Plan değiştirme"
+  ],
+  "Negotiate a new time and make a promise.": [
+    "اتفق على وقت جديد واقطع وعداً.",
+    "Yeni bir saat belirle ve söz ver."
+  ],
+  "Habits and choices": [
+    "العادات والاختيارات",
+    "Alışkanlıklar ve seçimler"
+  ],
+  "Contrast usual habits with an exception.": [
+    "قارن العادة باستثناء منها.",
+    "Bir alışkanlığı istisnasıyla karşılaştır."
+  ],
+  "Permission and ability": [
+    "الإذن والقدرة",
+    "İzin ve yeterlik"
+  ],
+  "Request permission and explain a limitation.": [
+    "استأذن واشرح ما لا تستطيع فعله.",
+    "İzin iste ve yapamadığın bir şeyi açıkla."
+  ],
+  "Workplace obligations": [
+    "الالتزامات في العمل",
+    "İş yerinde zorunluluklar"
+  ],
+  "Explain deadlines and who must act.": [
+    "اشرح المهل ومن عليه التصرف.",
+    "Teslim tarihlerini ve sorumluları açıkla."
+  ],
+  "Comparing alternatives": [
+    "المقارنة بين البدائل",
+    "Seçenekleri karşılaştırma"
+  ],
+  "Compare housing options and justify a choice.": [
+    "قارن خيارات السكن وبرر اختيارك.",
+    "Ev seçeneklerini karşılaştır ve seçiminin gerekçesini anlat."
+  ],
+  "Phone messages": [
+    "الرسائل الهاتفية",
+    "Telefon mesajları"
+  ],
+  "Take a message and relay a change of plan.": [
+    "دوّن رسالة وانقل تغييراً في الخطة.",
+    "Mesaj al ve plan değişikliğini ilet."
+  ],
+  "Looking for work": [
+    "البحث عن عمل",
+    "İş arama"
+  ],
+  "Present relevant experience and availability.": [
+    "اعرض خبراتك ووقت تفرغك.",
+    "İlgili deneyimini ve uygun olduğun zamanı anlat."
+  ],
+  "Second-hand news": [
+    "الأخبار المنقولة",
+    "Duyulan haberler"
+  ],
+  "Separate hearsay from what you witnessed.": [
+    "ميّز المنقول عما شاهدته.",
+    "Duyduklarını tanık olduklarından ayır."
+  ],
+  "Explaining problems": [
+    "شرح المشكلات",
+    "Sorunları açıklama"
+  ],
+  "Give a sequence of events and a cause.": [
+    "اسرد الأحداث وسببها.",
+    "Olayları sırayla ve nedenleriyle anlat."
+  ],
+  "Advice and obligations": [
+    "النصيحة والالتزامات",
+    "Tavsiye ve zorunluluk"
+  ],
+  "Distinguish a requirement from advice.": [
+    "ميّز المتطلب عن النصيحة.",
+    "Zorunluluğu tavsiyeden ayır."
+  ],
+  "Workplace instructions": [
+    "تعليمات العمل",
+    "İş talimatları"
+  ],
+  "Confirm responsibility for a handover.": [
+    "أكّد مسؤولية التسليم.",
+    "Devir sorumluluğunu doğrula."
+  ],
+  "Connected stories": [
+    "سرد مترابط",
+    "Bağlantılı öyküler"
+  ],
+  "Identify people and objects in a past event.": [
+    "حدّد أشخاصاً وأشياء في حدث ماضٍ.",
+    "Geçmiş bir olaydaki kişi ve nesneleri belirle."
+  ],
+  "Negotiating shifts": [
+    "التفاوض بشأن المناوبات",
+    "Vardiya görüşmesi"
+  ],
+  "Propose a compromise and disagree respectfully.": [
+    "اقترح حلاً وسطاً واختلف باحترام.",
+    "Uzlaşma öner ve itirazını saygıyla dile getir."
+  ],
+  "Formal notices": [
+    "الإعلانات الرسمية",
+    "Resmî duyurular"
+  ],
+  "Interpret a service notice and request clarification.": [
+    "فسّر إشعار خدمة واطلب توضيحاً.",
+    "Bir hizmet duyurusunu yorumla ve açıklama iste."
+  ],
+  "Weighing evidence": [
+    "تقييم الأدلة",
+    "Kanıtları değerlendirme"
+  ],
+  "Separate observations from tentative conclusions.": [
+    "ميّز الملاحظات من الاستنتاجات الأولية.",
+    "Gözlemleri olası sonuçlardan ayır."
+  ],
+  "Reporting speech": [
+    "نقل الكلام",
+    "Dolaylı anlatım"
+  ],
+  "Relay a request and its timing accurately.": [
+    "انقل طلباً وتوقيته بدقة.",
+    "Bir isteği zamanıyla birlikte doğru aktar."
+  ],
+  "Repairing misunderstandings": [
+    "تصحيح سوء الفهم",
+    "Yanlış anlamaları giderme"
+  ],
+  "Clarify an idiom and adjust register.": [
+    "وضّح تعبيراً اصطلاحياً وعدّل مستوى الخطاب.",
+    "Bir deyimi açıkla ve hitap biçimini ayarla."
+  ],
+  "A full workday": [
+    "يوم عمل كامل",
+    "Bir iş günü"
+  ],
+  "Discuss a delay and write a reasoned handover.": [
+    "ناقش تأخراً واكتب تسليماً مبرراً.",
+    "Gecikmeyi tartış ve gerekçeli bir devir notu yaz."
+  ],
+  "Shop": [
+    "المتجر",
+    "Mağaza"
+  ],
+  "Find a charger before your train leaves.": [
+    "اعثر على شاحن قبل مغادرة قطارك.",
+    "Trenin kalkmadan şarj aleti bul."
+  ],
+  "Bus stop": [
+    "محطة الحافلة",
+    "Otobüs durağı"
+  ],
+  "Reach the passenger ferry despite a diversion.": [
+    "الحق بالعبّارة رغم تحويل المسار.",
+    "Yol değişikliğine rağmen vapura yetiş."
+  ],
+  "Café": [
+    "المقهى",
+    "Kafe"
+  ],
+  "Order without milk and handle a substitution.": [
+    "اطلب دون حليب وتعامل مع بديل.",
+    "Sütsüz sipariş ver ve bir alternatif seç."
+  ],
+  "Flat viewing": [
+    "معاينة شقة",
+    "Ev gezisi"
+  ],
+  "Clarify the monthly cost of a flat.": [
+    "استوضح التكلفة الشهرية للشقة.",
+    "Dairenin aylık maliyetini netleştir."
+  ],
+  "Interview": [
+    "المقابلة",
+    "İş görüşmesi"
+  ],
+  "Explain your experience and negotiate a start date.": [
+    "اشرح خبرتك وناقش تاريخ البدء.",
+    "Deneyimini anlat ve başlangıç tarihini görüş."
+  ],
+  "First shift": [
+    "المناوبة الأولى",
+    "İlk vardiya"
+  ],
+  "Confirm a handover when a coworker calls in sick.": [
+    "أكد تسلّم العمل عند غياب زميل مريض.",
+    "Arkadaşın hastalanınca görev devrini doğrula."
+  ],
+  "Neighbour": [
+    "الجار",
+    "Komşu"
+  ],
+  "Introduce yourself in the building.": [
+    "عرّف بنفسك في المبنى.",
+    "Apartmanda kendini tanıt."
+  ],
+  "Groceries": [
+    "شراء البقالة",
+    "Market alışverişi"
+  ],
+  "Choose fruit when the usual variety runs out.": [
+    "اختر فاكهة عند نفاد النوع المعتاد.",
+    "Alıştığın çeşit bitince başka meyve seç."
+  ],
+  "Restaurant": [
+    "المطعم",
+    "Restoran"
+  ],
+  "Change a lunch order.": [
+    "عدّل طلب الغداء.",
+    "Öğle yemeği siparişini değiştir."
+  ],
+  "Prices": [
+    "الأسعار",
+    "Fiyatlar"
+  ],
+  "Check the sale price before paying.": [
+    "تحقق من سعر التخفيض قبل الدفع.",
+    "Ödemeden önce indirimli fiyatı doğrula."
+  ],
+  "Returns": [
+    "الإرجاع",
+    "İadeler"
+  ],
+  "Explain a fault and request an exchange.": [
+    "اشرح العيب واطلب الاستبدال.",
+    "Kusuru anlat ve değişim iste."
+  ],
+  "Find the library despite roadworks.": [
+    "اعثر على المكتبة رغم أعمال الطرق.",
+    "Yol çalışmasına rağmen kütüphaneyi bul."
+  ],
+  "Phone call": [
+    "مكالمة هاتفية",
+    "Telefon görüşmesi"
+  ],
+  "Leave a message with a colleague.": [
+    "اترك رسالة لدى زميل.",
+    "Bir iş arkadaşına mesaj bırak."
+  ],
+  "Pharmacy": [
+    "الصيدلية",
+    "Eczane"
+  ],
+  "Ask for a thermometer.": [
+    "اطلب ميزان حرارة.",
+    "Ateş ölçer iste."
+  ],
+  "At reception": [
+    "في الاستقبال",
+    "Danışmada"
+  ],
+  "Describe a symptom and ask where to wait.": [
+    "صف عارضاً واسأل أين تنتظر.",
+    "Bir belirtiyi anlat ve nerede bekleyeceğini sor."
+  ],
+  "Appointment": [
+    "الموعد",
+    "Randevu"
+  ],
+  "Reschedule a haircut.": [
+    "غيّر موعد قص الشعر.",
+    "Saç kesim randevunu değiştir."
+  ],
+  "Landlord": [
+    "المالك",
+    "Ev sahibi"
+  ],
+  "Arrange a repair while away at work.": [
+    "نسّق إصلاحاً أثناء وجودك في العمل.",
+    "İşteyken yapılacak onarımı planla."
+  ],
+  "Colleagues": [
+    "الزملاء",
+    "İş arkadaşları"
+  ],
+  "Divide a report between colleagues.": [
+    "وزع أقسام التقرير بين الزملاء.",
+    "Rapor bölümlerini ekipte paylaş."
+  ],
+  "Help": [
+    "المساعدة",
+    "Yardım"
+  ],
+  "Get assistance with luggage.": [
+    "اطلب مساعدة في حمل الأمتعة.",
+    "Bagaj için yardım iste."
+  ],
+  "Misunderstanding": [
+    "سوء فهم",
+    "Yanlış anlama"
+  ],
+  "Correct a mistaken delivery address.": [
+    "صحّح عنوان توصيل خاطئاً.",
+    "Yanlış teslimat adresini düzelt."
+  ],
+  "Small talk": [
+    "حديث ودي",
+    "Sohbet"
+  ],
+  "Suggest a change of plans to a friend.": [
+    "اقترح على صديق تغيير الخطة.",
+    "Arkadaşına plan değişikliği öner."
+  ],
+  "The last vowel selects a, then ı in the personal ending.": [
+    "تحدد الحركة الأخيرة a ثم ı في لاحقة الشخص.",
+    "Son ünlü a’yı, ardından kişi ekindeki ı’yı belirler."
+  ],
+  "After": [
+    "بعد",
+    "Şu harften sonra"
+  ],
+  "use t here. Compare okulda.": [
+    "استعمل t هنا وقارن okulda.",
+    "t kullan. Okulda ile karşılaştır."
+  ],
+  "Keep d after": [
+    "احتفظ بـ d بعد",
+    "Şu harften sonra d kalır"
+  ],
+  "here. Compare parkta.": [
+    "هنا وقارن parkta.",
+    "Parkta ile karşılaştır."
+  ],
+  "FSRS · due": [
+    "موعد المراجعة · FSRS",
+    "FSRS · tekrar"
+  ],
+  "Inbox · unverified": [
+    "الوارد · غير موثّق",
+    "Gelenler · doğrulanmadı"
+  ],
+  "Listening practice": [
+    "تدريب الاستماع",
+    "Dinleme alıştırması"
+  ],
+  "Estimated browser space remaining": [
+    "المساحة المتبقية المقدّرة في المتصفح",
+    "Tarayıcıda tahmini kalan alan"
+  ],
+  "MiB": [
+    "ميبيبايت",
+    "MiB"
+  ],
+  "Request persistent storage": [
+    "اطلب تخزيناً دائماً",
+    "Kalıcı depolama iste"
+  ],
+  "Persistent storage enabled. Keep a separate backup.": [
+    "التخزين الدائم مفعّل. احتفظ بنسخة احتياطية منفصلة.",
+    "Kalıcı depolama etkin. Ayrı bir yedek tut."
+  ],
+  "The browser did not grant persistent storage. Export a backup in Profile.": [
+    "لم يسمح المتصفح بالتخزين الدائم. صدّر نسخة احتياطية من الملف الشخصي.",
+    "Tarayıcı kalıcı depolamaya izin vermedi. Profilden yedek dışa aktar."
+  ],
+  "This may help prevent automatic removal of offline data when space is low.": [
+    "قد يساعد هذا في منع حذف البيانات المحفوظة تلقائياً عند نقص المساحة.",
+    "Bu seçenek, alan azaldığında çevrimdışı verilerin otomatik silinmesini önlemeye yardımcı olabilir."
+  ],
+  "Storage unavailable. Enable site storage and reload.": [
+    "التخزين غير متاح. فعّل تخزين الموقع وأعد تحميل الصفحة.",
+    "Depolama kullanılamıyor. Site depolamasını etkinleştirip sayfayı yenile."
+  ],
+  "Back in the conversation.": [
+    "عُد إلى المحادثة.",
+    "Konuşmaya geri dön."
+  ],
+  "Further attempts are guided.": [
+    "المحاولات التالية بمساعدة.",
+    "Sonraki denemeler yönlendirmeli olacak."
+  ],
+  "Say you’re at work.": [
+    "قل إنك في العمل.",
+    "İşte olduğunu söyle."
+  ],
+  "Now say you’re at work.": [
+    "قل الآن إنك في العمل.",
+    "Şimdi işte olduğunu söyle."
+  ],
+  "Reply to Neredesin? Start with Şu an and say you’re at work.": [
+    "أجب عن «Neredesin?» وابدأ بـ «Şu an» وقل إنك في العمل.",
+    "“Neredesin?” sorusuna “Şu an” ile başlayarak işte olduğunu söyle."
+  ],
+  "Say you’re at home.": [
+    "قل إنك في البيت.",
+    "Evde olduğunu söyle."
+  ],
+  "Now say you’re at home.": [
+    "قل الآن إنك في البيت.",
+    "Şimdi evde olduğunu söyle."
+  ],
+  "Reply to Neredesin? Start with Şu an and say you’re at home.": [
+    "أجب عن «Neredesin?» وابدأ بـ «Şu an» وقل إنك في البيت.",
+    "“Neredesin?” sorusuna “Şu an” ile başlayarak evde olduğunu söyle."
+  ],
+  "Say you’re at school.": [
+    "قل إنك في المدرسة.",
+    "Okulda olduğunu söyle."
+  ],
+  "Now say you’re at school.": [
+    "قل الآن إنك في المدرسة.",
+    "Şimdi okulda olduğunu söyle."
+  ],
+  "Reply to Neredesin? Start with Şu an and say you’re at school.": [
+    "أجب عن «Neredesin?» وابدأ بـ «Şu an» وقل إنك في المدرسة.",
+    "“Neredesin?” sorusuna “Şu an” ile başlayarak okulda olduğunu söyle."
+  ],
+  "Say you’re in the park.": [
+    "قل إنك في الحديقة.",
+    "Parkta olduğunu söyle."
+  ],
+  "Now say you’re in the park.": [
+    "قل الآن إنك في الحديقة.",
+    "Şimdi parkta olduğunu söyle."
+  ],
+  "Reply to Neredesin? Start with Şu an and say you’re in the park.": [
+    "أجب عن «Neredesin?» وابدأ بـ «Şu an» وقل إنك في الحديقة.",
+    "“Neredesin?” sorusuna “Şu an” ile başlayarak parkta olduğunu söyle."
+  ],
+  "Where things are": [
+    "وصف المكان",
+    "Konum bildirme"
+  ],
+  "Where you came from": [
+    "مكان الانطلاق",
+    "Çıkış noktası"
+  ],
+  "Give a destination": [
+    "تحديد الوجهة",
+    "Yönelme"
+  ],
+  "Count at the market": [
+    "الجمع في السوق",
+    "Pazarda çoğul"
+  ],
+  "Point out a particular item": [
+    "تحديد المفعول",
+    "Belirli nesne"
+  ],
+  "Sound changes when ordering": [
+    "تليين الحروف",
+    "Ünsüz yumuşaması"
+  ],
+  "Check what is available": [
+    "التحقق من التوفر",
+    "Var mı?"
+  ],
+  "Introduce yourself": [
+    "التعريف بالنفس",
+    "Kendini tanıtma"
+  ],
+  "Introduce your family": [
+    "التعريف بالعائلة",
+    "Aileni tanıtma"
+  ],
+  "Say what you are doing": [
+    "الأفعال الجارية",
+    "Şu an yapılanlar"
+  ],
+  "Correct a misunderstanding": [
+    "تصحيح سوء الفهم",
+    "Olumsuzluk"
+  ],
+  "Agree on a time": [
+    "تحديد الوقت",
+    "Saat belirleme"
+  ],
+  "Make a polite request": [
+    "طلب مهذب",
+    "Kibar rica"
+  ],
+  "Talk about languages": [
+    "اللغات",
+    "Diller"
+  ],
+  "Report yesterday’s events": [
+    "رواية أحداث الأمس",
+    "Dünü anlatma"
+  ],
+  "Pass on news": [
+    "نقل الأخبار",
+    "Haber aktarma"
+  ],
+  "Promise a follow-up": [
+    "وعد بالمتابعة",
+    "Gelecek planı"
+  ],
+  "Describe habits": [
+    "وصف العادات",
+    "Alışkanlıklar"
+  ],
+  "Offer help": [
+    "عرض المساعدة",
+    "İzin isteme"
+  ],
+  "Explain obligations": [
+    "التعبير عن الضرورة",
+    "Gereklilik"
+  ],
+  "Compare two offers": [
+    "المقارنة بين عرضين",
+    "Karşılaştırma"
+  ],
+  "Identify the owner": [
+    "تحديد المالك",
+    "Sahiplik"
+  ],
+  "Same words. Compare their order with the example.": [
+    "الكلمات نفسها. قارن ترتيبها بالمثال.",
+    "Kelimeler aynı. Sıralarını örnekle karşılaştır."
+  ],
+  "The example has one more word. Find where it fits.": [
+    "في المثال كلمة إضافية. حدّد موضعها.",
+    "Örnekte bir kelime daha var. Nereye geldiğini bul."
+  ],
+  "Compare the apostrophe before the ending.": [
+    "قارن موضع الفاصلة العليا قبل اللاحقة.",
+    "Ekten önceki kesme işaretini karşılaştır."
+  ]
+}

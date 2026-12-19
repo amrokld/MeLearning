@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState, useEffect } from "react";
 import { db, type EventRow } from "./storage";
 import { Replay } from "./Replay";
@@ -17,6 +18,8 @@ export function Progress({
   ) => Promise<boolean>;
   full?: boolean;
 }) {
+  const ui = useUi();
+
   const [events, set] = useState<EventRow[]>([]),
     [zone, Z] = useState(state.zone),
     [bad, E] = useState(false);
@@ -77,7 +80,7 @@ export function Progress({
           ? "أيام"
           : state.language === "tr"
             ? "gün"
-            : "days"}
+            : ui("days")}
       </small>
       {!full && (
         <Replay
@@ -90,16 +93,18 @@ export function Progress({
       )}
       {full && (
         <>
-          <h2>Progress</h2>
+          <h2>{ui("Progress")}</h2>
           <p>
-            Longest streak · {s.longest} days. Next milestone · {s.next}.
+            {ui("Longest streak ·")} {s.longest} {ui("days. Next milestone ·")}{" "}
+            {s.next}.
           </p>
           <p>
-            Finish a lesson, complete a scene or attempt three different recall
-            prompts in one day. Mistakes count. Reveals alone don’t.
+            {ui(
+              "Finish a lesson, complete a scene or attempt three different recall prompts in one day. Mistakes count. Reveals alone don’t.",
+            )}
           </p>
           <label>
-            Study time zone
+            {ui("Study time zone")}
             <input
               list="zones"
               value={zone}
@@ -125,10 +130,10 @@ export function Progress({
               if (zoneValid(zone)) save({ zone });
             }}
           >
-            Apply to future activity
+            {ui("Apply to future activity")}
           </button>
-          {bad && <p role="alert">Enter a valid IANA time zone.</p>}
-          <h2>Weekly replay</h2>
+          {bad && <p role="alert">{ui("Enter a valid IANA time zone.")}</p>}
+          <h2>{ui("Weekly replay")}</h2>
           <Replay
             state={state}
             save={save}
@@ -137,20 +142,29 @@ export function Progress({
             full={full}
           />
           <p>
-            {r.total
-              ? r.correct +
-                " / " +
-                r.total +
-                " independent first attempts matched this week."
-              : "Not enough evidence yet. Try a recall task without hints."}
+            {ui(
+              r.total
+                ? r.correct +
+                    " / " +
+                    r.total +
+                    " independent first attempts matched this week."
+                : "Not enough evidence yet. Try a recall task without hints.",
+            )}
           </p>
-          {r.missed.length > 0 && <p>Review {r.missed.join(", ")}.</p>}
+          {r.missed.length > 0 && (
+            <p>
+              {ui("Review")} {r.missed.join(", ")}.
+            </p>
+          )}
           <p>
-            Next challenge · Ask for an unfamiliar item and listen for the reply
-            before checking a translation.
+            {ui(
+              "Next challenge · Ask for an unfamiliar item and listen for the reply before checking a translation.",
+            )}
           </p>
           <details>
-            <summary>Study calendar · {days.length} days</summary>
+            <summary>
+              {ui("Study calendar ·")} {days.length} {ui("days")}
+            </summary>
             {days
               .slice()
               .reverse()
@@ -186,7 +200,7 @@ export function Progress({
         {full &&
           s.week.map((x) => (
             <p key={x}>
-              {x} · {days.includes(x) ? "Studied" : "Rest"}
+              {x} · {days.includes(x) ? ui("Studied") : ui("Rest")}
             </p>
           ))}
       </details>

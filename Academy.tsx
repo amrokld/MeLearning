@@ -1,6 +1,7 @@
+import { useUi } from "./Locale";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { glossary, phrases } from "./study.json";
+import { glossary, phrases, vocabulary } from "./study.json";
 import { evidence, evaluate, searchable, type Exercise } from "./study";
 import { useEvidence, type Props } from "./Daily";
 import { label } from "./Setup";
@@ -38,7 +39,9 @@ const words: Word[] = [
     ]),
   ),
   ...phrases,
+  ...vocabulary,
 ];
+const indexedWords = new Set(words.map((w) => clean(w.tr)));
 const conjugations = [
   ["gelmek", "geliyorum", "gelmiyorum", "geliyor muyum?"],
   ["gitmek", "gidiyorum", "gitmiyorum", "gidiyor muyum?"],
@@ -46,12 +49,14 @@ const conjugations = [
   ["okumak", "okuyorum", "okumuyorum", "okuyor muyum?"],
 ];
 function Explorer() {
+  const ui = useUi();
+
   const [index, I] = useState(0);
   return (
     <details>
-      <summary>Conjugation explorer</summary>
+      <summary>{ui("Conjugation explorer")}</summary>
       <label>
-        Present continuous · I
+        {ui("Present continuous · I")}
         <select value={index} onChange={(e) => I(Number(e.target.value))}>
           {conjugations.map(([verb], i) => (
             <option value={i} key={verb}>
@@ -62,7 +67,7 @@ function Explorer() {
       </label>
       {conjugations[index].slice(1).map((line, i) => (
         <p key={line}>
-          {["Positive", "Negative", "Question"][i]} ·{" "}
+          {ui(["Positive", "Negative", "Question"][i])} ·{" "}
           <bdi lang="tr">{line}</bdi>
         </p>
       ))}
@@ -70,6 +75,8 @@ function Explorer() {
   );
 }
 function SaveWord({ word: w, s, save }: Props & { word: Word }) {
+  const ui = useUi();
+
   const existing = s.cards.find(
     (c) => !c.deleted && (c.id === w.id || clean(c.tr) === clean(w.tr)),
   );
@@ -102,9 +109,11 @@ function SaveWord({ word: w, s, save }: Props & { word: Word }) {
   }
   return (
     <details>
-      <summary>{existing ? "Edit saved card" : "Save to cards"}</summary>
+      <summary>
+        {existing ? ui("Edit saved card") : ui("Save to cards")}
+      </summary>
       <label>
-        Personal note
+        {ui("Personal note")}
         <textarea
           value={note}
           maxLength={1000}
@@ -113,9 +122,11 @@ function SaveWord({ word: w, s, save }: Props & { word: Word }) {
       </label>
       {existing && (
         <p>
-          Already in {existing.deck || "Cards"} ·{" "}
-          {history(existing.reviews).length} reviews. Changes use this card
-          unless you choose a separate copy.
+          {ui("Already in")} {existing.deck || "Cards"} ·{" "}
+          {history(existing.reviews).length}{" "}
+          {ui(
+            "reviews. Changes use this card unless you choose a separate copy.",
+          )}
         </p>
       )}
       {[
@@ -136,10 +147,10 @@ function SaveWord({ word: w, s, save }: Props & { word: Word }) {
           }
           onClick={() => put(x)}
         >
-          {x === "Save note" && !existing ? "Save to deck" : x}
+          {x === "Save note" && !existing ? ui("Save to deck") : ui(x)}
         </button>
       ))}
-      <p role="status">{msg}</p>
+      <p role="status">{ui(msg)}</p>
     </details>
   );
 }
@@ -148,6 +159,8 @@ function Drill({
   listen = false,
   ...props
 }: Props & { word: Word; listen?: boolean }) {
+  const ui = useUi();
+
   const { s, save, audio } = props,
     t = (x: string) => label(s.language, x);
   const id = (listen ? "listen-" : "") + w.id.replaceAll(".", "-");
@@ -194,7 +207,7 @@ function Drill({
       {listen ? (
         s.mute ? (
           <button type="button" onClick={() => save({ mute: false })}>
-            Enable sound
+            {ui("Enable sound")}
           </button>
         ) : (
           audio(w.tr)
@@ -243,7 +256,7 @@ function Drill({
         {current.result && (
           <>
             <p>
-              {
+              {ui(
                 (
                   {
                     match: "✓ Match",
@@ -255,8 +268,8 @@ function Drill({
                     compare: "Different wording. Compare the meaning yourself.",
                     model: "Model answer",
                   } as Record<string, string>
-                )[current.result]
-              }
+                )[current.result] ?? "",
+              )}
             </p>
             <bdi lang="tr">{w.tr}</bdi> · {w.en}
             <p lang="tr" dir="ltr">
@@ -272,6 +285,8 @@ function Drill({
   );
 }
 function Vocabulary(props: Props) {
+  const ui = useUi();
+
   const { s, audio } = props,
     t = (v: string) => label(s.language, v);
   const [q, Q] = useState(""),
@@ -285,9 +300,7 @@ function Vocabulary(props: Props) {
   const entries: Word[] = [
     ...words,
     ...s.cards
-      .filter(
-        (c) => !c.deleted && !words.some((w) => clean(w.tr) === clean(c.tr)),
-      )
+      .filter((c) => !c.deleted && !indexedWords.has(clean(c.tr)))
       .map((c) => ({
         ...c,
         ar: c.ar ?? "",
@@ -297,12 +310,23 @@ function Vocabulary(props: Props) {
         pos: "custom",
       })),
   ];
+  const needle = searchable(q);
   const matches = entries.filter((w) => {
     const c = byText.get(clean(w.tr));
     if (
       !searchable(
-        [w.tr, w.en, w.ar, w.title, w.root, w.example, c?.note].join(" "),
-      ).includes(searchable(q))
+        [
+          w.tr,
+          w.en,
+          w.ar,
+          w.title,
+          ui(w.title),
+          ui(w.pos),
+          w.root,
+          w.example,
+          c?.note,
+        ].join(" "),
+      ).includes(needle)
     )
       return false;
     return (
@@ -345,11 +369,15 @@ function Vocabulary(props: Props) {
               ...entries.map((w) => w.title),
             ]),
           ].map((f) => (
-            <option key={f}>{f}</option>
+            <option key={f} value={f}>
+              {ui(f)}
+            </option>
           ))}
         </select>
       </label>
-      <p role="status">{matches.length} entries</p>
+      <p role="status">
+        {matches.length} {ui("entries")}
+      </p>
       {matches.slice(0, limit).map((w) => (
         <div key={w.id}>
           <button
@@ -365,14 +393,16 @@ function Vocabulary(props: Props) {
           {active === w.id && (
             <section>
               <small>
-                {w.pos} · {w.title}
+                {ui(w.pos)} · {ui(w.title)}
               </small>
               <p lang="tr" dir="ltr">
                 {w.example}
               </p>
               {audio(w.tr)}
               {w.unit && <Link to={"/unit/" + w.unit}>{w.unit}</Link>}{" "}
-              {w.topic && <Link to={"/grammar/" + w.topic}>Grammar</Link>}
+              {w.topic && (
+                <Link to={"/grammar/" + w.topic}>{ui("Grammar")}</Link>
+              )}
               <SaveWord {...props} word={w} />
               <details>
                 <summary>{t("Practise now")}</summary>
@@ -398,6 +428,8 @@ function Transfer({
   topic: (typeof glossary)[number];
   events: ReturnType<typeof useEvidence>;
 }) {
+  const ui = useUi();
+
   const a = g.application;
   const [expanded, X] = useState(false);
   const early = evidence(events, g.id + "-apply").attempts.find(
@@ -426,21 +458,25 @@ function Transfer({
       onToggle={(e) => X(e.currentTarget.open)}
     >
       <summary>
-        {later ? "One-week challenge" : "Use it in a situation"}
+        {later ? ui("One-week challenge") : ui("Use it in a situation")}
       </summary>
-      <p>Try a full sentence. Compare other natural responses yourself.</p>
+      <p>
+        {ui("Try a full sentence. Compare other natural responses yourself.")}
+      </p>
       {(expanded || later || props.s.exercise.id === task.id) && (
         <Drill {...props} word={task} key={task.id} />
       )}
       {due && !later && (
         <small>
-          First attempt · {early?.day} · Follow-up date · {due}
+          {ui("First attempt ·")} {early?.day} {ui("· Follow-up date ·")} {due}
         </small>
       )}
     </details>
   );
 }
 export default function Academy(props: Props) {
+  const ui = useUi();
+
   const { s, save } = props,
     t = (x: string) => label(s.language, x);
   const [, mode, key, position] = useLocation().pathname.split("/");
@@ -489,14 +525,15 @@ export default function Academy(props: Props) {
             >
               {phrases.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.id} · {p.title}
+                  {p.id} · {ui(p.title)}
                 </option>
               ))}
             </select>
           </label>
           <p>
-            Download the corresponding unit for offline audio. Synthetic Turkish
-            voice.
+            {ui(
+              "Download the corresponding unit for offline audio. Synthetic Turkish voice.",
+            )}
           </p>
           <Drill key={listening.id} {...props} word={listening} listen />
           <details>
@@ -531,19 +568,19 @@ export default function Academy(props: Props) {
             ))}
           </div>
           <small>
-            {seen.status} · {seen.attempts.length} past attempts
+            {ui(seen.status)} · {seen.attempts.length} {ui("past attempts")}
           </small>
           {seen.attempts.length > 0 && (
             <details>
-              <summary>Attempt history</summary>
+              <summary>{ui("Attempt history")}</summary>
               {seen.attempts
                 .slice(-10)
                 .reverse()
                 .map((a) => (
                   <p key={a.time}>
-                    {a.day} · {a.independent ? "Independent" : "Guided"} ·{" "}
-                    <bdi lang="tr">{a.answer}</bdi> ·{" "}
-                    {a.correct ? "Match" : "Compare"}
+                    {a.day} · {a.independent ? ui("Independent") : ui("Guided")}{" "}
+                    · <bdi lang="tr">{a.answer}</bdi> ·{" "}
+                    {a.correct ? ui("Match") : ui("Compare")}
                   </p>
                 ))}
             </details>
@@ -564,7 +601,7 @@ export default function Academy(props: Props) {
                 });
             }}
           >
-            <summary>Compare forms · guided</summary>
+            <summary>{ui("Compare forms · guided")}</summary>
             {g.items.map((w) => {
               let n = 0;
               while (n < w.root.length && w.tr[n] === w.root[n]) n++;
@@ -578,7 +615,7 @@ export default function Academy(props: Props) {
           </details>
           <Transfer {...props} topic={g} events={rows} />
           <Link className="row" to={"/unit/" + g.unit}>
-            Related lesson · {g.unit}
+            {ui("Related lesson ·")} {g.unit}
           </Link>
           <a
             href={
@@ -589,14 +626,15 @@ export default function Academy(props: Props) {
               ".html"
             }
           >
-            TDK · spelling reference
+            {ui("TDK · spelling reference")}
           </a>
         </>
       ) : (
         <>
           <p>
-            Draft practice · choose a form, try it from memory and compare
-            examples.
+            {ui(
+              "Draft practice · choose a form, try it from memory and compare examples.",
+            )}
           </p>
           <Explorer />
           <label>
@@ -626,7 +664,7 @@ export default function Academy(props: Props) {
                       (_, i) => evidence(rows, x.id + "-" + i).attempts.length,
                     ).length
                   }{" "}
-                  / {x.items.length} practised
+                  / {x.items.length} {ui("practised")}
                 </small>
               </Link>
             ))}

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { allowed, localTime, scheduled } from "./reminders.mjs";
@@ -150,4 +152,56 @@ test("simulated server functions never contact external services", async () => {
   } finally {
     globalThis.fetch = old;
   }
+});
+
+test("reminders follow the selected interface language with a safe offline fallback", async () => {
+  const listeners = {},
+    sent = [],
+    entries = new Map();
+  const cache = {
+    put: (key, value) => entries.set(key, value),
+    match: (key) => entries.get(key)?.clone(),
+  };
+  const caches = { open: async () => cache };
+  const self = {
+    addEventListener: (name, listener) => {
+      listeners[name] = listener;
+    },
+    registration: { showNotification: (_, payload) => sent.push(payload) },
+  };
+  runInNewContext(readFileSync("public/push.js", "utf8"), {
+    caches,
+    self,
+    Response,
+  });
+  async function fire(name, language) {
+    let done;
+    listeners[name]({
+      data: { type: "study-language", language },
+      waitUntil: (promise) => {
+        done = promise;
+      },
+    });
+    await done;
+  }
+  for (const [lang, dir, body] of [
+    ["en", "ltr", "Your practice is ready."],
+    ["tr", "ltr", "Alıştırman hazır."],
+    ["ar", "rtl", "تدريبك جاهز."],
+  ]) {
+    await fire("message", lang);
+    await fire("push");
+    const notice = sent.pop();
+    assert.equal(notice.lang, lang);
+    assert.equal(notice.dir, dir);
+    assert.equal(notice.body, body);
+  }
+  await fire("message", "not-a-language");
+  await fire("push");
+  assert.equal(sent.pop().lang, "ar");
+  caches.open = async () => {
+    throw Error("storage unavailable");
+  };
+  await fire("push");
+  assert.equal(sent.pop().lang, "en");
 });

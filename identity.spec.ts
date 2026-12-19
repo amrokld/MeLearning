@@ -91,8 +91,10 @@ test("existing guest profile and offline downloads survive renaming", async ({
   await p.goto("/lab");
   await expect(p.getByLabel("Turkish answer")).toHaveValue("Updated draft");
   await p.goto("/learn");
-  await p.getByRole("button", { name: "Remove A1-1" }).click();
-  await p.getByRole("button", { name: "Download A1-1" }).waitFor();
+  await p.getByRole("button", { name: "Remove A1-1", exact: true }).click();
+  await p.getByRole("button", { name: "Download A1-1", exact: true }).waitFor();
   await p.reload();
-  await expect(p.getByRole("button", { name: "Download A1-1" })).toBeVisible();
+  await expect(
+    p.getByRole("button", { name: "Download A1-1", exact: true }),
+  ).toBeVisible();
 });

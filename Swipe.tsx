@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 type Vote = "know" | "learn";
 export function Swipe({
@@ -13,6 +14,8 @@ export function Swipe({
   learn: string;
   disabled: boolean;
 }) {
+  const ui = useUi();
+
   const origin = useRef<{ id: number; x: number; y: number } | null>(null),
     lock = useRef(false),
     [offset, X] = useState(0),
@@ -68,7 +71,7 @@ export function Swipe({
       <section
         ref={face}
         className="paper moving"
-        aria-label="Flashcard"
+        aria-label={ui("Flashcard")}
         aria-keyshortcuts="ArrowLeft ArrowRight"
         inert={!!leaving}
         data-drag={offset !== 0}

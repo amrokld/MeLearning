@@ -12,7 +12,7 @@ test("download, offline reconstruction, saved draft and completion", async ({
   const click = (name: string) =>
     p.getByRole("button", { name, exact: true }).click();
   await click("Download A1-1");
-  await p.getByRole("button", { name: "Remove A1-1" }).waitFor();
+  await p.getByRole("button", { name: "Remove A1-1", exact: true }).waitFor();
   await context.setOffline(true);
   await p.goto("/unit/A1-1");
   await click("Start practice");
@@ -31,7 +31,9 @@ test("download, offline reconstruction, saved draft and completion", async ({
   await p.fill("textarea", tr);
   await click("Check");
   await p.getByText("Recall without the model").waitFor();
-  await p.fill("textarea", "Merhaba, adım Ece. Yeni komşunuzum.");
+  const recall = p.getByLabel("Your answer");
+  await recall.fill("Merhaba, adım Ece. Yeni komşunuzum.");
+  await expect(recall).toHaveValue("Merhaba, adım Ece. Yeni komşunuzum.");
   await click("Check");
   await expect(p.getByText("Try a new situation")).toBeVisible();
   await p.fill("textarea", "Ben Mert.");
@@ -63,12 +65,13 @@ test("download, offline reconstruction, saved draft and completion", async ({
   );
   await p.goto("/learn");
   await click("Remove A1-1");
-  await p.getByRole("button", { name: "Download A1-1" }).waitFor();
+  await p.getByRole("button", { name: "Download A1-1", exact: true }).waitFor();
   await p.goto("/unit/A1-1");
   await expect(p.getByRole("alert")).toBeVisible();
 });
 test("every unit opens and every target loads", async ({ page: p }) => {
-  test.setTimeout(100000);
+  // All 46 units and 138 lesson screens in one browser context.
+  test.setTimeout(190000);
   p.setDefaultTimeout(7000);
   for (const u of catalog) {
     await p.goto("/unit/" + u.id);
@@ -81,5 +84,54 @@ test("every unit opens and every target loads", async ({ page: p }) => {
       await expect(p.locator("details[open] div[lang=tr] p")).toHaveCount(2);
       await p.getByText(/In context/).click();
     }
+  }
+});
+
+test("offline controls request persistence only on demand and handle refusal", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    let requests = 0;
+    // Hold one mock for the page lifetime, even if WebKit releases its native wrapper.
+    Object.defineProperty(navigator, "storage", {
+      value: {
+        estimate: async () => ({ quota: 8 * 1048576, usage: 3 * 1048576 }),
+        persisted: async () => false,
+        persist: async () => ++requests > 1,
+      },
+    });
+  });
+  await page.goto("/learn");
+  await page.getByText("Draft course · offline access").click();
+  await expect(
+    page.getByText("Estimated browser space remaining · 5 MiB"),
+  ).toBeVisible();
+  const request = page.getByRole("button", {
+    name: "Request persistent storage",
+  });
+  await request.click();
+  await expect(page.getByText(/did not grant persistent/)).toBeVisible();
+  await request.press("Enter");
+  await expect(page.getByText(/Persistent storage enabled/)).toBeVisible();
+  await expect(request).toHaveCount(0);
+});
+
+test("translated course search reaches the same unit", async ({ page }) => {
+  for (const [lang, term] of [
+    ["ar", "التعارف"],
+    ["tr", "Tanışma"],
+  ]) {
+    await page.goto("/profile");
+    await page.getByText(/Study preferences|تفضيلات الدراسة/).click();
+    await page.getByLabel(/^Language|^اللغة/).selectOption(lang);
+    await expect(page.locator("main")).toHaveAttribute("lang", lang);
+    await page.goto("/learn");
+    await expect(page.locator("main")).toHaveAttribute("lang", lang);
+    await page.getByRole("searchbox").fill(term);
+    const unit = page.locator('.chapter a[href="/unit/A1-1"]');
+    await expect(unit).toContainText(term);
+    await unit.click();
+    await expect(page.getByText("A1-1 · " + term)).toBeVisible();
+    await expect(page.locator("h2[lang=tr]").first()).toContainText("Merhaba");
   }
 });

@@ -1,4 +1,4 @@
-"""Regenerate Turkish audio from original lesson text. Python 3.12, espeakng-loader 0.2.4 and lameenc 1.9.0."""
+"""Generate missing Turkish audio from original lesson text. Python 3.12, espeakng-loader 0.2.4 and lameenc 1.9.0."""
 from pathlib import Path
 import ctypes as c
 import espeakng_loader as es
@@ -27,28 +27,6 @@ def render(text):
     mp3.set_quality(2)
     return bytes(mp3.encode(pcm)+mp3.flush())
 
-starter="""Burada var mı bilmiyorum. Benim için kontrol eder misiniz?
-Şarj aleti var mı?
-Hangi modeli arıyorsunuz?
-Şu modeli arıyorum.
-Modelini bilmiyorum. Fotoğrafını gösterebilir miyim?
-Şu an elimizde yok.
-Başka şubenizde var mı?
-Ne zaman gelir?
-Teşekkür ederim, iyi günler.
-Kulaklık var mı?
-Pil var mı?
-evdeyim
-okuldayım
-parktayım
-işteyim
-Ben de evdeyim.
-Evde misin?
-Neredesin?""".splitlines()
-import re
-for file in ('scenes.ts','AfterHours.tsx'):
-    source=Path(file).read_text('utf8').split('= [')[-1].split('];')[0]
-    starter.extend(t for t in re.findall(r'^    "(.+)",$',source,re.M) if t.endswith(('.','?','!')) and not t.startswith(('Find ','Reach ','Order ','Clarify ','Explain ','Confirm ')))
 out=Path('audio-source')
 out.mkdir(exist_ok=True)
 def build(text):
@@ -56,12 +34,13 @@ def build(text):
     key=hashlib.sha256(audio).hexdigest()
     (out/(key+'.mp3')).write_bytes(audio)
     return key
-result={t:build(t) for t in sorted(set(starter))}
-course={}
-for u in json.loads(Path("catalog.json").read_text("utf8")):
-    pack=json.loads(Path("public"+u['url']).read_text("utf8"))
-    for t in [l['tr'] for l in pack['lessons']]+[pack['dialogue'][0]]:
-        course[t]=build(t)
+# Preserve every published digest. Render only missing targets.
+manifest=json.loads(Path("voices.json").read_text("utf8"))
+result,course=manifest["starter"],manifest["course"]
+for group in Path("content/extension.txt").read_text("utf8").strip().split("# ")[1:]:
+    header,*rows=group.strip().splitlines()
+    for t in [header.split("|")[5]]+[line.split("|")[0].replace(" / "," ") for line in rows]:
+        if t not in course: course[t]=build(t)
 Path('voices.json').write_text(json.dumps(dict(starter=result,course=course),ensure_ascii=False,indent=2)+'\n','utf8')
 print(len(result),len(course))
 

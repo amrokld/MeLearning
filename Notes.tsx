@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState } from "react";
 import { columns, exportNotes, parseCSV, mapNotes, type Note } from "./csv";
 import { productName } from "./identity";
@@ -28,6 +29,8 @@ export function Notes({
   cards: Card[];
   save: (p: Partial<State>, action: string) => Promise<boolean>;
 }) {
+  const ui = useUi();
+
   const [query, Q] = useState(""),
     [selected, S] = useState<string[]>([]),
     [rows, R] = useState<string[][]>([]),
@@ -79,32 +82,36 @@ export function Notes({
   return (
     <>
       <details>
-        <summary>Manage cards · {cards.length}</summary>
+        <summary>
+          {ui("Manage cards ·")} {cards.length}
+        </summary>
         <label>
-          Search cards and decks
+          {ui("Search cards and decks")}
           <input value={query} onChange={(e) => Q(e.target.value)} />
         </label>
         <button type="button" onClick={() => S(filtered.map((c) => c.id))}>
-          Select results
+          {ui("Select results")}
         </button>
         <button type="button" onClick={() => S([])}>
-          Clear selection
+          {ui("Clear selection")}
         </button>
         {selected.length > 0 && (
           <section>
-            <p>{selected.length} selected</p>
+            <p>
+              {selected.length} {ui("selected")}
+            </p>
             <label>
-              Destination deck
+              {ui("Destination deck")}
               <input value={deck} onChange={(e) => D(e.target.value)} />
             </label>
             <button type="button" onClick={() => bulk(selected, { deck })}>
-              Move
+              {ui("Move")}
             </button>
             <button
               type="button"
               onClick={() => bulk(selected, { suspended: true })}
             >
-              Suspend
+              {ui("Suspend")}
             </button>
             <button
               type="button"
@@ -112,13 +119,13 @@ export function Notes({
                 bulk(selected, { deleted: false, suspended: false })
               }
             >
-              Restore
+              {ui("Restore")}
             </button>
             <button
               type="button"
               onClick={() => bulk(selected, { deleted: true })}
             >
-              Move to trash
+              {ui("Move to trash")}
             </button>
           </section>
         )}
@@ -135,21 +142,25 @@ export function Notes({
                 )
               }
             >
-              {selected.includes(c.id) ? "Selected" : "Select"} ·{" "}
+              {selected.includes(c.id) ? ui("Selected") : ui("Select")} ·{" "}
               {c.deck || "Inbox"}
             </button>
             <details>
               <summary>
                 {c.favourite ? "★ " : ""}
                 {c.tr}{" "}
-                {c.deleted ? "· Trash" : c.suspended ? "· Suspended" : ""}
+                {c.deleted
+                  ? ui("· Trash")
+                  : c.suspended
+                    ? ui("· Suspended")
+                    : ""}
               </summary>
               {c.deleted ? (
                 <button
                   type="button"
                   onClick={() => bulk([c.id], { deleted: false })}
                 >
-                  Undo deletion
+                  {ui("Undo deletion")}
                 </button>
               ) : (
                 <>
@@ -168,7 +179,9 @@ export function Notes({
                       if (
                         v.en !== c.en &&
                         confirm(
-                          "Changed meaning? Start a new schedule and archive the old card?",
+                          ui(
+                            "Changed meaning? Start a new schedule and archive the old card?",
+                          ),
                         )
                       ) {
                         await commit(
@@ -198,7 +211,7 @@ export function Notes({
                   >
                     {columns.map((k) => (
                       <label key={k}>
-                        {labels[k]}
+                        {ui(labels[k])}
                         <input
                           dir={k === "ar" ? "rtl" : "auto"}
                           name={k}
@@ -209,30 +222,31 @@ export function Notes({
                       </label>
                     ))}
                     <label>
-                      Review formats
+                      {ui("Review formats")}
                       <select
                         name="variants"
                         defaultValue={c.variants ?? "one"}
                       >
-                        <option value="one">Recall Turkish</option>
+                        <option value="one">{ui("Recall Turkish")}</option>
                         <option value="all">
-                          Recall, recognise, listen and fill gaps
+                          {ui("Recall, recognise, listen and fill gaps")}
                         </option>
                       </select>
                     </label>
                     <small>
-                      Each format has its own schedule. Enter hidden text above
-                      for a gap. Listening pauses when sound is off.
+                      {ui(
+                        "Each format has its own schedule. Enter hidden text above for a gap. Listening pauses when sound is off.",
+                      )}
                     </small>
                     <button type="submit" className="go">
-                      Save changes
+                      {ui("Save changes")}
                     </button>
                   </form>
                   <button
                     type="button"
                     onClick={() => bulk([c.id], { favourite: !c.favourite })}
                   >
-                    {c.favourite ? "Unfavourite" : "Favourite"}
+                    {c.favourite ? ui("Unfavourite") : ui("Favourite")}
                   </button>
                   <button
                     type="button"
@@ -250,19 +264,19 @@ export function Notes({
                       )
                     }
                   >
-                    Duplicate
+                    {ui("Duplicate")}
                   </button>
                   <button
                     type="button"
                     onClick={() => bulk([c.id], { suspended: !c.suspended })}
                   >
-                    {c.suspended ? "Resume" : "Suspend"}
+                    {c.suspended ? ui("Resume") : ui("Suspend")}
                   </button>
                   <button
                     type="button"
                     onClick={() => bulk([c.id], { deleted: true })}
                   >
-                    Delete
+                    {ui("Delete")}
                   </button>
                 </>
               )}
@@ -271,10 +285,11 @@ export function Notes({
         ))}
       </details>
       <details>
-        <summary>Import & export CSV</summary>
+        <summary>{ui("Import & export CSV")}</summary>
         <p>
-          Exports include personal notes. Store the file privately. Use JSON for
-          review history.
+          {ui(
+            "Exports include personal notes. Store the file privately. Use JSON for review history.",
+          )}
         </p>
         <button
           type="button"
@@ -290,10 +305,10 @@ export function Notes({
             setTimeout(() => URL.revokeObjectURL(a.href), 10000);
           }}
         >
-          Export CSV
+          {ui("Export CSV")}
         </button>
         <label>
-          UTF-8 CSV
+          {ui("UTF-8 CSV")}
           <input
             type="file"
             accept=".csv"
@@ -325,12 +340,12 @@ export function Notes({
           <>
             {columns.map((k) => (
               <label key={k}>
-                {labels[k]}
+                {ui(labels[k])}
                 <select
                   value={map[k] ?? -1}
                   onChange={(e) => M({ ...map, [k]: Number(e.target.value) })}
                 >
-                  <option value="-1">Skip</option>
+                  <option value="-1">{ui("Skip")}</option>
                   {rows[0].map((x, i) => (
                     <option key={x} value={i}>
                       {x}
@@ -340,7 +355,7 @@ export function Notes({
               </label>
             ))}
             <button type="button" onClick={() => C(!copies)}>
-              {copies ? "Keep duplicates" : "Skip duplicates"}
+              {copies ? ui("Keep duplicates") : ui("Skip duplicates")}
             </button>
             <p>
               {warning ||
@@ -372,12 +387,12 @@ export function Notes({
                   R([]);
               }}
             >
-              Import cards
+              {ui("Import cards")}
             </button>
           </>
         )}
       </details>
-      <p role="status">{msg}</p>
+      <p role="status">{ui(msg)}</p>
     </>
   );
 }

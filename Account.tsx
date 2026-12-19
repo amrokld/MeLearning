@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState, useSyncExternalStore, useEffect } from "react";
 import {
   owner,
@@ -13,6 +14,8 @@ import {
 } from "./storage";
 import type { State } from "./main";
 export function Account({ state }: { state: State }) {
+  const ui = useUi();
+
   const [email, E] = useState(""),
     [code, C] = useState(""),
     [sent, S] = useState(false),
@@ -33,8 +36,9 @@ export function Account({ state }: { state: State }) {
   if (!cloud)
     return (
       <p>
-        Guest · local only. Clearing storage can erase your progress. Cloud
-        backup isn’t configured.
+        {ui(
+          "Guest · local only. Clearing storage can erase your progress. Cloud backup isn’t configured.",
+        )}
       </p>
     );
   async function run(fn: () => Promise<void>) {
@@ -53,10 +57,11 @@ export function Account({ state }: { state: State }) {
   if (!owner)
     return (
       <section>
-        <h2>Back up your progress</h2>
+        <h2>{ui("Back up your progress")}</h2>
         <p>
-          Guest data stays here until you choose to merge it. Clearing storage
-          can erase it.
+          {ui(
+            "Guest data stays here until you choose to merge it. Clearing storage can erase it.",
+          )}
         </p>
         <form
           onSubmit={(e) => {
@@ -78,7 +83,7 @@ export function Account({ state }: { state: State }) {
           }}
         >
           <label>
-            Email
+            {ui("Email")}
             <input
               required
               type="email"
@@ -90,7 +95,7 @@ export function Account({ state }: { state: State }) {
           </label>
           {sent && (
             <label>
-              Email code
+              {ui("Email code")}
               <input
                 required
                 inputMode="numeric"
@@ -101,7 +106,7 @@ export function Account({ state }: { state: State }) {
             </label>
           )}
           <button type="submit" disabled={busy}>
-            {sent ? "Verify code" : "Send sign-in code"}
+            {sent ? ui("Verify code") : ui("Send sign-in code")}
           </button>
         </form>
         {sent && (
@@ -112,30 +117,36 @@ export function Account({ state }: { state: State }) {
               S(false);
             }}
           >
-            Use another email or resend
+            {ui("Use another email or resend")}
           </button>
         )}
-        <p role="status">{message}</p>
+        <p role="status">{ui(message)}</p>
       </section>
     );
   return (
     <section>
-      <h2>Account</h2>
-      <p role="status">{status || "Checking…"}</p>
-      {last && <small>Last sync · {last}</small>}
+      <h2>{ui("Account")}</h2>
+      <p role="status">{ui(status || "Checking…")}</p>
+      {last && (
+        <small>
+          {ui("Last sync ·")} {last}
+        </small>
+      )}
       <button type="button" onClick={() => sync()}>
-        Retry sync
+        {ui("Retry sync")}
       </button>
       {local && (
         <details>
-          <summary>Review guest progress</summary>
+          <summary>{ui("Review guest progress")}</summary>
           <p>
-            Guest · {local.cards.length} cards and {local.days.length} days.
-            Account · {state.cards.length} cards and {state.days.length} days.
+            {ui("Guest ·")} {local.cards.length} {ui("cards and")}{" "}
+            {local.days.length} {ui("days. Account ·")} {state.cards.length}{" "}
+            {ui("cards and")} {state.days.length} {ui("days.")}
           </p>
           <p>
-            Merge uploads guest cards, notes, attempts and study days. The guest
-            copy stays on this device. Only merge your own data.
+            {ui(
+              "Merge uploads guest cards, notes, attempts and study days. The guest copy stays on this device. Only merge your own data.",
+            )}
           </p>
           <button
             type="button"
@@ -188,7 +199,7 @@ export function Account({ state }: { state: State }) {
               })
             }
           >
-            Merge this guest history
+            {ui("Merge this guest history")}
           </button>
         </details>
       )}
@@ -200,7 +211,9 @@ export function Account({ state }: { state: State }) {
             if (
               (await db.table("outbox").count()) &&
               !confirm(
-                "Pending changes will stay on this device until you sign in again. Export before leaving. Sign out anyway?",
+                ui(
+                  "Pending changes will stay on this device until you sign in again. Export before leaving. Sign out anyway?",
+                ),
               )
             )
               return;
@@ -209,10 +222,10 @@ export function Account({ state }: { state: State }) {
           })
         }
       >
-        Sign out on this device
+        {ui("Sign out on this device")}
       </button>
       <details>
-        <summary>Manage sessions and delete account</summary>
+        <summary>{ui("Manage sessions and delete account")}</summary>
         <button
           type="button"
           onClick={() =>
@@ -225,12 +238,12 @@ export function Account({ state }: { state: State }) {
             })
           }
         >
-          Sign out other sessions
+          {ui("Sign out other sessions")}
         </button>
         <p>
-          Sign in again within five minutes of deletion. Export first. Removing
-          the account permanently erases cloud data and this account’s local
-          copy. Guest data and files you exported are separate.
+          {ui(
+            "Sign in again within five minutes of deletion. Export first. Removing the account permanently erases cloud data and this account’s local copy. Guest data and files you exported are separate.",
+          )}
         </p>
         <button
           type="button"
@@ -239,7 +252,9 @@ export function Account({ state }: { state: State }) {
             run(async () => {
               if (
                 prompt(
-                  "Type DELETE to permanently remove this account and its history.",
+                  ui(
+                    "Type DELETE to permanently remove this account and its history.",
+                  ),
                 ) !== "DELETE"
               )
                 return;
@@ -265,10 +280,10 @@ export function Account({ state }: { state: State }) {
             })
           }
         >
-          Delete my account
+          {ui("Delete my account")}
         </button>
       </details>
-      <p role="status">{message}</p>
+      <p role="status">{ui(message)}</p>
     </section>
   );
 }

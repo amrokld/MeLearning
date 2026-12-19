@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useEffect, useState } from "react";
 import type { State } from "./main";
 import { cloud, owner } from "./storage";
@@ -24,6 +25,10 @@ async function link(s: State, permission: boolean, remove = false) {
   )
     throw Error();
   const registration = await navigator.serviceWorker.ready;
+  registration.active?.postMessage({
+    type: "study-language",
+    language: s.language,
+  });
   const push = registration.pushManager;
   let sub = await push.getSubscription();
   if (remove) {
@@ -68,6 +73,8 @@ async function link(s: State, permission: boolean, remove = false) {
   return true;
 }
 export function Reminders({ s, save }: Props) {
+  const ui = useUi();
+
   const [msg, M] = useState(""),
     [time, T] = useState(s.reminder || "18:00"),
     [from, F] = useState(s.quietStart),
@@ -102,17 +109,17 @@ export function Reminders({ s, save }: Props) {
   }
   return (
     <details>
-      <summary>Practice reminders</summary>
+      <summary>{ui("Practice reminders")}</summary>
       <label>
-        Local time
+        {ui("Local time")}
         <input type="time" value={time} onChange={(e) => T(e.target.value)} />
       </label>
       <label>
-        Quiet from
+        {ui("Quiet from")}
         <input type="time" value={from} onChange={(e) => F(e.target.value)} />
       </label>
       <label>
-        Quiet until
+        {ui("Quiet until")}
         <input type="time" value={to} onChange={(e) => Z(e.target.value)} />
       </label>
       <button
@@ -125,12 +132,13 @@ export function Reminders({ s, save }: Props) {
           store({ reminder: time, quietStart: from, quietEnd: to, snooze: 0 });
         }}
       >
-        Save in-app reminder
+        {ui("Save in-app reminder")}
       </button>
       {!available && (
         <p>
-          In-app reminders appear when you visit Today. Push needs a configured
-          account and a supported Home Screen installation.
+          {ui(
+            "In-app reminders appear when you visit Today. Push needs a configured account and a supported Home Screen installation.",
+          )}
         </p>
       )}
       {available && s.reminder && (
@@ -149,7 +157,7 @@ export function Reminders({ s, save }: Props) {
             }
           }}
         >
-          Enable device notifications
+          {ui("Enable device notifications")}
         </button>
       )}
       {s.reminder && (
@@ -158,7 +166,7 @@ export function Reminders({ s, save }: Props) {
             type="button"
             onClick={() => store({ snooze: Date.now() + 3600000 })}
           >
-            Snooze one hour
+            {ui("Snooze one hour")}
           </button>
           <button
             type="button"
@@ -173,15 +181,17 @@ export function Reminders({ s, save }: Props) {
               }
             }}
           >
-            Unsubscribe
+            {ui("Unsubscribe")}
           </button>
         </>
       )}
-      <p role="status">{msg}</p>
+      <p role="status">{ui(msg)}</p>
     </details>
   );
 }
 export function ReminderNotice({ s, save }: Props) {
+  const ui = useUi();
+
   const { time } = localTime(s.zone);
   if (
     !s.reminder ||
@@ -192,7 +202,7 @@ export function ReminderNotice({ s, save }: Props) {
     return null;
   return (
     <section>
-      Ready for a short practice?
+      {ui("Ready for a short practice?")}
       <button
         type="button"
         onClick={async () => {
@@ -202,7 +212,7 @@ export function ReminderNotice({ s, save }: Props) {
             await link({ ...s, snooze }, false).catch(() => false);
         }}
       >
-        Snooze one hour
+        {ui("Snooze one hour")}
       </button>
     </section>
   );

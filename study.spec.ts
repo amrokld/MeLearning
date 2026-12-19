@@ -85,8 +85,10 @@ test("small screens, language changes, both themes and five tabs", async ({
   await p.setViewportSize({ width: 320, height: 680 });
   for (const lang of ["en", "ar", "tr"]) {
     await p.goto("/profile");
-    await p.getByText(/Study preferences/).click();
-    await p.getByLabel("Language").selectOption(lang);
+    await p
+      .getByText(/Study preferences|تفضيلات الدراسة|Çalışma tercihleri/)
+      .click();
+    await p.getByLabel(/Language|^اللغة|^Dil$/).selectOption(lang);
     await expect(p.locator("main")).toHaveAttribute("lang", lang);
     for (const theme of ["light", "dark"]) {
       const toggle = p.locator("header button[aria-pressed]");

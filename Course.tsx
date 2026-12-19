@@ -1,4 +1,12 @@
-import { useRef, useState, useEffect, type ReactNode } from "react";
+import { useActivity } from "./activity";
+import { useUi } from "./Locale";
+import {
+  useRef,
+  useState,
+  useEffect,
+  useLayoutEffect,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router-dom";
 import {
   catalog,
@@ -11,7 +19,7 @@ import {
 import { productName } from "./identity";
 import related from "./related.json";
 import { label } from "./Setup";
-import { grade, date } from "./logic";
+import { grade, date, recallFeedback } from "./logic";
 import type { State } from "./main";
 export const fresh = {
   unit: "",
@@ -31,6 +39,8 @@ type Props = {
   audio: (line: string) => ReactNode;
 };
 function Download({ u }: { u: Unit }) {
+  const ui = useUi();
+
   const [label, set] = useState("Checking…"),
     [count, C] = useState(0);
   const controller = useRef<AbortController | null>(null);
@@ -51,7 +61,7 @@ function Download({ u }: { u: Unit }) {
       <button
         type="button"
         disabled={label === "Checking…"}
-        aria-label={(label === "Saving…" ? "Cancel" : label) + " " + u.id}
+        aria-label={ui(label === "Saving…" ? "Cancel" : label) + " " + u.id}
         onClick={async () => {
           try {
             if (label === "Saving…") {
@@ -74,20 +84,26 @@ function Download({ u }: { u: Unit }) {
           }
         }}
       >
-        {label === "Saving…"
-          ? "Cancel · " + count + "/" + u.clips.length
-          : label}
+        {ui(
+          label === "Saving…"
+            ? "Cancel · " + count + "/" + u.clips.length
+            : label,
+        )}
       </button>
       {label === "Retry" && (
         <p role="alert">
-          Check connection and free space. Download incomplete.
+          {ui("Check connection and free space. Download incomplete.")}
         </p>
       )}
-      <small>{(u.bytes / 1024).toFixed(1)} KB · v1 · text & audio</small>
+      <small>
+        {(u.bytes / 1024).toFixed(1)} {ui("KB · v1 · text & audio")}
+      </small>
     </div>
   );
 }
 export function Library({ state }: { state: State }) {
+  const ui = useUi();
+
   const t = (text: string) => label(state.language, text);
   const [band, choose] = useState(
     () => sessionStorage.getItem("learn-band") || "All",
@@ -95,14 +111,24 @@ export function Library({ state }: { state: State }) {
   const [query, Q] = useState(
       () => sessionStorage.getItem("learn-search") || "",
     ),
-    [size, S] = useState("");
+    [size, S] = useState<number>(),
+    [persistence, P] = useState<
+      "unknown" | "available" | "pending" | "enabled" | "denied"
+    >("unknown");
   useEffect(() => {
-    navigator.storage
+    const storage = navigator.storage;
+    storage
       ?.estimate?.()
-      .then((x) =>
-        S(Math.round((x.quota ?? 0) / 1048576) + " MB estimated browser quota"),
-      )
+      .then(({ quota, usage }) => {
+        if (quota != null && usage != null)
+          S(Math.max(0, Math.floor((quota - usage) / 1048576)));
+      })
       .catch(() => {});
+    if (typeof storage?.persist === "function")
+      storage
+        .persisted()
+        .then((ok) => P(ok ? "enabled" : "available"))
+        .catch(() => P("denied"));
   }, []);
   useEffect(() => {
     sessionStorage.setItem("learn-band", band);
@@ -117,9 +143,11 @@ export function Library({ state }: { state: State }) {
   const list = catalog.filter(
     (u) =>
       (band === "All" || u.id.startsWith(band)) &&
-      normal([u.name, u.ar, u.id, u.goal, ...u.topics].join(" ")).includes(
-        normal(query.trim()),
-      ),
+      normal(
+        [ui(u.name), ui(u.goal), u.name, u.ar, u.id, u.goal, ...u.topics].join(
+          " ",
+        ),
+      ).includes(normal(query.trim())),
   );
   const next = catalog
     .slice(
@@ -143,25 +171,78 @@ export function Library({ state }: { state: State }) {
     <>
       <section className="next">
         <small>
-          FIELD GUIDE　/　{state.completed.length} of {catalog.length * 3}{" "}
-          practised
+          {ui("FIELD GUIDE /")} {state.completed.length} {ui("of")}{" "}
+          {catalog.length * 3} {ui("practised")}
         </small>
         <h2>
-          {current ? "Resume " + current : (next?.name ?? "Review your course")}
+          {ui(
+            current
+              ? "Resume " + current
+              : (next?.name ?? "Review your course"),
+          )}
         </h2>
-        <p>{catalog.find((u) => u.id === current)?.goal ?? next?.goal}</p>
+        <p>
+          {ui(catalog.find((u) => u.id === current)?.goal ?? next?.goal ?? "")}
+        </p>
         <Link className="go" to={"/unit/" + (current || next?.id || "A1-1")}>
           {t("Continue learning")}
         </Link>
       </section>
       <details>
-        <summary>Draft course · offline access</summary>Language review pending.
-        Save units to study offline.<p>{size}</p>
+        <summary>{ui("Draft course · offline access")}</summary>
+        {ui("Language review pending. Save units to study offline.")}
+        {size != null && (
+          <p>
+            {ui("Estimated browser space remaining")} · {size} {ui("MiB")}
+          </p>
+        )}
+        {persistence !== "unknown" && (
+          <div>
+            {persistence === "enabled" ? (
+              <p role="status">
+                {ui("Persistent storage enabled. Keep a separate backup.")}
+              </p>
+            ) : (
+              <>
+                <p>
+                  {ui(
+                    "This may help prevent automatic removal of offline data when space is low.",
+                  )}
+                </p>
+                <button
+                  type="button"
+                  disabled={persistence === "pending"}
+                  onClick={async () => {
+                    P("pending");
+                    try {
+                      P(
+                        (await navigator.storage.persist())
+                          ? "enabled"
+                          : "denied",
+                      );
+                    } catch {
+                      P("denied");
+                    }
+                  }}
+                >
+                  {ui("Request persistent storage")}
+                </button>
+                {persistence === "denied" && (
+                  <p role="status">
+                    {ui(
+                      "The browser did not grant persistent storage. Export a backup in Profile.",
+                    )}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        )}
       </details>
       <Link className="labLink" to="/lab">
         {t("Suffix Lab")} · Neredesin? ↗
       </Link>
-      <fieldset className="segment" aria-label="Course level">
+      <fieldset className="segment" aria-label={ui("Course level")}>
         {["All", "A1", "A2", "B1", "B2"].map((x) => (
           <button
             type="button"
@@ -179,7 +260,7 @@ export function Library({ state }: { state: State }) {
           value={query}
           onChange={(e) => Q(e.target.value)}
           type="search"
-          placeholder="park, work, randevu…"
+          placeholder={ui("park, work, randevu…")}
         />
       </label>
 
@@ -205,14 +286,19 @@ export function Library({ state }: { state: State }) {
             <Link className="row" to={"/unit/" + u.id}>
               <small>
                 {u.id}
-                {u.id.startsWith("B") && " · Preview"}
+                {u.id.startsWith("B") && " · " + ui("Preview")}
               </small>{" "}
-              {u.name} ↗<br />
-              <bdi lang="ar" dir="rtl">
-                {u.ar}
-              </bdi>
+              {ui(u.name)} ↗
+              {state.language !== "ar" && (
+                <>
+                  <br />
+                  <bdi lang="ar" dir="rtl">
+                    {u.ar}
+                  </bdi>
+                </>
+              )}
             </Link>
-            {u.goal}
+            {ui(u.goal)}
             <br />
             <small>{u.topics.join(" · ")}</small>
             <br />
@@ -235,6 +321,9 @@ export function Library({ state }: { state: State }) {
   );
 }
 export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
+  const activity = useActivity();
+  const ui = useUi();
+
   const u = catalog.find((x) => x.id === id);
   const [data, D] = useState<Pack>(),
     [error, E] = useState(false),
@@ -258,7 +347,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
     };
   }, [u, tries]);
   const q = state.course.unit === id ? state.course : { ...fresh, unit: id };
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!data) return;
     const heading = document.querySelector<HTMLElement>("main h1");
     if (heading) {
@@ -278,18 +367,21 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
   }, [data, q.lesson, q.step]);
   const write = (v: Partial<typeof q>, event = "", answer = "") =>
     save({ course: { ...q, ...v } }, event, answer);
-  if (!u) return <Link to="/learn">Unit unavailable · Back to Learn</Link>;
+  if (!u)
+    return <Link to="/learn">{ui("Unit unavailable · Back to Learn")}</Link>;
   if (!data)
     return error ? (
       <>
-        <p role="alert">Can’t load this unit. Reconnect or check free space.</p>
+        <p role="alert">
+          {ui("Can’t load this unit. Reconnect or check free space.")}
+        </p>
         <button type="button" onClick={() => R(tries + 1)}>
-          Retry
+          {ui("Retry")}
         </button>
-        <Link to="/learn">Learn</Link>
+        <Link to="/learn">{ui("Learn")}</Link>
       </>
     ) : (
-      <p role="status">Checking lesson files…</p>
+      <p role="status">{ui("Checking lesson files…")}</p>
     );
   const l = data.lessons[q.lesson],
     k = q.step;
@@ -335,12 +427,10 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       M(
         k === 1
           ? "Think about the speaker’s intention."
-          : grade(
+          : recallFeedback(
               answer,
               k === 6 ? [l.tr, l.scene[2]] : [k === 4 ? l.key : l.tr],
-            ) +
-              " " +
-              (k === 4 ? l.key : l.tr),
+            ),
       );
     } else if (k === 6) {
       if (
@@ -365,8 +455,10 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
   };
   const input = (
     <textarea
+      key={l.id + "-" + k}
+      dir="ltr"
       lang="tr"
-      aria-label="Your answer"
+      aria-label={ui("Your answer")}
       value={q.text}
       onChange={(e) => write({ text: e.target.value })}
     />
@@ -376,11 +468,11 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
   return (
     <>
       <header>
-        <Link to="/learn">× Save & exit</Link>
-        <progress aria-label="Lesson progress" value={k} max={7} />
+        <Link to="/learn">{ui("× Save & exit")}</Link>
+        <progress aria-label={ui("Lesson progress")} value={k} max={7} />
       </header>
       <small>
-        {id} · {u.name} · Draft
+        {id} · {ui(u.name)} {ui("· Draft")}
       </small>
       <div>
         {data.lessons.map((t, i) => (
@@ -393,30 +485,32 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
               write({ ...fresh, unit: id, lesson: i });
             }}
           >
-            Lesson {i + 1}
+            {ui("Lesson")} {i + 1}
             {state.completed.includes(t.id) ? " ✓" : ""}
           </button>
         ))}
       </div>
       <h1 tabIndex={-1} className="unfold" key={l.id + k} aria-live="polite">
-        {prompt}
+        {ui(prompt)}
       </h1>
       {k === 0 && (
         <>
           <small>
-            {l.prerequisite ? "Builds on " + l.prerequisite + " · " : ""}
-            {u.goal}
+            {l.prerequisite
+              ? ui("Builds on") + " " + l.prerequisite + " · "
+              : ""}
+            {ui(u.goal)}
           </small>
           <h2 lang="tr">{l.tr}</h2>
           {audio(l.tr)}
           <details>
-            <summary>In context · في السياق</summary>
+            <summary>{ui("In context · في السياق")}</summary>
             <div lang="tr" dir="ltr">
               <p>{l.scene[0]}</p>
               <strong>{l.tr}</strong>
               <p>{l.scene[1]}</p>
             </div>
-            <small>Another way to say it · صياغة أخرى</small>
+            <small>{ui("Another way to say it · صياغة أخرى")}</small>
             <p lang="tr" dir="ltr">
               {l.scene[2]}
             </p>
@@ -444,7 +538,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             </details>
           )}
           <details>
-            <summary>Why?</summary>
+            <summary>{ui("Why?")}</summary>
             {note}
           </details>
           <button
@@ -452,7 +546,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             className="go"
             onClick={() => attempt("", true)}
           >
-            Start practice
+            {ui("Start practice")}
           </button>
           {missing.length ? (
             <button
@@ -484,10 +578,10 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
                 B(false);
               }}
             >
-              Add unit deck · {missing.length} phrases
+              {ui("Add unit deck ·")} {missing.length} {ui("phrases")}
             </button>
           ) : (
-            <Link to="/cards">View saved cards ↗</Link>
+            <Link to="/cards">{ui("View saved cards ↗")}</Link>
           )}
         </>
       )}
@@ -542,7 +636,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             </button>
           ))}
           <button type="button" onClick={() => write({ text: "" })}>
-            Clear
+            {ui("Clear")}
           </button>
         </>
       )}
@@ -554,7 +648,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
             type="button"
             onClick={() => write({ hint: true, assisted: true })}
           >
-            Quiet alternative
+            {ui("Quiet alternative")}
           </button>
           {q.hint && translation}
         </>
@@ -568,7 +662,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           disabled={!q.text.trim() || busy}
           onClick={() => attempt(q.text, grade(q.text, keys) === "match")}
         >
-          Check
+          {ui("Check")}
         </button>
       )}
       {k > 0 && k < 7 && (
@@ -576,7 +670,7 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           type="button"
           onClick={() => write({ hint: !q.hint, assisted: true })}
         >
-          Hint
+          {ui("Hint")}
         </button>
       )}
       {q.hint && k !== 5 && (
@@ -585,7 +679,15 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
           <p lang="tr">{l.chunks[0]}</p>
         </section>
       )}
-      <p role="status">{data.dialogue.includes(msg) ? "" : msg}</p>
+      <p role="status">
+        {ui(data.dialogue.includes(msg) ? "" : msg)}
+        {msg && k >= 3 && k <= 6 && !data.dialogue.includes(msg) && (
+          <>
+            {" "}
+            <bdi lang="tr">{k === 4 ? l.key : l.tr}</bdi>
+          </>
+        )}
+      </p>
       {msg && !data.dialogue.includes(msg) && (
         <>
           {note}
@@ -595,15 +697,16 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       {k === 7 && (
         <>
           <div className="success" role="status">
-            {q.assisted ? "Guided recall" : "✓ Independent recall"}
+            {q.assisted ? ui("Guided recall") : ui("✓ Independent recall")}
           </div>
-          <p>{l.task}</p>
+          <p>{activity(l.task)}</p>
           {input}
           <details>
-            <summary>Self-check</summary>
+            <summary>{ui("Self-check")}</summary>
             <p>
-              Did you meet the goal, choose a suitable level of politeness and
-              give enough detail for a reply?
+              {ui(
+                "Did you meet the goal, choose a suitable level of politeness and give enough detail for a reply?",
+              )}
             </p>
             <p lang="tr">{l.example}</p>
           </details>
@@ -628,17 +731,19 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
                 M("Response saved for self-review.");
             }}
           >
-            Save response
+            {ui("Save response")}
           </button>
-          <p>Mission · {data.mission}</p>
+          <p>
+            {ui("Mission ·")} {activity(data.mission)}
+          </p>
         </>
       )}
       <details>
-        <summary>Listen &amp; respond</summary>
+        <summary>{ui("Listen & respond")}</summary>
         <p lang="tr">{data.dialogue[1]}</p>
         {audio(data.dialogue[0])}
         <details>
-          <summary>Transcript</summary>
+          <summary>{ui("Transcript")}</summary>
           <p lang="tr">{data.dialogue[0]}</p>
         </details>
         <h2 lang="tr">{data.dialogue[2]}</h2>
@@ -665,8 +770,8 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
       </details>
       {data.lessons.every((t) => state.completed.includes(t.id)) && (
         <details>
-          <summary>Unit checkpoint</summary>
-          <p>{data.checkpoint}</p>
+          <summary>{ui("Unit checkpoint")}</summary>
+          <p>{activity(data.checkpoint)}</p>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -678,13 +783,19 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
               }
             }}
           >
-            <textarea name="answer" required aria-label="Checkpoint response" />
-            <button type="submit">Save checkpoint</button>
+            <textarea
+              name="answer"
+              required
+              aria-label={ui("Checkpoint response")}
+            />
+            <button type="submit">{ui("Save checkpoint")}</button>
           </form>
         </details>
       )}
       {done && (
-        <small>Practice completed · see Profile for delayed recall</small>
+        <small>
+          {ui("Practice completed · see Profile for delayed recall")}
+        </small>
       )}
     </>
   );

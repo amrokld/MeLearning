@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { Icon } from "./Icons";
 import { useState, type ReactNode } from "react";
 import { scenes, branch } from "./scenes";
@@ -14,6 +15,8 @@ export function Studio({
   commit: (p: Session, answer: string) => Promise<boolean>;
   audio: (t: string) => ReactNode;
 }) {
+  const ui = useUi();
+
   const [independent, D] = useState(false),
     [draft, T] = useState(""),
     [shown, H] = useState(false),
@@ -38,15 +41,15 @@ export function Studio({
   if (!x)
     return (
       <>
-        <h2>Conversation studio</h2>
+        <h2>{ui("Conversation studio")}</h2>
         <label>
-          Practice style
+          {ui("Practice style")}
           <select
             value={independent ? "independent" : "guided"}
             onChange={(e) => D(e.target.value === "independent")}
           >
-            <option value="guided">Guided choices</option>
-            <option value="independent">Try my own words first</option>
+            <option value="guided">{ui("Guided choices")}</option>
+            <option value="independent">{ui("Try my own words first")}</option>
           </select>
         </label>
         {scenes.map(([name, goal], i) => (
@@ -60,9 +63,9 @@ export function Studio({
               <Icon name={name} />
             </span>
             <div>
-              {name}
+              {ui(name)}
               <br />
-              <small>{goal}</small>
+              <small>{ui(goal)}</small>
             </div>{" "}
             <span aria-hidden="true">›</span>
           </button>
@@ -76,19 +79,19 @@ export function Studio({
   return (
     <section>
       <button type="button" onClick={() => go(empty, "exit")}>
-        ← All scenes
+        {ui("← All scenes")}
       </button>
-      <h2>{x[0]}</h2>
-      <p>{x[1]}</p>
+      <h2>{ui(x[0])}</h2>
+      <p>{ui(x[1])}</p>
       {q.stage < 3 ? (
         <>
           <progress
-            aria-label="Conversation progress"
+            aria-label={ui("Conversation progress")}
             value={q.stage + 1}
             max="3"
           />
           <button type="button" onClick={() => Q(!show)}>
-            {show ? "Hide transcript" : "Show transcript"}
+            {show ? ui("Hide transcript") : ui("Show transcript")}
           </button>
           {q.repeat && <p lang="tr">↳ {q.repeat}</p>}
           {show && (
@@ -100,7 +103,7 @@ export function Studio({
           {independent && (
             <>
               <label>
-                What would you say?
+                {ui("What would you say?")}
                 <textarea
                   dir="ltr"
                   lang="tr"
@@ -110,12 +113,13 @@ export function Studio({
               </label>
               {!shown ? (
                 <button type="button" onClick={() => H(true)}>
-                  Compare replies
+                  {ui("Compare replies")}
                 </button>
               ) : (
                 <p>
-                  Self-assessment · choose the closest intention to continue.
-                  Your wording may differ.
+                  {ui(
+                    "Self-assessment · choose the closest intention to continue. Your wording may differ.",
+                  )}
                 </p>
               )}
             </>
@@ -146,7 +150,7 @@ export function Studio({
               </button>
             ))}
           <details>
-            <summary>Ask for help</summary>
+            <summary>{ui("Ask for help")}</summary>
             {[
               "Tekrar eder misiniz?",
               "Biraz daha yavaş konuşabilir misiniz?",
@@ -170,15 +174,17 @@ export function Studio({
           <h2 lang="tr">{line}</h2>
           {audio(line)}
           <button type="button" onClick={() => V(!reverse)}>
-            {reverse ? "Show dialogue" : "Switch roles"}
+            {reverse ? ui("Show dialogue") : ui("Switch roles")}
           </button>
-          <p role="status">{message}</p>
+          <p role="status">{ui(message)}</p>
           {lines.map((t, i) => (
             <div key={t}>
-              <small>{Boolean(i % 2) !== reverse ? "You" : "Partner"}</small>
+              <small>
+                {Boolean(i % 2) !== reverse ? ui("You") : ui("Partner")}
+              </small>
               {reverse && !(i % 2) ? (
                 <details>
-                  <summary>Say your line, then check</summary>
+                  <summary>{ui("Say your line, then check")}</summary>
                   <p lang="tr">{t}</p>
                   {audio(t)}
                 </details>
@@ -192,7 +198,7 @@ export function Studio({
                 type="button"
                 onClick={async () => M(await savePhrase(t))}
               >
-                Save phrase
+                {ui("Save phrase")}
               </button>
             </div>
           ))}
@@ -201,7 +207,7 @@ export function Studio({
             className="go"
             onClick={() => go({ ...empty, scene: q.scene }, "retry")}
           >
-            Try another ending
+            {ui("Try another ending")}
           </button>
         </>
       )}

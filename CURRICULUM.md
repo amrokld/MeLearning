@@ -1,6 +1,61 @@
 # Foundation map
 
-The original four bands have six three-lesson units each. B1 and B2 are previews. A1 has 14 supplemental form topics and A2 has eight. These are focused practice sets and do not count as additional complete units. Each topic links to a suggested unit. Learners can listen to that unit’s recorded targets, practise the listed words, write a situational answer and return after seven days for the changed task. Use the spelling reference identifiers in SOURCES.md. All entries are drafts.
+## Full units
+
+A1 and A2 contain 34 units of three lessons each, with 60 A1 lessons and 42 A2 lessons. Each lesson has eight stages. Each unit also includes a listening passage, a branching exchange, a mission and a checkpoint. The 24 original pack hashes are pinned in content/v1.json. Additional lessons are in content/extension.txt. Activity translations are in lessonLanguage.json. The 636 A1 vocabulary entries in content/words.txt are separate from the course phrases. All material awaits editorial review.
+
+| Unit | Topic | Goal |
+| --- | --- | --- |
+| A1-1 | Introductions | Greet a neighbour and exchange names. |
+| A1-2 | Market prices | Check a price and buy a quantity. |
+| A1-3 | Finding an item | Ask for stock and respond to a shortage. |
+| A1-4 | Directions | Report where you are and find a route. |
+| A1-5 | Café orders | Order politely and specify an item. |
+| A1-6 | Daily routines | Describe a routine and a change. |
+| A1-7 | Letters and sounds | Spell a name at a registration desk. |
+| A1-8 | People and languages | Share origins and ask about languages. |
+| A1-9 | Numbers and contact details | Check a phone number and street address. |
+| A1-10 | Dates and opening times | Agree on a day and time. |
+| A1-11 | Family and belongings | Identify the owner of a lost object. |
+| A1-12 | Rooms and furniture | Describe a furnished room and missing items. |
+| A1-13 | Colours and clothes | Choose a size and try on clothes. |
+| A1-14 | Getting around | Choose transport and confirm your stop. |
+| A1-15 | Breakfast and preferences | Describe a meal and make a dietary request. |
+| A1-16 | At work | Find a colleague and ask for help. |
+| A1-17 | Weather and plans | Describe the weather and choose what to bring. |
+| A1-18 | A day out | Invite a friend and settle a meeting place. |
+| A1-19 | Everyday services | Post a parcel and check the cost. |
+| A1-20 | Welcoming visitors | Welcome someone, offer a drink and say goodbye. |
+| A2-1 | Family | Explain relationships and ownership. |
+| A2-2 | Commuting | Understand departures and transfers. |
+| A2-3 | What happened | Explain a delay in order. |
+| A2-4 | Making plans | Propose and revise a weekend plan. |
+| A2-5 | Appointments | Request a time and ask permission. |
+| A2-6 | Home repairs | Describe a fault and compare estimates. |
+| A2-7 | Retelling a journey | Explain a missed connection in sequence. |
+| A2-8 | News and discoveries | Separate what you saw from what you heard. |
+| A2-9 | Changing plans | Negotiate a new time and make a promise. |
+| A2-10 | Habits and choices | Contrast usual habits with an exception. |
+| A2-11 | Permission and ability | Request permission and explain a limitation. |
+| A2-12 | Workplace obligations | Explain deadlines and who must act. |
+| A2-13 | Comparing alternatives | Compare housing options and justify a choice. |
+| A2-14 | Phone messages | Take a message and relay a change of plan. |
+| B1-1 | Looking for work | Present relevant experience and availability. |
+| B1-2 | Second-hand news | Separate hearsay from what you witnessed. |
+| B1-3 | Explaining problems | Give a sequence of events and a cause. |
+| B1-4 | Advice and obligations | Distinguish a requirement from advice. |
+| B1-5 | Workplace instructions | Confirm responsibility for a handover. |
+| B1-6 | Connected stories | Identify people and objects in a past event. |
+| B2-1 | Negotiating shifts | Propose a compromise and disagree respectfully. |
+| B2-2 | Formal notices | Interpret a service notice and request clarification. |
+| B2-3 | Weighing evidence | Separate observations from tentative conclusions. |
+| B2-4 | Reporting speech | Relay a request and its timing accurately. |
+| B2-5 | Repairing misunderstandings | Clarify an idiom and adjust register. |
+| B2-6 | A full workday | Discuss a delay and write a reasoned handover. |
+
+## Supplementary practice
+
+ B1 and B2 are previews. A1 has 14 supplemental form topics and A2 has eight. These are focused practice sets and do not count as additional complete units. Each topic links to a suggested unit. Learners can listen to that unit’s recorded targets, practise the listed words, write a situational answer and return after seven days for the changed task. Use the spelling reference identifiers in SOURCES.md. All entries are drafts.
 
 | Unit | Objective | Vocabulary | Writing | Delayed transfer | Reference |
 |---|---|---|---|---|---|

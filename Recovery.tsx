@@ -1,3 +1,4 @@
+import { useUi } from "./Locale";
 import { useState } from "react";
 import { db, type EventRow } from "./storage";
 import type { State } from "./main";
@@ -21,6 +22,8 @@ export function Recovery({
   state: State;
   guest: boolean;
 }) {
+  const ui = useUi();
+
   const [preview, P] = useState<Preview>(),
     [message, M] = useState("");
   async function download() {
@@ -115,13 +118,13 @@ export function Recovery({
   }
   return (
     <section>
-      <h2>Backup & recovery</h2>
+      <h2>{ui("Backup & recovery")}</h2>
       <button type="button" onClick={download}>
-        Export backup
+        {ui("Export backup")}
       </button>
       {guest && (
         <label>
-          Preview a JSON backup
+          {ui("Preview a JSON backup")}
           <input
             type="file"
             accept=".json"
@@ -135,26 +138,33 @@ export function Recovery({
       )}
       {preview && (
         <div>
-          <h3>Backup preview</h3>
+          <h3>{ui("Backup preview")}</h3>
           <p>
-            {preview.state.cards.length} cards · {preview.events.length} events
-            · {preview.duplicates} matching IDs · {preview.conflicts}{" "}
-            conflicting cards · 0 unsupported records
+            {preview.state.cards.length} {ui("cards ·")} {preview.events.length}{" "}
+            {ui("events ·")} {preview.duplicates} {ui("matching IDs ·")}{" "}
+            {preview.conflicts}{" "}
+            {ui("conflicting cards · 0 unsupported records")}
           </p>
           <p>
             {preview.existing
-              ? "This profile has data. Only missing cards and their schedules are imported. Existing records, events and preferences stay unchanged. Use a fresh browser for full recovery."
-              : "Restore all cards, history and preferences in this empty profile."}
+              ? ui(
+                  "This profile has data. Only missing cards and their schedules are imported. Existing records, events and preferences stay unchanged. Use a fresh browser for full recovery.",
+                )
+              : ui(
+                  "Restore all cards, history and preferences in this empty profile.",
+                )}
           </p>
           <button type="button" onClick={() => apply(preview)}>
-            {preview.existing ? "Import missing cards" : "Restore backup"}
+            {preview.existing
+              ? ui("Import missing cards")
+              : ui("Restore backup")}
           </button>
           <button type="button" onClick={() => P(undefined)}>
-            Cancel
+            {ui("Cancel")}
           </button>
         </div>
       )}
-      {message && <p role="alert">{message}</p>}
+      {message && <p role="alert">{ui(message)}</p>}
     </section>
   );
 }
