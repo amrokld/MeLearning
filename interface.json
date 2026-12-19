@@ -247,9 +247,9 @@
     "بانتظار المراجعة اللغوية. احفظ الوحدات للدراسة دون اتصال.",
     "Dil incelemesi bekleniyor. Çevrimdışı çalışmak için üniteleri kaydet."
   ],
-  "· Neredesin? ↗": [
-    "· Neredesin? ↗",
-    "· Neredesin? ↗"
+  "· Neredesin?": [
+    "· Neredesin?",
+    "· Neredesin?"
   ],
   "Course level": [
     "مستوى الدورة",
@@ -323,9 +323,9 @@
     "عبارة",
     "ifade"
   ],
-  "View saved cards ↗": [
-    "عرض البطاقات المحفوظة ↗",
-    "Kayıtlı kartları gör ↗"
+  "View saved cards": [
+    "عرض البطاقات المحفوظة",
+    "Kayıtlı kartları gör"
   ],
   "Clear": [
     "مسح",
@@ -471,17 +471,17 @@
     "إضافية خلال الساعات الأربع والعشرين القادمة.",
     "soru daha önümüzdeki 24 saatte."
   ],
-  "Return to lesson ↗": [
-    "العودة للدرس ↗",
-    "Derse dön ↗"
+  "Return to lesson": [
+    "العودة للدرس",
+    "Derse dön"
   ],
   "All caught up.": [
     "أنهيت كل المراجعات.",
     "Tüm tekrarlar tamam."
   ],
-  "Explore unit decks ↗": [
-    "استكشف بطاقات الوحدات ↗",
-    "Ünite destelerini keşfet ↗"
+  "Explore unit decks": [
+    "استكشف بطاقات الوحدات",
+    "Ünite destelerini keşfet"
   ],
   "▶ Listen": [
     "▶ استمع",
@@ -507,9 +507,9 @@
     "اكتب بالتركية…",
     "Türkçe yaz…"
   ],
-  "2 min ↗": [
-    "دقيقتان ↗",
-    "2 dk ↗"
+  "2 min": [
+    "دقيقتان",
+    "2 dk"
   ],
   "01 / Kadıköy · Electronics": [
     "٠١ / كاديكوي · إلكترونيات",
@@ -519,9 +519,9 @@
     "Hangi modeli arıyorsunuz?",
     "Hangi modeli arıyorsunuz?"
   ],
-  "due ↗": [
-    "مستحقة ↗",
-    "bekliyor ↗"
+  "due": [
+    "مستحقة",
+    "bekliyor"
   ],
   "Scene progress": [
     "تقدم المشهد",
@@ -603,9 +603,9 @@
     "ردّي النموذجي (اختياري)",
     "Örnek yanıtım (isteğe bağlı)"
   ],
-  "Practise my replies ↗": [
-    "تدرّب على ردودي ↗",
-    "Yanıtlarımı çalış ↗"
+  "Practise my replies": [
+    "تدرّب على ردودي",
+    "Yanıtlarımı çalış"
   ],
   "Field notes": [
     "ملاحظات عملية",
@@ -943,9 +943,9 @@
     "مراجعة ·",
     "tekrarı ·"
   ],
-  "ready ↗": [
-    "جاهز ↗",
-    "hazır ↗"
+  "ready": [
+    "جاهز",
+    "hazır"
   ],
   "Replay day": [
     "يوم المراجعة",
@@ -979,7 +979,11 @@
     "مقارنة الإجابات",
     "Yanıtları karşılaştır"
   ],
-  "Study preferences · الإعدادات · Ayarlar": [
+  "Sound": [
+    "الصوت",
+    "Ses"
+  ],
+  "Study preferences": [
     "تفضيلات الدراسة",
     "Çalışma tercihleri"
   ],
@@ -1127,9 +1131,9 @@
     "✓ تم التسجيل.",
     "✓ Kaydedildi."
   ],
-  "Save what you heard back ↗": [
-    "احفظ الرد الذي سمعته ↗",
-    "Duyduğun yanıtı kaydet ↗"
+  "Save what you heard back": [
+    "احفظ الرد الذي سمعته",
+    "Duyduğun yanıtı kaydet"
   ],
   "Personal role-play · Unverified": [
     "تمثيل أدوار شخصي · غير موثّق",
@@ -2982,5 +2986,29 @@
   "Compare the apostrophe before the ending.": [
     "قارن موضع الفاصلة العليا قبل اللاحقة.",
     "Ekten önceki kesme işaretini karşılaştır."
+  ],
+  "Study days": [
+    "أيام الدراسة",
+    "Çalışma günleri"
+  ],
+  "Daily goal": [
+    "الهدف اليومي",
+    "Günlük hedef"
+  ],
+  "Settings": [
+    "الإعدادات",
+    "Ayarlar"
+  ],
+  "Account & data": [
+    "الحساب والبيانات",
+    "Hesap ve veriler"
+  ],
+  "Day streak": [
+    "أيام متتالية",
+    "Günlük seri"
+  ],
+  "Listen": [
+    "استمع",
+    "Dinle"
   ]
 }

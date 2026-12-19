@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useUi, Locale, translate } from "./Locale";
 import { Reminders, ReminderNotice } from "./ReminderPanel";
 import { Street, Win } from "./Street";
@@ -53,6 +54,16 @@ import { queue, promptID, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
 import "./fonts.css";
 import "./style.css";
+import "./polish.css";
+import {
+  Moon,
+  Sun,
+  ChevronRight,
+  Volume2,
+  VolumeX,
+  ShieldCheck,
+  Settings2,
+} from "lucide-react";
 const deviceId = localStorage.getItem("device") || crypto.randomUUID();
 localStorage.setItem("device", deviceId);
 const first = "Burada var mı bilmiyorum. Benim için kontrol eder misiniz?",
@@ -157,7 +168,7 @@ function AudioLine({ line }: { line: string }) {
   return (
     <>
       <button type="button" onClick={() => play(1)}>
-        {ui("▶ Listen")}
+        <Volume2 aria-hidden size={19} /> {ui("Listen")}
       </button>{" "}
       <button type="button" onClick={() => play(0.7)}>
         {ui("Slow")}
@@ -413,15 +424,22 @@ function App({ start }: { start: State }) {
   };
   const meaning = ["home", "school", "park", "work"][roots.indexOf(root)];
   const route = (to: string, label: string) => (
-    <Link className="row" to={to}>
-      {ui(label)} ↗
+    <Link className="row shortcut" to={to}>
+      <span className="well">
+        <Icon name={to} />
+      </span>
+      {ui(label)}
+      <ChevronRight className="forward" size={18} aria-hidden />
     </Link>
   );
   let page = (
     <>
       <div className="title">
         <h1>{t("Today")}</h1>
-        <Link to="/quick">{ui("2 min ↗")}</Link>
+        <Link to="/quick">
+          {ui("2 min")}
+          <ArrowUpRight size={16} aria-hidden />
+        </Link>
       </div>
       <Progress state={s} save={save} />
       <ReminderNotice s={s} save={save} />
@@ -449,7 +467,8 @@ function App({ start }: { start: State }) {
           <div className="title">
             <h2>{t("Study plan")}</h2>
             <Link to="/cards">
-              {pending.length} {ui("due ↗")}
+              {pending.length} {ui("due")}
+              <ArrowUpRight size={16} aria-hidden />
             </Link>
           </div>
           <Plan s={s} save={save} />
@@ -469,7 +488,11 @@ function App({ start }: { start: State }) {
             aria-pressed={s.dark}
             onClick={() => save({ dark: !s.dark })}
           >
-            {s.dark ? "☀" : "☾"}
+            {s.dark ? (
+              <Sun size={21} aria-hidden />
+            ) : (
+              <Moon size={21} aria-hidden />
+            )}
           </button>
           <progress
             aria-label={ui("Scene progress")}
@@ -721,7 +744,8 @@ function App({ start }: { start: State }) {
               c.tags?.split(",").includes("heard"),
           ) && (
             <Link className="row" to="/practice#street">
-              {ui("Practise my replies ↗")}
+              {ui("Practise my replies")}
+              <ArrowUpRight size={16} aria-hidden />
             </Link>
           )}
           <Notes cards={s.cards} save={save} />
@@ -937,19 +961,47 @@ function App({ start }: { start: State }) {
   else if (path === "/profile")
     page = (
       <>
-        <h1>{t("Profile")}</h1>
-        <Setup s={s} save={save} audio={audio} />
-        <Reminders s={s} save={save} />
-        <Progress full state={s} save={save} />
-        <EvidencePanel s={s} />
-        <Account state={s} />
-        {route("/privacy", "Privacy & storage")}
-        {button(s.dark ? "Light theme" : "Dark theme", () =>
-          save({ dark: !s.dark }),
-        )}
-        {button(s.mute ? "Enable sound" : "Mute", () =>
-          save({ mute: !s.mute }),
-        )}
+        <Progress full title={t("Profile")} state={s} save={save}>
+          <div className="panel preferences">
+            <h2>
+              <Settings2 aria-hidden />
+              {ui("Settings")}
+            </h2>
+            <Setup s={s} save={save} audio={audio} />
+            <Reminders s={s} save={save} />
+            <button
+              className="toggle"
+              type="button"
+              aria-pressed={s.dark}
+              onClick={() => save({ dark: !s.dark })}
+            >
+              <Moon aria-hidden />
+              {ui("Dark theme")}
+              <i />
+            </button>
+            <button
+              className="toggle"
+              type="button"
+              aria-pressed={!s.mute}
+              onClick={() => save({ mute: !s.mute })}
+            >
+              {s.mute ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+              {ui("Sound")}
+              <i />
+            </button>
+          </div>
+        </Progress>
+        <div className="panel">
+          <EvidencePanel s={s} />
+        </div>
+        <div className="panel">
+          <h2>
+            <ShieldCheck aria-hidden />
+            {ui("Account & data")}
+          </h2>
+          <Account state={s} />
+          {route("/privacy", "Privacy & storage")}
+        </div>
         <Recovery initial={initial} state={s} guest={!owner} />
         {!s.installHidden &&
           !matchMedia("(display-mode: standalone)").matches && (
@@ -1001,7 +1053,11 @@ function App({ start }: { start: State }) {
               aria-pressed={s.dark}
               onClick={() => save({ dark: !s.dark })}
             >
-              {s.dark ? "☀" : "☾"}
+              {s.dark ? (
+                <Sun size={21} aria-hidden />
+              ) : (
+                <Moon size={21} aria-hidden />
+              )}
             </button>
             <Link aria-label={t("Profile")} to="/profile">
               <Icon name="Profile" />

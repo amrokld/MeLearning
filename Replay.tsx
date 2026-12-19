@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useActivity } from "./activity";
 import { useUi } from "./Locale";
 import { useState } from "react";
@@ -48,7 +49,8 @@ export function Replay({
   if (!full)
     return next && day === state.replayDay ? (
       <Link className="row" to="/profile#replay">
-        {ui(weekdays[day])} {ui("replay ·")} {due.length} {ui("ready ↗")}
+        {ui(weekdays[day])} {ui("replay ·")} {due.length} {ui("ready")}
+        <ArrowUpRight size={16} aria-hidden />
       </Link>
     ) : null;
   return (

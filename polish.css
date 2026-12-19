@@ -1,0 +1,347 @@
+html {
+  --lift: 0 3px 6px #043e3805, 0 12px 36px -18px #073b3950;
+  --rim: color-mix(in srgb, var(--line) 68%, transparent);
+}
+body {
+  background: radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--soft) 58%, transparent),
+      transparent 460px
+    )
+    no-repeat;
+}
+.lucide {
+  vertical-align: middle;
+  flex: none;
+}
+nav#tabs {
+  box-shadow: 0 6px 36px #021e3021;
+  border: 1px solid var(--rim);
+  background: color-mix(in srgb, var(--face) 95%, transparent);
+  backdrop-filter: blur(18px);
+}
+#tabs a {
+  border-radius: 16px;
+}
+#tabs a[aria-current] {
+  background: var(--soft);
+}
+#tabs a[aria-current]:before {
+  display: none;
+}
+#tabs a[aria-current] svg {
+  stroke-width: 2.4;
+}
+@media (max-width: 939px) {
+  nav#tabs {
+    inset-inline: 8px;
+    bottom: max(9px, env(safe-area-inset-bottom));
+    padding: 5px;
+    border-radius: 22px;
+  }
+  #tabs a {
+    padding-block: 8px;
+    gap: 2px;
+  }
+}
+header button,
+header a[href="/profile"] {
+  background: var(--face);
+  border-radius: 50%;
+  border: 1px solid var(--rim);
+  box-shadow: var(--lift);
+}
+header {
+  gap: 9px;
+}
+button.go,
+a.go {
+  box-shadow: 0 6px 15px -7px #00685c99;
+}
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23699088' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  padding-inline-end: 40px;
+}
+select:dir(rtl) {
+  background-position: left 14px center;
+}
+summary {
+  list-style: none;
+  position: relative;
+  padding-inline-end: 26px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 6px;
+  top: calc(50% - 6px);
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] > summary:after {
+  transform: rotate(225deg);
+  top: calc(50% - 2px);
+}
+.row.shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  background: var(--face);
+  padding: 12px 14px;
+  box-shadow: var(--lift);
+  border: 1px solid var(--rim);
+  border-radius: 18px;
+  margin-block: 10px;
+}
+.well {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--accent);
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  flex: none;
+}
+.shortcut:nth-child(even) .well {
+  background: var(--warm);
+  color: var(--fg);
+}
+.forward,
+.toggle i,
+.panel h2 small {
+  margin-inline-start: auto;
+}
+.forward:dir(rtl) {
+  transform: rotate(180deg);
+}
+.panorama {
+  background: #075451;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px 26px 0 0;
+  padding: 24px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  color: white;
+}
+.panorama:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: url("./horizon.svg") right center/320px 100% no-repeat;
+  z-index: -1;
+}
+.panorama:dir(rtl):before {
+  transform: scaleX(-1);
+}
+.panorama h1 {
+  color: white;
+  margin: 0 0 8px;
+  font-size: 2.3rem;
+}
+.panorama span {
+  font-size: 0.86rem;
+  font-weight: 650;
+  padding: 5px 11px;
+  border-radius: 16px;
+  background: #003b3ac9;
+  max-width: 56%;
+}
+.totals,
+.panel,
+[data-route="profile"] .view > section,
+[data-route="profile"] .view > details {
+  background: var(--face);
+  box-shadow: var(--lift);
+  border: 1px solid var(--rim);
+  border-radius: 22px;
+  padding: clamp(15px, 4vw, 24px);
+  margin-block: 18px;
+}
+.totals {
+  border-radius: 0 0 26px 26px;
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 17px 4px;
+}
+.totals div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  font-size: 0.79rem;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+.totals div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.totals strong {
+  color: var(--fg);
+  font-size: 1.2rem;
+}
+.totals svg,
+.panel h2 svg,
+[data-route="profile"] section h2 svg {
+  color: var(--accent);
+  width: 22px;
+}
+.totals div:first-child svg {
+  color: #e67636;
+  fill: #ffb85b42;
+}
+.panel h2,
+[data-route="profile"] .view > section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+.panel h2 small {
+  font: 600 0.8rem var(--sans);
+  color: var(--accent);
+}
+.panel p,
+[data-route="profile"] .view > section p {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.preferences > details,
+.preferences > .toggle {
+  border: 0;
+  border-top: 1px solid var(--rim);
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--fg);
+  box-shadow: none;
+}
+.preferences > details > summary,
+.preferences > .toggle {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-align: start;
+  justify-content: start;
+}
+.preferences > details > summary svg,
+.toggle svg {
+  width: 20px;
+  color: var(--accent);
+}
+.preferences {
+  padding-bottom: 8px;
+}
+.preferences > details[open] {
+  padding-bottom: 16px;
+}
+.toggle i {
+  background: var(--muted);
+  width: 42px;
+  border-radius: 20px;
+  padding: 3px;
+
+  flex: none;
+}
+.toggle i:after {
+  margin-right: auto;
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #0003;
+}
+.toggle[aria-pressed="true"] i {
+  background: #008477;
+}
+.toggle[aria-pressed="true"] i:after {
+  transform: translateX(17px);
+}
+input::file-selector-button {
+  border: none;
+  background: var(--soft);
+  color: var(--accent);
+  padding: 10px;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .panorama {
+    min-height: 135px;
+    padding: 18px;
+  }
+  .panorama:dir(rtl) h1 {
+    font-size: clamp(1.2rem, 5.8vw, 1.75rem);
+  }
+  .panorama:before {
+    background-position: right bottom;
+    background-image:
+      linear-gradient(90deg, #075451, transparent 50%), url("./horizon.svg");
+    background-size: 70% 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle i:after,
+  summary:after,
+  .shortcut .well {
+    transition: transform 0.22s ease;
+  }
+  .shortcut:hover .well {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+@media (forced-colors: active) {
+  select {
+    appearance: auto;
+  }
+  .toggle i,
+  .toggle i:after {
+    border: 1px solid;
+  }
+}
+
+.panorama span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 390px) {
+  .week b {
+    width: 28px;
+    height: 28px;
+  }
+  .week {
+    gap: 1px;
+  }
+}
+@media (min-width: 940px) and (max-width: 1010px) {
+  main[data-route]:not(.grammarbook) {
+    max-width: calc(100vw - 310px);
+  }
+}

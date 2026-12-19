@@ -1,3 +1,4 @@
+import { SlidersHorizontal } from "lucide-react";
 import { useUi, translate } from "./Locale";
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -302,7 +303,10 @@ export function Setup({ s, save, audio }: Props) {
   }
   return (
     <details>
-      <summary>{ui("Study preferences · الإعدادات · Ayarlar")}</summary>
+      <summary>
+        <SlidersHorizontal aria-hidden size={20} />
+        {ui("Study preferences")}
+      </summary>
       <label>
         {ui("Explanation preference")}
         <select

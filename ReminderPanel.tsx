@@ -1,3 +1,4 @@
+import { Bell } from "lucide-react";
 import { useUi } from "./Locale";
 import { useEffect, useState } from "react";
 import type { State } from "./main";
@@ -109,7 +110,10 @@ export function Reminders({ s, save }: Props) {
   }
   return (
     <details>
-      <summary>{ui("Practice reminders")}</summary>
+      <summary>
+        <Bell aria-hidden size={20} />
+        {ui("Practice reminders")}
+      </summary>
       <label>
         {ui("Local time")}
         <input type="time" value={time} onChange={(e) => T(e.target.value)} />

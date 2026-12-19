@@ -30,7 +30,7 @@ test("offline play, slow replay, quiet controls and denied microphone", async ({
   });
   await context.setOffline(true);
   await p.reload();
-  await p.getByText("▶ Listen").click();
+  await p.getByRole("button", { name: "Listen", exact: true }).click();
   await expect(p.locator("body")).toHaveAttribute("data-rate", "1");
   await p.getByText("Slow", { exact: true }).click();
   await expect(p.locator("body")).toHaveAttribute("data-rate", "0.7");
@@ -39,12 +39,16 @@ test("offline play, slow replay, quiet controls and denied microphone", async ({
   await p.getByText("Record my voice").click();
   await expect(p.getByText(/unavailable.*/).last()).toBeVisible();
   await p.goto("/profile");
-  await p.getByRole("button", { name: "Mute", exact: true }).click();
-  await p.getByText("Enable sound").waitFor();
+  await p.getByRole("button", { name: "Sound", exact: true }).click();
+  await expect(
+    p.getByRole("button", { name: "Sound", exact: true }),
+  ).toHaveAttribute("aria-pressed", "false");
   await p.waitForTimeout(300);
   await p.goto("/");
   await expect(p.getByText("Aloud")).toBeVisible();
-  await expect(p.getByText("▶ Listen")).toHaveCount(0);
+  await expect(
+    p.getByRole("button", { name: "Listen", exact: true }),
+  ).toHaveCount(0);
 });
 import voices from "./voices.json" with { type: "json" };
 import catalog from "./catalog.json" with { type: "json" };
@@ -178,7 +182,10 @@ test("unit MP3s remain playable after an offline restart", async ({
   await page.getByText("Start practice").waitFor();
   await context.setOffline(true);
   await page.reload();
-  await page.getByText("▶ Listen").first().click();
+  await page
+    .getByRole("button", { name: "Listen", exact: true })
+    .first()
+    .click();
   await expect(page.locator("body")).toHaveAttribute(
     "data-played",
     /course.*mp3/,

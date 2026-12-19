@@ -1,3 +1,4 @@
+import { HardDriveDownload } from "lucide-react";
 import { useUi } from "./Locale";
 import { useState } from "react";
 import { db, type EventRow } from "./storage";
@@ -118,7 +119,10 @@ export function Recovery({
   }
   return (
     <section>
-      <h2>{ui("Backup & recovery")}</h2>
+      <h2>
+        <HardDriveDownload aria-hidden size={20} />
+        {ui("Backup & recovery")}
+      </h2>
       <button type="button" onClick={download}>
         {ui("Export backup")}
       </button>

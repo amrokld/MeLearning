@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { GrammarBook } from "./GrammarBook";
 import { useUi } from "./Locale";
 import { useState, useEffect, lazy, Suspense } from "react";
@@ -679,7 +680,8 @@ export default function Academy(props: Props) {
                   : s.language === "tr"
                     ? x.application.turkish
                     : x.title}{" "}
-                ↗<br />
+                <ArrowUpRight size={16} aria-hidden />
+                <br />
                 <small>
                   {
                     x.items.filter(

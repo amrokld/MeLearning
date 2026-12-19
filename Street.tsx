@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useUi } from "./Locale";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -56,7 +57,10 @@ export function Win({ s, save, first }: Props & { first: string }) {
       {show && (
         <div className="success" role="status">
           {ui("✓ Logged.")}{" "}
-          <Link to="/cards#heard">{ui("Save what you heard back ↗")}</Link>
+          <Link to="/cards#heard">
+            {ui("Save what you heard back")}
+            <ArrowUpRight size={16} aria-hidden />
+          </Link>
         </div>
       )}
     </aside>

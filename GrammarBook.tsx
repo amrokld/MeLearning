@@ -1,3 +1,4 @@
+import { Bookmark, ArrowUpRight } from "lucide-react";
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import book from "./grammarBook.json";
@@ -506,7 +507,7 @@ export function GrammarBook(props: Input) {
         {z.order}. {title(z)}
       </span>
       <small>
-        {starred(z) ? "★ " : ""}
+        {starred(z) && <Bookmark size={16} fill="currentColor" aria-hidden />}
         {ui(status(z).status)}
       </small>
     </Link>
@@ -654,7 +655,8 @@ export function GrammarBook(props: Input) {
                 )}
               </p>
               <Link className="go" to={path(resume)}>
-                {w("Continue learning", "تابع التعلم", "Öğrenmeye devam et")} ↗
+                {w("Continue learning", "تابع التعلم", "Öğrenmeye devam et")}{" "}
+                <ArrowUpRight size={16} aria-hidden />
               </Link>
               <p>
                 {w("Recommended", "موصى به", "Önerilen")} ·{" "}
@@ -698,7 +700,11 @@ export function GrammarBook(props: Input) {
                   record({}, "bookmark " + x.slug, starred(x) ? "no" : "yes")
                 }
               >
-                {starred(x) ? "★" : "☆"}{" "}
+                <Bookmark
+                  aria-hidden
+                  size={18}
+                  fill={starred(x) ? "currentColor" : "none"}
+                />{" "}
                 {w("Bookmark", "حفظ الموضوع", "Yer imi")}
               </button>
             </section>
@@ -827,7 +833,7 @@ export function GrammarBook(props: Input) {
                 const r = refs[k as keyof typeof refs];
                 return (
                   <a className="booklink" key={k} href={r.url}>
-                    {r.title} ↗
+                    {r.title} <ArrowUpRight size={16} aria-hidden />
                   </a>
                 );
               })}

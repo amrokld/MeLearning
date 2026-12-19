@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useActivity } from "./activity";
 import { useUi } from "./Locale";
 import {
@@ -240,7 +241,7 @@ export function Library({ state }: { state: State }) {
         )}
       </details>
       <Link className="labLink" to="/lab">
-        {t("Suffix Lab")} · Neredesin? ↗
+        {t("Suffix Lab")} · Neredesin? <ArrowUpRight size={16} aria-hidden />
       </Link>
       <fieldset className="segment" aria-label={ui("Course level")}>
         {["All", "A1", "A2", "B1", "B2"].map((x) => (
@@ -288,7 +289,7 @@ export function Library({ state }: { state: State }) {
                 {u.id}
                 {u.id.startsWith("B") && " · " + ui("Preview")}
               </small>{" "}
-              {ui(u.name)} ↗
+              {ui(u.name)} <ArrowUpRight size={16} aria-hidden />
               {state.language !== "ar" && (
                 <>
                   <br />
@@ -581,7 +582,10 @@ export function UnitPage({ state, save, audio, id }: Props & { id: string }) {
               {ui("Add unit deck ·")} {missing.length} {ui("phrases")}
             </button>
           ) : (
-            <Link to="/cards">{ui("View saved cards ↗")}</Link>
+            <Link to="/cards">
+              {ui("View saved cards")}
+              <ArrowUpRight size={16} aria-hidden />
+            </Link>
           )}
         </>
       )}

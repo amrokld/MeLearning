@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useUi } from "./Locale";
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -428,7 +429,8 @@ export function Deck({
                 {card.example && <p>{card.example}</p>}
                 {card.id.startsWith("lesson:") && (
                   <Link to={"/unit/" + card.id.slice(7).split(".")[0]}>
-                    {ui("Return to lesson ↗")}
+                    {ui("Return to lesson")}
+                    <ArrowUpRight size={16} aria-hidden />
                   </Link>
                 )}
                 {card.context && <p>{card.context}</p>}
@@ -492,7 +494,10 @@ export function Deck({
       ) : (
         <section>
           <p>{ui("All caught up.")}</p>
-          <Link to="/learn">{ui("Explore unit decks ↗")}</Link>
+          <Link to="/learn">
+            {ui("Explore unit decks")}
+            <ArrowUpRight size={16} aria-hidden />
+          </Link>
         </section>
       )}
       {mode === "due" && undo >= 0 && (
