@@ -1,6 +1,7 @@
 import { Bookmark, ArrowUpRight } from "lucide-react";
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { readings } from "./reading";
 import book from "./grammarBook.json";
 import refs from "./grammarSources.json";
 import { GrammarLab, type Words } from "./GrammarLab";
@@ -457,6 +458,54 @@ function Workshop({
     </section>
   );
 }
+
+function Reading({ slug, arabic }: { slug: string; arabic: boolean }) {
+  const ui = useUi(),
+    [choice, select] = useState<number | null>(null),
+    passage = readings[slug];
+  if (!passage) return null;
+  const language = arabic ? "ar" : "en";
+  return (
+    <details className="reading">
+      <summary>{ui("Read in context")}</summary>
+      <p lang="tr" dir="ltr">
+        {passage.text}
+      </p>
+      <p lang={language} dir="auto">
+        {passage.question[arabic ? 1 : 0]}
+      </p>
+      {passage.choices.map((text, i) => (
+        <button
+          type="button"
+          key={text}
+          className="row"
+          lang="tr"
+          dir="ltr"
+          aria-pressed={choice === i}
+          onClick={() => select(i)}
+        >
+          {text}
+        </button>
+      ))}
+      <div aria-live="polite">
+        {choice !== null && (
+          <>
+            <strong>
+              {ui(
+                choice === passage.answer
+                  ? "Supported by the text"
+                  : "Check the context",
+              )}
+            </strong>
+            <p lang={language} dir="auto">
+              {passage.reason[arabic ? 1 : 0]}
+            </p>
+          </>
+        )}
+      </div>
+    </details>
+  );
+}
 export function GrammarBook(props: Input) {
   const { s, save, rows, topicKey, audio, card } = props;
   const ui = useUi();
@@ -566,7 +615,11 @@ export function GrammarBook(props: Input) {
             type="search"
             value={query}
             onChange={(e) => Q(e.target.value)}
-            placeholder="Locative · -de · حالة المكان"
+            placeholder={w(
+              "Locative · -de",
+              "حالة المكان · -de",
+              "Bulunma hâli · -de",
+            )}
           />
         </label>
         {query.trim() ? (
@@ -741,6 +794,7 @@ export function GrammarBook(props: Input) {
                 {card(ex, x.slug + "-" + i)}
               </section>
             ))}
+            <Reading key={x.slug} slug={x.slug} arabic={arabic} />
             <FieldNotes x={x} w={w} arabic={arabic} audio={audio} />
             <h3>{w("Watch the contrast", "انتبه للفرق", "Farka dikkat")}</h3>
             <p dir="ltr" lang="tr">

@@ -934,9 +934,9 @@ function App({ start }: { start: State }) {
             <p>
               {ui(
                 ["k", "ş"].includes(lab.last)
-                  ? "After " + lab.last + " use t here. Compare okulda."
-                  : "Keep d after " + lab.last + " here. Compare parkta.",
-              )}{" "}
+                  ? "After {letter} use t here. Compare okulda."
+                  : "Keep d after {letter} here. Compare parkta.",
+              ).replace("{letter}", lab.last)}{" "}
               {lab.parts[1].endsWith("a")
                 ? ui("The last vowel selects a, then ı in the personal ending.")
                 : ui(
@@ -1039,7 +1039,7 @@ function App({ start }: { start: State }) {
                 )}
               </details>
             ))
-          : "No corrections saved yet."}
+          : ui("No corrections saved yet.")}
       </>
     );
   else if (path === "/privacy")

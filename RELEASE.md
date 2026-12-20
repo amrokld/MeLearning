@@ -58,3 +58,7 @@ For checkpoint 13, Vite reported 179.11 kB gzip for the entry JavaScript. Three 
 3. With VoiceOver and Larger Text enabled, check the focus order, status announcements, right-to-left alignment, landscape keyboard and safe areas. Turn on Reduce Motion, complete three distinct recalls and compare header and Profile. Check again after local midnight.
 4. Try a studio recording with permission denied, then granted. Background the app, return and delete the clip. Test an unavailable local Turkish voice with the transcript.
 5. On an approved staging host keep an older installed shell open during an update. Save a draft, close all tabs and standalone clients, reopen online, then repeat offline. Confirm all saved cards, downloads and drafts remain. Record device, OS, build and results. Physical and hosted checks remain pending.
+
+## Physical iPhone follow-up
+
+Pending. Record reviewer, model, iOS version, build, date and evidence. In Safari and the installed home screen app, finish the first online load, close the app and reopen offline. Check Arabic navigation with VoiceOver and Larger Text. Complete three listening prompts, replay audio after interruption, then reopen after the next study-day boundary and complete the fourth. Confirm persistence, focus order, readable choices and explanations in the advanced readings. Log failures with route and steps. Track educator approval separately in [the review packet](EDUCATOR_REVIEW.md).

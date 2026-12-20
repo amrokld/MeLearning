@@ -11,7 +11,7 @@
     "e2e": "playwright test",
     "integration": "node db-test.mjs",
     "test:account": "node account-test.mjs",
-    "audit:content": "node packs.mjs",
+    "audit:content": "node packs.mjs && node locale-audit.mjs",
     "prebuild": "node packs.mjs",
     "predev": "node packs.mjs",
     "typecheck": "tsc --noEmit",
@@ -45,6 +45,7 @@
   "type": "module",
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@babel/parser": "7.29.20",
     "@biomejs/biome": "2.6.11",
     "prettier": "3.10.3"
   },

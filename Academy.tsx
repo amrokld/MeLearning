@@ -1,3 +1,5 @@
+import { topics } from "./repairTopics";
+import { prompts } from "./repairPrompts";
 import { ArrowUpRight } from "lucide-react";
 import { GrammarBook } from "./GrammarBook";
 import { useUi } from "./Locale";
@@ -124,7 +126,7 @@ function SaveWord({ word: w, s, save }: Props & { word: Word }) {
       </label>
       {existing && (
         <p>
-          {ui("Already in")} {existing.deck || "Cards"} ·{" "}
+          {ui("Already in")} {existing.deck || ui("Cards")} ·{" "}
           {history(existing.reviews).length}{" "}
           {ui(
             "reviews. Changes use this card unless you choose a separate copy.",
@@ -218,7 +220,7 @@ function Drill({
         )
       ) : (
         <p dir="auto">
-          {x.prompt}{" "}
+          <bdi lang={w.ar && x.prompt === w.ar ? "ar" : "en"}>{x.prompt}</bdi>{" "}
           {w.root && w.root !== w.tr && (
             <>
               {" "}
@@ -448,7 +450,7 @@ function Vocabulary(props: Props) {
             aria-expanded={active === w.id}
             onClick={() => A(w.id === active ? "" : w.id)}
           >
-            <bdi lang="tr">{w.tr}</bdi> · {w.en}
+            <bdi lang="tr">{w.tr}</bdi> · <bdi lang="en">{w.en}</bdi>
             <br />
             <bdi lang="ar">{w.ar}</bdi>
           </button>
@@ -567,7 +569,8 @@ export default function Academy(props: Props) {
         : "Vocabulary Library",
   );
   // The shared route handler focuses the heading once when it mounts.
-  if (mode === "grammar" && key === "coach") return <Coach {...props} />;
+  if (mode === "grammar" && key === "coach")
+    return <Coach key={position} pack={position} {...props} />;
   const id = g?.id + "-" + index;
   const item = words.find((w) => w.id === id);
   const seen = evidence(rows, id);
@@ -761,31 +764,31 @@ export default function Academy(props: Props) {
   );
 }
 
-const scenarios = [
-  ["at the station", "في المحطة", "istasyonda", "Seni istasyonda bekliyorum."],
-  ["at the market", "في المتجر", "markette", "Markette süt kalmamış."],
-  ["at the hotel", "في الفندق", "otelde", "Saat sekizde otelde buluşalım."],
-  ["at the beach", "على الشاطئ", "plajda", "Çocuklar plajda oynuyor."],
-];
-function Coach(props: Props) {
+function Coach(props: Props & { pack?: string }) {
+  const [key, concept, lesson] =
+    topics.find(([id]) => id === props.pack) ?? topics[0];
+  const scenarios = prompts[key],
+    listen = key === "listening";
+  const stem = "coach-" + (key === "case" ? "" : key + "-");
+  const prefix = (listen ? "listen-" : "") + stem;
   const ui = useUi(),
     today = date(new Date(), props.s.zone);
   const attempts = props.s.attempts;
   const finished = scenarios
     .slice(0, 3)
-    .map((_, i) => attempts["coach-" + i])
+    .map((_, i) => attempts[prefix + i])
     .filter((a) => a?.result === "match");
   const firstMissing = scenarios
     .slice(0, 3)
-    .findIndex((_, i) => attempts["coach-" + i]?.result !== "match");
+    .findIndex((_, i) => attempts[prefix + i]?.result !== "match");
   const index = firstMissing < 0 ? 3 : firstMissing;
   const due =
     finished.length === 3 ? shift(finished.map((a) => a.day).sort()[2], 1) : "";
-  const [en, ar, tr, example] = scenarios[index];
+  const [en, ar, tr, example, ...accepted] = scenarios[index];
   return (
     <>
       <h1>{ui("Three short challenges")}</h1>
-      <Link to="/grammar/booklocative">{ui("Case endings")}</Link>
+      <Link to={"/grammar/" + lesson}>{ui(concept)}</Link>
       {index === 3 && due > today ? (
         <p>
           {ui("Try again without hints")} · {due}
@@ -797,17 +800,19 @@ function Coach(props: Props) {
           </p>
           <Drill
             key={index}
+            listen={listen}
             {...props}
             word={{
-              id: "coach-" + index,
+              id: stem + index,
+              accepted,
               en,
               ar,
               tr,
               example,
               unit: "",
               pos: "phrase",
-              title: "Case endings",
-              topic: "place",
+              title: concept,
+              topic: key === "case" ? "place" : key,
             }}
           />
         </>

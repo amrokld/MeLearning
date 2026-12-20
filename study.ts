@@ -1,3 +1,4 @@
+import { repairTopic } from "./repairTopics.ts";
 import { clean, grade } from "./logic.ts";
 import { history, effective, type Review } from "./reviews.ts";
 import { date } from "./logic.ts";
@@ -254,7 +255,8 @@ export function weakAreas(events: Evidence[], today: string) {
     .sort((a, b) => b.count - a.count || b.last.time - a.last.time);
 }
 export function revisit(id: string) {
-  if (id.startsWith("coach-")) return "place";
+  const topic = repairTopic(id);
+  if (topic) return topic[2];
   if (/^(listen|lex)-/.test(id)) return "";
   if (/^book[a-z]+$/.test(id)) return id;
   const match = /^([a-z]+)-(\d+|apply|later)$/.exec(id);
@@ -262,6 +264,8 @@ export function revisit(id: string) {
 }
 
 function conceptFor(a: NonNullable<ReturnType<typeof interpret>>) {
+  const repair = repairTopic(a.id);
+  if (repair) return repair[1];
   const id = a.id.split("-")[0];
   return id === "listen"
     ? "Listening"

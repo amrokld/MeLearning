@@ -257,3 +257,14 @@ main[data-route="grammar"] .grammarbook {
 .grammarbook .piece4 {
   border-bottom-color: #b55572;
 }
+
+.reading button.row {
+  white-space: normal;
+  text-align: start;
+  line-height: 1.6;
+  padding: 14px;
+}
+.reading button[aria-pressed="true"] {
+  background: var(--soft);
+  outline: 2px solid var(--accent);
+}

@@ -3186,5 +3186,29 @@
   "No reviews due": [
     "لا مراجعات مستحقة",
     "Bekleyen tekrar yok"
+  ],
+  "Choose a practice topic": [
+    "اختر موضوعًا للتدريب",
+    "Alıştırma konusu seç"
+  ],
+  "Read in context": [
+    "اقرأ في السياق",
+    "Bağlam içinde oku"
+  ],
+  "Supported by the text": [
+    "يدعم النص هذا الاختيار",
+    "Metin bu seçimi destekliyor"
+  ],
+  "Check the context": [
+    "راجع السياق",
+    "Bağlamı kontrol et"
+  ],
+  "After {letter} use t here. Compare okulda.": [
+    "بعد {letter} استخدم t هنا. قارن مع okulda.",
+    "{letter} harfinden sonra burada t kullan. Okulda ile karşılaştır."
+  ],
+  "Keep d after {letter} here. Compare parkta.": [
+    "أبقِ d بعد {letter} هنا. قارن مع parkta.",
+    "Burada {letter} harfinden sonra d kalır. Parkta ile karşılaştır."
   ]
 }

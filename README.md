@@ -53,3 +53,9 @@ Open Today for the time-budgeted itinerary. The small scene card opens the exist
 Practice → Weak areas shows recurring, structured mistakes. Try the case-ending drill and return the following day for a new prompt. In Conversation studio, choose Listen first, try your own reply and compare it with the branching options. Shadow this line uses the local recorder. New dialogues may require a local Turkish voice or the transcript. Save phrase adds a Studio card to I Learn.
 
 See [the release notes](SESSION_REPORT.md) for test evidence and limitations.
+
+## Targeted practice and reading
+
+Open Practice → Weak areas → Choose a practice topic. Complete three prompts and return on a later study day for a fresh prompt. Advanced grammar articles include expandable reading tasks with English or Arabic explanations. See [the review packet](EDUCATOR_REVIEW.md) for the full list.
+
+Run `node locale-audit.mjs --inventory` for the translation inventory. After a standard production build, run `node locale-screens.mjs` with Playwright Chromium installed and port 4180 free to check offline Arabic and Turkish layouts.

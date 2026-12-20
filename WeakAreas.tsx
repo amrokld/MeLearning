@@ -1,3 +1,4 @@
+import { topics, repairPath } from "./repairTopics";
 import { Link } from "react-router-dom";
 import { useLearning } from "./Learning";
 import { weakAreas, revisit } from "./study";
@@ -38,14 +39,25 @@ export function WeakAreas() {
             <Link className="row" to={url}>
               {ui("Revisit")}
             </Link>
-            {["Case endings", "Vowel harmony"].includes(concept) && (
-              <Link className="row" to="/grammar/coach">
+            {topics.some(([, name]) => name === concept) && (
+              <Link
+                className="row"
+                to={repairPath(topics.find(([, name]) => name === concept)![0])}
+              >
                 {ui("Three short challenges")}
               </Link>
             )}
           </div>
         );
       })}
+      <details>
+        <summary>{ui("Choose a practice topic")}</summary>
+        {topics.map(([key, name]) => (
+          <Link key={key} className="row" to={repairPath(key)}>
+            {ui(name)}
+          </Link>
+        ))}
+      </details>
     </section>
   );
 }

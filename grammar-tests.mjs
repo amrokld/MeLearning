@@ -137,3 +137,34 @@ test("evidence and planner handoff survive restore validation", () => {
     ),
   );
 });
+
+import { topics, repairTopic } from "./repairTopics.ts";
+import { prompts } from "./repairPrompts.ts";
+import { readings } from "./reading.ts";
+test("repair content is addressable and bilingual, listening clips are bundled", () => {
+  const slugs = new Set(
+    JSON.parse(readFileSync("grammarBook.json", "utf8")).map((x) => x.slug),
+  );
+  const clips = JSON.parse(readFileSync("voices.json", "utf8")).starter;
+  const messages = JSON.parse(readFileSync("interface.json", "utf8"));
+  assert.equal(topics.length, 9);
+  for (const [key, name, slug] of topics) {
+    assert.ok(slugs.has(slug) && messages[name], name);
+    assert.equal(prompts[key].length, 4);
+    for (const [i, [en, ar, tr, example]] of prompts[key].entries()) {
+      assert.ok(en && example && tr && /\p{Script=Arabic}/u.test(ar));
+      const id =
+        (key === "listening" ? "listen-" : "") +
+        "coach-" +
+        (key === "case" ? "" : key + "-") +
+        i;
+      assert.equal(repairTopic(id)[0], key);
+      if (key === "listening") assert.ok(clips[tr], tr);
+    }
+  }
+  assert.equal(Object.keys(readings).length, 6);
+  for (const [slug, r] of Object.entries(readings)) {
+    assert.ok(slugs.has(slug) && r.choices[r.answer] && r.text.length > 140);
+    assert.ok(r.question[1] && r.reason[1]);
+  }
+});

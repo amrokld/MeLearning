@@ -143,7 +143,7 @@ export function Notes({
               }
             >
               {selected.includes(c.id) ? ui("Selected") : ui("Select")} ·{" "}
-              {c.deck || "Inbox"}
+              {c.deck || ui("Inbox")}
             </button>
             <details>
               <summary>

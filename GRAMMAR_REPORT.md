@@ -57,3 +57,7 @@ The app uses the existing two explanation languages. Turkish appears in terminol
 ## Session release supplement
 
 The 100-topic inventory remains unchanged. Locative and conjunction notes contrast attached place endings with additive da and de. Professional register now contrasts two request forms and their case patterns. See GRAMMAR_RESEARCH.md for the TDK check. The three locative repair prompts and next-day challenge are additional practice outside the 600 roadmap slots. All additions remain drafts.
+
+## Supplementary practice
+
+Nine topic sets contain 36 prompts including four listening items using bundled synthetic audio. Six additional guided readings focus on academic language, ambiguity, implicit meaning, register, editing and presupposition. They supplement the existing 100 articles and give feedback without awarding streak credit. These drafts await [educator review](EDUCATOR_REVIEW.md).

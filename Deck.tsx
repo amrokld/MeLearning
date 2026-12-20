@@ -438,9 +438,10 @@ export function Deck({
                   <>
                     <small>
                       {active.at
-                        ? "FSRS · due " +
-                          schedule(card, kind).due.toLocaleString()
-                        : "New · first review"}
+                        ? ui("FSRS · due") +
+                          " " +
+                          schedule(card, kind).due.toLocaleString(s.language)
+                        : ui("New · first review")}
                     </small>
                     <div className="grades">
                       {([1, 2, 3, 4] as const).map((g) => (
