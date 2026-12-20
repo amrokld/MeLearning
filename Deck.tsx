@@ -378,6 +378,7 @@ export function Deck({
       ) : card ? (
         <div className="reviewStack">
           <Swipe
+            revealed={open}
             key={(revision ? "folder" + rest.length : active.id) + card.id}
             disabled={busy}
             know={t("I know")}

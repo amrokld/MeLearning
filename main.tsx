@@ -289,6 +289,7 @@ function App({ start }: { start: State }) {
       p.exercise?.result ||
       p.days ||
       p.session ||
+      p.dark !== undefined ||
       p.language ||
       p.explanation,
     );

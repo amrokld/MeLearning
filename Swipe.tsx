@@ -3,12 +3,14 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 type Vote = "know" | "learn";
 export function Swipe({
   children,
+  revealed,
   onVote,
   know,
   learn,
   disabled,
 }: {
   children: ReactNode;
+  revealed: boolean;
   onVote: (v: Vote) => Promise<void>;
   know: string;
   learn: string;
@@ -25,9 +27,9 @@ export function Swipe({
     const node = face.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
-    if (rect.top < 12 || rect.top > innerHeight - 145)
-      node.scrollIntoView({ block: "start" });
-  }, []);
+    if (rect.top < 12 || rect.top > innerHeight - (revealed ? 220 : 145))
+      node.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [revealed]);
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   function cancel() {
     origin.current = null;
