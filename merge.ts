@@ -19,7 +19,12 @@ export function merge(state: State, p: Partial<State>, received: number) {
             /^\/(?:unit\/[AB][12]-\d+|grammar(?:\/[a-z]+(?:\/\d+)?)?|practice(?:#repairs)?|profile#replay|cards|listen|quick|shop|vocabulary)$/.test(
               x.url,
             ) &&
-            Number.isFinite(x.minutes),
+            Number.isFinite(x.minutes) &&
+            x.minutes > 0 &&
+            (x.since === undefined ||
+              (Number.isSafeInteger(x.since) && x.since >= 0)) &&
+            (x.outcome === undefined ||
+              ["Practised", "Skipped", "Advanced"].includes(x.outcome)),
         ))
     )
       throw Error("Bad plan");

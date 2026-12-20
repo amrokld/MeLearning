@@ -2,9 +2,11 @@ import { ArrowUpRight } from "lucide-react";
 import { useUi, Locale, translate } from "./Locale";
 import { Reminders, ReminderNotice } from "./ReminderPanel";
 import { Street, Win } from "./Street";
-import { Repair } from "./Repair";
-import { Tutor } from "./Tutor";
-import { Deck } from "./Deck";
+const Repair = lazy(() =>
+  import("./Repair").then((m) => ({ default: m.Repair })),
+);
+const Tutor = lazy(() => import("./Tutor").then((m) => ({ default: m.Tutor })));
+const Deck = lazy(() => import("./Deck").then((m) => ({ default: m.Deck })));
 import { Icon } from "./Icons";
 import { preferences, Setup, Plan, Quick, label } from "./Setup";
 import { lazy, Suspense } from "react";
@@ -12,6 +14,7 @@ import { productName } from "./identity";
 import { localClips, upgradeDownloads } from "./packLoader";
 import voices from "./voices.json";
 import { blank } from "./study";
+import { WeakAreas } from "./WeakAreas";
 import { Daily, EvidencePanel } from "./Daily";
 const Academy = lazy(() => import("./Academy"));
 const Recorder = lazy(() => import("./Recorder"));
@@ -23,14 +26,27 @@ function silence() {
   playing = undefined;
   window.speechSynthesis?.cancel();
 }
-import { Notes } from "./Notes";
+const Notes = lazy(() => import("./Notes").then((m) => ({ default: m.Notes })));
 import type { Note } from "./csv";
 import { Progress } from "./CalendarView";
-import { AfterHours } from "./AfterHours";
-import { Recovery } from "./Recovery";
+const AfterHours = lazy(() =>
+  import("./AfterHours").then((m) => ({ default: m.AfterHours })),
+);
+const Recovery = lazy(() =>
+  import("./Recovery").then((m) => ({ default: m.Recovery })),
+);
 import { shift } from "./progress";
-import { Library, UnitPage, fresh } from "./Course";
-import { Studio, empty } from "./Studio";
+import { fresh } from "./courseState";
+const Library = lazy(() =>
+  import("./Course").then((m) => ({ default: m.Library })),
+);
+const UnitPage = lazy(() =>
+  import("./Course").then((m) => ({ default: m.UnitPage })),
+);
+import { empty } from "./courseState";
+const Studio = lazy(() =>
+  import("./Studio").then((m) => ({ default: m.Studio })),
+);
 import { useState, useRef, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -49,12 +65,16 @@ import {
   queueSync,
   owner,
 } from "./storage";
-import { Account } from "./Account";
+const Account = lazy(() =>
+  import("./Account").then((m) => ({ default: m.Account })),
+);
 import { queue, promptID, type Review } from "./reviews";
 import { date, grade, location as loc } from "./logic";
 import "./fonts.css";
 import "./style.css";
 import "./polish.css";
+import "./session.css";
+import { Learning, LiveStreak } from "./Learning";
 import {
   Moon,
   Sun,
@@ -208,21 +228,36 @@ function App({ start }: { start: State }) {
       sessionStorage.setItem("learnTab", path);
     const key = "scroll" + path;
     const restore = Number(sessionStorage.getItem(key) ?? 0);
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, restore);
-    const title = target ?? document.querySelector<HTMLElement>("main h1");
-    document.title =
-      (document.querySelector("main h1")?.textContent || "Study") +
-      " · " +
-      productName;
-    if (title) {
+
+    // UnitPage sets its own localized title and focus for each lesson step.
+    if (path.startsWith("/unit/")) return;
+    const anchor = window.location.hash.slice(1);
+    const observer = new MutationObserver(focusRoute);
+    function focusRoute() {
+      const heading = document.querySelector<HTMLElement>("main h1");
+      const target = document.getElementById(anchor);
+      if (!heading) return false;
+      document.title = heading.textContent + " · " + productName;
+      if (anchor && !target) return false;
+      observer.disconnect();
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, restore);
+      const title = target ?? heading;
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
+      return true;
     }
+    if (!focusRoute())
+      observer.observe(document.querySelector("main") ?? document.body, {
+        childList: true,
+        subtree: true,
+      });
     const listener = () => sessionStorage.setItem(key, String(window.scrollY));
     window.addEventListener("scroll", listener, { passive: true });
-    return () => window.removeEventListener("scroll", listener);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", listener);
+    };
   }, [path]);
   document.documentElement.className = s.dark ? "dark" : "";
   useEffect(() => {
@@ -250,7 +285,12 @@ function App({ start }: { start: State }) {
     ref.current = next;
     // Keep typing responsive, but only show a committed session step or language.
     const waitForCommit = Boolean(
-      action || p.session || p.language || p.explanation,
+      action ||
+      p.exercise?.result ||
+      p.days ||
+      p.session ||
+      p.language ||
+      p.explanation,
     );
     if (!waitForCommit) set(next);
     try {
@@ -323,22 +363,42 @@ function App({ start }: { start: State }) {
       src="/shop.svg"
     />
   );
-  const [clock, tick] = useState(() => Date.now());
+  const [clock, tick] = useState(Date.now);
   useEffect(() => {
     const refresh = () => tick(Date.now());
     const timer = setInterval(refresh, 30000);
     window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       clearInterval(timer);
       window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
   const pending = useMemo(
     () => queue(s.cards, s.mute, Math.max(Date.now(), clock)),
     [s.cards, s.mute, clock],
   );
+  const [savingAction, markSaving] = useState(false);
+  const pendingAction = useRef(false);
+  async function runAction(fn: () => unknown) {
+    if (pendingAction.current) return;
+    pendingAction.current = true;
+    markSaving(true);
+    try {
+      await fn();
+    } finally {
+      pendingAction.current = false;
+      markSaving(false);
+    }
+  }
   const button = (label: string, fn: () => unknown) => (
-    <button type="button" className="go" onClick={fn}>
+    <button
+      type="button"
+      className="go"
+      disabled={savingAction}
+      onClick={() => runAction(fn)}
+    >
       {ui(label)}
     </button>
   );
@@ -353,7 +413,9 @@ function App({ start }: { start: State }) {
       F("");
       if (step === 5 && path === "/") nav("/shop", { replace: true });
       scrollTo(0, 0);
+      return true;
     }
+    return false;
   }
   const field = (
     <>
@@ -441,7 +503,7 @@ function App({ start }: { start: State }) {
           <ArrowUpRight size={16} aria-hidden />
         </Link>
       </div>
-      <Progress state={s} save={save} />
+
       <ReminderNotice s={s} save={save} />
       <Daily s={s} save={save} />
       <div className="desk">
@@ -455,17 +517,20 @@ function App({ start }: { start: State }) {
               ? "Ask for batteries"
               : t("Continue · 6 min"),
             async () => {
-              if (k === 5)
-                await turn(
+              if (
+                k === 5 &&
+                !(await turn(
                   s.tomorrow && date(new Date(), s.zone) >= s.tomorrow ? 4 : 0,
-                );
+                ))
+              )
+                return;
               nav("/shop");
             },
           )}
         </div>
         <div className="agenda">
           <div className="title">
-            <h2>{t("Study plan")}</h2>
+            <h2>{ui("Plan settings")}</h2>
             <Link to="/cards">
               {pending.length} {ui("due")}
               <ArrowUpRight size={16} aria-hidden />
@@ -475,6 +540,8 @@ function App({ start }: { start: State }) {
         </div>
         <Win s={s} save={save} first={first} />
       </div>
+      {route("/practice#weak", "Weak areas")}
+      <Progress state={s} save={save} />
     </>
   );
   if (shop)
@@ -523,8 +590,11 @@ function App({ start }: { start: State }) {
                 type="button"
                 className="row"
                 key={x}
+                disabled={savingAction}
                 onClick={() =>
-                  turn(k + 1, k === 1 ? { model: i } : { end: i }, x)
+                  runAction(() =>
+                    turn(k + 1, k === 1 ? { model: i } : { end: i }, x),
+                  )
                 }
               >
                 {x}
@@ -672,84 +742,87 @@ function App({ start }: { start: State }) {
   else if (path === "/cards")
     page = (
       <>
-        <Deck s={s} pending={pending} audio={audio} save={save}>
-          <h2 id="heard">{t("I heard this today")}</h2>
-          <small>
-            {ui(
-              "Personal guesses are unverified. Leave the meaning blank if unsure.",
-            )}
-          </small>
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const form = e.currentTarget,
-                f = new FormData(form);
-              if (
-                await save(
-                  {
-                    cards: [
-                      ...s.cards,
-                      {
-                        id: crypto.randomUUID(),
-                        reviews: [],
-                        tr: String(f.get("tr")).trim(),
-                        en: String(f.get("en")).trim() || "Inbox · unverified",
-                        context: String(f.get("context")).trim(),
-                        example: String(f.get("example")).trim(),
-                        tags: "heard",
-                        deck: "Heard today",
-                      },
-                    ],
-                  },
-                  "capture",
+        <Suspense fallback={<progress aria-label={ui("Progress")} />}>
+          <Deck s={s} pending={pending} audio={audio} save={save}>
+            <h2 id="heard">{t("I heard this today")}</h2>
+            <small>
+              {ui(
+                "Personal guesses are unverified. Leave the meaning blank if unsure.",
+              )}
+            </small>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget,
+                  f = new FormData(form);
+                if (
+                  await save(
+                    {
+                      cards: [
+                        ...s.cards,
+                        {
+                          id: crypto.randomUUID(),
+                          reviews: [],
+                          tr: String(f.get("tr")).trim(),
+                          en:
+                            String(f.get("en")).trim() || "Inbox · unverified",
+                          context: String(f.get("context")).trim(),
+                          example: String(f.get("example")).trim(),
+                          tags: "heard",
+                          deck: "Heard today",
+                        },
+                      ],
+                    },
+                    "capture",
+                  )
                 )
-              )
-                form.reset();
-            }}
-          >
-            <input
-              required
-              pattern=".*\S.*"
-              name="tr"
-              lang="tr"
-              maxLength={500}
-              placeholder={ui("Turkish phrase")}
-              aria-label={ui("Turkish phrase")}
-            />
-            <input
-              name="en"
-              aria-label={ui("My guess")}
-              placeholder={ui("Situation or guess (optional)")}
-              maxLength={500}
-            />
-            <input
-              name="context"
-              aria-label={ui("Where I heard it")}
-              placeholder={ui("Where I heard it (optional)")}
-              maxLength={300}
-            />
-            <input
-              name="example"
-              lang="tr"
-              aria-label={ui("My model reply")}
-              placeholder={ui("My model reply (optional)")}
-              maxLength={500}
-            />
-            <button type="submit">{t("Save card")}</button>
-          </form>
-          {s.cards.some(
-            (c) =>
-              !c.deleted &&
-              !c.suspended &&
-              c.tags?.split(",").includes("heard"),
-          ) && (
-            <Link className="row" to="/practice#street">
-              {ui("Practise my replies")}
-              <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          )}
-          <Notes cards={s.cards} save={save} />
-        </Deck>
+                  form.reset();
+              }}
+            >
+              <input
+                required
+                pattern=".*\S.*"
+                name="tr"
+                lang="tr"
+                maxLength={500}
+                placeholder={ui("Turkish phrase")}
+                aria-label={ui("Turkish phrase")}
+              />
+              <input
+                name="en"
+                aria-label={ui("My guess")}
+                placeholder={ui("Situation or guess (optional)")}
+                maxLength={500}
+              />
+              <input
+                name="context"
+                aria-label={ui("Where I heard it")}
+                placeholder={ui("Where I heard it (optional)")}
+                maxLength={300}
+              />
+              <input
+                name="example"
+                lang="tr"
+                aria-label={ui("My model reply")}
+                placeholder={ui("My model reply (optional)")}
+                maxLength={500}
+              />
+              <button type="submit">{t("Save card")}</button>
+            </form>
+            {s.cards.some(
+              (c) =>
+                !c.deleted &&
+                !c.suspended &&
+                c.tags?.split(",").includes("heard"),
+            ) && (
+              <Link className="row" to="/practice#street">
+                {ui("Practise my replies")}
+                <ArrowUpRight size={16} aria-hidden />
+              </Link>
+            )}
+            <Notes cards={s.cards} save={save} />
+          </Deck>
+        </Suspense>
       </>
     );
   else if (
@@ -769,7 +842,15 @@ function App({ start }: { start: State }) {
         <h1>{t("Learn")}</h1>
         {route("/grammar", t("Grammar Academy"))}
         {route("/vocabulary", t("Vocabulary Library"))}
-        <Library state={s} />
+        <Suspense
+          fallback={
+            <div className="libraryLoading">
+              <progress aria-label={ui("Progress")} />
+            </div>
+          }
+        >
+          <Library state={s} />
+        </Suspense>
         {route("/shop", "Finding items")}
         <h2>{ui("Field notes")}</h2>
         {[
@@ -788,13 +869,15 @@ function App({ start }: { start: State }) {
     );
   else if (path.startsWith("/unit/"))
     page = (
-      <UnitPage
-        key={path}
-        id={path.slice(6)}
-        state={s}
-        save={save}
-        audio={audio}
-      />
+      <Suspense fallback={<progress aria-label={ui("Progress")} />}>
+        <UnitPage
+          key={path}
+          id={path.slice(6)}
+          state={s}
+          save={save}
+          audio={audio}
+        />
+      </Suspense>
     );
   else if (path === "/lab")
     page = (
@@ -880,40 +963,64 @@ function App({ start }: { start: State }) {
         <h1>{t("Practice")}</h1>
         {route("/listen", t("Listen and write"))}
         {route("/grammar", t("Grammar Academy"))}
+        <WeakAreas />
         <Street s={s} save={save} audio={audio} />
-        <Tutor s={s} />
-        <Studio
-          session={s.studio}
-          savePhrase={async (tr) => {
-            if (s.cards.some((c) => !c.deleted && c.tr === tr))
-              return "Already in Cards";
-            return (await save(
-              { cards: add(tr, "Inbox · unverified") },
-              "studio phrase",
-              tr,
-            ))
-              ? "Saved · " + tr
-              : "Could not save";
-          }}
-          audio={audio}
-          commit={(studio, answer) =>
-            save(
-              {
-                studio,
-                ...(studio.stage === 3
-                  ? {
-                      days: [...new Set([...s.days, date(new Date(), s.zone)])],
-                    }
-                  : {}),
-              },
-              "studio " + studio.scene + " " + studio.stage,
-              answer,
-            )
-          }
-        />
+        <Suspense fallback={null}>
+          <Tutor s={s} />
+        </Suspense>
+        <Suspense fallback={<progress aria-label={ui("Progress")} />}>
+          <Studio
+            session={s.studio}
+            explanation={s.explanation}
+            savePhrase={async (tr, context, translation) => {
+              if (s.cards.some((c) => !c.deleted && c.tr === tr))
+                return "Already in Cards";
+              return (await save(
+                {
+                  cards: [
+                    ...s.cards,
+                    {
+                      id: crypto.randomUUID(),
+                      tr,
+                      en: translation?.[0] ?? context,
+                      ar: translation?.[1],
+                      context,
+                      learning: true,
+                      deck: "Studio",
+                      reviews: [],
+                    },
+                  ],
+                },
+                "studio phrase",
+                tr,
+              ))
+                ? "Saved · " + tr
+                : "Could not save";
+            }}
+            audio={audio}
+            commit={(studio, answer) =>
+              save(
+                {
+                  studio,
+                  ...(studio.stage === 3
+                    ? {
+                        days: [
+                          ...new Set([...s.days, date(new Date(), s.zone)]),
+                        ],
+                      }
+                    : {}),
+                },
+                "studio " + studio.scene + " " + studio.stage,
+                answer,
+              )
+            }
+          />
+        </Suspense>{" "}
         {route("/shop", "Shop conversation")}
         {route("/lab", "Predict a suffix")}
-        <AfterHours s={s} save={save} audio={audio} />
+        <Suspense fallback={null}>
+          <AfterHours s={s} save={save} audio={audio} />
+        </Suspense>
         <h2 id="repairs">{ui("Mistake notebook")}</h2>
         {s.errors.length
           ? [...new Set(s.errors)].map((x) => (
@@ -921,7 +1028,9 @@ function App({ start }: { start: State }) {
                 <summary>
                   {ui("Recall ·")} {x.slice(0, 3)}…
                 </summary>
-                <Repair line={x} audio={audio} save={save} />
+                <Suspense fallback={null}>
+                  <Repair line={x} audio={audio} save={save} />
+                </Suspense>
                 {button("Save to cards", () =>
                   save(
                     { cards: add(x, "Repair · " + x.slice(0, 3)) },
@@ -999,10 +1108,14 @@ function App({ start }: { start: State }) {
             <ShieldCheck aria-hidden />
             {ui("Account & data")}
           </h2>
-          <Account state={s} />
+          <Suspense fallback={null}>
+            <Account state={s} />
+          </Suspense>
           {route("/privacy", "Privacy & storage")}
         </div>
-        <Recovery initial={initial} state={s} guest={!owner} />
+        <Suspense fallback={<progress aria-label={ui("Progress")} />}>
+          <Recovery initial={initial} state={s} guest={!owner} />
+        </Suspense>
         {!s.installHidden &&
           !matchMedia("(display-mode: standalone)").matches && (
             <section>
@@ -1023,94 +1136,85 @@ function App({ start }: { start: State }) {
     );
   return (
     <Locale.Provider value={s.language}>
-      <main
-        data-route={shop ? "shop" : path.split("/")[1] || "today"}
-        lang={s.language}
-        dir={s.language === "ar" ? "rtl" : "ltr"}
-      >
-        {!shop && !path.startsWith("/unit/") && (
-          <button
-            type="button"
-            className="skip"
-            onClick={() => {
-              document
-                .querySelector<HTMLAnchorElement>("nav a")
-                ?.focus({ preventScroll: true });
-            }}
-          >
-            {t("Skip to tabs")}
-          </button>
-        )}
-        {warn && <p role="alert">{ui(warn)}</p>}
-        {!shop && !path.startsWith("/unit/") && (
-          <header>
-            <strong>
-              <img width="32" src="/mark.svg" alt="" /> {productName}
-            </strong>
+      <Learning state={s} clock={clock}>
+        <main
+          data-route={shop ? "shop" : path.split("/")[1] || "today"}
+          lang={s.language}
+          dir={s.language === "ar" ? "rtl" : "ltr"}
+        >
+          {!shop && !path.startsWith("/unit/") && (
             <button
               type="button"
-              aria-label={t("Switch theme")}
-              aria-pressed={s.dark}
-              onClick={() => save({ dark: !s.dark })}
+              className="skip"
+              onClick={() => {
+                document
+                  .querySelector<HTMLAnchorElement>("nav a")
+                  ?.focus({ preventScroll: true });
+              }}
             >
-              {s.dark ? (
-                <Sun size={21} aria-hidden />
-              ) : (
-                <Moon size={21} aria-hidden />
-              )}
+              {t("Skip to tabs")}
             </button>
-            <Link aria-label={t("Profile")} to="/profile">
-              <Icon name="Profile" />
-            </Link>
-          </header>
-        )}
-        <div className="view" key={path}>
-          {s.session.started > 0 &&
-            !s.session.end &&
-            !["/", "/today"].includes(path) && (
-              <Link className="sessionReturn" to="/today">
-                {t("Resume session")} · {s.session.index + 1}/
-                {s.session.steps.length}
+          )}
+          {warn && <p role="alert">{ui(warn)}</p>}
+          {!shop && !path.startsWith("/unit/") && (
+            <header>
+              <strong>
+                <img width="32" src="/mark.svg" alt="" /> {productName}
+              </strong>
+              <LiveStreak />
+              <Link aria-label={t("Profile")} to="/profile">
+                <Icon name="Profile" />
               </Link>
-            )}
-          {page}
-        </div>
-        {!shop && !path.startsWith("/unit/") && (
-          <nav id="tabs" tabIndex={-1} aria-label={t("Navigation")}>
-            {["Today", "Learn", "Practice", "Cards", "Profile"].map((x) => (
-              <Link
-                key={x}
-                aria-current={
-                  path === "/" + x.toLowerCase() ||
-                  (path === "/" && x === "Today") ||
-                  (["lab", "grammar", "vocabulary"].includes(
-                    path.split("/")[1],
-                  ) &&
-                    x === "Learn") ||
-                  (path === "/listen" && x === "Practice") ||
-                  (path === "/privacy" && x === "Profile")
-                    ? "page"
-                    : undefined
-                }
-                onClick={() => {
-                  F("");
-                }}
-                to={
-                  x === "Learn" &&
-                  path !== "/lab" &&
-                  path !== "/learn" &&
-                  sessionStorage.getItem("learnTab") === "/lab"
-                    ? "/lab"
-                    : "/" + x.toLowerCase()
-                }
-              >
-                <Icon name={x} />
-                {t(x)}
-              </Link>
-            ))}
-          </nav>
-        )}
-      </main>
+            </header>
+          )}
+          <div className="view" key={path}>
+            {s.session.started > 0 &&
+              !s.session.end &&
+              !["/", "/today"].includes(path) && (
+                <Link className="sessionReturn" to="/today">
+                  {t("Resume session")} · {s.session.index + 1}/
+                  {s.session.steps.length}
+                </Link>
+              )}
+            {page}
+          </div>
+          {!shop && !path.startsWith("/unit/") && (
+            <nav id="tabs" tabIndex={-1} aria-label={t("Navigation")}>
+              {["Today", "Learn", "Practice", "Cards", "Profile"].map((x) => (
+                <Link
+                  key={x}
+                  aria-current={
+                    path === "/" + x.toLowerCase() ||
+                    (path === "/" && x === "Today") ||
+                    (["lab", "grammar", "vocabulary"].includes(
+                      path.split("/")[1],
+                    ) &&
+                      x === "Learn") ||
+                    (path === "/listen" && x === "Practice") ||
+                    (path === "/privacy" && x === "Profile")
+                      ? "page"
+                      : undefined
+                  }
+                  onClick={() => {
+                    F("");
+                  }}
+                  to={
+                    x === "Learn" &&
+                    path !== "/lab" &&
+                    path !== "/learn" &&
+                    sessionStorage.getItem("learnTab") === "/lab"
+                      ? "/lab"
+                      : "/" + x.toLowerCase()
+                  }
+                >
+                  <Icon name={x} />
+                  {t(x)}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </main>
+      </Learning>
     </Locale.Provider>
   );
 }

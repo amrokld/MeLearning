@@ -45,3 +45,11 @@ Open /grammar from Learn. Start with Foundations or search across the Turkish, E
 Run npm run audit:content to regenerate the book. Use npm run check, npm run test:account and npm run e2e -- --workers=2 for verification. Run node grammar-preview.mjs after a normal production build to refresh Academy screenshots.
 
 Run node grammar-offline.mjs against the local production build to check all 100 topic pages in an offline Arabic profile at phone width.
+
+## Daily sessions and review
+
+Open Today for the time-budgeted itinerary. The small scene card opens the existing shop, including its saved answer. Next activity moves forward without awarding credit. Use Skip for items you intentionally leave out. The flame links to Profile progress. Change appearance in Profile → Settings → Dark theme.
+
+Practice → Weak areas shows recurring, structured mistakes. Try the case-ending drill and return the following day for a new prompt. In Conversation studio, choose Listen first, try your own reply and compare it with the branching options. Shadow this line uses the local recorder. New dialogues may require a local Turkish voice or the transcript. Save phrase adds a Studio card to I Learn.
+
+See [the release notes](SESSION_REPORT.md) for test evidence and limitations.

@@ -50,3 +50,11 @@ For checkpoint 13, Vite reported 179.11 kB gzip for the entry JavaScript. Three 
 3. Check the persistence request on a device with little free space. Test refusal, storage eviction and recovery from a separate private backup. Confirm that the offline label clears if one recording is missing.
 4. Check Arabic and Turkish reminders on the installed app using a test account. Change the interface while a reminder is active and verify the next reminder and its deep link.
 5. Record the device, OS, browser, build identifier and review date. Mark these checks pending until run on hardware.
+
+## Session release manual checks
+
+1. Back up a populated profile on an iPhone. In Safari open Today, check the flame and theme, then use Share → Add to Home Screen. Open from the icon and switch to Arabic.
+2. Download a unit. Start a session and type a draft. Force close, turn on Airplane Mode, reopen, resume and try a lesson that was not downloaded. Verify replacement, skip, finish and the resulting recap. Restore connectivity.
+3. With VoiceOver and Larger Text enabled, check the focus order, status announcements, right-to-left alignment, landscape keyboard and safe areas. Turn on Reduce Motion, complete three distinct recalls and compare header and Profile. Check again after local midnight.
+4. Try a studio recording with permission denied, then granted. Background the app, return and delete the clip. Test an unavailable local Turkish voice with the transcript.
+5. On an approved staging host keep an older installed shell open during an update. Save a draft, close all tabs and standalone clients, reopen online, then repeat offline. Confirm all saved cards, downloads and drafts remain. Record device, OS, build and results. Physical and hosted checks remain pending.

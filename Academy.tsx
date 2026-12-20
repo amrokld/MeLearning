@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { GrammarBook } from "./GrammarBook";
 import { useUi } from "./Locale";
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { glossary, phrases, vocabulary } from "./study.json";
 import { evidence, evaluate, searchable, type Exercise } from "./study";
@@ -165,6 +165,8 @@ function Drill({
 
   const { s, save, audio } = props,
     t = (x: string) => label(s.language, x);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const [hint, H] = useState(0);
   const id = (listen ? "listen-" : "") + w.id.replaceAll(".", "-");
   const day = date(new Date(), s.zone);
   const prior = s.attempts[id];
@@ -228,6 +230,7 @@ function Drill({
       <label>
         {t("Your answer")}
         <textarea
+          ref={input}
           lang="tr"
           dir="ltr"
           value={current.text}
@@ -237,6 +240,58 @@ function Drill({
           }
         />
       </label>
+      <details className="letters">
+        <summary>{ui("Turkish keyboard")}</summary>
+        <div dir="ltr">
+          {Array.from("çğıöşüİ").map((letter) => (
+            <button
+              key={letter}
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                const el = input.current;
+                if (!el) return;
+                const a = el.selectionStart,
+                  b = el.selectionEnd;
+                save({
+                  exercise: {
+                    ...current,
+                    text: el.value.slice(0, a) + letter + el.value.slice(b),
+                    result: "",
+                  },
+                });
+                el.focus();
+                requestAnimationFrame(() => el.setSelectionRange(a + 1, a + 1));
+              }}
+            >
+              {letter}
+            </button>
+          ))}
+        </div>
+      </details>
+      {!listen && !current.result && (
+        <>
+          <button
+            type="button"
+            disabled={busy || hint >= 3}
+            onClick={async () => {
+              if (await save({ exercise: { ...current, aided: true } }))
+                H((n) => Math.min(3, n + 1));
+            }}
+          >
+            {ui("Hint")}
+          </button>
+          {hint > 0 && (
+            <p aria-live="polite" dir="auto">
+              {hint === 1
+                ? (w.root ?? x.prompt)
+                : hint === 2
+                  ? ui("Ending") + " · " + w.tr.slice(-2)
+                  : w.tr.slice(0, Math.ceil(w.tr.length * 0.6)) + "…"}
+            </p>
+          )}
+        </>
+      )}
       <button
         type="button"
         className="go"
@@ -263,6 +318,10 @@ function Drill({
                   {
                     match: "✓ Match",
                     letters: "Check Turkish letters. Meaning can change.",
+                    harden:
+                      "After a voiceless consonant such as k, use t instead of d in this ending.",
+                    harmony:
+                      "Check the last vowel. Use a after a, ı, o, u and e after e, i, ö, ü.",
                     origin:
                       "You gave the starting point. Drop final n to describe a location.",
                     location:
@@ -273,7 +332,8 @@ function Drill({
                 )[current.result] ?? "",
               )}
             </p>
-            <bdi lang="tr">{w.tr}</bdi> · {w.en}
+            <bdi lang="tr">{w.tr}</bdi> ·{" "}
+            {s.explanation === "ar" && w.ar ? w.ar : w.en}
             <p lang="tr" dir="ltr">
               {w.example}
             </p>
@@ -439,10 +499,15 @@ function Transfer({
   );
   const due = early && shift(early.day, 7);
   const today = date(new Date(), props.s.zone);
+  const [presented, remember] = useState(false);
   const later =
-    !!due &&
-    today >= due &&
-    !evidence(events, g.id + "-later").attempts.some((x) => x.day >= due);
+    presented ||
+    (!!due &&
+      today >= due &&
+      !evidence(events, g.id + "-later").attempts.some((x) => x.day >= due));
+  useEffect(() => {
+    if (later) remember(true);
+  }, [later]);
   const task: Word = {
     id: g.id + (later ? "-later" : "-apply"),
     tr: later ? a.model : a.tr,
@@ -501,10 +566,8 @@ export default function Academy(props: Props) {
         ? "Grammar Academy"
         : "Vocabulary Library",
   );
-  useEffect(() => {
-    document.title = title + " · MeLearning";
-    document.querySelector("h1")?.focus({ preventScroll: true });
-  }, [title]);
+  // The shared route handler focuses the heading once when it mounts.
+  if (mode === "grammar" && key === "coach") return <Coach {...props} />;
   const id = g?.id + "-" + index;
   const item = words.find((w) => w.id === id);
   const seen = evidence(rows, id);
@@ -694,6 +757,64 @@ export default function Academy(props: Props) {
             ))}
         </>
       )}
+    </>
+  );
+}
+
+const scenarios = [
+  ["at the station", "في المحطة", "istasyonda", "Seni istasyonda bekliyorum."],
+  ["at the market", "في المتجر", "markette", "Markette süt kalmamış."],
+  ["at the hotel", "في الفندق", "otelde", "Saat sekizde otelde buluşalım."],
+  ["at the beach", "على الشاطئ", "plajda", "Çocuklar plajda oynuyor."],
+];
+function Coach(props: Props) {
+  const ui = useUi(),
+    today = date(new Date(), props.s.zone);
+  const attempts = props.s.attempts;
+  const finished = scenarios
+    .slice(0, 3)
+    .map((_, i) => attempts["coach-" + i])
+    .filter((a) => a?.result === "match");
+  const firstMissing = scenarios
+    .slice(0, 3)
+    .findIndex((_, i) => attempts["coach-" + i]?.result !== "match");
+  const index = firstMissing < 0 ? 3 : firstMissing;
+  const due =
+    finished.length === 3 ? shift(finished.map((a) => a.day).sort()[2], 1) : "";
+  const [en, ar, tr, example] = scenarios[index];
+  return (
+    <>
+      <h1>{ui("Three short challenges")}</h1>
+      <Link to="/grammar/booklocative">{ui("Case endings")}</Link>
+      {index === 3 && due > today ? (
+        <p>
+          {ui("Try again without hints")} · {due}
+        </p>
+      ) : (
+        <>
+          <p>
+            {index === 3 ? ui("Try again without hints") : index + 1 + " / 3"}
+          </p>
+          <Drill
+            key={index}
+            {...props}
+            word={{
+              id: "coach-" + index,
+              en,
+              ar,
+              tr,
+              example,
+              unit: "",
+              pos: "phrase",
+              title: "Case endings",
+              topic: "place",
+            }}
+          />
+        </>
+      )}
+      <Link className="row" to="/practice#weak">
+        {ui("Weak areas")}
+      </Link>
     </>
   );
 }

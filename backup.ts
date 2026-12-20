@@ -2,13 +2,8 @@ import type { State } from "./main";
 import type { EventRow } from "./storage";
 import { merge } from "./merge.ts";
 import { columns } from "./csv.ts";
-export function validDay(day: string) {
-  return (
-    /^\d{4}-\d{2}-\d{2}$/.test(day) &&
-    Number.isFinite(Date.parse(day)) &&
-    new Date(day).toISOString().startsWith(day)
-  );
-}
+import { validDay } from "./progress.ts";
+export { validDay };
 function unique(ids: string[]) {
   if (
     ids.some((id) => typeof id !== "string" || !id.trim()) ||

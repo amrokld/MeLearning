@@ -1,5 +1,8 @@
 import {
   House,
+  Hotel,
+  Utensils,
+  FileText,
   BookOpen,
   Layers,
   MessagesSquare,
@@ -19,6 +22,9 @@ import {
 } from "lucide-react";
 const icons: Record<string, LucideIcon> = {
   Today: House,
+  "Hotel reception": Hotel,
+  "Lunch break": Utensils,
+  "Job application": FileText,
   Learn: BookOpen,
   Cards: Layers,
   Practice: MessagesSquare,

@@ -135,11 +135,19 @@ test("grammar navigation, accessibility, mixed direction, and desktop clearance"
     ).toBeLessThanOrEqual(width);
   }
   for (const theme of ["light", "dark"]) {
-    const toggle = p.locator("header button[aria-pressed]");
+    const back = p.url();
+    await p.goto("/profile");
+    const toggle = p.locator(".preferences .toggle").first();
     if (
       (await toggle.getAttribute("aria-pressed")) !== String(theme === "dark")
     )
       await toggle.click();
+    await expect(toggle).toHaveAttribute(
+      "aria-pressed",
+      String(theme === "dark"),
+    );
+    await p.goto(back);
+    await expect(p.locator("html")).toHaveClass(theme === "dark" ? "dark" : "");
     const result = await new AxeBuilder({ page: p })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();

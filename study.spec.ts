@@ -37,6 +37,8 @@ test("grammar answers, guided contrast, vocabulary saving and offline dictation"
   await context.setOffline(true);
   await p.goto("/listen");
   await p.getByLabel("Your answer").fill("Merhaba, ben Ece.");
+  await expect(p.getByLabel("Your answer")).toBeFocused();
+  await expect(p.getByLabel("Your answer")).toHaveValue("Merhaba, ben Ece.");
   await p.getByRole("button", { name: "Show transcript" }).click();
   await expect(p.getByText(/Further attempts/)).toBeVisible();
   await p.reload();
@@ -91,11 +93,21 @@ test("small screens, language changes, both themes and five tabs", async ({
     await p.getByLabel(/Language|^اللغة|^Dil$/).selectOption(lang);
     await expect(p.locator("main")).toHaveAttribute("lang", lang);
     for (const theme of ["light", "dark"]) {
-      const toggle = p.locator("header button[aria-pressed]");
+      const back = p.url();
+      await p.goto("/profile");
+      const toggle = p.locator(".preferences .toggle").first();
       if (
         (await toggle.getAttribute("aria-pressed")) !== String(theme === "dark")
       )
         await toggle.click();
+      await expect(toggle).toHaveAttribute(
+        "aria-pressed",
+        String(theme === "dark"),
+      );
+      await p.goto(back);
+      await expect(p.locator("html")).toHaveClass(
+        theme === "dark" ? "dark" : "",
+      );
       await expect(p.locator("html")).toHaveClass(
         theme === "dark" ? "dark" : "",
       );

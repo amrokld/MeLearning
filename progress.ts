@@ -3,9 +3,16 @@ export function shift(day: string, days: number) {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+export function validDay(day: string) {
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+    Number.isFinite(Date.parse(day)) &&
+    new Date(day).toISOString().slice(0, 10) === day
+  );
+}
 export function streak(days: string[], today: string) {
   const unique = [
-    ...new Set(days.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x <= today)),
+    ...new Set(days.filter((x) => validDay(x) && x <= today)),
   ].sort();
   let current = 0,
     longest = 0,

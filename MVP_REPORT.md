@@ -94,3 +94,7 @@ No physical devices or hosted providers were verified in this pass. See [release
 ## Subsequent Grammar Academy release candidate
 
 See [the separate Academy report](GRAMMAR_REPORT.md) for the added curriculum, research, browser results, tool boundaries and unresolved editorial work. The earlier measurements above describe the previous build.
+
+## Session release supplement
+
+See [SESSION_REPORT.md](SESSION_REPORT.md) for the adaptive itinerary, shared streak, targeted practice, studio and browser verification. Prior browser counts above are historical.

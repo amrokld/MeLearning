@@ -30,7 +30,7 @@ assert.deepEqual(
   "a",
 );
 import { scenes, branch } from "./scenes.ts";
-assert.equal(scenes.length, 21);
+assert.equal(scenes.length, 24);
 for (const i of scenes.keys()) {
   const paths = new Set();
   for (const a of [0, 1])
@@ -235,7 +235,9 @@ const ex = {
 };
 assert.equal(evaluate("parktan", ex), "origin");
 assert.equal(evaluate("Parkın içinde.", ex), "alternative");
-assert.equal(evaluate("parkda", ex), "compare");
+assert.equal(evaluate("parkda", ex), "harden");
+assert.equal(evaluate("parkte", ex), "harmony");
+assert.equal(evaluate("burada", ex), "compare");
 const opts = {
   unit: "A1-1",
   resume: true,
@@ -289,8 +291,82 @@ assert.equal(
   true,
 );
 
-assert.match(recallFeedback("bugün ben geldim",["Ben bugün geldim."]),/order/);
-assert.match(recallFeedback("Ben geldim",["Ben bugün geldim."]),/more word/);
-assert.match(recallFeedback("Ankarada",["Ankara’da"]),/apostrophe/);
-assert.equal(recallFeedback("evdeyim",["Evdeyim."]),"match");
-assert.equal(recallFeedback("Dönüyorum",["Evdeyim."]),"Compare your wording with the model.");
+assert.match(
+  recallFeedback("bugün ben geldim", ["Ben bugün geldim."]),
+  /order/,
+);
+assert.match(recallFeedback("Ben geldim", ["Ben bugün geldim."]), /more word/);
+assert.match(recallFeedback("Ankarada", ["Ankara’da"]), /apostrophe/);
+assert.equal(recallFeedback("evdeyim", ["Evdeyim."]), "match");
+assert.equal(
+  recallFeedback("Dönüyorum", ["Evdeyim."]),
+  "Compare your wording with the model.",
+);
+
+assert.equal(
+  streak(["2026-02-30", "2026-13-99", "2027-01-01"], "2026-03-01").longest,
+  0,
+);
+assert.equal(streak(["2026-03-07"], "2026-03-08").current, 1);
+assert.equal(streak(["2026-03-07"], "2026-03-09").current, 0);
+for (const [iso, local] of [
+  ["2026-03-08T04:59Z", "2026-03-07"],
+  ["2026-03-08T05:00Z", "2026-03-08"],
+  ["2026-03-09T04:00Z", "2026-03-09"],
+  ["2026-11-01T06:30Z", "2026-11-01"],
+])
+  assert.equal(date(new Date(iso), "America/New_York"), local);
+assert.equal(plan(0, opts).length, 0);
+assert.equal(
+  plan(3, { ...opts, weak: "bookalphabet" })[0].url,
+  "/grammar/bookalphabet",
+);
+
+import { weakAreas, revisit } from "./study.ts";
+const miss = {
+  day: "2026-01-01",
+  time: 1,
+  answer: "parkda",
+  action: "study place-1 retry independent harden",
+};
+const twice = [miss, { ...miss, time: 2 }];
+assert.equal(weakAreas([miss], day).length, 0);
+assert.equal(weakAreas(twice, "2026-01-02")[0].concept, "Case endings");
+for (const mode of ["guided", "independent"])
+  assert.equal(
+    weakAreas(
+      [
+        ...twice,
+        {
+          ...miss,
+          day: "2026-01-02",
+          time: 3,
+          action: "study place-1 pass " + mode + " exact",
+        },
+      ],
+      "2026-01-02",
+    ).length,
+    mode === "guided" ? 1 : 0,
+  );
+assert.equal(revisit("booklocative"), "booklocative");
+assert.equal(revisit("place-2"), "place/2");
+
+import { weeklyForms } from "./study.ts";
+assert.deepEqual(
+  weeklyForms(
+    [
+      ...twice,
+      { ...miss, action: "study place-2 pass independent exact" },
+      { ...miss, action: "study place-3 pass guided exact" },
+    ],
+    [miss.day],
+  ),
+  [["Case endings", { right: 1, total: 2 }]],
+);
+
+import { dialogueMeaning } from "./dialogue.ts";
+for (const i of [21, 22, 23])
+  for (const line of scenes[i].slice(2)) {
+    const meaning = dialogueMeaning(i, line);
+    assert.ok(meaning[0].length && /\p{Script=Arabic}/u.test(meaning[1]));
+  }

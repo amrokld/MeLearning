@@ -2604,6 +2604,7 @@
     "sources": [
       "M",
       "G",
+      "S",
       "A"
     ],
     "version": 1,
@@ -2611,8 +2612,8 @@
     "tr": "Bulunma hâli",
     "title": "Locative case",
     "arabic": "حالة المكان",
-    "en": "For location add -da or -de by the last vowel. After f s t k ç ş h p use -ta or -te. Add y and im to evde for I.",
-    "ar": "للمكان أضف da أو de حسب آخر حركة وبعد f s t k ç ş h p استعمل ta أو te. ألحق y ثم im بكلمة evde للمتكلم.",
+    "en": "Ask nerede? Attach -da or -de to the noun according to its last vowel. After f s t k ç ş h p use -ta or -te. For I am at home, build ev + de + y + im. Contrast parkta (in the park) with park da (the park too).",
+    "ar": "اسأل nerede؟ بخلاف حرف الجر في العربية، ألصق da أو de بالاسم حسب آخر حركة، وبعد f s t k ç ş h p استعمل ta أو te. للمتكلم ابنِ ev + de + y + im. قارن parkta في الحديقة مع park da الحديقة أيضًا.",
     "alternatives": [
       "Ben okuldayım."
     ],
@@ -3328,8 +3329,8 @@
     "tr": "Bağlaçlar ve edatlar",
     "title": "Conjunctions and postpositions",
     "arabic": "العطف وحروف العلاقة",
-    "en": "Ve joins similar units and ama marks contrast. Put için after its noun. Additive de is separate.",
-    "ar": "تجمع ve المتشابهات وتفيد ama الاستدراك. ضع için بعد الاسم واكتب de بمعنى أيضاً منفصلة.",
+    "en": "Ve joins similar units and ama marks contrast. Put için after its noun. Additive da or de is separate even after a voiceless consonant. Compare işte (at work) with iş de (work too).",
+    "ar": "تجمع ve المتشابهات وتفيد ama الاستدراك. ضع için بعد الاسم واكتب da أو de بمعنى أيضًا منفصلة حتى بعد حرف مهموس. قارن işte في العمل مع iş de العمل أيضًا.",
     "alternatives": [],
     "examples": [
       {
@@ -8801,8 +8802,8 @@
     "tr": "Üslup ve hitap",
     "title": "Professional and colloquial register",
     "arabic": "الأسلوب المهني والمحكي",
-    "en": "Match distance and medium. Compare a message to a colleague with a written institutional request.",
-    "ar": "راع المسافة الاجتماعية والوسيلة وقارن رسالة لزميل بطلب مؤسسي مكتوب.",
+    "en": "Match distance and medium. To a colleague, try Dosyaya bugün bakabilir misin? In a formal email, name the object and the deadline. Dosyayı cuma gününe kadar incelemenizi rica ederim. Bakmak takes the dative here, while incelemek takes a definite direct object.",
+    "ar": "راع المسافة الاجتماعية والوسيلة. مع زميل قل Dosyaya bugün bakabilir misin? وفي رسالة رسمية حدّد الملف والمهلة. Dosyayı cuma gününe kadar incelemenizi rica ederim. يأخذ bakmak هنا حالة الاتجاه بينما يأخذ incelemek مفعولًا به محددًا.",
     "alternatives": [],
     "examples": [
       {

@@ -1,0 +1,277 @@
+header .streakLink {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.streakLink span:first-child,
+.sessionHead span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  background: var(--face);
+  border: 1px solid var(--rim);
+  color: var(--muted);
+}
+.streakLink [data-hot="true"]:first-child {
+  color: #943e0c;
+  background: #ffebcc;
+}
+.dark .streakLink [data-hot="true"]:first-child {
+  color: #ffd19a;
+  background: #522e1a;
+}
+.announce {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-pulse="true"] {
+    animation: kindle 0.26s ease-out;
+  }
+}
+@keyframes kindle {
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 12px #ee813c66;
+  }
+}
+#progress {
+  scroll-margin-top: 12px;
+}
+section.daily,
+main[data-route="shop"] .view {
+  background: var(--face);
+  border-radius: 24px;
+  padding: clamp(14px, 4vw, 24px);
+  box-shadow: var(--lift);
+  border: 1px solid var(--rim);
+}
+.sessionHead,
+.daily li,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.sessionHead h2 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+.sessionHead span {
+  color: var(--accent);
+  background: var(--soft);
+  flex: none;
+}
+.daily small,
+.result,
+.daily li > span:last-child {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 560;
+}
+.daily ol {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.daily li {
+  padding: 9px 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.daily li + li {
+  border-top: 1px solid var(--rim);
+}
+.daily li > div {
+  flex: 1;
+}
+.daily li > span:last-child {
+  font-variant-numeric: tabular-nums;
+  max-width: 28%;
+}
+.daily li:not([aria-current]) .well {
+  background: var(--bg);
+  color: var(--muted);
+}
+.daily .go {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+.daily details {
+  padding: 0;
+  margin: 4px 0 -8px;
+  border: none;
+  font-size: 0.9rem;
+}
+.daily summary {
+  font-size: 0.86rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.daily progress,
+[data-route="shop"] progress {
+  height: 6px;
+  border: none;
+  accent-color: var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.daily progress {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+.controls {
+  flex-wrap: wrap;
+  gap: 0;
+}
+.controls button {
+  font-size: 0.83rem;
+  padding: 6px;
+  margin: 0;
+}
+.recap {
+  border-block-end: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  font-size: 0.94rem;
+}
+.recap div {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.desk .hero {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  column-gap: 10px;
+  align-content: start;
+}
+.desk .hero .art {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+}
+.desk .hero small {
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+}
+.desk .hero h2 {
+  font-size: 1.15rem;
+  margin: 5px 0;
+  line-height: 1.23;
+}
+.desk .hero p {
+  margin: 0;
+  font-size: 0.87rem;
+}
+.desk .hero button.go {
+  grid-column: 1/-1;
+  background: var(--soft) !important;
+  color: var(--accent);
+  box-shadow: none;
+  margin: 12px 0 0;
+  min-height: 44px;
+  padding: 10px;
+}
+main[data-route="shop"] .view {
+  margin-top: 12px;
+}
+main[data-route="shop"] .art {
+  aspect-ratio: 2.15;
+}
+main[data-route="shop"] h1 {
+  font-size: clamp(1.35rem, 5.8vw, 1.8rem);
+  line-height: 1.25;
+}
+main[data-route="shop"] header {
+  gap: 4px;
+  padding-bottom: 10px;
+}
+main[data-route="shop"] progress {
+  flex: 1;
+  min-width: 36px;
+}
+@media (max-width: 360px) {
+  header {
+    gap: 4px;
+  }
+  header strong {
+    font-size: 1rem;
+  }
+  .daily .well {
+    width: 32px;
+    height: 34px;
+  }
+  .sessionHead h2 {
+    font-size: 1.28rem;
+  }
+  .desk .hero .art {
+    aspect-ratio: 0.85;
+  }
+}
+
+.streakLink .announce {
+  margin: 0;
+  padding: 0;
+}
+
+main[data-route="shop"] .dock {
+  position: static;
+  background: transparent;
+}
+main[data-route="shop"] .dock .segment {
+  margin-top: 12px;
+}
+main[data-route="shop"] .dock textarea {
+  background: var(--bg);
+}
+.daily .controls button {
+  min-height: 44px;
+}
+@media (min-width: 990px) {
+  .daily ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+  .daily li:nth-child(2) {
+    border-top: 0;
+  }
+  .daily .controls {
+    justify-content: start;
+    gap: 20px;
+  }
+  .daily .go {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+}
+
+/* The course list extends beyond the first screen even at desktop sizes. */
+.libraryLoading {
+  min-height: 100vh;
+  min-height: 100svh;
+}

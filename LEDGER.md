@@ -136,3 +136,13 @@ Checkpoint 36 · All 100 pages opened offline at 375 × 812 in Chromium with a d
 Checkpoint 37 · Final local verification passed. Build, types, lint, nine Node groups, disposable PostgreSQL, two simulated account cases, 82 guest cases with two intentional skips and 100 offline Arabic routes. Six screenshots and local performance samples regenerated. See GRAMMAR_REPORT.md for release scope, curriculum limitations and pending review. No production deployment.
 
 Checkpoint 38 · Profile now uses the study calendar and saved daily goal for its overview. Added grouped settings, shared Lucide controls, illustrated skyline and mobile navigation. Verified with the production build, lint, types, Node tests, database integration, two simulated account tests and 84 passing Chromium/WebKit guest cases (two account skips). Profile persistence and 320px English, Turkish and Arabic layouts are covered by profile.spec.ts. Regenerated study and grammar previews and verified 100 offline routes. No physical device testing or deployment.
+
+Checkpoint 39 · Node 22.21.0, npm ci and baseline check passed. Baseline session interruption passed in Chromium and WebKit. Captured 12 baseline screens. Shared calendar subscription and session itinerary under verification.
+
+Checkpoint 40 · Fixed WebKit transcript persistence by waiting for the exercise write. Kept the delayed activity mounted through feedback after live evidence changed. Added Weak areas, case repair and a delayed prompt, Turkish letter insertion, three studio branches and listening-first shadowing. Verifying lazy route chunks and guest, account and offline regressions.
+
+Checkpoint 41 · Verified two simulated accounts including a seven-record guest import spanning two sync batches. Four guest backup, DST and offline replacement cases passed. Correcting deferred Cards title and first-install service worker control before a clean suite.
+
+Checkpoint 42 · A repeated WebKit trace caught a second Academy heading focus between textarea focus and input. The resulting transcript write contained an empty string. Removed the duplicate effect and kept shared focus on first heading mount. Added assertions before transcript reveal as well as after reload.
+
+Checkpoint 43 · Release verification passed. Nine Node tests, content audit, lint, types, production build, PostgreSQL integration, two simulated account cases, 96 guest passes with two account-only skips, six repeated WebKit dictations and 100 offline routes. Reviewed screenshots and two rounds of lab samples. See SESSION_REPORT.md for the remaining learning, device and hosted gates. No deployment.

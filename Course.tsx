@@ -22,14 +22,7 @@ import related from "./related.json";
 import { label } from "./Setup";
 import { grade, date, recallFeedback } from "./logic";
 import type { State } from "./main";
-export const fresh = {
-  unit: "",
-  lesson: 0,
-  step: 0,
-  text: "",
-  hint: false,
-  assisted: false,
-};
+import { fresh } from "./courseState";
 type Props = {
   state: State;
   save: (

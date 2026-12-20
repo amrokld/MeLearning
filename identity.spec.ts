@@ -85,7 +85,9 @@ test("existing guest profile and offline downloads survive renaming", async ({
   ).toBe(5);
   await context.setOffline(true);
   await p.getByLabel("Turkish answer").fill("Updated draft");
-  await p.getByLabel("Switch theme").click();
+  await p.goto("/profile");
+  await p.getByRole("button", { name: "Dark theme", exact: true }).click();
+  await expect(p.locator("html")).toHaveClass("dark");
   await p.goto("/unit/A1-1");
   await expect(p.getByText("Discover the phrase")).toBeVisible();
   await p.goto("/lab");

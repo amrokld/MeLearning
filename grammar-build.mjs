@@ -18,7 +18,7 @@ const sourceGroups = {
   Y: "people show",
   L: "alphabet two",
   H: "alphabet casing vowels sounds two four harden soften buffer plural loss",
-  S: "particle links ki nownegative rhetoric",
+  S: "locative particle links ki nownegative rhetoric",
   P: "writing casing",
   Z: "syllables",
   A: "toward locative from object genitive",

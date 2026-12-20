@@ -10,6 +10,7 @@ test("email, interrupted guest import, retry, fresh restore and isolation", asyn
   test.setTimeout(60000);
   const rows = new Map<string, Record<string, unknown>>();
   let reject = true;
+  const batches: string[][] = [];
   async function open() {
     const page = await browser.newPage({
       serviceWorkers: "block",
@@ -64,6 +65,7 @@ test("email, interrupted guest import, retry, fresh restore and isolation", asyn
             });
           return e.id;
         });
+        batches.push(ids);
         if (reject) return respond({ message: "ack lost" }, 400);
         return respond(ids);
       }
@@ -89,21 +91,38 @@ test("email, interrupted guest import, retry, fresh restore and isolation", asyn
     await p.getByText(/Synced ·/).waitFor();
   }
   const first = await open();
+  await first.goto("/lab");
+  for (const [word, answer] of [
+    ["ev", "evdeyim"],
+    ["park", "parktayım"],
+    ["iş", "işteyim"],
+  ]) {
+    await first.getByRole("button", { name: word, exact: true }).click();
+    await first.getByLabel("Turkish answer").fill(answer);
+    await first.getByText("Predict", { exact: true }).click();
+    await expect(
+      first.getByText("Correct · " + answer, { exact: true }),
+    ).toBeVisible();
+  }
+  await expect(first.locator(".streakLink span").first()).toHaveText("1");
   await first.goto("/cards");
   await first.getByPlaceholder("Turkish phrase").fill("Bugün müsait misiniz?");
   await first.getByPlaceholder("Situation or guess").fill("Guest phrase");
   await first.getByText("Save card").click();
   await expect(first.getByPlaceholder("Turkish phrase")).toHaveValue("");
   await login(first);
+  await expect(first.locator(".streakLink span").first()).toHaveText("0");
   await first.getByText("Review guest progress").click();
   await first.getByText("Merge this guest history").click();
   await first.getByText(/Sync failed/).waitFor();
   const count = rows.size;
-  expect(count).toBeGreaterThan(0);
+  expect(count).toBe(6);
   reject = false;
   await first.reload();
   await first.getByText(/Synced ·/).waitFor();
-  expect(rows.size).toBe(count);
+  expect(batches.at(-2)).toEqual(batches[0]);
+  expect(batches.at(-1)).toHaveLength(1);
+  expect(rows.size).toBe(count + 1);
   await first.goto("/grammar/booklocative");
   const star = (page: Page) => page.getByRole("button", { name: /Bookmark/ });
   await star(first).click();
@@ -116,6 +135,7 @@ test("email, interrupted guest import, retry, fresh restore and isolation", asyn
   await expect.poll(() => rows.size).toBeGreaterThanOrEqual(count + 2);
   const fresh = await open();
   await login(fresh);
+  await expect(fresh.locator(".streakLink span").first()).toHaveText("1");
   await fresh.goto("/grammar/booklocative");
   await expect(star(fresh)).toHaveAttribute("aria-pressed", "true");
   await fresh.getByText("Notes and mistakes", { exact: true }).click();
@@ -126,6 +146,7 @@ test("email, interrupted guest import, retry, fresh restore and isolation", asyn
   await expect(fresh.getByText("Guest phrase")).toBeVisible();
   const other = await open();
   await login(other, "two@example.org");
+  await expect(other.locator(".streakLink span").first()).toHaveText("0");
   await other.goto("/grammar/booklocative");
   await expect(star(other)).toHaveAttribute("aria-pressed", "false");
   await other.getByText("Notes and mistakes", { exact: true }).click();

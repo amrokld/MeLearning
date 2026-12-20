@@ -3,6 +3,9 @@ import { useActivity } from "./activity";
 import { useUi } from "./Locale";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { weeklyForms } from "./study";
+import { queue } from "./reviews";
+import { useLearning } from "./Learning";
 import { pairs } from "./progress";
 import type { EventRow } from "./storage";
 import type { State } from "./main";
@@ -38,6 +41,9 @@ export function Replay({
   full: boolean;
 }) {
   const activity = useActivity();
+  const { s } = useLearning(),
+    stats = weeklyForms(events, s.week),
+    dueCards = queue(state.cards, state.mute).length;
   const ui = useUi();
 
   const [text, T] = useState(""),
@@ -54,7 +60,24 @@ export function Replay({
       </Link>
     ) : null;
   return (
-    <section id="replay">
+    <section>
+      <p>
+        <bdi dir="ltr">{s.active}/7</bdi> {ui("Study days")} · {dueCards}{" "}
+        {ui("due")}
+      </p>
+      <h3>{ui("Independent attempts by topic")}</h3>
+      {stats.length ? (
+        stats.map(([concept, score]) => (
+          <p key={concept}>
+            {ui(concept)} · {score.right}/{score.total}
+          </p>
+        ))
+      ) : (
+        <p>{ui("Try two different prompts in one topic without hints.")}</p>
+      )}
+      <Link className="row" to={dueCards ? "/cards" : "/practice#weak"}>
+        {ui(dueCards ? "Review due cards" : "Weak areas")}
+      </Link>
       <label>
         {ui("Replay day")}
         <select
@@ -69,13 +92,13 @@ export function Replay({
         </select>
       </label>
       <p>
-        {ui(
-          done.length
-            ? done.filter((x) => x.later.action.endsWith(" match")).length +
-                " / " +
-                done.length +
-                " delayed attempts matched the model."
-            : "Not enough evidence for delayed recall.",
+        {done.length ? (
+          <>
+            {done.filter((x) => x.later.action.endsWith(" match")).length} /{" "}
+            {done.length} {ui("delayed attempts matched the model.")}
+          </>
+        ) : (
+          ui("Not enough evidence for delayed recall.")
         )}{" "}
         {ui(
           "A new situation opens seven days after your first independent recall. Other phrasings can be valid.",

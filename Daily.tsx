@@ -1,12 +1,33 @@
 import { useUi } from "./Locale";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { db, type EventRow } from "./storage";
+import { useLearning } from "./Learning";
+import {
+  Layers,
+  BookOpen,
+  MessagesSquare,
+  Headphones,
+  GraduationCap,
+  PenLine,
+  Check,
+  Timer,
+  SkipForward,
+} from "lucide-react";
 import type { State } from "./main";
-import { blank, plan, interpret, retained } from "./study";
+import {
+  blank,
+  plan,
+  interpret,
+  retained,
+  result,
+  belongs,
+  revisit,
+  weakAreas,
+  type Step,
+} from "./study";
 import { available, catalog } from "./packLoader";
 import { pairs, shift } from "./progress";
-import { date } from "./logic";
+
 import { queue, history } from "./reviews";
 import { label } from "./Setup";
 export type Props = {
@@ -19,24 +40,12 @@ export type Props = {
   audio: (text: string) => ReactNode;
 };
 export function useEvidence() {
-  const [rows, set] = useState<EventRow[]>([]);
-  useEffect(() => {
-    let alive = true;
-    db.table("events")
-      .toArray()
-      .then((x) => {
-        if (alive) set(x);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return rows;
+  return useLearning().events;
 }
 export function Daily({ s, save }: Pick<Props, "s" | "save">) {
   const ui = useUi();
 
-  const events = useEvidence(),
+  const { events, today, ready } = useLearning(),
     t = (text: string) => label(s.language, text),
     nav = useNavigate();
   const [offline, O] = useState(!navigator.onLine),
@@ -58,8 +67,7 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
         .then(U)
         .catch(() => U([]));
   }, [offline]);
-  const session = s.session,
-    today = date(new Date(), s.zone);
+  const session = s.session;
   const options = catalog.filter((u) => !offline || units.includes(u.id));
   const resume =
     !!s.course.step &&
@@ -78,12 +86,9 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
     .map(interpret)
     .filter((x) => x !== null)
     .sort((a, b) => b.time - a.time);
-  const weak = attempts.find(
-    (a, i) =>
-      /^(?:[a-z]+-\d+|book[a-z]+)$/.test(a.id) &&
-      !a.correct &&
-      attempts.findIndex((b) => a.id === b.id) === i,
-  );
+  const weak = weakAreas(events, today)
+    .map((x) => revisit(x.last.id))
+    .find(Boolean);
   const overdue = attempts.find(
     (a) =>
       a.id.endsWith("-apply") &&
@@ -113,12 +118,13 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
         times.reduce((v, x) => v + (x.elapsed ?? 0), 0) / 1000 / times.length,
       )
     : 20;
+  const due = queue(s.cards, s.mute).length;
   const steps = plan(s.minutes, {
-    due: queue(s.cards, s.mute).length,
+    due,
     seconds,
     unit,
     resume,
-    weak: overdue?.id.split("-")[0] ?? weak?.id.replace("-", "/") ?? "",
+    weak: overdue?.id.split("-")[0] ?? weak ?? "",
     repair: !!s.errors.length,
     delayed: !!pairs(events, today).due.length,
     recovery,
@@ -126,118 +132,242 @@ export function Daily({ s, save }: Pick<Props, "s" | "save">) {
     goal: s.goal,
   });
   const current = session.steps[session.index];
-  async function start() {
-    if (
-      await save({
-        session: { ...blank, steps, started: Date.now(), budget: s.minutes },
-      })
-    )
-      nav(steps[0].url);
-  }
-  if (!current || session.end) {
-    const recent = events.filter(
-      (e) => e.time >= session.started && e.time <= session.end,
-    );
-    const forms = recent.map(interpret).filter((a) => a !== null);
-    return (
-      <section className="daily">
-        {offline && <small>{ui("Offline")}</small>}
-        {session.end > 0 && (
-          <>
-            <h2>{ui("Session summary")}</h2>
-            <p>
-              {forms.filter((a) => a.independent && a.correct).length}{" "}
-              {ui("independent study matches ·")}{" "}
-              {forms.filter((a) => !a.correct).length} {ui("to revisit ·")}{" "}
-              {recent.filter((e) => e.action.startsWith("review ")).length}{" "}
-              {ui("review attempts ·")} {session.skips} {ui("skipped")}
-            </p>
-            <p>
-              {[...new Set(forms.map((a) => a.id.split("-")[0]))].join(" · ")}
-            </p>
-          </>
-        )}
-        <h2>
-          {recovery ? ui("Ease back in") : t("Study plan")} ·{" "}
-          <bdi>
-            {steps.reduce((a, b) => a + b.minutes, 0)}{" "}
-            {s.language === "ar"
-              ? "دقيقة"
-              : s.language === "tr"
-                ? "dk"
-                : ui("min")}
-          </bdi>
-        </h2>
-        <p>
-          {steps
-            .map((x) => t(x.title))
-            .join(s.language === "ar" ? " ← " : " → ")}
-        </p>
-        <button type="button" className="go" onClick={start}>
-          {t(session.end ? "Continue learning" : "Start today’s session")}
-        </button>
-      </section>
-    );
-  }
-  const unavailable =
+
+  const [busy, setBusy] = useState(false);
+  const active = !!current && !session.end;
+  const items = active ? session.steps : steps;
+  const unavailable = (step: Step) =>
     (offline &&
-      current.url.startsWith("/unit/") &&
-      !units.includes(current.url.slice(6))) ||
-    ((s.mute || (offline && !units.includes(s.listening.split(".")[0]))) &&
-      current.url === "/listen");
-  function advance(skip: boolean) {
-    const index = session.index + 1;
-    return save({
-      session: {
-        ...session,
-        index,
-        skips: session.skips + Number(skip),
-        end: index === session.steps.length ? Date.now() : 0,
-      },
+      step.url.startsWith("/unit/") &&
+      !units.includes(step.url.slice(6))) ||
+    (step.url === "/listen" &&
+      (s.mute || (offline && !units.includes(s.listening.split(".")[0]))));
+  const remainingMinutes = items
+    .slice(active ? session.index : 0)
+    .reduce((n, x) => n + x.minutes, 0);
+  const recent = events.filter(
+    (e) => e.time >= session.started && e.time <= (session.end || Date.now()),
+  );
+  const outcomes = recent.map(result).filter((x) => x !== null);
+  const attempted =
+    active &&
+    recent.some(
+      (e) =>
+        e.time >= (current.since ?? session.started) && belongs(current.url, e),
+    );
+  async function commit(next: typeof session, url?: string) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if ((await save({ session: next })) && url) nav(url);
+    } finally {
+      setBusy(false);
+    }
+  }
+  function start() {
+    if (!ready || !steps.length || unavailable(steps[0])) return;
+    void commit(
+      { ...blank, steps, started: Date.now(), budget: s.minutes },
+      steps[0].url,
+    );
+  }
+  function advance(mode: "skip" | "next" | "end" | "replace") {
+    const index = session.index + Number(mode === "skip" || mode === "next"),
+      now = Date.now();
+    const updated = session.steps.map((x, i): Step => {
+      if (i === session.index) {
+        if (mode === "replace")
+          return {
+            ...x,
+            title: "Grammar practice",
+            url: "/grammar/place",
+            since: now,
+          };
+        return {
+          ...x,
+          outcome:
+            mode === "skip" ? "Skipped" : attempted ? "Practised" : "Advanced",
+        };
+      }
+      return i === index ? { ...x, since: now } : x;
+    });
+    void commit({
+      ...session,
+      steps: updated,
+      index,
+      skips: session.skips + Number(mode === "skip"),
+      end: index >= updated.length || mode === "end" ? now : 0,
     });
   }
   return (
-    <section className="daily">
-      <small>
-        {session.index + 1} / {session.steps.length} · {current.minutes}{" "}
-        {ui("min")}
-      </small>
-      <h2>{t(current.title)}</h2>
-      {unavailable ? (
-        <button
-          type="button"
-          onClick={() =>
-            save({
-              session: {
-                ...session,
-                steps: session.steps.map((x, i) =>
-                  i === session.index
-                    ? { ...x, title: "Grammar practice", url: "/grammar/place" }
-                    : x,
-                ),
-              },
-            })
-          }
-        >
-          {ui("Replace unavailable activity")}
-        </button>
-      ) : (
-        <Link className="go" to={current.url}>
-          {t("Resume session")}
-        </Link>
+    <section className="daily" aria-busy={busy}>
+      {session.end > 0 && (
+        <div className="recap">
+          <h2>{ui("Session summary")}</h2>
+          <p>
+            {outcomes.filter((x) => x.independent && x.correct).length}{" "}
+            {ui("independent study matches ·")}{" "}
+            {outcomes.filter((x) => !x.independent).length}{" "}
+            {ui("guided attempts")} ·{" "}
+            {outcomes.filter((x) => !x.correct).length} {ui("to revisit ·")}{" "}
+            {recent.filter((e) => e.action.startsWith("review ")).length}{" "}
+            {ui("review attempts ·")} {session.skips} {ui("skipped")}
+          </p>
+          {session.steps.map(
+            (item) =>
+              item.outcome && (
+                <div key={item.url + item.since}>
+                  {t(item.title)} ·{" "}
+                  {ui(
+                    item.outcome === "Advanced"
+                      ? "Moved on without an attempt"
+                      : item.outcome,
+                  )}
+                </div>
+              ),
+          )}
+        </div>
       )}
-      <button type="button" onClick={() => advance(false)}>
-        {t("Next activity")}
-      </button>
-      <button type="button" onClick={() => advance(true)}>
-        {t("Skip")}
-      </button>
-      <button
-        type="button"
-        onClick={() => save({ session: { ...session, end: Date.now() } })}
-      >
-        {t("Finish early")}
-      </button>
+      <div className="sessionHead">
+        <h2>
+          {active
+            ? t(current.title)
+            : session.end
+              ? ui("Up next")
+              : recovery
+                ? ui("Ease back in")
+                : t("Study plan")}
+        </h2>
+        <span>
+          <Timer size={16} aria-hidden />≈{remainingMinutes} {ui("min")}
+        </span>
+      </div>
+      <small>
+        {active ? (
+          <>
+            <bdi dir="ltr">
+              {session.index + 1} / {items.length}
+            </bdi>{" "}
+            · {ui("Time remaining")}
+          </>
+        ) : (
+          items.length + " " + ui("activities")
+        )}
+        {!active && !due && " · " + ui("No reviews due")}
+        {offline && " · " + ui("Offline")}
+      </small>
+      {active && (
+        <progress
+          max={items.length}
+          value={session.index}
+          aria-label={ui("Progress")}
+        />
+      )}
+      <ol>
+        {items.map((x, i) => {
+          const currentRow = i === (active ? session.index : 0);
+          const Glyph =
+            x.outcome === "Skipped"
+              ? SkipForward
+              : x.outcome === "Practised"
+                ? Check
+                : x.url === "/cards"
+                  ? Layers
+                  : x.url === "/listen"
+                    ? Headphones
+                    : x.url.startsWith("/grammar")
+                      ? GraduationCap
+                      : x.url.startsWith("/unit")
+                        ? BookOpen
+                        : x.url === "/practice" || x.url === "/shop"
+                          ? MessagesSquare
+                          : PenLine;
+          return (
+            <li
+              key={x.url + x.since}
+              aria-current={currentRow ? "step" : undefined}
+            >
+              <span className="well">
+                <Glyph size={19} aria-hidden />
+              </span>
+              <div>
+                {t(x.title)}
+                {(x.outcome ||
+                  (active && i < session.index) ||
+                  (currentRow && attempted)) && (
+                  <div className="result">
+                    {ui(
+                      x.outcome === "Advanced"
+                        ? "Moved on without an attempt"
+                        : (x.outcome ??
+                            (currentRow
+                              ? "Practised"
+                              : "Moved on without an attempt")),
+                    )}
+                  </div>
+                )}
+              </div>
+              <span>
+                {x.minutes} {ui("min")}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {!items.length ? (
+        <Link to="/quick">{ui("2 min")}</Link>
+      ) : active ? (
+        <>
+          {unavailable(current) ? (
+            <button
+              type="button"
+              disabled={busy}
+              className="go"
+              onClick={() => advance("replace")}
+            >
+              {ui("Replace unavailable activity")}
+            </button>
+          ) : (
+            <Link className="go" to={current.url}>
+              {t("Resume session")}
+            </Link>
+          )}
+          <div className="controls">
+            {(["next", "skip", "end"] as const).map((mode, i) => (
+              <button
+                key={mode}
+                type="button"
+                disabled={busy}
+                onClick={() => advance(mode)}
+              >
+                {t(["Next activity", "Skip", "Finish early"][i])}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <button
+          className="go"
+          type="button"
+          disabled={busy || !ready}
+          onClick={start}
+        >
+          {t(session.end ? "Continue learning" : "Start today’s session")}
+        </button>
+      )}
+      <details>
+        <summary>{ui("Why this activity?")}</summary>
+        {ui(
+          (active ? current : items[0])?.url === "/cards"
+            ? "These cards are due for review."
+            : (active ? current : items[0])?.url.startsWith("/grammar/") &&
+                (active ? current : items[0]).title !== "Grammar practice"
+              ? "A previous attempt needs another look."
+              : (active ? current : items[0])?.title === "Resume lesson"
+                ? "Continue from your saved step."
+                : "This fits your study time and available lessons.",
+        )}
+      </details>
     </section>
   );
 }

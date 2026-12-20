@@ -1,4 +1,84 @@
 {
+  "Weak areas": [
+    "نقاط الضعف",
+    "Zorlandığım konular"
+  ],
+  "Two related misses are needed to suggest practice.": [
+    "نقترح تمرينًا بعد خطأين مرتبطين بالموضوع نفسه.",
+    "Alıştırma önermek için aynı konuda iki hata gerekiyor."
+  ],
+  "Latest answer": [
+    "آخر إجابة",
+    "Son yanıt"
+  ],
+  "Try again without hints": [
+    "حاول مجددًا دون تلميحات",
+    "İpucu olmadan tekrar dene"
+  ],
+  "Revisit": [
+    "مراجعة",
+    "Tekrar et"
+  ],
+  "Three short challenges": [
+    "ثلاثة تحديات قصيرة",
+    "Üç kısa görev"
+  ],
+  "Turkish keyboard": [
+    "لوحة مفاتيح تركية",
+    "Türkçe klavye"
+  ],
+  "Ending": [
+    "النهاية",
+    "Son bölüm"
+  ],
+  "Hint": [
+    "تلميح",
+    "İpucu"
+  ],
+  "After a voiceless consonant such as k, use t instead of d in this ending.": [
+    "بعد حرف مهموس مثل k استخدم t بدلًا من d في هذه اللاحقة.",
+    "Bu ekte k gibi sert ünsüzlerden sonra d yerine t kullan."
+  ],
+  "Check the last vowel. Use a after a, ı, o, u and e after e, i, ö, ü.": [
+    "راجع آخر حرف صوتي. استخدم a بعد a, ı, o, u و e بعد e, i, ö, ü.",
+    "Son ünlüye bak. a, ı, o, u sonrasında a, e, i, ö, ü sonrasında e kullan."
+  ],
+  "Case endings": [
+    "لواحق الحالة",
+    "Hâl ekleri"
+  ],
+  "Vowel harmony": [
+    "التوافق الصوتي",
+    "Ünlü uyumu"
+  ],
+  "Negation": [
+    "النفي",
+    "Olumsuzluk"
+  ],
+  "Tense": [
+    "الزمن",
+    "Zaman"
+  ],
+  "Word order": [
+    "ترتيب الكلمات",
+    "Söz dizimi"
+  ],
+  "Listening": [
+    "الاستماع",
+    "Dinleme"
+  ],
+  "Vocabulary": [
+    "المفردات",
+    "Kelimeler"
+  ],
+  "Spelling": [
+    "الإملاء",
+    "Yazım"
+  ],
+  "Grammar": [
+    "القواعد",
+    "Dil bilgisi"
+  ],
   "Conjugation explorer": [
     "مستكشف التصريف",
     "Fiil çekimleri"
@@ -26,10 +106,6 @@
   "entries": [
     "مدخل",
     "madde"
-  ],
-  "Grammar": [
-    "القواعد",
-    "Dil bilgisi"
   ],
   "Try a full sentence. Compare other natural responses yourself.": [
     "جرّب جملة كاملة وقارن بنفسك أي صياغة طبيعية أخرى.",
@@ -338,10 +414,6 @@
   "Check": [
     "تحقق",
     "Kontrol et"
-  ],
-  "Hint": [
-    "تلميح",
-    "İpucu"
   ],
   "Self-check": [
     "تقييم ذاتي",
@@ -1255,10 +1327,6 @@
     "بطاقة منفصلة",
     "Ayrı kart"
   ],
-  "Vocabulary": [
-    "المفردات",
-    "Kelimeler"
-  ],
   "Add to I Learn": [
     "إضافة إلى أتعلّم",
     "Öğreniyorum’a ekle"
@@ -1512,8 +1580,8 @@
     "Açılıştan önce"
   ],
   "independent first attempts matched this week.": [
-    "محاولات أولى مستقلة مطابقة هذا الأسبوع.",
-    "bağımsız ilk deneme bu hafta eşleşti."
+    "محاولات أولى مستقلة طابقت النموذج هذا الأسبوع.",
+    "bağımsız ilk deneme bu hafta örnekle eşleşti."
   ],
   "Not enough evidence yet. Try a recall task without hints.": [
     "لا توجد بيانات كافية بعد. جرّب الاسترجاع دون تلميح.",
@@ -2084,7 +2152,7 @@
     "Cumartesi"
   ],
   "delayed attempts matched the model.": [
-    "محاولات مؤجلة مطابقة للنموذج.",
+    "محاولات مؤجلة طابقت النموذج.",
     "gecikmeli deneme örnekle eşleşti."
   ],
   "Not enough evidence for delayed recall.": [
@@ -2106,10 +2174,6 @@
   "needed practice": [
     "احتاج تدريباً",
     "çalışma gerekti"
-  ],
-  "Listening": [
-    "الاستماع",
-    "Dinleme"
   ],
   "Which detail does the staff member ask for?": [
     "عن أي تفصيل يسأل الموظف؟",
@@ -3010,5 +3074,117 @@
   "Listen": [
     "استمع",
     "Dinle"
+  ],
+  "Retry loading history": [
+    "أعد تحميل السجل",
+    "Geçmişi yeniden yükle"
+  ],
+  "guided attempts": [
+    "محاولات بمساعدة",
+    "destekli deneme"
+  ],
+  "Up next": [
+    "الخطوة التالية",
+    "Sırada"
+  ],
+  "Time remaining": [
+    "الوقت المتبقي",
+    "Kalan süre"
+  ],
+  "activities": [
+    "أنشطة",
+    "etkinlik"
+  ],
+  "Practised": [
+    "تم التدريب",
+    "Çalışıldı"
+  ],
+  "Skipped": [
+    "تم التخطي",
+    "Atlandı"
+  ],
+  "Why this activity?": [
+    "لماذا هذا النشاط؟",
+    "Neden bu etkinlik?"
+  ],
+  "These cards are due for review.": [
+    "حان وقت مراجعة هذه البطاقات.",
+    "Bu kartları tekrar etme zamanı geldi."
+  ],
+  "A previous attempt needs another look.": [
+    "حان وقت مراجعة محاولة سابقة.",
+    "Önceki bir denemeyi tekrar gözden geçir."
+  ],
+  "Continue from your saved step.": [
+    "تابع من الخطوة المحفوظة.",
+    "Kaldığın adımdan devam et."
+  ],
+  "This fits your study time and available lessons.": [
+    "يتناسب مع وقت الدراسة والدروس المتاحة.",
+    "Çalışma sürene ve mevcut derslere uygun."
+  ],
+  "Hotel reception": [
+    "استقبال الفندق",
+    "Otel resepsiyonu"
+  ],
+  "Lunch break": [
+    "استراحة الغداء",
+    "Öğle molası"
+  ],
+  "Job application": [
+    "طلب وظيفة",
+    "İş başvurusu"
+  ],
+  "A1 · Check in and ask for a quiet room.": [
+    "A1 · سجّل الوصول واطلب غرفة هادئة.",
+    "A1 · Giriş yap ve sessiz bir oda iste."
+  ],
+  "A2 · Order a meal to take away before a meeting.": [
+    "A2 · اطلب وجبة لتأخذها معك قبل اجتماع.",
+    "A2 · Toplantıdan önce paket yemek sipariş et."
+  ],
+  "B1 · Agree on a way to submit a missing reference.": [
+    "B1 · اتفق على طريقة لإرسال خطاب توصية ناقص.",
+    "B1 · Eksik referans mektubunu nasıl göndereceğini kararlaştır."
+  ],
+  "Listen first": [
+    "استمع أولًا",
+    "Önce dinle"
+  ],
+  "Synthetic voice when available. Use the transcript offline.": [
+    "صوت اصطناعي عند توفره. استخدم النص دون اتصال.",
+    "Varsa yapay ses kullanılır. Çevrimdışıyken metni kullan."
+  ],
+  "Shadow this line": [
+    "ردّد هذه الجملة",
+    "Bu cümleyi tekrarla"
+  ],
+  "Listen, record yourself and compare. The recording stays in this tab.": [
+    "استمع وسجّل صوتك وقارن. يبقى التسجيل في علامة التبويب هذه.",
+    "Dinle, sesini kaydet ve karşılaştır. Kayıt bu sekmede kalır."
+  ],
+  "Independent attempts by topic": [
+    "المحاولات المستقلة حسب الموضوع",
+    "Konuya göre bağımsız denemeler"
+  ],
+  "Try two different prompts in one topic without hints.": [
+    "جرّب سؤالين مختلفين في موضوع واحد دون تلميحات.",
+    "Bir konuda iki farklı soruyu ipucu olmadan dene."
+  ],
+  "Review due cards": [
+    "راجع البطاقات المستحقة",
+    "Kartları tekrar et"
+  ],
+  "Plan settings": [
+    "إعدادات الخطة",
+    "Plan ayarları"
+  ],
+  "Moved on without an attempt": [
+    "انتقلت دون محاولة",
+    "Denemeden geçildi"
+  ],
+  "No reviews due": [
+    "لا مراجعات مستحقة",
+    "Bekleyen tekrar yok"
   ]
 }

@@ -38,7 +38,7 @@ Grouped concepts share pages, including idiom and register contrasts. The invent
 | bare | A1 | Yalın hâl | Nominative and bare objects | الرفع والاسم المجرد | compound | object | M, G, O | EN + AR | 3 | 6 | Draft |
 | object | A1 | Belirtme hâli | Accusative case | حالة المفعول به | bare | bare, toward | M, G, A, O | EN + AR | 3 | 6 | Draft |
 | toward | A1 | Yönelme hâli | Dative case | حالة الاتجاه | object | object, locative | M, G, A, U | EN + AR | 3 | 6 | Draft |
-| locative | A1 | Bulunma hâli | Locative case | حالة المكان | toward | from, toward, links | M, G, A | EN + AR | 3 | 6 | Draft |
+| locative | A1 | Bulunma hâli | Locative case | حالة المكان | toward | from, toward, links | M, G, S, A | EN + AR | 3 | 6 | Draft |
 | from | A1 | Ayrılma hâli | Ablative case | حالة الانفصال | locative | locative | M, G, A | EN + AR | 3 | 6 | Draft |
 | with | A1 | Vasıta ve birliktelik | Instrument and company with ile | الأداة والمصاحبة | from | count | M, G | EN + AR | 3 | 6 | Draft |
 | count | A1 | Sayılar ve sıra | Cardinals and ordinals | الأعداد والترتيب | with | infinitive | M, G | EN + AR | 3 | 6 | Draft |

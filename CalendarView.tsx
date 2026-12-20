@@ -9,10 +9,14 @@ import {
 } from "lucide-react";
 import { useUi } from "./Locale";
 import { useState, useEffect } from "react";
-import { db, type EventRow } from "./storage";
-import { Replay } from "./Replay";
-import { calendar, performanceFor, streak, zoneValid } from "./progress";
-import { date } from "./logic";
+import { useLearning } from "./Learning";
+import { Suspense, lazy } from "react";
+import { pairs } from "./progress";
+const Replay = lazy(() =>
+  import("./Replay").then((m) => ({ default: m.Replay })),
+);
+import { performanceFor, zoneValid } from "./progress";
+import { useLocation } from "react-router-dom";
 import type { State } from "./main";
 export function Progress({
   state,
@@ -33,39 +37,19 @@ export function Progress({
 }) {
   const ui = useUi();
 
-  const [events, set] = useState<EventRow[]>([]),
-    [zone, Z] = useState(state.zone),
+  const { events, today, days, s, ready } = useLearning(),
+    { hash, key } = useLocation();
+  const [zone, Z] = useState(state.zone),
     [bad, E] = useState(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh event evidence on a new persisted state
   useEffect(() => {
-    let ready = true;
-    db.table("events")
-      .toArray()
-      .then((rows) => {
-        if (ready) set(rows);
-      });
-    return () => {
-      ready = false;
-    };
-  }, [state]);
-  const [now, tick] = useState(() => new Date());
-  useEffect(() => {
-    const refresh = () => tick(new Date());
-    const timer = setInterval(refresh, 30000);
-    window.addEventListener("focus", refresh);
-    return () => {
-      clearInterval(timer);
-      window.removeEventListener("focus", refresh);
-    };
-  }, []);
-  useEffect(() => {
-    if (full && location.hash === "#replay" && events.length)
-      document.getElementById("replay")?.scrollIntoView();
-  }, [full, events.length]);
-  const today = date(now, state.zone),
-    days = calendar(state.days, events),
-    s = streak(days, today),
-    r = performanceFor(events, today);
+    if (full && ready && key && (hash === "#replay" || hash === "#progress")) {
+      const frame = requestAnimationFrame(() =>
+        document.getElementById(hash.slice(1))?.scrollIntoView(),
+      );
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [full, ready, key, hash]);
+  const r = performanceFor(events, today);
   const week = (
     <div className="week">
       {s.week.map((day) => (
@@ -139,7 +123,7 @@ export function Progress({
             : state.language === "tr"
               ? "günlük seri"
               : "day streak"}{" "}
-          · {s.active}/7{" "}
+          · <bdi dir="ltr">{s.active}/7</bdi>{" "}
           {state.language === "ar"
             ? "أيام"
             : state.language === "tr"
@@ -147,23 +131,27 @@ export function Progress({
               : ui("days")}
         </small>
       )}
-      {!full && (
-        <Replay
-          state={state}
-          save={save}
-          today={today}
-          events={events}
-          full={full}
-        />
-      )}
+      {!full &&
+        new Date(today + "T12:00Z").getUTCDay() === state.replayDay &&
+        pairs(events, today).due.length > 0 && (
+          <Suspense fallback={null}>
+            <Replay
+              state={state}
+              save={save}
+              today={today}
+              events={events}
+              full={full}
+            />
+          </Suspense>
+        )}
       {full && (
         <>
-          <div className="panel">
+          <div id="progress" className="panel" tabIndex={-1}>
             <h2>
               <ChartNoAxesColumn aria-hidden />
               <span>{ui("Progress")}</span>
               <small>
-                {s.active}/7 {ui("days")}
+                {s.current} {ui("Day streak")} · {s.active}/7 {ui("days")}
               </small>
             </h2>
             {week}
@@ -212,21 +200,25 @@ export function Progress({
               <History aria-hidden />
               {ui("Weekly replay")}
             </h2>
-            <Replay
-              state={state}
-              save={save}
-              today={today}
-              events={events}
-              full={full}
-            />
+            <div id="replay">
+              <Suspense fallback={<progress aria-label={ui("Progress")} />}>
+                <Replay
+                  state={state}
+                  save={save}
+                  today={today}
+                  events={events}
+                  full={full}
+                />
+              </Suspense>
+            </div>
             <p>
-              {ui(
-                r.total
-                  ? r.correct +
-                      " / " +
-                      r.total +
-                      " independent first attempts matched this week."
-                  : "Not enough evidence yet. Try a recall task without hints.",
+              {r.total ? (
+                <>
+                  {r.correct} / {r.total}{" "}
+                  {ui("independent first attempts matched this week.")}
+                </>
+              ) : (
+                ui("Not enough evidence yet. Try a recall task without hints.")
               )}
             </p>
             {r.missed.length > 0 && (

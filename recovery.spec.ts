@@ -41,7 +41,7 @@ test("a v1 backup can add absent identifiers without replacing existing cards", 
   page,
 }) => {
   await page.goto("/profile");
-  await page.getByLabel("Switch theme").click();
+  await page.getByRole("button", { name: "Dark theme", exact: true }).click();
   await page.locator("input[type=file]").setInputFiles("legacy-backup.json");
   await expect(page.getByText(/1 conflicting cards/)).toBeVisible();
   await page.getByRole("button", { name: "Import missing cards" }).click();

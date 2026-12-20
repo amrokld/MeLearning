@@ -21,3 +21,11 @@ The existing lazy Academy route recognises book-prefixed topic slugs. The prefix
 To add a topic, insert a row under the intended level in content/grammar.txt. Supply a stable ID, trilingual titles, two explanations, two segmented examples, an erroneous form and a bilingual contrast. The correction defaults to example one. Register second-example corrections and comparison pairs in grammar-build.mjs. Add the matching independent prompt and accepted alternatives to content/recall.txt. Optional tables and custom gaps use the same topic ID. Run npm run audit:content, examine GRAMMAR_COVERAGE.md and update explicit count tests when expanding the inventory. Do not rename shipped topic IDs.
 
 Attempt actions use study plus slug, result, support mode and exercise kind. Notes and bookmark events use the same event log and sync queue. The latest value by event time wins. The active response draft is device-local and included in backups. Profile, Today, cards and recovery require no second database.
+
+## Shared study history
+
+Learning.tsx subscribes to Dexie liveQuery after boot selects the guest or signed-in database. One subscription supplies the header, Daily, Academy and Profile. The existing study clock refreshes at focus, on visibility changes and every 30 seconds. Calendar calculations use recorded local dates and the configured zone. Invalid dates and future rows cannot extend the displayed streak. No counter, storage key or database migration was introduced.
+
+Step.since and Step.outcome are optional local session data validated on import. Existing steps are readable. The session remains excluded from cloud deltas. Navigation and skips never write recall events. Practised means that matching activity evidence exists during the current step, including incorrect attempts. The recap reads submitted events within the session window, which can also include extra practice done outside the itinerary. It does not measure time on task.
+
+Route chunks and supplemental lesson data remain in the offline shell. First install claims open tabs on activation. A newer worker still waits for the prior clients to close. The heading observer handles deferred route titles, anchors and keyboard focus and disconnects after use or route change.

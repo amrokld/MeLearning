@@ -23,6 +23,8 @@ export default defineConfig({
         ),
       },
       workbox: {
+        // Control the first open tab once the offline shell is installed. Updates still wait.
+        clientsClaim: true,
         importScripts: ["/push.js"],
         navigateFallbackDenylist: [/^\/api\//, /\./],
         globIgnores: ["course/**"],

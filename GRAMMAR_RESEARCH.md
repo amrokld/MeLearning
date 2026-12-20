@@ -37,3 +37,7 @@ Maarif pp. 83–84 is the main sequence. Use the A1 permission formula before an
 TDK treats mi as an ending in spelling guidance while descriptive accounts often call it a particle. Teach both names, the space and the attached person marker together. The traditional heard past also covers inference and discovery. Word order exercises model a neutral answer, with alternatives left to comparison. English relative pronouns need no separate Turkish counterpart. Arabic adjective order and explicit case choices deserve contrastive practice. English transfer predictions are pedagogical hypotheses. Searches of Ankara TÖMER and Istanbul University did not yield a suitable detailed open syllabus for this register. No affiliation or endorsement.
 
 Source codes link topic families to evidence, including syllabus placement. They do not mean that a source checked a newly authored example. Morphology, translations, usage judgements and advanced placement require independent editorial review.
+
+## 2026-12-20 spelling check
+
+Reviewed [TDK on attached locative endings](https://yazim.tdk.gov.tr/content/03-bazi-kelime-ve-eklerin-yazilisi.html) and [TDK on separate additive da and de](https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/). Source S covers the spelling contrast in locative and links. The new park and work examples are original. The register comparison is an authored teaching draft pending educator review.

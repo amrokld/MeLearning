@@ -55,10 +55,15 @@ test("navigation, theme and reveal keep text opaque during motion", async ({
       "*,*::before,*::after {animation-play-state:paused !important;animation-delay:-40ms !important;}",
   });
   for (const theme of ["light", "dark"]) {
-    if (theme === "dark") await page.getByLabel("Switch theme").click();
-    await expect(page.getByLabel("Switch theme")).toHaveAttribute(
-      "aria-pressed",
-      String(theme === "dark"),
+    if (theme === "dark") {
+      await page.locator("header a[href='/profile']").click();
+      await page
+        .getByRole("button", { name: "Dark theme", exact: true })
+        .click();
+      await page.locator("nav a[href='/today']").click();
+    }
+    await expect(page.locator("html")).toHaveClass(
+      theme === "dark" ? "dark" : "",
     );
     await expect(page.locator(".view")).toHaveCSS("opacity", "1");
     const scan = await new AxeBuilder({ page })

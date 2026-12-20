@@ -1,22 +1,32 @@
 import { useUi } from "./Locale";
+import { dialogueMeaning } from "./dialogue";
 import { Icon } from "./Icons";
 import { useState, type ReactNode } from "react";
 import { scenes, branch } from "./scenes";
-export const empty = { scene: -1, first: 0, last: 0, stage: 0, repeat: "" };
+import { empty } from "./courseState";
+import { lazy, Suspense } from "react";
+const Recorder = lazy(() => import("./Recorder"));
 type Session = typeof empty;
 export function Studio({
   session: q,
+  explanation,
   commit,
   audio,
   savePhrase,
 }: {
   session: Session;
-  savePhrase: (line: string) => Promise<string>;
+  explanation: string;
+  savePhrase: (
+    line: string,
+    context: string,
+    translation?: [string, string],
+  ) => Promise<string>;
   commit: (p: Session, answer: string) => Promise<boolean>;
   audio: (t: string) => ReactNode;
 }) {
   const ui = useUi();
 
+  const [listen, L] = useState(false);
   const [independent, D] = useState(false),
     [draft, T] = useState(""),
     [shown, H] = useState(false),
@@ -29,6 +39,7 @@ export function Studio({
     set(true);
     try {
       if (await commit({ ...q, repeat: "", ...p }, answer)) {
+        Q(!listen || !!p.repeat);
         T("");
         H(false);
         M("");
@@ -52,6 +63,17 @@ export function Studio({
             <option value="independent">{ui("Try my own words first")}</option>
           </select>
         </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={listen}
+            onChange={(e) => {
+              L(e.target.checked);
+              if (e.target.checked) D(true);
+            }}
+          />
+          {ui("Listen first")}
+        </label>
         {scenes.map(([name, goal], i) => (
           <button
             type="button"
@@ -72,6 +94,16 @@ export function Studio({
         ))}
       </>
     );
+  const meaning = (text: string) => {
+    const pair = dialogueMeaning(q.scene, text);
+    if (!pair) return null;
+    const ar = explanation === "ar";
+    return (
+      <p dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "en"}>
+        {pair[ar ? 1 : 0]}
+      </p>
+    );
+  };
   const lines = branch(q.scene, q.first, q.last),
     line = lines[q.stage * 2];
   const options =
@@ -83,6 +115,9 @@ export function Studio({
       </button>
       <h2>{ui(x[0])}</h2>
       <p>{ui(x[1])}</p>
+      <small>
+        {ui("Synthetic voice when available. Use the transcript offline.")}
+      </small>
       {q.stage < 3 ? (
         <>
           <progress
@@ -99,7 +134,19 @@ export function Studio({
               {line}
             </h2>
           )}
+          {show && meaning(line)}
           {audio(line)}
+          <details key={line}>
+            <summary>{ui("Shadow this line")}</summary>
+            <p>
+              {ui(
+                "Listen, record yourself and compare. The recording stays in this tab.",
+              )}
+            </p>
+            <Suspense fallback={null}>
+              <Recorder />
+            </Suspense>
+          </details>
           {independent && (
             <>
               <label>
@@ -107,12 +154,17 @@ export function Studio({
                 <textarea
                   dir="ltr"
                   lang="tr"
+                  disabled={busy}
                   value={draft}
                   onChange={(e) => T(e.target.value)}
                 />
               </label>
               {!shown ? (
-                <button type="button" onClick={() => H(true)}>
+                <button
+                  type="button"
+                  disabled={listen && !draft.trim()}
+                  onClick={() => H(true)}
+                >
                   {ui("Compare replies")}
                 </button>
               ) : (
@@ -186,6 +238,7 @@ export function Studio({
                 <details>
                   <summary>{ui("Say your line, then check")}</summary>
                   <p lang="tr">{t}</p>
+                  {meaning(t)}
                   {audio(t)}
                 </details>
               ) : (
@@ -196,7 +249,9 @@ export function Studio({
               )}
               <button
                 type="button"
-                onClick={async () => M(await savePhrase(t))}
+                onClick={async () =>
+                  M(await savePhrase(t, x[1], dialogueMeaning(q.scene, t)))
+                }
               >
                 {ui("Save phrase")}
               </button>
