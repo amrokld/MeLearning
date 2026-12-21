@@ -1,4 +1,4 @@
-# place|A1-4|Where things are|Use -da after a ı o u and -de after e i ö ü. After f s t k ç ş h p change d to t. Separate de means also.|للمكان نختار دا أو ده بحسب آخر حركة ويتحول الدال إلى تاء بعد الحروف المهموسة. أما de المنفصلة فتعني أيضاً.|HARM
+# place|A1-4|Where things are|Use -da after a ı o u and -de after e i ö ü. After f s t k ç ş h p change d to t. Separate de means also.|للدلالة على المكان نختار da بعد a أو ı أو o أو u، وde بعد e أو i أو ö أو ü. بعد f أو s أو t أو k أو ç أو ş أو h أو p تصبح اللاحقة ta أو te. أمّا da وde المنفصلتان فتعنيان «أيضًا».|HARM
 ev|house|بيت|noun|evde|at home|في البيت|Annem evde.
 okul|school|مدرسة|noun|okulda|at school|في المدرسة|Çocuklar okulda.
 park|park|حديقة|noun|parkta|in the park|في الحديقة|Kedi parkta.
@@ -55,11 +55,11 @@ oturmak|to sit|يجلس|verb|oturun|please sit|اجلسوا|Buyurun, oturun.
 Türk|Turk|تركي|noun|Türkçe|Turkish language|اللغة التركية|Türkçe öğreniyorum.
 Arap|Arab|عربي|noun|Arapça|Arabic language|اللغة العربية|Arapça biliyorum.
 İngiliz|English person|إنجليزي|noun|İngilizce|English language|اللغة الإنجليزية|İngilizce konuşuyor musunuz?
-# yesterday|A2-3|Report yesterday’s events|For a witnessed past event use -dı or a harmonic variant. After a voiceless consonant d becomes t. Add m for I.|للماضي المشهود استخدم dı وما يوافقها وتتحول d إلى t بعد ساكن مهموس. أضف m للمتكلم.|HARM
+# yesterday|A2-3|Report yesterday’s events|For a witnessed past event use -dı or a harmonic variant. After a voiceless consonant d becomes t. Add m for I.|للماضي المباشر استخدم dı وما يوافقها وتتحول d إلى t بعد ساكن مهموس. أضف m للمتكلم.|HARM
 çıkmak|to leave|يغادر|verb|çıktım|I left|غادرت|Erken çıktım.
 görmek|to see|يرى|verb|gördüm|I saw|رأيت|Seni gördüm.
 almak|to buy|يشتري|verb|aldım|I bought|اشتريت|Bilet aldım.
-# report|A2-3|Pass on news|Use -mış and its variants for reported or inferred information. Compare geldi with gelmiş.|استخدم mış وصيغها للخبر المنقول أو المستنتج وقارنها بالماضي المشهود.|HARM
+# report|A2-3|Pass on news|Use -mış and its variants for reported or inferred information. Compare geldi with gelmiş.|استخدم mış وصيغها للخبر المنقول أو المستنتج وقارنها بالماضي المباشر.|HARM
 gelmek|to come|يأتي|verb|gelmiş|apparently arrived|يبدو أنه وصل|Paket gelmiş.
 bitmek|to finish|ينتهي|verb|bitmiş|apparently finished|يبدو أنه انتهى|Süt bitmiş.
 düşmek|to fall|يسقط|verb|düşmüş|apparently fell|يبدو أنه سقط|Telefon düşmüş.
@@ -71,7 +71,7 @@ yazmak|to write|يكتب|verb|yazacağım|I will write|سأكتب|Size yazacağ�
 binmek|to board|يركب|verb|binerim|I usually board|أركب عادة|Otobüse binerim.
 gitmek|to go|يذهب|verb|giderim|I usually go|أذهب عادة|İşe erken giderim.
 yürümek|to walk|يمشي|verb|yürürüm|I usually walk|أمشي عادة|Her gün yürürüm.
-# ability|A2-5|Offer help|Attach -abil or -ebil for ability. In a polite question the personal ending follows the separate particle.|للاستطاعة استخدم abil أو ebil وفي السؤال تأتي لاحقة الشخص بعد أداة السؤال المنفصلة.|SPELL
+# ability|A2-5|Offer help|Attach -abil or -ebil for ability. In a polite question the personal ending follows the separate particle.|للاستطاعة استخدم abil أو ebil، وأضف y بعد حرف متحرّك. في السؤال تأتي لاحقة الشخص بعد أداة السؤال المنفصلة.|SPELL
 gelmek|to come|يأتي|verb|gelebilir miyim|may I come|هل يمكنني الحضور|Yarın gelebilir miyim?
 açmak|to open|يفتح|verb|açabilir miyim|may I open|هل يمكنني الفتح|Pencereyi açabilir miyim?
 ödemek|to pay|يدفع|verb|ödeyebilir miyim|may I pay|هل يمكنني الدفع|Kartla ödeyebilir miyim?

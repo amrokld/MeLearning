@@ -2,6 +2,8 @@ import "./grammar-build.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+// Keep published v1 pack bytes stable. Apply wording changes after integrity checks.
+const edits = JSON.parse(readFileSync("content/lesson-edits.json", "utf8"));
 const ids = new Set(),
   unique = new Set(),
   index = [];
@@ -233,6 +235,7 @@ for (const band of ["A1", "A2", "B1", "B2"]) {
     "synthetic clips",
   );
 }
+for (const key of Object.keys(edits)) assert.ok(ids.has(key), key);
 assert.equal(unique.size, 138);
 assert.equal(legacyUnit, 24);
 assert.equal(Object.keys(lessonExtras).length, 138);
@@ -347,19 +350,74 @@ for (const line of applications) {
 const phrases = [];
 for (const u of index) {
   const p = JSON.parse(readFileSync("public" + u.url, "utf8"));
-  for (const l of p.lessons)
+  for (const l of p.lessons) {
+    const edit = edits[l.id];
+    if (edit) {
+      assert.equal(edit.tr, l.tr, l.id);
+      assert.ok(/[ء-ي]/u.test(edit.arabic), l.id);
+    }
     phrases.push({
       id: l.id,
       tr: l.tr,
-      en: l.en,
-      ar: l.arabic,
+      en: edit?.en ?? l.en,
+      ar: edit?.arabic ?? l.arabic,
       example: l.scene?.[0] ?? l.example,
       unit: u.id,
       pos: "phrase",
       title: u.name,
     });
+  }
 }
 const vocabulary = [];
+// Reviewed surface forms prevent accidental prefix matches (bin vs bina).
+const formsInContext = new Map(
+  Object.entries({
+    ad: "adınız",
+    domates: "domatesin",
+    kilo: "kilosu",
+    şube: "şubenizde",
+    meydan: "meydana",
+    sağ: "sağa",
+    dönmek: "dönün",
+    yapmak: "yapıyorsun",
+    gitmek: "gitmiyorum",
+    numara: "numaramın",
+    gün: "günü",
+    ay: "ayın",
+    abla: "ablam",
+    oda: "odada",
+    mutfak: "mutfakta",
+    raf: "rafın",
+    elbise: "elbiseyi",
+    denemek: "deneyebilir",
+    metro: "metroyla",
+    inmek: "ineceğim",
+    kahvaltı: "kahvaltıda",
+    içmek: "içiyorum",
+    ofis: "ofiste",
+    çalışmak: "çalışıyorum",
+    yağmak: "yağıyor",
+    sinema: "sinemaya",
+    "yardım etmek": "yardım eder",
+  }),
+);
+const curatedExamples = new Map(
+  Object.entries({
+    bin: "Bu bilgisayar bin lira.",
+    ne: "Bu ne?",
+    nasılsın: "Merhaba Ece, nasılsın?",
+    Mısır: "Mısır’da yaşıyorum.",
+    şeker: "Çayıma şeker koymuyorum.",
+    kuzen: "İki kuzen aynı okulda okuyor.",
+    oyun: "Birlikte oyun oynayalım mı?",
+    rüzgârlı: "Bugün hava rüzgârlı.",
+    "hoş bulduk": "Hoş bulduk, teşekkür ederiz.",
+    şu: "Şu kitap senin mi?",
+    "iyi akşamlar": "İyi akşamlar, nasılsınız?",
+    "güle güle": "Güle güle, yine bekleriz.",
+    "hoşça kal": "Hoşça kal, yarın görüşürüz.",
+  }),
+);
 const heads = new Set();
 for (const group of readFileSync("content/words.txt", "utf8")
   .trim()
@@ -394,16 +452,20 @@ for (const group of readFileSync("content/words.txt", "utf8")
         tr,
       );
       heads.add(tr);
-      const stem = pos === "verb" ? tr.slice(0, -3) : tr;
+      const head = tr.toLocaleLowerCase("tr");
       const example =
-        phrases.find(
-          (p) =>
-            p.unit === unit &&
-            p.tr
-              .toLocaleLowerCase("tr")
-              .split(/[^\p{L}]+/u)
-              .some((w) => w.startsWith(stem.toLocaleLowerCase("tr"))),
-        )?.tr ?? "";
+        curatedExamples.get(tr) ??
+        phrases.find((p) => {
+          if (p.unit !== unit) return false;
+          const words =
+            " " +
+            p.tr.toLocaleLowerCase("tr").replace(/[^\p{L}]+/gu, " ") +
+            " ";
+          return [head, formsInContext.get(head)].some(
+            (form) => form && words.includes(" " + form + " "),
+          );
+        })?.tr ??
+        "";
       vocabulary.push({
         id: "lex-" + Buffer.from(tr).toString("hex"),
         unit,
@@ -417,6 +479,7 @@ for (const group of readFileSync("content/words.txt", "utf8")
     }
   }
 }
+for (const key of curatedExamples.keys()) assert.ok(heads.has(key), key);
 assert.ok(heads.size >= 600);
 console.log(heads.size, "distinct A1 vocabulary headwords and expressions");
 writeFileSync(

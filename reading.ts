@@ -29,7 +29,7 @@ export const readings: Record<string, StudyText> = {
       "أي صياغة تحدد صاحبة التقرير ومن سيرسله دون لبس؟",
     ],
     choices: [
-      "Derya, Selin’e “Kendi raporumu cuma günü teslim edeceğim,” dedi.",
+      "Derya, Selin’e “Kendi raporumu cuma günü teslim edeceğim.” dedi.",
       "Derya, Selin’e onun raporunu cuma günü teslim edeceğini söyledi.",
     ],
     answer: 0,
@@ -51,7 +51,7 @@ export const readings: Record<string, StudyText> = {
     answer: 1,
     reason: [
       "Devret-se-y-di-m looks back at a choice the speaker did not make. Şimdi places the imagined consequence in the present. The other sentence considers a future possibility.",
-      "تشير devret-se-y-di-m إلى خيار لم يتخذه المتحدث في الماضي. تحدد şimdi زمن النتيجة المتخيّلة بالحاضر، بينما تطرح الجملة الأخرى احتمالًا مستقبليًا.",
+      "تشير devret-se-y-di-m إلى خيار لم يتخذه المتحدث في الماضي. تضع كلمة şimdi النتيجة المتخيّلة في الحاضر، بينما تطرح الجملة الأخرى احتمالًا مستقبليًا.",
     ],
   },
   bookregister: {
@@ -67,18 +67,18 @@ export const readings: Record<string, StudyText> = {
     answer: 0,
     reason: [
       "Both mention the deadline. Görüşünüzü and misiniz mark polite address and the request specifies the expected response. Baksana can sound too familiar here.",
-      "تذكر الجملتان المهلة. تدل görüşünüzü وmisiniz على المخاطبة المهذبة ويحدد الطلب الرد المطلوب. قد تبدو baksana مألوفة أكثر مما يناسب هذا السياق.",
+      "تحدّد الجملتان المهلة. تدلّ صيغتا görüşünüzü وmisiniz على المخاطبة المهذبة ويحدد الطلب الرد المطلوب. قد تبدو baksana مألوفة أكثر مما يناسب هذا السياق.",
     ],
   },
   bookediting: {
-    text: "Duyuru taslağı şöyle bitiyor. “Başvurular iki aşamada değerlendirilecektir. Önce belgeler kontrol edilecek, ardından adaylarla görüşülecektir. Adayların belgelerini cuma gününe kadar göndermesi ve görüşmeye zamanında katılmaları beklenmektedir.” Editör son cümlenin iki eylemini aynı yapıda vermek istiyor.",
+    text: "Duyuru taslağı şöyle bitiyor: “Başvurular iki aşamada değerlendirilecektir. Önce belgeler kontrol edilecek, ardından adaylarla görüşülecektir. Adayların belgelerini cuma gününe kadar göndermesi ve görüşmeye zamanında katılmaları beklenmektedir.” Editör son cümlenin iki eylemini aynı yapıda vermek istiyor.",
     question: [
       "Choose the edit with parallel plural possessive endings on both actions.",
       "اختر صياغة توحّد لاحقتَي الملكية للجمع في الفعلين.",
     ],
     choices: [
-      "Adayların belgelerini göndermeleri ve görüşmeye katılması beklenmektedir.",
-      "Adayların belgelerini göndermeleri ve görüşmeye katılmaları beklenmektedir.",
+      "Adayların belgelerini cuma gününe kadar göndermeleri ve görüşmeye zamanında katılması beklenmektedir.",
+      "Adayların belgelerini cuma gününe kadar göndermeleri ve görüşmeye zamanında katılmaları beklenmektedir.",
     ],
     answer: 1,
     reason: [

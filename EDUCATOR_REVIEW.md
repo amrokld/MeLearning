@@ -16,10 +16,10 @@ Route `/grammar/coach`
 
 | Item | English | العربية | Turkish model and alternatives | Example |
 |---|---|---|---|---|
-| 1 | at the station | في المحطة | istasyonda | Seni istasyonda bekliyorum. |
-| 2 | at the market | في المتجر | markette | Markette süt kalmamış. |
-| 3 | at the hotel | في الفندق | otelde | Saat sekizde otelde buluşalım. |
-| 4 | at the beach | على الشاطئ | plajda | Çocuklar plajda oynuyor. |
+| 1 | at the station · istasyon | في المحطة · istasyon | istasyonda | Seni istasyonda bekliyorum. |
+| 2 | at the supermarket · market | في السوبرماركت · market | markette | Markette süt kalmamış. |
+| 3 | at the hotel · otel | في الفندق · otel | otelde | Saat sekizde otelde buluşalım. |
+| 4 | at the beach · plaj | على الشاطئ · plaj | plajda | Çocuklar plajda oynuyor. |
 
 Reviewer notes __________________________
 
@@ -68,7 +68,7 @@ Route `/grammar/coach/order`
 
 | Item | English | العربية | Turkish model and alternatives | Example |
 |---|---|---|---|---|
-| 1 | End with the verb · aldım / bilet / dün | اختم بالفعل · aldım / bilet / dün | Dün bilet aldım. | Dün bilet aldım, bugün gidiyorum. |
+| 1 | Start with dün and end with the verb · aldım / bilet / dün | ابدأ بـ dün واختم بالفعل · aldım / bilet / dün | Dün bilet aldım. | Dün bilet aldım, bugün gidiyorum. |
 | 2 | Start with Ece, end with the verb · okuyor / kitap / Ece | ابدأ باسم Ece واختم بالفعل · okuyor / kitap / Ece | Ece kitap okuyor. | Ece kitap okuyor, ben dinliyorum. |
 | 3 | Start with Biz · bekliyoruz / seni / Biz | ابدأ بـ Biz · bekliyoruz / seni / Biz | Biz seni bekliyoruz. • Biz bekliyoruz seni. | Biz seni bekliyoruz, acele etme. |
 | 4 | Start with Yarın and end with the verb · döneceğim / eve / Yarın | ابدأ بـ Yarın واختم بالفعل · döneceğim / eve / Yarın | Yarın eve döneceğim. | Yarın eve döneceğim, bugün değil. |
@@ -107,10 +107,10 @@ Route `/grammar/coach/listening`
 
 | Item | English | العربية | Turkish model and alternatives | Example |
 |---|---|---|---|---|
-| 1 | What are you looking for? | عمّ تبحث؟ | Ne arıyorsunuz? | Bir adaptör arıyorum. |
-| 2 | Shall I add milk? | هل تريده بالحليب؟ | Sütlü mü olsun? | Hayır, sütsüz olsun. |
-| 3 | Did you do an internship? | هل تدربت عمليًا؟ | Staj mı yaptınız? | Evet, geçen yaz. |
-| 4 | How did you like the flat? | ما رأيك في الشقة؟ | Evi nasıl buldunuz? | Çok aydınlık. |
+| 1 | What are you looking for? | عمّ تبحثون؟ | Ne arıyorsunuz? | Bir adaptör arıyorum. |
+| 2 | Would you like it with milk? | هل تفضّلونه بالحليب؟ | Sütlü mü olsun? | Hayır, sütsüz olsun. |
+| 3 | Did you do an internship? | هل قمتم بتدريب عملي؟ | Staj mı yaptınız? | Evet, geçen yaz. |
+| 4 | How did you like the flat? | ما رأيكم في الشقة؟ | Evi nasıl buldunuz? | Çok aydınlık. |
 
 Reviewer notes __________________________
 
@@ -158,7 +158,7 @@ Which rewrite makes both the owner and the sender explicit?
 
 أي صياغة تحدد صاحبة التقرير ومن سيرسله دون لبس؟
 
-1. Derya, Selin’e “Kendi raporumu cuma günü teslim edeceğim,” dedi.
+1. Derya, Selin’e “Kendi raporumu cuma günü teslim edeceğim.” dedi.
 2. Derya, Selin’e onun raporunu cuma günü teslim edeceğini söyledi.
 
 Intended answer 1
@@ -184,7 +184,7 @@ Intended answer 2
 
 Devret-se-y-di-m looks back at a choice the speaker did not make. Şimdi places the imagined consequence in the present. The other sentence considers a future possibility.
 
-تشير devret-se-y-di-m إلى خيار لم يتخذه المتحدث في الماضي. تحدد şimdi زمن النتيجة المتخيّلة بالحاضر، بينما تطرح الجملة الأخرى احتمالًا مستقبليًا.
+تشير devret-se-y-di-m إلى خيار لم يتخذه المتحدث في الماضي. تضع كلمة şimdi النتيجة المتخيّلة في الحاضر، بينما تطرح الجملة الأخرى احتمالًا مستقبليًا.
 
 Reviewer notes __________________________
 
@@ -203,20 +203,20 @@ Intended answer 1
 
 Both mention the deadline. Görüşünüzü and misiniz mark polite address and the request specifies the expected response. Baksana can sound too familiar here.
 
-تذكر الجملتان المهلة. تدل görüşünüzü وmisiniz على المخاطبة المهذبة ويحدد الطلب الرد المطلوب. قد تبدو baksana مألوفة أكثر مما يناسب هذا السياق.
+تحدّد الجملتان المهلة. تدلّ صيغتا görüşünüzü وmisiniz على المخاطبة المهذبة ويحدد الطلب الرد المطلوب. قد تبدو baksana مألوفة أكثر مما يناسب هذا السياق.
 
 Reviewer notes __________________________
 
 ### bookediting
 
-Duyuru taslağı şöyle bitiyor. “Başvurular iki aşamada değerlendirilecektir. Önce belgeler kontrol edilecek, ardından adaylarla görüşülecektir. Adayların belgelerini cuma gününe kadar göndermesi ve görüşmeye zamanında katılmaları beklenmektedir.” Editör son cümlenin iki eylemini aynı yapıda vermek istiyor.
+Duyuru taslağı şöyle bitiyor: “Başvurular iki aşamada değerlendirilecektir. Önce belgeler kontrol edilecek, ardından adaylarla görüşülecektir. Adayların belgelerini cuma gününe kadar göndermesi ve görüşmeye zamanında katılmaları beklenmektedir.” Editör son cümlenin iki eylemini aynı yapıda vermek istiyor.
 
 Choose the edit with parallel plural possessive endings on both actions.
 
 اختر صياغة توحّد لاحقتَي الملكية للجمع في الفعلين.
 
-1. Adayların belgelerini göndermeleri ve görüşmeye katılması beklenmektedir.
-2. Adayların belgelerini göndermeleri ve görüşmeye katılmaları beklenmektedir.
+1. Adayların belgelerini cuma gününe kadar göndermeleri ve görüşmeye zamanında katılması beklenmektedir.
+2. Adayların belgelerini cuma gününe kadar göndermeleri ve görüşmeye zamanında katılmaları beklenmektedir.
 
 Intended answer 2
 

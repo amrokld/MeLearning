@@ -2,14 +2,29 @@ type Cue = [string, string, string, string, ...string[]];
 export const prompts: Record<string, Cue[]> = {
   case: [
     [
-      "at the station",
-      "في المحطة",
+      "at the station · istasyon",
+      "في المحطة · istasyon",
       "istasyonda",
       "Seni istasyonda bekliyorum.",
     ],
-    ["at the market", "في المتجر", "markette", "Markette süt kalmamış."],
-    ["at the hotel", "في الفندق", "otelde", "Saat sekizde otelde buluşalım."],
-    ["at the beach", "على الشاطئ", "plajda", "Çocuklar plajda oynuyor."],
+    [
+      "at the supermarket · market",
+      "في السوبرماركت · market",
+      "markette",
+      "Markette süt kalmamış.",
+    ],
+    [
+      "at the hotel · otel",
+      "في الفندق · otel",
+      "otelde",
+      "Saat sekizde otelde buluşalım.",
+    ],
+    [
+      "at the beach · plaj",
+      "على الشاطئ · plaj",
+      "plajda",
+      "Çocuklar plajda oynuyor.",
+    ],
   ],
   harmony: [
     ["rooms · plural of oda", "غرف · اجمع oda", "odalar", "Odalar hazır."],
@@ -83,8 +98,8 @@ export const prompts: Record<string, Cue[]> = {
   ],
   order: [
     [
-      "End with the verb · aldım / bilet / dün",
-      "اختم بالفعل · aldım / bilet / dün",
+      "Start with dün and end with the verb · aldım / bilet / dün",
+      "ابدأ بـ dün واختم بالفعل · aldım / bilet / dün",
       "Dün bilet aldım.",
       "Dün bilet aldım, bugün gidiyorum.",
     ],
@@ -154,25 +169,25 @@ export const prompts: Record<string, Cue[]> = {
   listening: [
     [
       "What are you looking for?",
-      "عمّ تبحث؟",
+      "عمّ تبحثون؟",
       "Ne arıyorsunuz?",
       "Bir adaptör arıyorum.",
     ],
     [
-      "Shall I add milk?",
-      "هل تريده بالحليب؟",
+      "Would you like it with milk?",
+      "هل تفضّلونه بالحليب؟",
       "Sütlü mü olsun?",
       "Hayır, sütsüz olsun.",
     ],
     [
       "Did you do an internship?",
-      "هل تدربت عمليًا؟",
+      "هل قمتم بتدريب عملي؟",
       "Staj mı yaptınız?",
       "Evet, geçen yaz.",
     ],
     [
       "How did you like the flat?",
-      "ما رأيك في الشقة؟",
+      "ما رأيكم في الشقة؟",
       "Evi nasıl buldunuz?",
       "Çok aydınlık.",
     ],

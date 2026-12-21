@@ -1,5 +1,10 @@
 import { courseCache, previousStorageKey } from "./identity";
 import catalog from "./catalog.json";
+import edits from "./content/lesson-edits.json";
+const wordingById = new Map<
+  string,
+  { en?: string; arabic: string; note?: string }
+>(Object.entries(edits));
 export const localClips = new Map<string, string>();
 export type Pack = {
   audio: Record<string, string>;
@@ -84,11 +89,12 @@ export async function pack(
   // Keep installed v1 packs usable when the offline shell adds dialogue.
   const { default: extras } = await import("./lessonExtras.json");
   body.lessons.forEach((lesson: Pack["lessons"][number]) => {
-    lesson.scene = extras[lesson.id as keyof typeof extras].scene as [
-      string,
-      string,
-      string,
-    ];
+    const { scene } = extras[lesson.id as keyof typeof extras];
+    const wording = wordingById.get(lesson.id);
+    lesson.arabic = wording?.arabic ?? lesson.arabic;
+    lesson.en = wording?.en ?? lesson.en;
+    lesson.note = wording?.note ?? lesson.note;
+    lesson.scene = scene as [string, string, string];
   });
   if (keep) {
     let count = 0;

@@ -168,3 +168,44 @@ test("repair content is addressable and bilingual, listening clips are bundled",
     assert.ok(r.question[1] && r.reason[1]);
   }
 });
+
+test("Turkish examples and bilingual corrections stay aligned with the published lessons", () => {
+  const study = JSON.parse(readFileSync("study.json", "utf8"));
+  const changes = JSON.parse(readFileSync("content/lesson-edits.json", "utf8"));
+  assert.equal(study.phrases.length, 138);
+  for (const [id, edit] of Object.entries(changes)) {
+    const phrase = study.phrases.find((p) => p.id === id);
+    assert.equal(phrase.tr, edit.tr);
+    assert.equal(phrase.ar, edit.arabic);
+    if (edit.en) assert.equal(phrase.en, edit.en);
+  }
+  for (const topic of book) {
+    for (const e of topic.examples) {
+      assert.equal(e.parts.replaceAll("·", ""), e.tr);
+      assert.match(e.ar, /[ء-ي]/u);
+      assert.doesNotMatch(e.tr, /gitece/iu);
+    }
+  }
+  assert.equal(
+    book.find((t) => t.id === "concede").examples[0].tr,
+    "Yağsa bile gideceğiz.",
+  );
+  for (const word of [
+    "bin",
+    "ne",
+    "nasılsın",
+    "şarj aleti",
+    "on dört",
+    "iyi akşamlar",
+  ]) {
+    const e = study.vocabulary.find((w) => w.tr === word);
+    assert.ok(
+      (
+        " " +
+        e.example.toLocaleLowerCase("tr").replace(/[^\p{L}]+/gu, " ") +
+        " "
+      ).includes(" " + word + " "),
+      word,
+    );
+  }
+});

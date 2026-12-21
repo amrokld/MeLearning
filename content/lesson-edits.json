@@ -1,0 +1,44 @@
+{
+  "A1-4.3": {
+    "arabic": "سيروا في خط مستقيم حتى الساحة.",
+    "tr": "Meydana kadar düz gidin."
+  },
+  "A1-7.1": {
+    "arabic": "اسمي Işıl واسم عائلتي Çelik.",
+    "tr": "Adım Işıl, soyadım Çelik."
+  },
+  "A1-9.3": {
+    "arabic": "لا، الرقم خمسة عشر، وليس خمسين.",
+    "tr": "Hayır, elli değil, on beş."
+  },
+  "A1-10.1": {
+    "arabic": "ما تاريخ اليوم؟",
+    "tr": "Bugün ayın kaçı?"
+  },
+  "A2-1.1": {
+    "en": "This is my sister. Her name is Elif.",
+    "arabic": "هذه أختي. اسمها إليف.",
+    "note": "تعني kız kardeşim «أختي»، وتعني kız kardeşin «أختك». تدلّ اللاحقة m على المتكلم واللاحقة n على المخاطب.",
+    "tr": "Bu benim kız kardeşim. Adı Elif."
+  },
+  "A2-3.2": {
+    "arabic": "خرجت من البيت متأخرًا وفاتتني الحافلة.",
+    "tr": "Evden geç çıktım ve otobüsü kaçırdım."
+  },
+  "A2-14.2": {
+    "arabic": "سأنقل رسالتكم إلى الشخص المعنيّ.",
+    "tr": "Mesajınızı kendisine ileteceğim."
+  },
+  "B1-5.3": {
+    "arabic": "سأتولّى إعداد التقرير. هل تتولّون أنتم الحصول على الموافقة؟",
+    "tr": "Raporu ben hazırlayacağım, onayı siz alır mısınız?"
+  },
+  "B2-1.2": {
+    "arabic": "إذا تولّيتم مناوبة مساء الجمعة، فيمكنني الحضور صباح السبت.",
+    "tr": "Cuma akşamını siz üstlenirseniz cumartesi sabahı ben gelebilirim."
+  },
+  "B2-6.1": {
+    "arabic": "عندما وصلت إلى المستودع صباحًا، علمت أن طردين أُرسلا إلى عنوان خاطئ.",
+    "tr": "Sabah depoya vardığımda iki paketin yanlış adrese gönderildiğini öğrendim."
+  }
+}

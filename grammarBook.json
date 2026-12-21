@@ -49,7 +49,7 @@
     "title": "Alphabet and pronunciation",
     "arabic": "الأبجدية والنطق",
     "en": "Read 29 letters. C sounds like English j, ç like ch, ş like sh. Ğ often lengthens a vowel or links vowels.",
-    "ar": "للحروف التركية ٢٩ رمزاً. ينطق c مثل ج الفصيحة وç مثل تش وş مثل ش. وقد يطيل ğ الحركة.",
+    "ar": "تتألف الأبجدية التركية من ٢٩ حرفًا. يُنطق c كالجيم الفصيحة وç مثل «تش» وş مثل الشين. وقد يطيل ğ صوت الحركة السابقة أو يصل بين حركتين.",
     "alternatives": [],
     "examples": [
       {
@@ -306,7 +306,7 @@
     "title": "Consonants and voicing",
     "arabic": "الصوامت والجهر",
     "en": "Feel your throat vibrate for d but not t. Voiceless f s t k ç ş h p trigger t in the place ending.",
-    "ar": "يهتز الحلق مع d دون t. بعد f s t k ç ş h p تبدأ لاحقة المكان بحرف t.",
+    "ar": "يهتزّ الوتران الصوتيان عند نطق d ولا يهتزّان عند نطق t. بعد f s t k ç ş h p تبدأ لاحقة المكان بحرف t.",
     "alternatives": [],
     "examples": [
       {
@@ -400,7 +400,7 @@
     "title": "Syllables and stress",
     "arabic": "المقاطع والنبر",
     "en": "A single consonant between vowels starts the next syllable. Final stress is frequent. Listen for earlier stress in names.",
-    "ar": "ينتقل الصامت المفرد بين حركتين إلى بداية المقطع الثاني. يشيع نبر الآخر وتخالفه أسماء.",
+    "ar": "ينتقل الصامت المفرد بين حركتين إلى بداية المقطع الثاني. غالبًا ما يقع النبر على المقطع الأخير، لكن بعض الأسماء تخالف هذه القاعدة.",
     "alternatives": [],
     "examples": [
       {
@@ -1381,7 +1381,7 @@
     "title": "Linking consonants",
     "arabic": "حروف الوصل",
     "en": "A vowel-final noun takes y before the dative or accusative vowel. Third-person possession has s and usually n before case.",
-    "ar": "بعد الحركة صِل بلاحقة الاتجاه أو المفعول بحرف y. للملكية الغائبة s ثم غالباً n قبل الحالة.",
+    "ar": "بعد الحركة صِل بلاحقة الاتجاه أو المفعول بحرف y. بعد اسم ينتهي بحركة، تبدأ لاحقة ملكية الغائب بـ s، ويأتي n قبل لواحق حالة مثل لاحقة المكان.",
     "alternatives": [],
     "examples": [
       {
@@ -3151,7 +3151,7 @@
         "parts": "Gel·mi·yor·um.",
         "tr": "Gelmiyorum.",
         "en": "I am not coming.",
-        "ar": "لن آتي."
+        "ar": "أنا لا آتي."
       },
       {
         "parts": "Oku·yor mu·sun?",
@@ -4718,7 +4718,7 @@
     "title": "Quantifiers and nested possession",
     "arabic": "الكميات والملكية المركبة",
     "en": "Use a plural set with a possessive ending to pick a subset. Birkaç before a plain noun takes singular.",
-    "ar": "استعمل مجموعة جمعاً مع الملكية لاختيار جزء وأفرد الاسم بعد birkaç.",
+    "ar": "للتعبير عن جزء من مجموعة، أضف لاحقة المضاف إليه إلى اسم المجموعة وضمير الملكية إلى لفظ الجزء، كما في arkadaşlarımın bazıları. وأفرِد الاسم بعد birkaç.",
     "alternatives": [],
     "examples": [
       {
@@ -6202,7 +6202,7 @@
         "parts": "Su geçir·mez kumaş",
         "tr": "Su geçirmez kumaş",
         "en": "Waterproof fabric",
-        "ar": "قماش لا ينفذ الماء"
+        "ar": "قماش لا ينفذ الماء من خلاله"
       },
       {
         "parts": "Piş·miş sebze",
@@ -6260,7 +6260,7 @@
     "table": [
       {
         "id": "embedded",
-        "tr": "“Yarın geleceğim,” dedi.",
+        "tr": "“Yarın geleceğim.” dedi.",
         "en": "She said, “I will come tomorrow.” The quoted speaker uses first person.",
         "ar": "قالت «سآتي غداً». تستخدم المتحدثة صيغة المتكلم."
       },
@@ -7141,7 +7141,7 @@
     "title": "Indirect yes or no questions",
     "arabic": "السؤال غير المباشر",
     "en": "Use a positive -Ip form followed by a negative nominalisation to express whether. Put case on the whole unit.",
-    "ar": "استعمل Ip المثبتة يتبعها مصدر منفي لمعنى ما إذا ثم ضع الحالة على الوحدة كاملة.",
+    "ar": "للتعبير عن «ما إذا»، كرّر الفعل في صيغتين. أضف (y)Ip إلى الأولى، ثم انفِ الثانية وألحق بها علامات الزمن والملكية والحالة كما في gelip gelmediğini.",
     "alternatives": [],
     "examples": [
       {
@@ -7226,13 +7226,13 @@
     "tr": "Ödünleme",
     "title": "Concession and contrast",
     "arabic": "الاستدراك والتنازل",
-    "en": "Use -sA bile for even if. Use -mAsInA rağmen to concede a fact.",
-    "ar": "استعمل sA bile بمعنى حتى لو وmAsInA rağmen للإقرار بواقع مخالف للتوقع.",
+    "en": "Use -sA bile for even if. In gideceğiz, git- becomes gid- before the vowel and the future ending changes from -ecek to -eceğ- before -iz. Use -mAsInA rağmen to concede a fact.",
+    "ar": "تفيد sA bile معنى «حتى لو». في gideceğiz يتحول git إلى gid قبل الحركة، ويتحول حرف k في ecek إلى ğ قبل iz. وتفيد mAsInA rağmen معنى «على الرغم من» عند الإقرار بواقع مخالف للتوقع.",
     "alternatives": [],
     "examples": [
       {
-        "parts": "Yağ·sa bile git·eceğ·iz.",
-        "tr": "Yağsa bile giteceğiz.",
+        "parts": "Yağ·sa bile gid·eceğ·iz.",
+        "tr": "Yağsa bile gideceğiz.",
         "en": "Even if it rains we will go.",
         "ar": "سنذهب حتى لو أمطرت."
       },
@@ -7252,7 +7252,7 @@
     "wrong": "Yağmuru rağmen çıktık.",
     "target": 1,
     "note": "Rağmen governs the dative. Oysa contrasts whole clauses.",
-    "noteAr": "تطلب rağmen الاتجاه وتربط oysa جملتين متقابلتين.",
+    "noteAr": "يأخذ الاسم قبل rağmen لاحقة الاتجاه، وتربط oysa بين جملتين متقابلتين.",
     "aliases": "",
     "exercises": [
       {
@@ -7278,7 +7278,7 @@
       {
         "type": "order",
         "index": 0,
-        "answer": "Yağsa bile giteceğiz."
+        "answer": "Yağsa bile gideceğiz."
       },
       {
         "type": "produce",
@@ -8009,7 +8009,7 @@
     "title": "Epistemic and deontic modality",
     "arabic": "الاحتمال والإلزام ومصدر الخبر",
     "en": "Read -mAlI as obligation with a directive but inference with evidence and a completed participle.",
-    "ar": "افهم mAlI إلزاماً مع التوجيه واستنتاجاً مع الدليل واسم فعل تام.",
+    "ar": "تدلّ mAlI في التوجيه على الإلزام. أمّا صيغة mIş olmalı فتعبّر عن استنتاج قوي بشأن حدث سابق.",
     "alternatives": [],
     "examples": [
       {
@@ -8021,8 +8021,8 @@
       {
         "parts": "Çoktan var·mış ol·malı.",
         "tr": "Çoktan varmış olmalı.",
-        "en": "She must have arrived by now.",
-        "ar": "لا بد أنها وصلت الآن."
+        "en": "She must have arrived some time ago.",
+        "ar": "لا بدّ أنها وصلت منذ فترة."
       },
       {
         "parts": "Eve dön·müş ol·malı.",
@@ -8094,7 +8094,7 @@
     "title": "Aspect and viewpoint",
     "arabic": "الجهة والمنظور",
     "en": "Use -mAktA for formal ongoing states. Compare the start of a process with an already continuing process.",
-    "ar": "استعمل mAktA لاستمرار رسمي وميّز بدء العملية عن استمرارها.",
+    "ar": "تُستخدم mAktA في الأسلوب الرسمي للدلالة على استمرار الفعل. ميّز بين بدء الفعل واستمراره.",
     "alternatives": [],
     "examples": [
       {

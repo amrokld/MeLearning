@@ -40,7 +40,7 @@ ability|Gelemeyebilirim.|I may be unable to come. The possibility concerns inabi
 ability|Gelmeyebilirim.|I may not come. No inability is implied.|قد لا آتي. لا يلزم من ذلك العجز.
 relative|Müdürü arayan görevli|The clerk who called the director. The clerk is the caller.|الموظف الذي اتصل بالمدير. الموظف هو المتصل.
 relative|Müdürün aradığı görevli|The clerk whom the director called. The genitive identifies the caller.|الموظف الذي اتصل به المدير. تحدد الإضافة المتصل.
-embedded|“Yarın geleceğim,” dedi.|She said, “I will come tomorrow.” The quoted speaker uses first person.|قالت «سآتي غداً». تستخدم المتحدثة صيغة المتكلم.
+embedded|“Yarın geleceğim.” dedi.|She said, “I will come tomorrow.” The quoted speaker uses first person.|قالت «سآتي غداً». تستخدم المتحدثة صيغة المتكلم.
 embedded|Ertesi gün geleceğini söyledi.|She said she would come the following day. Shift time and person to the reporter’s perspective.|قالت إنها ستأتي في اليوم التالي. غيّر الزمن والشخص وفق منظور الناقل.
 focus|Dosyayı dün Ece gönderdi.|Ece sent the file yesterday. Answer the question “who?” with Ece before the verb.|أرسلت إيجه الملف أمس. أجب عن «من؟» بوضع اسمها قبل الفعل.
 focus|Dosyayı Ece dün gönderdi.|Ece sent the file yesterday. The answer now foregrounds when.|أرسلت إيجه الملف أمس. يبرز الجواب الآن التوقيت.

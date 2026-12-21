@@ -5,7 +5,7 @@
       "unit": "A1-4",
       "title": "Where things are",
       "en": "Use -da after a ı o u and -de after e i ö ü. After f s t k ç ş h p change d to t. Separate de means also.",
-      "ar": "للمكان نختار دا أو ده بحسب آخر حركة ويتحول الدال إلى تاء بعد الحروف المهموسة. أما de المنفصلة فتعني أيضاً.",
+      "ar": "للدلالة على المكان نختار da بعد a أو ı أو o أو u، وde بعد e أو i أو ö أو ü. بعد f أو s أو t أو k أو ç أو ş أو h أو p تصبح اللاحقة ta أو te. أمّا da وde المنفصلتان فتعنيان «أيضًا».",
       "source": "HARM",
       "items": [
         {
@@ -729,7 +729,7 @@
       "unit": "A2-3",
       "title": "Report yesterday’s events",
       "en": "For a witnessed past event use -dı or a harmonic variant. After a voiceless consonant d becomes t. Add m for I.",
-      "ar": "للماضي المشهود استخدم dı وما يوافقها وتتحول d إلى t بعد ساكن مهموس. أضف m للمتكلم.",
+      "ar": "للماضي المباشر استخدم dı وما يوافقها وتتحول d إلى t بعد ساكن مهموس. أضف m للمتكلم.",
       "source": "HARM",
       "items": [
         {
@@ -780,7 +780,7 @@
       "unit": "A2-3",
       "title": "Pass on news",
       "en": "Use -mış and its variants for reported or inferred information. Compare geldi with gelmiş.",
-      "ar": "استخدم mış وصيغها للخبر المنقول أو المستنتج وقارنها بالماضي المشهود.",
+      "ar": "استخدم mış وصيغها للخبر المنقول أو المستنتج وقارنها بالماضي المباشر.",
       "source": "HARM",
       "items": [
         {
@@ -933,7 +933,7 @@
       "unit": "A2-5",
       "title": "Offer help",
       "en": "Attach -abil or -ebil for ability. In a polite question the personal ending follows the separate particle.",
-      "ar": "للاستطاعة استخدم abil أو ebil وفي السؤال تأتي لاحقة الشخص بعد أداة السؤال المنفصلة.",
+      "ar": "للاستطاعة استخدم abil أو ebil، وأضف y بعد حرف متحرّك. في السؤال تأتي لاحقة الشخص بعد أداة السؤال المنفصلة.",
       "source": "SPELL",
       "items": [
         {
@@ -1248,7 +1248,7 @@
       "id": "A1-4.3",
       "tr": "Meydana kadar düz gidin.",
       "en": "Go straight as far as the square.",
-      "ar": "تابعوا السير مباشرة حتى الساحة.",
+      "ar": "سيروا في خط مستقيم حتى الساحة.",
       "example": "Köprüye kadar düz gidin.",
       "unit": "A1-4",
       "pos": "phrase",
@@ -1318,7 +1318,7 @@
       "id": "A1-7.1",
       "tr": "Adım Işıl, soyadım Çelik.",
       "en": "My name is Işıl and my surname is Çelik.",
-      "ar": "اسمي إيشِل واسم عائلتي تشيليك.",
+      "ar": "اسمي Işıl واسم عائلتي Çelik.",
       "example": "Adım Ömer, soyadım Şen.",
       "unit": "A1-7",
       "pos": "phrase",
@@ -1398,7 +1398,7 @@
       "id": "A1-9.3",
       "tr": "Hayır, elli değil, on beş.",
       "en": "No, fifteen, not fifty.",
-      "ar": "لا، خمسة عشر وليس خمسين.",
+      "ar": "لا، الرقم خمسة عشر، وليس خمسين.",
       "example": "Altmış değil, on altı.",
       "unit": "A1-9",
       "pos": "phrase",
@@ -1408,7 +1408,7 @@
       "id": "A1-10.1",
       "tr": "Bugün ayın kaçı?",
       "en": "What is today’s date?",
-      "ar": "كم تاريخ اليوم؟",
+      "ar": "ما تاريخ اليوم؟",
       "example": "Yarın hangi gün?",
       "unit": "A1-10",
       "pos": "phrase",
@@ -1737,8 +1737,8 @@
     {
       "id": "A2-1.1",
       "tr": "Bu benim kız kardeşim. Adı Elif.",
-      "en": "This is my younger sister. Her name is Elif.",
-      "ar": "هذه أختي الصغرى. اسمها إليف.",
+      "en": "This is my sister. Her name is Elif.",
+      "ar": "هذه أختي. اسمها إليف.",
       "example": "Bu benim erkek kardeşim. Adı Ali.",
       "unit": "A2-1",
       "pos": "phrase",
@@ -1808,7 +1808,7 @@
       "id": "A2-3.2",
       "tr": "Evden geç çıktım ve otobüsü kaçırdım.",
       "en": "I left home late and missed the bus.",
-      "ar": "خرجت متأخراً وفاتتني الحافلة.",
+      "ar": "خرجت من البيت متأخرًا وفاتتني الحافلة.",
       "example": "İşten geç çıktım ve vapuru kaçırdım.",
       "unit": "A2-3",
       "pos": "phrase",
@@ -2138,7 +2138,7 @@
       "id": "A2-14.2",
       "tr": "Mesajınızı kendisine ileteceğim.",
       "en": "I will pass your message on to them.",
-      "ar": "سأنقل رسالتكم إليه أو إليها.",
+      "ar": "سأنقل رسالتكم إلى الشخص المعنيّ.",
       "example": "Adresi size göndereceğim.",
       "unit": "A2-14",
       "pos": "phrase",
@@ -2298,7 +2298,7 @@
       "id": "B1-5.3",
       "tr": "Raporu ben hazırlayacağım, onayı siz alır mısınız?",
       "en": "I’ll prepare the report. Could you get approval?",
-      "ar": "سأعد التقرير، فهل تحصلون على الموافقة؟",
+      "ar": "سأتولّى إعداد التقرير. هل تتولّون أنتم الحصول على الموافقة؟",
       "example": "E-postayı ben yazacağım, siz gönderir misiniz?",
       "unit": "B1-5",
       "pos": "phrase",
@@ -2348,7 +2348,7 @@
       "id": "B2-1.2",
       "tr": "Cuma akşamını siz üstlenirseniz cumartesi sabahı ben gelebilirim.",
       "en": "If you cover Friday evening I can come on Saturday morning.",
-      "ar": "إذا توليتم مساء الجمعة فيمكنني الحضور صباح السبت.",
+      "ar": "إذا تولّيتم مناوبة مساء الجمعة، فيمكنني الحضور صباح السبت.",
       "example": "Sabah açılışı siz yaparsanız akşam vardiyasını ben üstlenebilirim.",
       "unit": "B2-1",
       "pos": "phrase",
@@ -2488,7 +2488,7 @@
       "id": "B2-6.1",
       "tr": "Sabah depoya vardığımda iki paketin yanlış adrese gönderildiğini öğrendim.",
       "en": "When I got to the warehouse this morning I learned two parcels had gone to the wrong address.",
-      "ar": "عند وصولي المستودع صباحاً علمت أن طردين أُرسلا إلى عنوان خاطئ.",
+      "ar": "عندما وصلت إلى المستودع صباحًا، علمت أن طردين أُرسلا إلى عنوان خاطئ.",
       "example": "Mağazayı açtığımda alarmın devreye girmediğini fark ettim.",
       "unit": "B2-6",
       "pos": "phrase",
@@ -2564,7 +2564,7 @@
       "tr": "iyi akşamlar",
       "en": "good evening",
       "ar": "مساء الخير",
-      "example": ""
+      "example": "İyi akşamlar, nasılsınız?"
     },
     {
       "id": "lex-69796920676563656c6572",
@@ -2584,7 +2584,7 @@
       "tr": "hoşça kal",
       "en": "goodbye to someone staying",
       "ar": "مع السلامة لمن يبقى",
-      "example": ""
+      "example": "Hoşça kal, yarın görüşürüz."
     },
     {
       "id": "lex-67c3bc6c652067c3bc6c65",
@@ -2594,7 +2594,7 @@
       "tr": "güle güle",
       "en": "goodbye to someone leaving",
       "ar": "مع السلامة لمن يغادر",
-      "example": ""
+      "example": "Güle güle, yine bekleriz."
     },
     {
       "id": "lex-67c3b672c3bcc59fc3bc72c3bc7a",
@@ -2614,7 +2614,7 @@
       "tr": "nasılsın",
       "en": "how are you",
       "ar": "كيف حالك",
-      "example": "Nasılsınız? İyiyim, teşekkür ederim."
+      "example": "Merhaba Ece, nasılsın?"
     },
     {
       "id": "lex-69796979696d",
@@ -3344,7 +3344,7 @@
       "tr": "şarj aleti",
       "en": "charger",
       "ar": "شاحن",
-      "example": ""
+      "example": "Şarj aleti var mı?"
     },
     {
       "id": "lex-6b756c616b6cc4b16b",
@@ -3433,7 +3433,7 @@
       "pos": "verb",
       "tr": "göstermek",
       "en": "to show",
-      "ar": "يري",
+      "ar": "يُري",
       "example": ""
     },
     {
@@ -4803,8 +4803,8 @@
       "pos": "pronoun",
       "tr": "şu",
       "en": "that one",
-      "ar": "ذاك",
-      "example": ""
+      "ar": "ذلك",
+      "example": "Şu kitap senin mi?"
     },
     {
       "id": "lex-6b696d",
@@ -4824,7 +4824,7 @@
       "tr": "ne",
       "en": "what",
       "ar": "ماذا",
-      "example": "Ben Mısırlıyım, sen nerelisin?"
+      "example": "Bu ne?"
     },
     {
       "id": "lex-68616e6769",
@@ -4954,7 +4954,7 @@
       "tr": "Mısır",
       "en": "Egypt",
       "ar": "مصر",
-      "example": "Ben Mısırlıyım, sen nerelisin?"
+      "example": "Mısır’da yaşıyorum."
     },
     {
       "id": "lex-416c6d616e7961",
@@ -5174,7 +5174,7 @@
       "tr": "on dört",
       "en": "fourteen",
       "ar": "أربعة عشر",
-      "example": ""
+      "example": "Bina on dört, daire üç."
     },
     {
       "id": "lex-6f6e206265c59f",
@@ -5184,7 +5184,7 @@
       "tr": "on beş",
       "en": "fifteen",
       "ar": "خمسة عشر",
-      "example": ""
+      "example": "Hayır, elli değil, on beş."
     },
     {
       "id": "lex-6f6e20616c74c4b1",
@@ -5324,7 +5324,7 @@
       "tr": "bin",
       "en": "thousand",
       "ar": "ألف",
-      "example": "Bina on dört, daire üç."
+      "example": "Bu bilgisayar bin lira."
     },
     {
       "id": "lex-6e756d617261",
@@ -5873,8 +5873,8 @@
       "pos": "noun",
       "tr": "kuzen",
       "en": "cousin",
-      "ar": "ابن أو بنت العم أو الخال",
-      "example": ""
+      "ar": "ابن العمّ أو العمّة أو الخال أو الخالة، أو ابنة أحدهم",
+      "example": "İki kuzen aynı okulda okuyor."
     },
     {
       "id": "lex-746f72756e",
@@ -7084,7 +7084,7 @@
       "tr": "şeker",
       "en": "sugar",
       "ar": "سكر",
-      "example": "Çayımı şekersiz içiyorum."
+      "example": "Çayıma şeker koymuyorum."
     },
     {
       "id": "lex-74757a",
@@ -7574,7 +7574,7 @@
       "tr": "yardım etmek",
       "en": "to help",
       "ar": "يساعد",
-      "example": ""
+      "example": "Bana yardım eder misiniz?"
     },
     {
       "id": "lex-6b6f6e75c59f6d616b",
@@ -7883,8 +7883,8 @@
       "pos": "adjective",
       "tr": "rüzgârlı",
       "en": "windy",
-      "ar": "عاصف",
-      "example": ""
+      "ar": "كثير الرياح",
+      "example": "Bugün hava rüzgârlı."
     },
     {
       "id": "lex-62756c75746c75",
@@ -8053,8 +8053,8 @@
       "pos": "noun",
       "tr": "oyun",
       "en": "game",
-      "ar": "لعبة جماعية",
-      "example": ""
+      "ar": "لعبة",
+      "example": "Birlikte oyun oynayalım mı?"
     },
     {
       "id": "lex-70696b6e696b",
@@ -8564,7 +8564,7 @@
       "tr": "hoş geldiniz",
       "en": "welcome",
       "ar": "أهلاً وسهلاً",
-      "example": ""
+      "example": "Hoş geldiniz, içeri buyurun."
     },
     {
       "id": "lex-686fc59f2062756c64756b",
@@ -8573,8 +8573,8 @@
       "pos": "phrase",
       "tr": "hoş bulduk",
       "en": "reply to welcome",
-      "ar": "رد الترحيب",
-      "example": ""
+      "ar": "أهلًا بكم (ردّ على الترحيب)",
+      "example": "Hoş bulduk, teşekkür ederiz."
     },
     {
       "id": "lex-6275797572756e",
